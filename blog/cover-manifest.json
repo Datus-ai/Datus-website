@@ -1,4 +1,8 @@
 {
+  "open-semantic-layer-apache-doris-data-agents": {
+    "image": "/images/open-semantic-layer-apache-doris-data-agents/architecture.svg",
+    "source": "reused"
+  },
   "data-ontology-example": {
     "image": "/images/data-ontology-example/cover.jpg",
     "source": "reused"

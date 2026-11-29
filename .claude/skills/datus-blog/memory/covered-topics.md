@@ -1075,3 +1075,18 @@ land on the new article by design.
 - Branch: blog/data-ontology-example. Operator approved PR submission; not merged or published.
 - Date: 2026-11-26
 
+
+
+### open-semantic-layer-apache-doris-data-agents
+- Title: An Open Semantic Layer for Data Agents on Apache Doris
+- Target keyword: Apache Doris semantic layer
+- Angle: Harrison's Doris Summit talk, adapted from full English captions; semantic compilation, Arrow transfer, materialized views and error-rate investigation. Distinct from the general agent-loop article through its Doris execution/transfer focus.
+- Source direction: https://www.youtube.com/watch?v=wxRW_XxoIAg (24:17, VeloDB, Apache Doris Summit 2026). Spoken transcript edited for readability; proper names normalized; unsupported benchmark multipliers and broad competitor claims omitted; roadmap separated from shipped capabilities.
+- Article type: Talk adaptation / Product architecture; speaker byline Harrison Zhao.
+- Audit: Full build and SEO suite passed; length exception for source-led talk adaptation, no filler added to meet generic product floor. No invented performance results.
+- Key sources: dosi.datus.ai/connectors/doris/; dosi.datus.ai/arrow/; official Doris materialized-view documentation.
+- Internal links added: semantic-layer-in-the-agent-loop; why-osi-needs-execution-engine; sql-to-business-metrics; ai-native-semantic-layer.
+- Glossary updated: no, specific talk adaptation.
+- Category: Semantic Layer
+- PR: not created; Status: local draft for operator review.
+- Date: 2026-11-15
