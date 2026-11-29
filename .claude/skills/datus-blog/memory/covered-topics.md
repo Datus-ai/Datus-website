@@ -1088,5 +1088,5 @@ land on the new article by design.
 - Internal links added: semantic-layer-in-the-agent-loop; why-osi-needs-execution-engine; sql-to-business-metrics; ai-native-semantic-layer.
 - Glossary updated: no, specific talk adaptation.
 - Category: Semantic Layer
-- PR: not created; Status: local draft for operator review.
+- PR: https://github.com/Datus-ai/Datus-website/pull/156. Status: open; operator-approved submission on 2026-11-29. Rebased onto current main; full build/SEO and desktop/mobile/link checks passed.
 - Date: 2026-11-15
