@@ -1105,3 +1105,12 @@ land on the new article by design.
 - Reused website media in exploration draft: existing 60-second compressed AI/BI film (preload none), Studio semantic explorer and Northstar concept/rule screenshot, all explicitly separate from this illustrative investigation. No duplicated media files.
 
 - Submission: rebased onto latest main; full build/SEO passed for 78 marketing routes and 127 articles. Final generated cover and reused website video/screens included.
+
+
+### Refreshed: dbt-semantic-layer-metricflow — 2026-11-30
+- Operator-approved refresh; preserve URL, title/description, author and publication date. lastmod updated; independent branch blog/refresh-metricflow-current, local review only.
+- Correct engine/platform separation, version-scoped Ossie support and existing dbt MCP capability. Remove unqualified automatic correctness, feedback/PR-staleness claims, unverified adoption statistics, unsupported warehouse lists and sweeping portability/production-serving licensing history.
+- Replace inconsistent mixed-spec YAML with a transparent fictional calculation contract (230 net, 250 completed gross, 450 all orders; margin80/net230≈34.78%). Arithmetic checked, not a new MetricFlow integration test. Current YAML guide linked; no executable config claimed.
+- Add responsive BI/API/MCP parallel-consumer architecture, concrete existing-MetricFlow agent workflow, compatibility gates and scoped Datus authoring/runtime positioning. Preserve legacy numbered section anchors where possible.
+- Sources: current official MetricFlow overview, latest YAML spec, dbt MCP overview/tools and Semantic Layer consumption guide. Historical US/GSC reports motivate intent; no fresh traffic claim.
+- Checker retro: 12 pass, 1 converter-route warning, 0 failures; converter route verified HTTP 200. No new article/category/slug or metadata experiment.
