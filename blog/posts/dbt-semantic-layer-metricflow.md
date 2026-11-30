@@ -3,7 +3,7 @@ title: "dbt MetricFlow Explained: Best Fit, Limits & OSI Options"
 description: "MetricFlow fits dbt teams that govern metrics in Git. See where it works, when an Apache Ossie runtime such as Dosi helps, and how to choose for AI agents."
 author: "Evan Paul"
 date: 2026-06-09
-lastmod: 2026-10-30
+lastmod: 2026-11-30
 head:
   - - meta
     - name: keywords
@@ -35,168 +35,138 @@ head:
 
 ## TL;DR
 
-- **MetricFlow is the query engine behind [dbt's Semantic Layer](https://docs.getdbt.com/docs/use-dbt-semantic-layer/dbt-sl)** — define metrics, dimensions, and semantic models in YAML, and it generates correct SQL at query time across Snowflake, BigQuery, Databricks, Postgres, and DuckDB.
-- **The license path matters:** MetricFlow shipped under AGPL, moved to the restrictive BSL after dbt Labs acquired Transform in 2023 (production serving required dbt Cloud), then [relicensed to permissive Apache 2.0 in October 2025](https://www.getdbt.com/blog/open-source-metricflow-governed-metrics), aligning it with [Open Semantic Interchange (OSI, now Apache Ossie)](/apache-ossie/).
-- **Strengths:** Git-managed governance, CI/CD-validated definitions, grain enforcement, multi-engine SQL, and composable derived metrics.
-- **Limits:** it is engineer-maintained and batch-updated — ad-hoc queries and corrections have no path into the YAML until someone opens a PR.
-- **Alternatives & complements:** OSI-native runtimes like [Dosi](/blog/introducing-dosi/) compile the same definitions across 15+ dialects, and AI data agents keep provisional context current between PRs.
+MetricFlow powers metric SQL generation in the dbt Semantic Layer. Existing dbt teams can expose reviewed definitions to supported BI tools and AI agents; evaluate authoring, deployment, access and model compatibility before adding another runtime such as DOSI.
 
-**MetricFlow is the query engine behind dbt's Semantic Layer** — the runtime that turns a declarative metric definition into correct SQL. You define a metric like `net_revenue` once in YAML — its measures, dimensions, joins, and grain — and MetricFlow generates the right query for whatever BI tool, notebook, API, or AI agent asks for it, on whatever warehouse you run. Data teams care because it kills metric drift: the number in the dashboard, the number in the code, and the number an agent returns all resolve to one governed definition. Its limits are the flip side of that governance — every metric change is a PR, so the layer is always one review cycle behind the analysis happening on top of it. This article covers how MetricFlow works, its licensing path to Apache 2.0, where it excels, where it falls short, and the [OSI-native](/blog/osi-vs-metricflow/) and agent-driven approaches that extend it.
+<span id="1.-what-dbt-semantic-layer-actually-is"></span>
 
-## 1. What dbt Semantic Layer actually is
+## What dbt Semantic Layer and MetricFlow each do
 
-The dbt Semantic Layer has two parts:
+**MetricFlow is the open-source metric engine behind dbt's Semantic Layer: it resolves supported metric requests against semantic definitions and constructs SQL for the target data platform.** The surrounding dbt platform provides deployment and consumption workflows. A model definition, an execution engine and a managed service are related components, but they are not interchangeable products.
 
-- **[MetricFlow](https://github.com/dbt-labs/metricflow)** — the open-source engine that defines and queries metrics. This is the technology. Since October 2025 it is [Apache 2.0](https://docs.getdbt.com/docs/build/about-metricflow), standalone, and usable without dbt Cloud.
-- **dbt Cloud Semantic Layer** — the hosted query API and governance layer. This is the product. It exposes MetricFlow definitions through a REST API with caching, access control, and integrations with BI tools (Looker, Tableau, ThoughtSpot, Hex, Mode).
+That distinction answers a common buying question. Choosing an open-source engine does not automatically provide a hosted endpoint, operational monitoring or every commercial integration. Conversely, using a managed service does not mean the metric engine itself has a commercial-only license. Evaluate the component that supplies the responsibility you need, rather than treating the entire stack as one licensing or feature decision.
 
-The separation matters: you can run MetricFlow locally or in your own infrastructure (open-source), and you can optionally use dbt Cloud to serve it at scale (product). Most teams start with MetricFlow definitions in their dbt project and evaluate dbt Cloud for production serving.
+The current <a href="https://docs.getdbt.com/docs/build/about-metricflow" rel="nofollow noopener">MetricFlow reference</a> identifies its Apache-2.0 license and documents supported environments. It also describes Ossie documents as an alternative modeling input starting with dbt v1.12. Platform and syntax support are version-dependent, so match the documentation to your installed release instead of combining examples from different generations of the YAML specification.
 
-The Apache 2.0 license is recent, and the path to it shapes today's ecosystem. MetricFlow began at Transform (acquired by dbt Labs in 2023) under the Affero GPL, then moved to the Business Source License (BSL) — open to read and run locally, but production serving was gated behind dbt Cloud. At Coalesce 2025, dbt Labs relicensed it to Apache 2.0 and committed it to the [Open Semantic Interchange (OSI)](/blog/osi-vs-metricflow/) effort alongside Snowflake and Salesforce, so any vendor can now build on the engine without lock-in. That shift is what makes portable, OSI-native alternatives practical rather than theoretical.
+For an established dbt team, keeping metric definitions alongside transformations gives reviewers a familiar place to inspect changes. The important outcome is that consumers request the intended deployed metric. A shared name alone does not establish that a dashboard and agent used the same revision, date scope or permissions. Those conditions belong in any consistency check.
 
-A minimal MetricFlow project has three artifact types:
+<span id="2.-metricflow’s-architecture:-what-happens-at-query-time"></span>
 
-```yaml
-# 1. Semantic model — describes one data source
-semantic_model:
-  name: orders
-  node_relation:
-    schema_name: prod
-    alias: fact_orders
-  measures:
-    - name: net_revenue_amount
-      agg: sum
-      expr: revenue_usd - refund_usd - chargeback_usd
-  dimensions:
-    - name: order_date
-      type: time
-      type_params:
-        time_granularity: day
-    - name: region
-      type: categorical
-  entities:
-    - name: order
-      type: primary
-    - name: customer
-      type: foreign
-      expr: customer_id
+## What happens when a consumer requests a metric
 
-# 2. Metric — a governed KPI, potentially composable
-metric:
-  name: net_revenue
-  description: "Revenue net of refunds and chargebacks, completed orders only"
-  type: simple
-  type_params:
-    measure:
-      name: net_revenue_amount
-      filter: |
-        {{ Dimension('order_id__order_status') }} = 'completed'
-  time_granularity: day
-  dimensions:
-    - region
-    - product_line
+A metric request specifies what to calculate and how to scope it. The engine resolves the definition, required datasets, dimensions and relationships before constructing the SQL. The database performs the underlying computation. The consumption layer connects that execution path to an application, BI integration or agent.
 
-# 3. Derived metric — composes multiple simple metrics
-metric:
-  name: gross_margin_pct
-  type: ratio
-  type_params:
-    numerator: net_revenue
-    denominator: net_revenue
-    numerator_measure: net_revenue_amount
-    denominator_measure: revenue_amount
-```
+Consider a request for net revenue by region over a complete month. The model needs to describe the calculation, valid region grouping and relevant time dimension. A customer relationship can supply a region only when the model and join path support that interpretation. If a requested field is absent or the relationship is inappropriate, the team needs a modeling decision, not an agent's guess about which similarly named column to use.
 
-When a BI tool or an agent queries `net_revenue` by region for the last month, MetricFlow resolves the semantic model reference, constructs the correct SQL with joins, filters, and aggregations, and executes it against the configured data platform — same metric definition, different SQL dialects depending on whether the target is Snowflake, BigQuery, or DuckDB.
+The serving route also matters. A developer validating a local definition and an application querying a deployed Semantic Layer are different operational situations. Configuration, credentials and the applicable product capabilities determine how the request reaches the database. dbt's <a href="https://docs.getdbt.com/docs/use-dbt-semantic-layer/use-sl-intro" rel="nofollow noopener">Semantic Layer usage guide</a> separates configuration, deployment and downstream consumption.
 
-## 2. MetricFlow's architecture: what happens at query time
+<figure><picture><source media="(max-width: 600px)" srcset="/images/dbt-semantic-layer-metricflow/consumption-mobile.svg"><img src="/images/dbt-semantic-layer-metricflow/consumption.svg" alt="Reviewed dbt metric definitions feed the MetricFlow engine; supported BI clients, API applications and MCP agents consume the configured Semantic Layer while the database executes SQL" loading="lazy" decoding="async"></picture><figcaption>Simplified consumption architecture. BI, API and MCP clients are parallel consumers; local engine usage and managed serving have different configuration and access requirements.</figcaption></figure>
 
-MetricFlow's query resolution is what makes it more than a YAML-to-SQL transpiler:
+## A concrete metric example: keep the formula and scope explicit
 
-1. **Parse the metric request** — which metric, which dimensions, which time range, which filters.
-2. **Resolve semantic model references** — the metric references a measure in a semantic model; MetricFlow locates the model, reads its `node_relation` (which physical table), and loads its dimensions and entities.
-3. **Construct the join graph** — if the requested dimensions live in different semantic models (e.g. `region` in the `geo` model, `plan_tier` in the `subscriptions` model), MetricFlow walks the entity graph to find valid join paths and warns if the path is ambiguous.
-4. **Validate grain** — ensures that aggregating a monthly metric at daily grain requires explicit configuration; prevents the most common class of silent aggregation errors.
-5. **Generate SQL** — produces optimized SQL for the target engine, handling dialect-specific syntax (e.g. Snowflake's `DATE_TRUNC` vs BigQuery's `TIMESTAMP_TRUNC`).
-6. **Execute and return** — optionally through dbt Cloud's caching layer for repeated queries.
+A useful example begins with the business contract before its configuration syntax. For this fictional dataset, define operational net revenue as completed-order amount less explicit refunds, attributed to the order's completion period. This is an illustrative policy for explaining the calculation, not accounting advice or a universal revenue definition. A company must choose its own treatment of refunds, chargebacks and recognition dates.
 
-The value is not in any single step but in the **entirety**: MetricFlow takes a declarative metric definition and handles everything from semantic resolution to engine-specific SQL generation — without the consumer needing to know which tables, which joins, or which SQL dialect.
+| Order | Status | Amount | Refund | Included contribution |
+| --- | --- | ---: | ---: | ---: |
+| A | Completed | $120 | $20 | $100 |
+| B | Completed | $80 | $0 | $80 |
+| C | Completed | $50 | $0 | $50 |
+| D | Cancelled | $200 | $0 | Excluded |
 
-## 3. What MetricFlow does well
+Under those assumptions, the expected net revenue is **$230**, while completed-order amount before refunds is $250. Summing every order amount would produce $450. These are different scopes, not competing implementations of the same definition. A test should distinguish them explicitly rather than accept any plausible-looking total.
 
-**Governance through Git.** Metric definitions live in the same repo as transformations, reviewed through the same PR process, validated through the same CI pipeline. This is the gold standard for metric governance — no drift between "the metric in the dashboard" and "the metric in the code."
+A ratio requires the same discipline. If an illustrative margin calculation has net revenue of $230 and cost of goods of $150, margin is $80 and margin divided by net revenue is approximately 34.78%. The numerator is margin; the denominator is net revenue. Dividing net revenue by itself would return one and would not express the margin rate. A zero denominator also needs a deliberate handling rule.
 
-**Grain enforcement.** MetricFlow's grain validation catches a class of errors that silently corrupt dashboards — typically, aggregating a metric defined at "order" grain at "customer" grain without a defined allocation rule. Most BI tools either produce wrong numbers silently or require the analyst to know which metrics are safe to re-aggregate.
+These numbers are arithmetic expectations, not output from a MetricFlow execution in this article. For implementation, use the syntax accepted by the project's version and validate the actual model and generated result. dbt's <a href="https://docs.getdbt.com/docs/build/latest-metrics-spec" rel="nofollow noopener">latest YAML specification guide</a> documents changes from the older format. Do not copy a fragment that mixes both formats and assume a successful parse or equivalent behavior.
 
-**Multi-engine portability.** Define once, query on Snowflake, BigQuery, Databricks, Postgres, or DuckDB. This is not just convenience — it is architecture. Teams running a Snowflake warehouse and a DuckDB analytics layer can share metric definitions without maintaining parallel implementations.
+Our [semantic model examples](/blog/semantic-model-examples/) offer a separate runnable model walkthrough. They are examples for that model and runtime, not a promise that the same file is a complete MetricFlow project. Source mappings, expression support and test expectations still need to match the chosen implementation.
 
-**Composable derived metrics.** `gross_margin_pct = (net_revenue - cogs) / net_revenue` — with `net_revenue` and `cogs` potentially defined in different semantic models, at different grains, with different filters. MetricFlow resolves the composition, constructs the combined SQL, and returns a single result. This composability is what separates a metric layer from a curated view library.
+<span id="6.-practical:-how-to-start-with-metricflow"></span>
 
-**Ecosystem momentum.** dbt's 30K+ customer base means MetricFlow has the largest adoption surface of any semantic layer engine. When Looker, Tableau, and ThoughtSpot integrate with dbt Semantic Layer, they are integrating with MetricFlow — making it a de facto standard for governed metrics.
+## Already using MetricFlow? Connect agents to the definitions you own
 
-## 4. Where MetricFlow hits its limits
+An AI-agent requirement does not automatically require replacing an existing metric engine. First establish whether the current Semantic Layer exposes the definitions and operations the agent needs. A useful flow is discovery, dimension inspection, a scoped metric query and inspection of the supporting calculation. The agent should clarify an ambiguous request before selecting a convenient metric.
 
-**Engineer-maintained, batch-updated.** Every metric definition requires a PR. This works beautifully for certified, stable KPIs — `net_revenue`, `active_users_28d`, `gross_margin_pct`. It breaks down for the metrics that emerge from ad-hoc analysis: the cohort retention query an analyst wrote this morning, the dimensional split that surfaced in a board deck review, the edge-case filter that an agent discovered through user feedback. These have no path into MetricFlow YAML until someone opens a PR — which, in practice, often means never.
+The <a href="https://docs.getdbt.com/docs/dbt-ai/about-mcp" rel="nofollow noopener">dbt MCP server</a> offers local/self-hosted and remote configurations. Its documented <a href="https://docs.getdbt.com/docs/dbt-ai/mcp-available-tools" rel="nofollow noopener">Semantic Layer tools</a> include metric listing, dimension discovery, metric queries and compiled-SQL inspection. Underlying API availability depends on the account and plan. MCP support is therefore part of dbt's existing offer, not a capability that requires a competing semantic runtime.
 
-**No feedback loop.** When a BI tool or an agent queries MetricFlow and the result is wrong — wrong filter, wrong join, wrong grain — there is no mechanism for the consumer to feed that correction back into the metric definition. The correction lives in Slack, in a Jira ticket, or in the analyst's head. The next consumer makes the same mistake.
+For example, an analyst asking “Why did revenue change?” still has to specify the intended definition and periods. The client can discover relevant metrics and available dimensions, then query the approved calculation instead of generating a fresh aggregate over raw tables. Review what the configured tools actually expose and which credentials they use. A tool's presence does not establish that every connected agent has the intended access.
 
-**Authoring overhead.** Defining a semantic model requires understanding the physical schema, the business meaning of each column, the valid join paths, and the applicable business rules — then encoding all of that in YAML with correct syntax. For a team with 500 tables and 3 analytics engineers, comprehensive semantic modeling is an aspiration, not a practical goal. Most teams model the top 20% of tables and accept that the remaining 80% is raw schema.
+This is also where a BI integration and an agent integration should be compared carefully. Both can consume the same metric, while their defaults, filters and freshness differ. Confirm the deployed definition and query scope before concluding that different numbers indicate an engine error. Test the actual consumption route rather than relying on an integration logo as evidence of identical behavior.
 
-**Static context.** MetricFlow defines metrics as they *were* at the last deploy. It has no mechanism for incorporating provisional context — "don't use `status` before March; use `status_v2`" — or validated ad-hoc SQL that has not been promoted to a formal metric. In the AI agent era, where agents generate new SQL daily, static context at deploy-time granularity is increasingly insufficient.
+<span id="3.-what-metricflow-does-well"></span>
 
-## 5. Extending MetricFlow: OSI, Dosi, and continuous context
+<span id="4.-where-metricflow-hits-its-limits"></span>
 
-The limits above are not flaws in MetricFlow — they are the cost of governance. Review takes time, and the gap between "this SQL is correct and useful" and "this SQL is a certified metric" is inherent to any review-gated system. Two moves extend MetricFlow without giving up that governance.
+## Where MetricFlow fits well, and what the team still owns
 
-**Portability through OSI.** Since the Apache 2.0 relicensing, MetricFlow is aligned with [Open Semantic Interchange (OSI)](/blog/osi-vs-metricflow/) — a portable specification for metric definitions — so a metric authored for MetricFlow can be read by other engines. [Dosi](/blog/introducing-dosi/) is an OSI-native runtime that compiles the same semantic definitions into SQL across 15+ warehouse dialects and serves them over CLI, REST, and MCP. That is useful when you want metric execution outside the dbt Cloud query API, or a lighter path for [serving governed metrics to AI agents](/blog/dosi-mcp-semantic-layer-for-agents/). See [Dosi vs MetricFlow](/blog/dosi-vs-metricflow/) for a runtime-level comparison of the two.
+MetricFlow is a relevant choice when your team already builds dbt models and wants metric logic managed with that work. Definitions, review and validation can follow established development practices. The architecture gives analytical consumers a modeled interface instead of asking each one to recreate every calculation. That is a substantive benefit without requiring claims of automatic correctness or universal compatibility.
 
-**Continuous context.** MetricFlow captures metrics as they *were* at the last deploy. The ad-hoc query an analyst wrote this morning, the deprecation note ("use `status_v2` after March"), the edge-case filter surfaced in review — none of it reaches the YAML until a PR lands. Keeping that provisional context live between deploys, and promoting it to formal MetricFlow definitions once it has accumulated validation, is how teams stay both current and governed.
+The team still owns business meaning. Someone must decide which orders count, whether a refund changes the original period and who can approve a revised definition. Those decisions exist with any engine. A pull request records a proposed change and its review; it does not inherently make a definition stale. The quality of the process depends on ownership, available evidence and how changes reach consumers.
 
-Together: MetricFlow for governed, certified metrics; OSI and Dosi for portable execution; a live context layer for the fast-moving edge. MetricFlow alone is precise but slow to change. Paired with a portable runtime and continuous context, metrics stay both current and certified.
+Feedback also needs an organizational path. A user can identify an incorrect filter, missing concept or misunderstood question, but those issues need different fixes. Correct the model when the definition is wrong, the request when its scope is wrong, and the source when the data is incomplete. It would be misleading to describe all unresolved feedback as an immutable limitation of MetricFlow.
 
-## 6. Practical: how to start with MetricFlow
+| Evaluation question | What to verify |
+| --- | --- |
+| Does the definition answer our question? | Population, grain, time convention and calculation |
+| Can the intended clients consume it? | Supported integration or API route, deployment and credentials |
+| Can an agent inspect its request? | Available discovery tools, compiled SQL and result context |
+| How are changes accepted? | Named owner, review process, tests and deployment responsibility |
+| What is portable? | Actual artifact, expressions, mappings and runtime compatibility |
 
-**If you already use dbt:** Add MetricFlow to your project. Start with 5–10 core metrics — the ones that cause arguments in leadership meetings. Define them, validate the generated SQL against known correct queries, and serve them through dbt Cloud or the open-source MetricFlow server. Expand to 20–30 metrics as the pattern proves out.
+These questions make authoring and operations visible without treating review as an obstacle. A team may legitimately keep exploratory SQL separate from approved metrics until it is understood. The important boundary is that an agent's provisional finding should not silently change the shared definition. [Validating business rules before reuse](/blog/validate-business-rules-ai-agents/) explores that distinction.
 
-**If you do not use dbt:** MetricFlow can run standalone, but most of its value comes from the dbt ecosystem — semantic models that reference dbt models, CI that validates semantic definitions alongside transformations, and the dbt Cloud query API. Evaluate whether adopting dbt for transformations is a prerequisite or whether Cube (which has a different architecture but comparable capability) is a better fit for your stack.
+## Apache Ossie: shared format, explicit compatibility checks
 
-**If you are evaluating both MetricFlow and Cube:** The decision comes down to architectural preference more than capability: MetricFlow is Git-centric, transformation-aligned, and strongest in dbt-native environments. Cube is API-centric, consumption-aligned, and strongest in embedded analytics and multi-tool environments. Both support OSI; both are moving toward agentic analytics. The durable advice: choose the one whose authoring workflow fits your team, and ensure your metric definitions are exportable (OSI-compatible) so you are not locked in.
+Apache Ossie, formerly Open Semantic Interchange, supports exchanging semantic information. That shared format is relevant to existing dbt users because current MetricFlow documentation describes version-specific Ossie input support. It is no longer accurate to imply that an external runtime is necessary merely to work with the standard. The better question is what the chosen model and consumer can actually express and execute.
+
+An exchange format does not make all runtimes identical. Check the artifact being exported, calculation expressions, relationships and extensions. A converted semantic manifest is not the same deliverable as editable source YAML in a dbt project. Conversion also does not create transformations, credentials, deployment jobs or access policies. These differences determine the practical cost of reuse.
+
+Use a bounded compatibility exercise before planning a broader move. Select a representative metric, preserve the input data and scope, inspect the converted mapping, then compare expected results on the intended runtime. Include refunds, missing values and a relevant grouping boundary. This is a proposed evaluation process, not a demonstrated end-to-end migration in this article.
+
+The existing [Ossie and MetricFlow comparison](/blog/osi-vs-metricflow/) discusses the relationship between an exchange specification and an execution system. The [semantic model converter](/tools/semantic-model-converter/) is a starting point for supported conversions, subject to its input and output contracts. Keep the original model and review what the conversion preserves before treating it as production-ready.
+
+<span id="5.-extending-metricflow:-osi,-dosi,-and-continuous-context"></span>
+
+## Where Datus can complement an existing dbt stack
+
+Datus is relevant when the remaining work includes gathering expert knowledge, constructing reviewable models or serving compatible definitions through another execution path. Datus Agent helps organize modeling work from supported evidence; DOSI executes compatible semantic requests. This is a way to evaluate additional capabilities around existing investments, not a requirement to remove dbt transformations or replace a working Semantic Layer.
+
+A practical first task might be documenting the refund rule and checking how it appears in the current model. The agent can help identify missing context and propose changes for review. If the team wants DOSI execution, establish the supported artifact and test the corresponding mappings and results. There is no assumption that a dbt project automatically becomes a deployed Datus project or that every extension transfers unchanged.
+
+Keep the operating boundaries explicit. The business owner approves meaning, engineers review and deploy definitions, and configured consumers request the intended revision. Agent assistance can reduce repetitive authoring work without bypassing that process. Datus Agent is Apache-2.0 open source; DOSI is source-available under Elastic License 2.0, and Studio is commercial.
+
+For a focused starting point, see the [Datus semantic layer](/solutions/semantic-layer/) and evaluate one metric with known behavior. A broader runtime comparison belongs in [DOSI vs MetricFlow](/blog/dosi-vs-metricflow/). This overview keeps the initial decision narrower: what already works, what capability is missing, and what evidence would justify adding another component.
 
 ## Conclusion
 
-MetricFlow solved the right problem at the right time: metric governance through Git, at a moment when the modern data stack had produced thousands of dbt projects with thousands of metric definitions scattered across models, docs, and BI tools. Its strengths — composability, grain enforcement, multi-engine SQL generation — are real and well-executed. Its limitation is not technical but philosophical: governance through PR review and governance through continuous feedback are in tension. A PR-gated metric definition is safe. A continuously-evolving metric definition is current. The industry needs both — and the unresolved question is who owns the boundary between them. Should the certified metric catalog be the only source of truth that agents query, with everything else treated as provisional? Should agent-validated SQL have a fast path to promotion that bypasses the full PR cycle? Should the governance model itself become event-driven — metrics promoted automatically when they cross a validation threshold — rather than calendar-driven? These are not implementation details. They are architectural decisions about who and what gets to define "the number," and at what speed. The teams that answer them well will have metrics that are both governed and current. The teams that default to PR-only governance will have metrics that are governed and stale.
+MetricFlow gives dbt teams a modeled path from metric definitions to SQL, with supported consumption routes for BI and agents. Its fit depends on the team's data, authoring workflow, deployment and access requirements. Review is part of maintaining trustworthy definitions, not evidence that the architecture is inherently stale.
+
+Keep existing definitions where they serve the need. Evaluate Datus when context authoring or another compatible execution path addresses a specific gap, and verify that gap with a small model and expected results. Shared formats and MCP access are useful foundations; neither replaces business review or integration testing.
 
 ## Frequently asked questions
 
-### What is MetricFlow?
+### What is the difference between MetricFlow and the dbt Semantic Layer?
 
-**MetricFlow** is the open-source engine (Apache 2.0) behind dbt's Semantic Layer. It defines metrics, dimensions, and semantic models in YAML, then generates correct SQL at query time for Snowflake, BigQuery, Databricks, Postgres, and DuckDB. It is the reference implementation for Git-managed, composable metric definitions.
+MetricFlow is the metric engine responsible for resolving definitions and generating SQL. The dbt Semantic Layer includes the surrounding workflows for configuring, deploying and consuming those definitions. Distinguish engine capabilities from the account, platform and integration features used to serve them.
 
-### Is MetricFlow free? What license is it under?
+### Is MetricFlow open source?
 
-Yes. Since October 2025, MetricFlow is open-source under **Apache 2.0**. Earlier versions shipped under AGPL and then the BSL — under BSL you could run it locally, but serving metrics in production required dbt Cloud. The Apache 2.0 relicensing removed that restriction; the query API for serving metrics at scale (caching, access control, BI integrations) is still part of dbt Cloud, a paid product, but the engine itself now runs standalone at no cost.
+Yes. The current MetricFlow reference identifies Apache-2.0 licensing. That applies to the engine; hosted services and platform capabilities have their own applicable plans and terms. Check the components you intend to deploy rather than assuming all operational services are included with the engine license.
 
-### Do I need dbt to use MetricFlow?
+### Can AI agents query existing dbt metrics?
 
-MetricFlow is designed to work with dbt transformations — semantic models typically reference dbt models — but the engine itself can be used standalone. In practice, most teams adopt MetricFlow as part of a dbt project because the integration (semantic models referencing dbt models, CI/CD validation, documentation) is where the value lives.
+Yes, through supported integrations such as configured dbt MCP Semantic Layer tools. The available tools and APIs depend on the setup and underlying account capabilities. Check discovery, scoped queries, credentials and calculation inspection with the actual client you intend to use.
 
-### How is MetricFlow different from Cube?
+### Can MetricFlow use Apache Ossie definitions?
 
-MetricFlow is **Git-centric**: metrics are YAML files in a dbt project, governed through PRs and CI/CD, and served through a query API (dbt Cloud). Cube is **API-centric**: metrics are defined in JavaScript or YAML cube models, governed through Cube's platform, and served through SQL, REST, and GraphQL APIs. MetricFlow is strongest in dbt-native environments; Cube is strongest in embedded analytics and headless BI. Both support the OSI standard for semantic interoperability.
+Current dbt documentation describes Ossie documents as an alternative semantic-model input starting with dbt v1.12. Match the deployed version and supported model syntax. Shared-format support does not establish that every extension or expression has identical behavior in another runtime.
 
-### What are the alternatives to MetricFlow?
+### When should an existing dbt team evaluate Datus?
 
-The closest alternatives are other semantic-layer engines: [Cube](/blog/osi-vs-cube/) (API-centric, strong in embedded analytics) and OSI-native runtimes such as [Dosi](/blog/dosi-vs-metricflow/), which compile the same OSI metric definitions into SQL across 15+ dialects and serve them over CLI, REST, and MCP. Because MetricFlow is now Apache 2.0 and OSI-aligned, a definition authored for MetricFlow is increasingly portable across these engines rather than locking you into one runtime.
+Evaluate it when you have a specific need for agent-assisted context/model construction or a compatible DOSI execution path. Preserve useful existing transformations and definitions, and validate any conversion or integration before broader rollout. Neither MCP access nor an open specification alone is a reason to replace a working metric service.
 
 ## Related articles
 
-- [Apache Ossie / OSI vs MetricFlow](/blog/osi-vs-metricflow/) — the portable standard vs the execution engine
-- [Dosi vs MetricFlow](/blog/dosi-vs-metricflow/) — OSI-native runtime vs dbt-centric runtime
-- [What is a metric layer?](/blog/what-is-metric-layer/) — the KPI catalog MetricFlow implements
-- [What is a semantic model?](/blog/what-is-semantic-model/) — the building block MetricFlow queries
-
-## External references
-
-- [Announcing open source MetricFlow](https://www.getdbt.com/blog/open-source-metricflow-governed-metrics) — dbt Labs on the Apache 2.0 relicensing
-- [About MetricFlow](https://docs.getdbt.com/docs/build/about-metricflow) — dbt developer docs
-- [dbt-labs/metricflow](https://github.com/dbt-labs/metricflow) — the source repository
+- [Apache Ossie / OSI vs MetricFlow](/blog/osi-vs-metricflow/)
+- [DOSI vs MetricFlow](/blog/dosi-vs-metricflow/)
+- [Semantic Model Examples](/blog/semantic-model-examples/)
+- [How Should AI Agents Validate Business Rules Before Reusing Them?](/blog/validate-business-rules-ai-agents/)
