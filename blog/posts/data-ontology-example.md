@@ -211,3 +211,5 @@ Check the target runtime's support for the model, mapping and extensions, then e
 - [Data Context Layer: Five Checks Before You Buy](/blog/data-context-layer-evaluation/) — evidence to request during evaluation.
 
 For the team workflow around those files, see [operationalizing semantic models and ontology with Datus](/blog/operationalize-semantic-model-ontology/): review, Git changes, configured consumers and recurring checks.
+
+For an example of the analytical questions these relationships support, read [AI data exploration with shared metrics](/blog/ai-data-exploration/).
