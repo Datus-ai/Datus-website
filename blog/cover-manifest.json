@@ -1,4 +1,8 @@
 {
+  "operationalize-semantic-model-ontology": {
+    "image": "/images/operationalize-semantic-model-ontology/cover.svg",
+    "source": "reused"
+  },
   "data-ontology-example": {
     "image": "/images/data-ontology-example/cover.jpg",
     "source": "reused"
