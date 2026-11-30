@@ -1090,3 +1090,16 @@ land on the new article by design.
 - Review update: nine per-step Northstar illustrations with desktop/mobile variants; graph, Git branch, consumer and permission details. Removed the duplicate lifecycle figure from the artifact section; prose preserved. Local review only.
 
 - Consumer figure correction: DOSI shared business definitions fan out to four peer experiences (chatbot, HTML report, dashboard, business application), with neutral connectors and no sequential arrows; mobile uses a shared branching spine.
+
+
+## AI Data Exploration: Investigate Changes with Shared Metrics
+- Slug ai-data-exploration; keyword AI data exploration. Type Product implementation overview. Gate A KEEP: complete investigation and evidence, distinct from the legacy Ask/Explore UI release or model authoring. Operator-selected; prior US export 70/month KD25, not newly refreshed.
+- Fictional Northstar dialogue clarifies customer value and compares candidate explanations, preserves calculation/scope and inspects linked records. No actual time-series result, simulated execution log or independent evaluation claimed.
+- Sources: current Datus AskMetrics source; OntologyAnalyst docs; DOSI attribution guide and ontology reference. Exa search verified intent. Attribution is accounting for change, not causal proof. New metrics/groupings require authoring and review; incomplete sources remain explicit.
+- Visuals: native vector investigative cover and responsive hypothesis/evidence diagram. Category Agentic Analytics. Reciprocal from retail ontology example.
+- Links: semantic-model-examples, data-ontology-example, validate-business-rules-ai-agents, row-level-security-ai-analytics, solutions/ai-bi; Studio CTA. Glossary unchanged.
+- Branch blog/ai-data-exploration. Local draft for review only; no PR or push. Date 2026-11-30.
+
+- Operator visual revision: replace the SVG cover with a built-in image-model editorial illustration following Datus VI (purple/ivory/charcoal, semantic lens and evidence paths). Web JPEG saved at blog/public/images/ai-data-exploration/cover-generated.jpg. Local review only.
+
+- Reused website media in exploration draft: existing 60-second compressed AI/BI film (preload none), Studio semantic explorer and Northstar concept/rule screenshot, all explicitly separate from this illustrative investigation. No duplicated media files.

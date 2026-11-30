@@ -1,4 +1,8 @@
 {
+  "ai-data-exploration": {
+    "image": "/images/ai-data-exploration/cover-generated.jpg",
+    "source": "reused"
+  },
   "operationalize-semantic-model-ontology": {
     "image": "/images/operationalize-semantic-model-ontology/cover.svg",
     "source": "reused"
