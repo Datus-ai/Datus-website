@@ -1098,8 +1098,10 @@ land on the new article by design.
 - Sources: current Datus AskMetrics source; OntologyAnalyst docs; DOSI attribution guide and ontology reference. Exa search verified intent. Attribution is accounting for change, not causal proof. New metrics/groupings require authoring and review; incomplete sources remain explicit.
 - Visuals: native vector investigative cover and responsive hypothesis/evidence diagram. Category Agentic Analytics. Reciprocal from retail ontology example.
 - Links: semantic-model-examples, data-ontology-example, validate-business-rules-ai-agents, row-level-security-ai-analytics, solutions/ai-bi; Studio CTA. Glossary unchanged.
-- Branch blog/ai-data-exploration. Local draft for review only; no PR or push. Date 2026-11-30.
+- Branch blog/ai-data-exploration. PR https://github.com/Datus-ai/Datus-website/pull/158. Status open; not merged. Date 2026-11-30.
 
 - Operator visual revision: replace the SVG cover with a built-in image-model editorial illustration following Datus VI (purple/ivory/charcoal, semantic lens and evidence paths). Web JPEG saved at blog/public/images/ai-data-exploration/cover-generated.jpg. Local review only.
 
 - Reused website media in exploration draft: existing 60-second compressed AI/BI film (preload none), Studio semantic explorer and Northstar concept/rule screenshot, all explicitly separate from this illustrative investigation. No duplicated media files.
+
+- Submission: rebased onto latest main; full build/SEO passed for 78 marketing routes and 127 articles. Final generated cover and reused website video/screens included.
