@@ -1085,7 +1085,7 @@ land on the new article by design.
 - Sources: user's deck, Datus semantic_modeling/gen_visual_dashboard/gen_visual_report docs; DOSI agents/ontology reference; SaaS SQL Policy docs and review source inspected. Databricks reference is structural inspiration only; no copied passages/figures or vendor capability comparison.
 - Links: data-ontology-example, validate-business-rules-ai-agents, row-level-security-ai-analytics; solution hubs semantic-layer/composable-analytics. Reciprocal from retail example. Glossary unchanged. Category Semantic Layer.
 - Images: original native vector cover and responsive lifecycle. Editorial: 13 pass, 1 warning (6 authoritative links retained), 0 failures.
-- Branch: blog/operationalize-semantic-model-ontology. Local review only; no PR or push. Date: 2026-11-30.
+- Branch: blog/operationalize-semantic-model-ontology. PR: https://github.com/Datus-ai/Datus-website/pull/157. Status: open; operator approved submission. Date: 2026-11-30.
 
 - Review update: nine per-step Northstar illustrations with desktop/mobile variants; graph, Git branch, consumer and permission details. Removed the duplicate lifecycle figure from the artifact section; prose preserved. Local review only.
 
