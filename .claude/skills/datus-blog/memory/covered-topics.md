@@ -1075,3 +1075,18 @@ land on the new article by design.
 - Branch: blog/data-ontology-example. Operator approved PR submission; not merged or published.
 - Date: 2026-11-26
 
+
+
+## Operationalizing Semantic Models and Ontology with Datus
+- Slug: operationalize-semantic-model-ontology. Primary: operationalizing semantic models. Type: Product (implementation overview). Gate A KEEP: lifecycle and consumption, distinct from artifact-construction and validation tutorials. Operator selected.
+- Source direction: operator's 25-slide business-knowledge deck, especially slides 7–13, 15–18, 23–25; confirmed lifecycle: documents/schemas/BI/ETL evidence → agent draft → human review → Git-managed accepted changes → shared consumption. Northstar replaces fitness example. No Semantic Hub emphasis.
+- Scope: knowledge/model/ontology separation; qualification versus membership approval; Git is recommended team process, not automatic deployment; Datus Agent/Codex/Claude via configured supported tools; chatbot, reports, dashboards and apps; human confirmation of actions.
+- Boundaries: no automatic universal drift detection, Git deployment, approval of discovered rules, complete BI migration or ontology action authorization. DOSI ontology interface is marked experimental in current docs. SQL policy applies to configured supported live paths; exports are separate distribution events.
+- Sources: user's deck, Datus semantic_modeling/gen_visual_dashboard/gen_visual_report docs; DOSI agents/ontology reference; SaaS SQL Policy docs and review source inspected. Databricks reference is structural inspiration only; no copied passages/figures or vendor capability comparison.
+- Links: data-ontology-example, validate-business-rules-ai-agents, row-level-security-ai-analytics; solution hubs semantic-layer/composable-analytics. Reciprocal from retail example. Glossary unchanged. Category Semantic Layer.
+- Images: original native vector cover and responsive lifecycle. Editorial: 13 pass, 1 warning (6 authoritative links retained), 0 failures.
+- Branch: blog/operationalize-semantic-model-ontology. Local review only; no PR or push. Date: 2026-11-30.
+
+- Review update: nine per-step Northstar illustrations with desktop/mobile variants; graph, Git branch, consumer and permission details. Removed the duplicate lifecycle figure from the artifact section; prose preserved. Local review only.
+
+- Consumer figure correction: DOSI shared business definitions fan out to four peer experiences (chatbot, HTML report, dashboard, business application), with neutral connectors and no sequential arrows; mobile uses a shared branching spine.
