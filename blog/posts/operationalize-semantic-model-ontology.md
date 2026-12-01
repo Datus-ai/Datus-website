@@ -4,8 +4,8 @@ description: "Operationalize semantic models and ontology with Datus: turn exist
 author: "Evan Paul"
 date: "2026-11-30"
 lastmod: "2026-11-30"
-heroImage: "/images/operationalize-semantic-model-ontology/cover.svg"
-heroImageAlt: "Expert knowledge flows into reviewed semantic definitions that support agents, reports, dashboards and applications"
+heroImage: "/images/operationalize-semantic-model-ontology/cover-shared-model.jpg"
+heroImageAlt: "A shared relationship graph connects four geometric windows, expressing one semantic model reused through different experiences"
 head:
   - - meta
     - name: keywords

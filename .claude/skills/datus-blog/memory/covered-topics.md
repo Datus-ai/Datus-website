@@ -1138,3 +1138,10 @@ land on the new article by design.
 - Internal links: ai-data-exploration, html-dashboard-data-permissions, validate-business-rules-ai-agents, solutions/ai-bi. Reciprocal from ai-data-exploration. Glossary updated: no. Category: Agentic Analytics.
 - Audit: checker14 pass,1 known download-path warning,0fail; full build/SEO pass(78marketing/129articles). Download verified in preview; responsive visual checks recorded locally.
 - Branch: codex/blog-generative-ai-data-analytics. PR: https://github.com/Datus-ai/Datus-website/pull/161. Status: open; not merged. Date: 2026-12-01.
+
+
+### Cover refreshed: operationalize-semantic-model-ontology — 2026-12-01
+- Operator-approved abstract shared-master poster: charcoal ground, purple/ivory geometric windows and one relationship graph. Replaces repeated human/office illustration motifs across recent blog covers.
+- Asset: blog/public/images/operationalize-semantic-model-ontology/cover-shared-model.jpg,1200×630,approximately81KB. Built-in image model; Datus VI palette. Article hero/alt and cover manifest updated; generated article/index/OG references verified.
+- Validation: full build/SEO pass(78marketing/129articles); desktop1440/mobile390 no overflow, valid image dimensions, index and OG point at selected cover. Body/title/dates unchanged. Rejected candidate and local generation notes excluded.
+- Branch: codex/cover-operationalize-semantic-model-ontology. PR: pending creation. Status: approved for submission; not merged.
