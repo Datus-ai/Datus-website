@@ -151,3 +151,5 @@ Yes, exploratory work can identify the need for a new calculation or model. Keep
 - [Semantic Model Examples](/blog/semantic-model-examples/)
 - [Data Ontology Example: A Retail Model for AI Agents](/blog/data-ontology-example/)
 - [How Should AI Agents Validate Business Rules Before Reusing Them?](/blog/validate-business-rules-ai-agents/)
+
+For the full path from a business question to a checked report, read [Generative AI for Data Analytics: A Verified Workflow](/blog/generative-ai-data-analytics/).
