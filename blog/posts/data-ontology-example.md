@@ -213,3 +213,5 @@ Check the target runtime's support for the model, mapping and extensions, then e
 For the team workflow around those files, see [operationalizing semantic models and ontology with Datus](/blog/operationalize-semantic-model-ontology/): review, Git changes, configured consumers and recurring checks.
 
 For an example of the analytical questions these relationships support, read [AI data exploration with shared metrics](/blog/ai-data-exploration/).
+
+For the decision process around these classifications, read [What Is Decision Intelligence? BI, Ontology and AI Agents](/blog/decision-intelligence/).
