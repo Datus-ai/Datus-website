@@ -510,5 +510,9 @@
   "decision-intelligence": {
     "image": "/images/decision-intelligence/cover-option-c.jpg",
     "source": "reused"
+  },
+  "generative-ai-data-analytics": {
+    "image": "/images/generative-ai-data-analytics/cover.jpg",
+    "source": "reused"
   }
 }

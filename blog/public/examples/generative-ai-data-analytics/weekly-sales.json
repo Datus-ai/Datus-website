@@ -1,0 +1,28 @@
+{
+  "description": "Constructed arithmetic illustration, independent of the Northstar Premier fixture. Not a recorded agent or database execution.",
+  "currency": "USD",
+  "timezone": "UTC",
+  "population": "same permitted stores; synthetic example",
+  "policy": "gross eligible merchandise sales minus merchandise refunds posted within each reporting week; posting-period, not order-cohort; excludes tax/shipping/discounts/currency conversion",
+  "periods": [
+    {
+      "start_inclusive": "2026-11-09",
+      "end_exclusive": "2026-11-16",
+      "gross": "12000.00",
+      "posted_refunds": "1000.00"
+    },
+    {
+      "start_inclusive": "2026-11-16",
+      "end_exclusive": "2026-11-23",
+      "gross": "12500.00",
+      "posted_refunds": "2000.00"
+    }
+  ],
+  "expected": {
+    "net_week_1": "11000.00",
+    "net_week_2": "10500.00",
+    "net_change": "-500.00",
+    "net_pct_change_rounded": "-4.55",
+    "gross_pct_change_rounded": "4.17"
+  }
+}

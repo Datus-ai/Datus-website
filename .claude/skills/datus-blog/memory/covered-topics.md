@@ -1126,3 +1126,15 @@ land on the new article by design.
 - Visuals: selected generated cover C, seven responsive diagram pairs. Unselected covers and superseded diagrams excluded from the submission.
 - Internal links added: data-ontology-example, row-level-security-ai-analytics, validate-business-rules-ai-agents, solutions/ontology; reciprocal link from retail example. Glossary updated: no. Category: Agentic Analytics.
 - Branch: blog/decision-intelligence. PR: https://github.com/Datus-ai/Datus-website/pull/160. Status: open; not merged. Date: 2026-12-01.
+
+
+## Generative AI for Data Analytics: A Verified Workflow
+- Slug: generative-ai-data-analytics. Primary keyword: generative ai for data analytics. Supporting: generative ai for analytics, how to use generative ai in data analytics, generative analytics.
+- Type: GlossaryTerm / implementation overview. Gate A: KEEP. Investment score: 4.2/5; operator selected from the November competitor roadmap. Distinct from ai-data-exploration's iterative investigation and platform selection posts.
+- Angle: separate question/definition, tool-executed calculation, explanation review and report distribution. Newly constructed Northstar posting-period example: gross +4.17%, net −4.55%, refunds reconcile the −$500 net change. Decimal arithmetic checked; not a product run or reused Premier membership dataset.
+- Sources: existing Nov24 US SEMrush 480/KD22 primary,140/KD31 analytics variant,40/KD26 how-to. Current web/Agent Reach Exa research; IBM generative BI, Google Cloud AI task separation, Anthropic first-party self-service account, current AskMetrics and HTML report docs and local node sources inspected. No performance/adoption statistics repeated.
+- Boundaries: AskMetrics existing metrics, no raw SQL fallback; generated HTML is a snapshot; report distribution separate from query permissions. No causal diagnosis or autonomous operational action claimed.
+- Visuals: built-in image generation using Datus palette and semantic-lens motif; optimized JPEG; three original desktop/mobile diagram pairs. Example JSON includes definitions, periods, inputs and expected arithmetic.
+- Internal links: ai-data-exploration, html-dashboard-data-permissions, validate-business-rules-ai-agents, solutions/ai-bi. Reciprocal from ai-data-exploration. Glossary updated: no. Category: Agentic Analytics.
+- Audit: checker14 pass,1 known download-path warning,0fail; full build/SEO pass(78marketing/129articles). Download verified in preview; responsive visual checks recorded locally.
+- Branch: codex/blog-generative-ai-data-analytics. PR: pending creation. Status: operator approved submission; not merged. Date: 2026-12-01.
