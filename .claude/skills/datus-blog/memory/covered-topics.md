@@ -1137,4 +1137,4 @@ land on the new article by design.
 - Visuals: built-in image generation using Datus palette and semantic-lens motif; optimized JPEG; three original desktop/mobile diagram pairs. Example JSON includes definitions, periods, inputs and expected arithmetic.
 - Internal links: ai-data-exploration, html-dashboard-data-permissions, validate-business-rules-ai-agents, solutions/ai-bi. Reciprocal from ai-data-exploration. Glossary updated: no. Category: Agentic Analytics.
 - Audit: checker14 pass,1 known download-path warning,0fail; full build/SEO pass(78marketing/129articles). Download verified in preview; responsive visual checks recorded locally.
-- Branch: codex/blog-generative-ai-data-analytics. PR: pending creation. Status: operator approved submission; not merged. Date: 2026-12-01.
+- Branch: codex/blog-generative-ai-data-analytics. PR: https://github.com/Datus-ai/Datus-website/pull/161. Status: open; not merged. Date: 2026-12-01.
