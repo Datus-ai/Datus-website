@@ -1138,3 +1138,14 @@ land on the new article by design.
 - Internal links: ai-data-exploration, html-dashboard-data-permissions, validate-business-rules-ai-agents, solutions/ai-bi. Reciprocal from ai-data-exploration. Glossary updated: no. Category: Agentic Analytics.
 - Audit: checker14 pass,1 known download-path warning,0fail; full build/SEO pass(78marketing/129articles). Download verified in preview; responsive visual checks recorded locally.
 - Branch: codex/blog-generative-ai-data-analytics. PR: https://github.com/Datus-ai/Datus-website/pull/161. Status: open; not merged. Date: 2026-12-01.
+
+
+
+### Editorial covers refreshed — 2026-12-01
+- Scope: all four published posts dated Nov30 onward in main: ai-data-exploration, decision-intelligence, generative-ai-data-analytics, operationalize-semantic-model-ontology.
+- Operator reference: Tellius resources-page editorial principles (short headline, one focused analytical graphic, varied light/dark fields). Original image-model artwork uses Datus purple/ivory/charcoal palette and sans-serif typography; no copied vendor image, logo or mascot.
+- Final assets: cover-editorial.jpg in each post's existing image folder, width1200,approximately128–143KB each. Body/title/date/lastmod unchanged; hero/alt and cover manifest updated for article, list and social previews.
+- GenAI numbers match the article's synthetic example (+4.17% gross,−4.55% net); invented report ID removed and labeled Synthetic example. Graphs/panels are editorial illustrations, not product screenshots or executed sessions.
+- DI shows parallel options with human review; operationalizing shows four peer experiences consuming shared definitions. No automatic decision approval claimed.
+- Validation: blog build/SEO pass(78marketing/129articles); four image and OG references verified; desktop1440/mobile390 no overflow or page errors; light/dark visual review. Rejected candidates and local generation/research files excluded.
+- Branch: codex/cover-operationalize-semantic-model-ontology. PR: https://github.com/Datus-ai/Datus-website/pull/162. Status: open; four-cover revision approved for submission; not merged.

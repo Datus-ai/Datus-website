@@ -4,8 +4,8 @@ description: "Operationalize semantic models and ontology with Datus: turn exist
 author: "Evan Paul"
 date: "2026-11-30"
 lastmod: "2026-11-30"
-heroImage: "/images/operationalize-semantic-model-ontology/cover.svg"
-heroImageAlt: "Expert knowledge flows into reviewed semantic definitions that support agents, reports, dashboards and applications"
+heroImage: "/images/operationalize-semantic-model-ontology/cover-editorial.jpg"
+heroImageAlt: "One Model, Many Experiences: a shared semantic model connects to parallel chat, narrative report, dashboard and application views"
 head:
   - - meta
     - name: keywords

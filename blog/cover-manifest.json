@@ -1,10 +1,10 @@
 {
   "ai-data-exploration": {
-    "image": "/images/ai-data-exploration/cover-generated.jpg",
+    "image": "/images/ai-data-exploration/cover-editorial.jpg",
     "source": "reused"
   },
   "operationalize-semantic-model-ontology": {
-    "image": "/images/operationalize-semantic-model-ontology/cover.svg",
+    "image": "/images/operationalize-semantic-model-ontology/cover-editorial.jpg",
     "source": "reused"
   },
   "data-ontology-example": {
@@ -508,11 +508,11 @@
     "source": "reused"
   },
   "decision-intelligence": {
-    "image": "/images/decision-intelligence/cover-option-c.jpg",
+    "image": "/images/decision-intelligence/cover-editorial.jpg",
     "source": "reused"
   },
   "generative-ai-data-analytics": {
-    "image": "/images/generative-ai-data-analytics/cover.jpg",
+    "image": "/images/generative-ai-data-analytics/cover-editorial.jpg",
     "source": "reused"
   }
 }

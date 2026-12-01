@@ -4,8 +4,8 @@ description: "See AI data exploration in a retail example: clarify the question,
 author: "Evan Paul"
 date: "2026-11-30"
 lastmod: "2026-11-30"
-heroImage: "/images/ai-data-exploration/cover-generated.jpg"
-heroImageAlt: "An analyst uses a purple semantic lens to investigate customer, purchase and refund evidence behind a changing metric"
+heroImage: "/images/ai-data-exploration/cover-editorial.jpg"
+heroImageAlt: "Follow the Evidence: a highlighted chart point connects to a segment matrix and detail records"
 head:
   - - meta
     - name: keywords
