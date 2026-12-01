@@ -1125,4 +1125,4 @@ land on the new article by design.
 - Audit: editorial checker 14 pass / 0 warn / 0 fail; manual audit 88/100, P0 pass. SEO metadata, five FAQs, internal links, responsive diagrams and desktop/mobile rendering verified.
 - Visuals: selected generated cover C, seven responsive diagram pairs. Unselected covers and superseded diagrams excluded from the submission.
 - Internal links added: data-ontology-example, row-level-security-ai-analytics, validate-business-rules-ai-agents, solutions/ontology; reciprocal link from retail example. Glossary updated: no. Category: Agentic Analytics.
-- Branch: blog/decision-intelligence. PR: pending creation. Status: preparing PR; not merged. Date: 2026-12-01.
+- Branch: blog/decision-intelligence. PR: https://github.com/Datus-ai/Datus-website/pull/160. Status: open; not merged. Date: 2026-12-01.
