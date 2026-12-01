@@ -1116,3 +1116,13 @@ land on the new article by design.
 - Checker retro: 12 pass, 1 converter-route warning, 0 failures; converter route verified HTTP 200. No new article/category/slug or metadata experiment.
 
 - Final refresh submission: rebased onto latest main; full build and SEO passed for 78 marketing routes and 127 articles.
+
+## What Is Decision Intelligence? BI, Ontology and AI Agents
+- Slug: decision-intelligence. Target: decision intelligence; supporting definition, BI comparison, platform architecture, ontology and AI agents.
+- Angle: educational definition and implementation guide with a verified fictional Northstar membership example. Article type: GlossaryTerm. Gate A: KEEP; operator-selected extension from metrics and ontology to accountable decision processes. Investment score: 4.2/5 (intent, product fit, evidence and differentiated worked example).
+- Sources: Nov 30 US keyword research (480/KD31 head;170/KD9 definition; platform320/KD5); OMG DMN; OntologyAnalyst docs; DOSI experimental ontology reference; existing executable Northstar fixture. No additional paid research.
+- Evidence: rebuilt synthetic fixture and reran DOSI verifier; eight customers, A IDs1/2/5, B ID1, multi-hop request and unchanged membership terms verified. No production actions or causal outcome claimed.
+- Audit: editorial checker 14 pass / 0 warn / 0 fail; manual audit 88/100, P0 pass. SEO metadata, five FAQs, internal links, responsive diagrams and desktop/mobile rendering verified.
+- Visuals: selected generated cover C, seven responsive diagram pairs. Unselected covers and superseded diagrams excluded from the submission.
+- Internal links added: data-ontology-example, row-level-security-ai-analytics, validate-business-rules-ai-agents, solutions/ontology; reciprocal link from retail example. Glossary updated: no. Category: Agentic Analytics.
+- Branch: blog/decision-intelligence. PR: https://github.com/Datus-ai/Datus-website/pull/160. Status: open; not merged. Date: 2026-12-01.

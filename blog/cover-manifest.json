@@ -506,5 +506,9 @@
   "html-dashboard-data-permissions": {
     "image": "/images/html-dashboard-data-permissions/cover.svg",
     "source": "reused"
+  },
+  "decision-intelligence": {
+    "image": "/images/decision-intelligence/cover-option-c.jpg",
+    "source": "reused"
   }
 }
