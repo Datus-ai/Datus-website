@@ -178,3 +178,5 @@ Only if its implementation includes an appropriate refresh or live-query mechani
 - [AI Data Exploration: Investigate Changes with Shared Metrics](/blog/ai-data-exploration/)
 - [HTML Dashboards: Who Owns the Data and Permissions?](/blog/html-dashboard-data-permissions/)
 - [How Should AI Agents Validate Business Rules Before Reusing Them?](/blog/validate-business-rules-ai-agents/)
+
+For how AI assistance extends beyond generation to preparation, exploration and review, read [What Is Augmented Analytics? A Practical Business Example](/blog/augmented-analytics/).

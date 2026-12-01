@@ -1149,3 +1149,19 @@ land on the new article by design.
 - DI shows parallel options with human review; operationalizing shows four peer experiences consuming shared definitions. No automatic decision approval claimed.
 - Validation: blog build/SEO pass(78marketing/129articles); four image and OG references verified; desktop1440/mobile390 no overflow or page errors; light/dark visual review. Rejected candidates and local generation/research files excluded.
 - Branch: codex/cover-operationalize-semantic-model-ontology. PR: https://github.com/Datus-ai/Datus-website/pull/162. Status: open; four-cover revision approved for submission; not merged.
+
+### augmented-analytics
+- Title: What Is Augmented Analytics? A Practical Business Example
+- Target keyword: augmented analytics; what is augmented analytics; augmented analytics examples; benefits of augmented analytics.
+- Angle: Define the broader augmentation category with a bounded Northstar net-sales example and an inspectable review record; evaluate effort to produce and check an answer, rather than first-response speed alone. Distinct from the existing iterative AI exploration and generative workflow posts.
+- Source direction: operator-selected, following the Tellius/seven-domain competitor brief; social research explicitly requested.
+- Article type: GlossaryTerm. Investment Score: 4.4/5. Gate A: KEEP — distinct category intent, concrete evaluation example, no existing canonical post.
+- Audit: 88/100, grade A (editorial self-review); P0 PASS. Mechanical 13 pass / 1 justified warning / 0 fail. Warning: seven link targets outside the website include four third-party sources, two official Datus/DOSI sources and the Studio CTA; retain the citations the operator requested. Full build and built-in SEO tests pass. 1440/768/390px QA: no overflow, broken images, script errors or missing internal targets; Article/FAQPage/BreadcrumbList present; English-only self-canonical and blog sitemap verified.
+- Key sources: IBM Think augmented analytics definition; Reddit /r/analytics/1tfhb2r and /1uru98s original posts and visible comments read with OpenCLI; Andy Cotgreave LinkedIn activity 7391538094346436609 original post/video transcript; current Datus Agent docs/subagent/ask_metrics.md; DOSI attribution guide. Social observations attributed as individual accounts, not population-level evidence.
+- Internal links added: what-is-semantic-layer, ai-data-exploration, generative-ai-data-analytics, what-is-agentic-analytics, solutions/ai-bi. Reciprocal links from generative-ai-data-analytics and what-is-agentic-analytics.
+- Glossary updated: no — no matching existing term; did not add bilingual marketing copy to a blog-only change.
+- Category: Agentic Analytics. Approved image-model cover 1200×630 JPEG (~156KB), plus original desktop/mobile SVG workflow; assets under blog/public/images/augmented-analytics/.
+- Branch: codex/blog-augmented-analytics. PR: pending creation. Status: approved by operator for PR.
+- Date: 2026-12-01.
+
+- Augmented Analytics cover revision: replaced the person/lens concept with a concrete retail net-sales comparison, large editorial headline and one report artifact; cover-sales-review.jpg. Pure abstract candidate not adopted. Local review only.
