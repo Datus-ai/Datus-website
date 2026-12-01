@@ -4,8 +4,8 @@ description: "Learn what decision intelligence is, how it differs from BI, and h
 author: "Evan Paul"
 date: "2026-11-30"
 lastmod: "2026-12-01"
-heroImage: "/images/decision-intelligence/cover-option-c.jpg"
-heroImageAlt: "Retail customers connect to purchase, return and metric evidence cards reviewed by a human decision-maker"
+heroImage: "/images/decision-intelligence/cover-editorial.jpg"
+heroImageAlt: "From Insight to Decision: evidence branches to parallel Review, Hold and Investigate options"
 head:
   - - meta
     - name: keywords

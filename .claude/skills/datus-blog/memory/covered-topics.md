@@ -1140,8 +1140,12 @@ land on the new article by design.
 - Branch: codex/blog-generative-ai-data-analytics. PR: https://github.com/Datus-ai/Datus-website/pull/161. Status: open; not merged. Date: 2026-12-01.
 
 
-### Cover refreshed: operationalize-semantic-model-ontology — 2026-12-01
-- Operator-approved abstract shared-master poster: charcoal ground, purple/ivory geometric windows and one relationship graph. Replaces repeated human/office illustration motifs across recent blog covers.
-- Asset: blog/public/images/operationalize-semantic-model-ontology/cover-shared-model.jpg,1200×630,approximately81KB. Built-in image model; Datus VI palette. Article hero/alt and cover manifest updated; generated article/index/OG references verified.
-- Validation: full build/SEO pass(78marketing/129articles); desktop1440/mobile390 no overflow, valid image dimensions, index and OG point at selected cover. Body/title/dates unchanged. Rejected candidate and local generation notes excluded.
-- Branch: codex/cover-operationalize-semantic-model-ontology. PR: https://github.com/Datus-ai/Datus-website/pull/162. Status: open; not merged.
+
+### Editorial covers refreshed — 2026-12-01
+- Scope: all four published posts dated Nov30 onward in main: ai-data-exploration, decision-intelligence, generative-ai-data-analytics, operationalize-semantic-model-ontology.
+- Operator reference: Tellius resources-page editorial principles (short headline, one focused analytical graphic, varied light/dark fields). Original image-model artwork uses Datus purple/ivory/charcoal palette and sans-serif typography; no copied vendor image, logo or mascot.
+- Final assets: cover-editorial.jpg in each post's existing image folder, width1200,approximately128–143KB each. Body/title/date/lastmod unchanged; hero/alt and cover manifest updated for article, list and social previews.
+- GenAI numbers match the article's synthetic example (+4.17% gross,−4.55% net); invented report ID removed and labeled Synthetic example. Graphs/panels are editorial illustrations, not product screenshots or executed sessions.
+- DI shows parallel options with human review; operationalizing shows four peer experiences consuming shared definitions. No automatic decision approval claimed.
+- Validation: blog build/SEO pass(78marketing/129articles); four image and OG references verified; desktop1440/mobile390 no overflow or page errors; light/dark visual review. Rejected candidates and local generation/research files excluded.
+- Branch: codex/cover-operationalize-semantic-model-ontology. PR: https://github.com/Datus-ai/Datus-website/pull/162. Status: open; four-cover revision approved for submission; not merged.

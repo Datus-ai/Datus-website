@@ -4,8 +4,8 @@ description: "Learn how generative AI for data analytics connects business quest
 author: "Evan Paul"
 date: "2026-12-01"
 lastmod: "2026-12-01"
-heroImage: "/images/generative-ai-data-analytics/cover.jpg"
-heroImageAlt: "An analyst connects retail evidence through a semantic lens to a generated analytical report"
+heroImage: "/images/generative-ai-data-analytics/cover-editorial.jpg"
+heroImageAlt: "Ask, Calculate, Verify: an illustrative comparison of gross sales increasing 4.17 percent and net sales decreasing 4.55 percent"
 head:
   - - meta
     - name: keywords
