@@ -167,3 +167,5 @@ Ask what happens between questions. If a human has to type every follow-up, it's
 - [Datus glossary](/glossary#ai-agents) — short definitions for text-to-SQL, agentic analytics, and related terms
 
 - [Agentic Analytics Platforms Compared](/blog/agentic-analytics-platforms/) — evaluate definitions, permissions, evidence, and the reporting lifecycle.
+
+For the broader category of AI-assisted preparation, exploration and explanation, see [What Is Augmented Analytics? A Practical Business Example](/blog/augmented-analytics/).

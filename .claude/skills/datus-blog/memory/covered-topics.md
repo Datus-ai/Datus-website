@@ -1142,10 +1142,15 @@ land on the new article by design.
 
 
 ### Editorial covers refreshed — 2026-12-01
-- Scope: all four published posts dated Nov30 onward in main: ai-data-exploration, decision-intelligence, generative-ai-data-analytics, operationalize-semantic-model-ontology.
-- Operator reference: Tellius resources-page editorial principles (short headline, one focused analytical graphic, varied light/dark fields). Original image-model artwork uses Datus purple/ivory/charcoal palette and sans-serif typography; no copied vendor image, logo or mascot.
-- Final assets: cover-editorial.jpg in each post's existing image folder, width1200,approximately128–143KB each. Body/title/date/lastmod unchanged; hero/alt and cover manifest updated for article, list and social previews.
-- GenAI numbers match the article's synthetic example (+4.17% gross,−4.55% net); invented report ID removed and labeled Synthetic example. Graphs/panels are editorial illustrations, not product screenshots or executed sessions.
-- DI shows parallel options with human review; operationalizing shows four peer experiences consuming shared definitions. No automatic decision approval claimed.
-- Validation: blog build/SEO pass(78marketing/129articles); four image and OG references verified; desktop1440/mobile390 no overflow or page errors; light/dark visual review. Rejected candidates and local generation/research files excluded.
-- Branch: codex/cover-operationalize-semantic-model-ontology. PR: https://github.com/Datus-ai/Datus-website/pull/162. Status: open; four-cover revision approved for submission; not merged.
+- Scope: cover images for ai-data-exploration, decision-intelligence, generative-ai-data-analytics and operationalize-semantic-model-ontology.
+- Assets: article cover images, alt text and cover manifest; article text and dates unchanged.
+- Validation: blog build, SEO and desktop/mobile image checks passed.
+- PR: https://github.com/Datus-ai/Datus-website/pull/162. Status: merged.
+
+### augmented-analytics
+- Title: What Is Augmented Analytics? A Practical Business Example
+- Scope: category overview with a fictional retail example, shared metrics and human review.
+- Assets: article, cover image, responsive workflow diagrams and related-article links.
+- Category: Agentic Analytics. Date: 2026-12-01.
+- Validation: production build, SEO and desktop/tablet/mobile checks passed.
+- PR: https://github.com/Datus-ai/Datus-website/pull/163. Status: open; not merged.
