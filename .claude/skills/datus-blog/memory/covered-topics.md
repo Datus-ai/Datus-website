@@ -1161,7 +1161,7 @@ land on the new article by design.
 - Internal links added: what-is-semantic-layer, ai-data-exploration, generative-ai-data-analytics, what-is-agentic-analytics, solutions/ai-bi. Reciprocal links from generative-ai-data-analytics and what-is-agentic-analytics.
 - Glossary updated: no — no matching existing term; did not add bilingual marketing copy to a blog-only change.
 - Category: Agentic Analytics. Approved image-model cover 1200×630 JPEG (~156KB), plus original desktop/mobile SVG workflow; assets under blog/public/images/augmented-analytics/.
-- Branch: codex/blog-augmented-analytics. PR: pending creation. Status: approved by operator for PR.
+- Branch: codex/blog-augmented-analytics. PR: https://github.com/Datus-ai/Datus-website/pull/163. Status: open; not merged.
 - Date: 2026-12-01.
 
-- Augmented Analytics cover revision: replaced the person/lens concept with a concrete retail net-sales comparison, large editorial headline and one report artifact; cover-sales-review.jpg. Pure abstract candidate not adopted. Local review only.
+- Augmented Analytics cover revision: replaced the person/lens concept with a concrete retail net-sales comparison, large editorial headline and one report artifact; cover-sales-review.jpg. Pure abstract candidate not adopted. Approved by operator and included in PR #163.
