@@ -1161,4 +1161,4 @@ land on the new article by design.
 - Includes: article, responsive workflow and result charts, cover, sample data, analysis script and report.
 - Category: Agentic Analytics. Date: 2026-12-02.
 - Validation: production build and SEO checks passed; example calculations and invalid-input checks passed.
-- Status: approved for PR; submission pending.
+- PR: https://github.com/Datus-ai/Datus-website/pull/164. Status: open; not merged.
