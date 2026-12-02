@@ -1162,3 +1162,11 @@ land on the new article by design.
 - Category: Agentic Analytics. Date: 2026-12-02.
 - Validation: production build and SEO checks passed; example calculations and invalid-input checks passed.
 - PR: https://github.com/Datus-ai/Datus-website/pull/164. Status: open; not merged.
+
+### ai-data-analysis-tools
+- Title: AI Data Analysis Tools: How to Choose for Business Data
+- Scope: selecting tools by file analysis, inspectable investigation, shared answers and recurring reporting.
+- Includes: article, cover, responsive selection diagram, product starting-point comparison and pilot acceptance table.
+- Category: Agentic Analytics. Date: 2026-12-02.
+- Validation: production build and SEO checks passed.
+- Status: approved for PR; submission pending.
