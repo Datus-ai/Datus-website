@@ -258,3 +258,5 @@ Only when the evaluation setup makes the percentages comparable. Use the same qu
 - [Data Context Layer: Five Checks Before You Buy](/blog/data-context-layer-evaluation/) — inspecting the definitions and evidence a context service delivers.
 - [Row-Level Security for AI Analytics](/blog/row-level-security-ai-analytics/) — where user-specific access must be enforced.
 - [HTML Dashboards: Who Owns the Data and Permissions?](/blog/html-dashboard-data-permissions/) — evaluating the service behind a generated interface.
+
+For choosing between file analysis, analytical workspaces, shared answers and recurring reporting, read [AI Data Analysis Tools: How to Choose for Business Data](/blog/ai-data-analysis-tools/).
