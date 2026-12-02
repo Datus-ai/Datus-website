@@ -1,0 +1,5 @@
+store_id,orders,refunded_orders
+001,1000,50
+002,40,4
+003,800,80
+004,200,0

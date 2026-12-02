@@ -1154,3 +1154,11 @@ land on the new article by design.
 - Category: Agentic Analytics. Date: 2026-12-01.
 - Validation: production build, SEO and desktop/tablet/mobile checks passed.
 - PR: https://github.com/Datus-ai/Datus-website/pull/163. Status: open; not merged.
+
+### sql-python-ai-analysis-workflow
+- Title: SQL and Python for AI Data Analysis: A Practical Workflow
+- Scope: a synthetic store refund-rate example connecting defined queries, complete result files, Python checks and a reproducible HTML report.
+- Includes: article, responsive workflow and result charts, cover, sample data, analysis script and report.
+- Category: Agentic Analytics. Date: 2026-12-02.
+- Validation: production build and SEO checks passed; example calculations and invalid-input checks passed.
+- Status: approved for PR; submission pending.

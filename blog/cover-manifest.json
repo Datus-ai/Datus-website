@@ -1,4 +1,8 @@
 {
+  "sql-python-ai-analysis-workflow": {
+    "image": "/images/sql-python-ai-analysis-workflow/cover.jpg",
+    "source": "reused"
+  },
   "augmented-analytics": {
     "image": "/images/augmented-analytics/cover-sales-review.jpg",
     "source": "reused"
