@@ -153,3 +153,5 @@ Yes, exploratory work can identify the need for a new calculation or model. Keep
 - [How Should AI Agents Validate Business Rules Before Reusing Them?](/blog/validate-business-rules-ai-agents/)
 
 For the full path from a business question to a checked report, read [Generative AI for Data Analytics: A Verified Workflow](/blog/generative-ai-data-analytics/).
+
+For an executable counts-to-report example, see [SQL and Python for AI Data Analysis: A Practical Workflow](/blog/sql-python-ai-analysis-workflow/).
