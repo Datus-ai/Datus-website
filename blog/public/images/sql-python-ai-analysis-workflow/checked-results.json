@@ -1,0 +1,40 @@
+{
+  "example": "Synthetic Northstar illustration, not production output",
+  "orders": 2040,
+  "refunded_orders": 134,
+  "weighted_rate": 0.06568627450980392,
+  "stores": [
+    {
+      "store_id": "001",
+      "orders": 1000,
+      "refunded_orders": 50,
+      "rate": 0.05,
+      "lower": 0.03813026239274882,
+      "upper": 0.06531382024425081
+    },
+    {
+      "store_id": "002",
+      "orders": 40,
+      "refunded_orders": 4,
+      "rate": 0.1,
+      "lower": 0.03957952868260638,
+      "upper": 0.23051775227522298
+    },
+    {
+      "store_id": "003",
+      "orders": 800,
+      "refunded_orders": 80,
+      "rate": 0.1,
+      "lower": 0.0810848156503984,
+      "upper": 0.12273828531414246
+    },
+    {
+      "store_id": "004",
+      "orders": 200,
+      "refunded_orders": 0,
+      "rate": 0.0,
+      "lower": 1.734723475976807e-18,
+      "upper": 0.018845326377266575
+    }
+  ]
+}

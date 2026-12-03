@@ -1,6 +1,22 @@
 {
-  "open-semantic-layer-apache-doris-data-agents": {
-    "image": "/images/open-semantic-layer-apache-doris-data-agents/architecture.svg",
+  "ai-data-analysis-tools": {
+    "image": "/images/ai-data-analysis-tools/cover.jpg",
+    "source": "reused"
+  },
+  "sql-python-ai-analysis-workflow": {
+    "image": "/images/sql-python-ai-analysis-workflow/cover.jpg",
+    "source": "reused"
+  },
+  "augmented-analytics": {
+    "image": "/images/augmented-analytics/cover-sales-review.jpg",
+    "source": "reused"
+  },
+  "ai-data-exploration": {
+    "image": "/images/ai-data-exploration/cover-editorial.jpg",
+    "source": "reused"
+  },
+  "operationalize-semantic-model-ontology": {
+    "image": "/images/operationalize-semantic-model-ontology/cover-editorial.jpg",
     "source": "reused"
   },
   "data-ontology-example": {
@@ -501,6 +517,18 @@
   },
   "html-dashboard-data-permissions": {
     "image": "/images/html-dashboard-data-permissions/cover.svg",
+    "source": "reused"
+  },
+  "decision-intelligence": {
+    "image": "/images/decision-intelligence/cover-editorial.jpg",
+    "source": "reused"
+  },
+  "generative-ai-data-analytics": {
+    "image": "/images/generative-ai-data-analytics/cover-editorial.jpg",
+    "source": "reused"
+  },
+  "open-semantic-layer-apache-doris-data-agents": {
+    "image": "/images/open-semantic-layer-apache-doris-data-agents/architecture.svg",
     "source": "reused"
   }
 }

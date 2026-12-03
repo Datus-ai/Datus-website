@@ -209,3 +209,9 @@ Check the target runtime's support for the model, mapping and extensions, then e
 - [Semantic-Layer-Based Ontology](/blog/semantic-layer-based-ontology/) — the relationship between business concepts and semantic calculations.
 - [Ontology for AI Agents: Five Approaches](/blog/ontology-for-ai-agents-five-approaches/) — different architectural choices.
 - [Data Context Layer: Five Checks Before You Buy](/blog/data-context-layer-evaluation/) — evidence to request during evaluation.
+
+For the team workflow around those files, see [operationalizing semantic models and ontology with Datus](/blog/operationalize-semantic-model-ontology/): review, Git changes, configured consumers and recurring checks.
+
+For an example of the analytical questions these relationships support, read [AI data exploration with shared metrics](/blog/ai-data-exploration/).
+
+For the decision process around these classifications, read [What Is Decision Intelligence? BI, Ontology and AI Agents](/blog/decision-intelligence/).

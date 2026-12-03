@@ -58,7 +58,7 @@ The following boundaries describe the October 2026 workflow in the [semantic mod
 | Cube | YAML files containing cubes and views | Include every referenced cube; JavaScript model code is not executed |
 | Omni | View YAML, topic YAML and relationship definitions | Preserve relative paths and include the topic's referenced views |
 | dbt MetricFlow | Compiled `semantic_manifest.json` | Generate the semantic artifact from your project; ordinary model YAML is a different input |
-| Microsoft Power BI / Fabric | Offline `model.bim` JSON | Extract the tabular model definition; a report file is not a BIM definition |
+| [Power BI BIM to Apache Ossie](/apache-ossie-converter/power-bi-to-ossie/) | Offline `model.bim` JSON | Extract the tabular model definition; a report file is not a BIM definition |
 | Holistics | Compiled AML JSON | Compile the authoring project and supply the source SQL dialect |
 | Honeydew | Workspace YAML and its schema files | Upload the workspace bundle with its directory structure |
 | ThoughtSpot | Model TML and referenced Table or SQL View TML | Include the complete dependency set for the chosen model |

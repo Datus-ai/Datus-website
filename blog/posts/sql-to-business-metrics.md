@@ -163,3 +163,5 @@ It demonstrates agreement for the checked data and query scope. It does not esta
 - [Semantic Model Examples: A Working Apache Ossie Model](/blog/semantic-model-examples/)
 - [How Should AI Agents Validate Business Rules Before Reusing Them?](/blog/validate-business-rules-ai-agents/)
 - [Data Lineage for AI Analytics: From Answers to Sources](/blog/data-lineage-ai-analytics/)
+
+To use those definitions in a checked analysis, see [SQL and Python for AI Data Analysis: A Practical Workflow](/blog/sql-python-ai-analysis-workflow/).
