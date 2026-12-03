@@ -100,6 +100,7 @@ const en = {
   ],
   reading: 'Go deeper',
   resources: [
+      { title: 'Explore the retail customer example', href: '/solutions/retail-analytics/' },
     { title: 'Composable Analytics solution', href: '/solutions/composable-analytics/' },
     { title: 'What is agentic analytics?', href: '/blog/what-is-agentic-analytics/' },
     { title: 'What is conversational BI?', href: '/blog/what-is-conversational-bi/' },
@@ -208,6 +209,7 @@ export const AI_BI_CONTENT: Record<Locale, typeof en> = { en, zh: {
   ],
   reading: '继续阅读',
   resources: [
+      { title: '查看零售客户分析案例', href: '/solutions/retail-analytics/' },
     { title: 'Composable Analytics 解决方案', href: '/solutions/composable-analytics/' },
     { title: '什么是 Agentic Analytics？', href: '/blog/what-is-agentic-analytics/' },
     { title: '什么是 Conversational BI？', href: '/blog/what-is-conversational-bi/' },
