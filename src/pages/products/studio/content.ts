@@ -17,7 +17,6 @@ const EN: ProductPageData = {
     "No install, no config. Connect your warehouse and watch a data engineering agent build context, write validated SQL, and answer real questions in minutes.",
   heroCtas: [
     { label: UI.en.common.tryStudio, href: studioCtaUrl(STUDIO_START_URL, "studio_hero_signup", "en"), external: true, variant: "primary" },
-    { label: "Join Slack group", href: SLACK_URL, external: true, variant: "ghost" },
     { label: "On-prem deployment", href: ENTERPRISE_CONTACT_URL, variant: "ghost" },
   ],
   problem: {
@@ -68,8 +67,8 @@ const EN: ProductPageData = {
     link: { label: "Explore Datus Enterprise", href: ENTERPRISE_URL },
   },
   closingCta: {
-    heading: "Get your invite code and start free.",
-    body: "Join our Slack for an invite code and free test tokens, then create your account.",
+    heading: "Start in Datus Studio.",
+    body: "Create an account with your work email. An invitation code is optional. Join our Slack community if you need help getting started.",
     ctas: [
       { label: UI.en.common.tryStudio, href: studioCtaUrl(STUDIO_START_URL, "studio_closing_signup", "en"), external: true, variant: "primary" },
       { label: "Join Slack group", href: SLACK_URL, external: true, variant: "ghost" },
@@ -84,7 +83,6 @@ const ZH: ProductPageData = {
     "免安装、免配置。连上你的数仓，几分钟内就能看到一个数据工程 Agent 自己构建上下文、写出经过校验的 SQL，并回答真实的业务问题。",
   heroCtas: [
     { label: UI.zh.common.tryStudio, href: studioCtaUrl(STUDIO_START_URL, "studio_hero_signup", "zh"), external: true, variant: "primary" },
-    { label: "加入 Slack 群组", href: SLACK_URL, external: true, variant: "ghost" },
     { label: "私有化部署", href: ENTERPRISE_CONTACT_URL, variant: "ghost" },
   ],
   problem: {
@@ -135,8 +133,8 @@ const ZH: ProductPageData = {
     link: { label: "了解 Datus 企业版", href: ENTERPRISE_URL },
   },
   closingCta: {
-    heading: "领取邀请码，免费开始。",
-    body: "加入我们的 Slack 获取邀请码和免费测试额度，然后注册账号。",
+    heading: "从 Datus Studio 开始。",
+    body: "使用工作邮箱注册，邀请码为选填项。如果需要上手帮助，欢迎加入我们的 Slack 社区。",
     ctas: [
       { label: UI.zh.common.tryStudio, href: studioCtaUrl(STUDIO_START_URL, "studio_closing_signup", "zh"), external: true, variant: "primary" },
       { label: "加入 Slack 群组", href: SLACK_URL, external: true, variant: "ghost" },
