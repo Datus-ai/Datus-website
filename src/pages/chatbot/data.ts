@@ -1,368 +1,107 @@
-import { UI } from "../../i18n/ui";
-// AUTO-PORTED from datus-design interfaces.chatbot (Supabase seed). Content is the
-// SEO source of truth; do not paraphrase. Rendered by <InterfaceView>.
-import type { InterfaceData } from "../../components/InterfaceView";
-import type { Locale } from "../../i18n/config";
-import { STUDIO_START_URL } from "../../config/nav";
-import { studioCtaUrl } from "../../lib/studio-cta";
+import type { Locale } from '../../i18n/config';
 
-const EN: InterfaceData = {
-  "slug": "chatbot",
-  "name": "Datus Web Chatbot",
-  "breadcrumb": "Web Chatbot",
-  "matrix_slot": "chatbot",
-  "seo": {
-    "title": "Datus Web Chatbot — AI Data Analyst in Your Browser",
-    "jsonLd": {
-      "name": "Datus Web Chatbot",
-      "@type": "SoftwareApplication",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
-      "@context": "https://schema.org",
-      "description": "Browser-based AI data analyst chatbot. Chat with your warehouse via subagents and an evolvable context engine.",
-      "operatingSystem": "Web",
-      "applicationCategory": "BusinessApplication"
-    },
-    "ogTitle": "Datus Web Chatbot — AI Data Analyst in Your Browser",
-    "description": "Datus Web Chatbot is a browser-based AI data analyst — chat with your warehouse, share subagents with your team, no install. Powered by an evolvable context engine.",
-    "ogDescription": "A browser data chatbot for analysts and PMs. Chat with your warehouse, share threads, ship answers — all backed by the Datus context engine."
-  },
-  "hero": {
-    "title": "Datus Chatbot — Analyst-Grade <span class=\"marker-pink\">Chat UI</span> for Everyone",
-    "visual": {
-      "kind": "none"
-    },
-    "actions": [
-      {
-        "href": "https://docs.datus.ai/cli/introduction/",
-        "icon": "arrow-right",
-        "label": "Read the docs",
-        "variant": "ink",
-        "external": true,
-        "iconPosition": "right"
-      },
-      {
-        "href": "#matrix",
-        "label": "Compare interfaces",
-        "variant": "cream"
-      }
-    ],
-    "description": "Bring the same agent that powers the CLI into Slack and the browser, so analysts and PMs get governed answers without touching a terminal."
-  },
-  "sections": [
-    {
-      "kind": "why_carousel",
-      "items": [
-        {
-          "alt": "Slack message bubble with an embedded chart",
-          "body": "Not every stakeholder wants a SQL editor or a BI dashboard. They want to ask a question in the tool they already have open — Slack, or a browser tab — and get an answer they can trust.",
-          "image": "chatbot-why-slack",
-          "title": "Meet Users Where They Work"
-        },
-        {
-          "alt": "Chat response with attached table-name badges and lineage lines",
-          "body": "Every reply cites the tables and metrics it used, with lineage back to the semantic layer. No hallucinated column names, no guessing about definitions — the same context the CLI uses.",
-          "image": "chatbot-why-trust",
-          "title": "Trusted, Traceable Answers"
-        },
-        {
-          "alt": "Browser chat window with a collapsed SQL region",
-          "body": "Add <code class=\"font-mono text-[13px] px-1 rounded bg-muted\">--web</code> once. Teammates open a URL and start asking — no pip, no Docker, no login they'll forget by Tuesday.",
-          "image": "chatbot-why-browser",
-          "title": "Zero Install for Stakeholders"
-        }
-      ],
-      "title": "Why a <span class=\"marker-pink\">Chatbot</span> for Analytics?",
-      "description": "Not every stakeholder wants a SQL editor or a BI dashboard. They want to ask a question where they already work — and get an answer they can trust."
-    },
-    {
-      "id": "chatbot-use-cases",
-      "kind": "use_cases",
-      "items": [
-        {
-          "id": "self-serve-chat",
-          "jobId": "self-serve-chat",
-          "title": "Answer PM Questions in Slack Without a Ticket",
-          "description": "A PM asks &ldquo;how did last week's launch perform&rdquo; in #growth. The bot replies with governed SQL, a mini chart and lineage — no ticket, no context switch for the data team. The bot wraps a subagent [[/studio#self-serve-chat|packaged in Studio]] and hands business users [[/data-analyst#self-serve-chat|the self-serve surface analysts already trust]]."
-        },
-        {
-          "id": "investigate-anomaly",
-          "jobId": "investigate-anomaly",
-          "title": "On-Call Data Diagnostics From a Slack DM",
-          "description": "Revenue looks wrong at 8am. Ask the bot in Slack; it pulls the freshness check, spots the late job, and tags the owner — before the exec ping hits your DMs. When the trail runs deeper, [[/cli#investigate-anomaly|root-cause continues in the CLI]] using the [[/data-analyst#investigate-anomaly|same anomaly loop analysts run]]."
-        },
-        {
-          "id": "automate-reports",
-          "jobId": "automate-reports",
-          "title": "Self-Serve Ops Runbooks in Slack",
-          "description": "Wrap a subagent as a Slack bot pointed at ops's Skills library. Ops asks &ldquo;which shipments are delayed&rdquo; in plain English; the runbook answers with the same governed SQL every time — [[/api#automate-reports|trigger the same subagent via API]] when the caller is a cron job instead of a person."
-        },
-        {
-          "id": "feedback-loop",
-          "jobId": "feedback-loop",
-          "title": "Close the Loop From Chat Back to Context",
-          "description": "Analysts thumb-up the answers that worked and flag the ones that didn't. Every upvote and issue report — session link attached — flows back to the [[/data-engineer#feedback-loop|data engineer who tunes the subagent]] in [[/studio#feedback-loop|Studio's review queue]], so tomorrow's questions get the sharper answer."
-        }
-      ],
-      "title": "Chatbot <span class=\"marker-amber\">Use Cases</span> Across the Company",
-      "columns": 2,
-      "description": "Four conversations that used to be tickets — now they happen in the thread where the question was asked."
-    },
-    {
-      "kind": "showcase_split",
-      "yaml": {
-        "code": "chatbot:\n  channels:\n    - kind: slack\n      workspace: T0123ABCD\n      allowed_channels: [growth, exec]\n    - kind: web\n      port: 8501\n      auth: sso\n  agent:\n    context: growth\n    skills: [mrr, funnel, cohort]\n    policy: read_only",
-        "filename": "chatbot.yml"
-      },
-      "title": "Deploy in <span class=\"marker-pink\">Slack, Web, or Both</span>",
-      "description": "One config, two channels. Point the Slack app at your workspace, start the Streamlit web UI, or run both against the same agent and context — every message goes through the same policy layer."
-    },
-    {
-      "kind": "feature_grid",
-      "items": [
-        {
-          "body": "Answers cite the exact tables, metrics and semantic definitions used — no fabricated column names, no vague guesses.",
-          "title": "Context-Aware Chat"
-        },
-        {
-          "body": "Every conversation is a shareable URL with full transcript, SQL and tool calls. Reopen tomorrow and pick up exactly where you left off.",
-          "title": "Session Recall"
-        },
-        {
-          "body": "Reply gets a share button that respects workspace access policies. Teammates see the exact query and result, no screenshots.",
-          "title": "Governed Sharing"
-        }
-      ],
-      "title": "Chatbot Loop: <span class=\"marker-cyan\">Chat, Recall, Share</span>",
-      "columns": 3,
-      "description": "Three things the Datus chatbot does that a generic LLM chat UI cannot."
-    },
-    {
-      "kind": "how_to",
-      "steps": [
-        {
-          "title": "Install the agent",
-          "description": "Grab Datus from PyPI or Homebrew — the same binary powers the CLI, chatbot and API."
-        },
-        {
-          "title": "Enable a channel",
-          "description": "Turn on the Streamlit web UI or register the Slack app — one flag, no extra dependencies to install."
-        },
-        {
-          "title": "Share the URL",
-          "description": "Send teammates the workspace URL or invite the bot to a Slack channel. They start asking questions in plain English."
-        }
-      ],
-      "title": "Launch the Chatbot in <span class=\"marker-sage\">Under a Minute</span>",
-      "schemaName": "Launch the Datus Chatbot",
-      "description": "Same install as the CLI. Point it at Slack or the browser and hand teammates a URL.",
-      "schemaDescription": "Install Datus, enable the web or Slack channel, and share the URL with your team."
-    },
-    {
-      "kind": "interface_matrix"
-    }
-  ],
-  "faqs": [
-    {
-      "answer": "Analysts, PMs and business users who want to query the warehouse in plain language from a browser — without learning SQL or installing a CLI.",
-      "question": "Who is the Datus Web Chatbot for?"
-    },
-    {
-      "answer": "The Datus chatbot is grounded in your warehouse, catalog, metrics and team-approved answers via the evolvable context engine, so it produces governed SQL and traceable results — not hallucinations.",
-      "question": "How is it different from a generic AI chatbot like ChatGPT?"
-    },
-    {
-      "answer": "Yes. The web chatbot ships with the same Apache 2.0 codebase as the CLI — launch it locally with `datus-cli --web`, or use the hosted Datus Studio.",
-      "question": "Is it free and open source?"
-    },
-    {
-      "answer": "Yes. Threads have stable URLs that carry the subagent, datasource and full context, so anyone on the team can reopen and continue the conversation.",
-      "question": "Can I share a chat thread with my team?"
-    }
-  ],
-  "cta": {
-    "title": "Give Your Team a <span class=\"marker-amber\">Browser Data Chatbot</span>",
-    "buttons": [
-      {
-        "href": studioCtaUrl(STUDIO_START_URL, "chatbot_closing", "en"),
-        "icon": "arrow-right",
-        "label": UI.en.common.tryStudio,
-        "variant": "ink",
-        "external": true,
-        "iconPosition": "right"
-      }
-    ],
-    "description": "Share one URL with analysts and PMs, let them chat with the warehouse, save subagents — no install, no SQL ramp-up required."
-  }
+type ChatbotContent = {
+ eyebrow:string; title:string; lead:string; note:string;
+ demoTitle:string; demoLead:string;
+ jobsTitle:string; jobsLead:string; jobs:Array<{title:string;question:string;body:string;href:string;link:string}>;
+ flowTitle:string; flowLead:string; flow:Array<{title:string;body:string}>;
+ compareTitle:string; compareLead:string; compareHeaders:string[]; compareRows:string[][];
+ setupTitle:string; setup:Array<{title:string;body:string}>;
+ closingTitle:string; closingBody:string; faqs:Array<{q:string;a:string}>;
 };
-
-// Chinese mirror of the same payload. Structure, ids, YAML and
-// `[[path|anchor]]` link tokens are identical — only prose is translated.
-const ZH: InterfaceData = {
-  "slug": "chatbot",
-  "name": "Datus Web Chatbot",
-  "breadcrumb": "Web Chatbot",
-  "matrix_slot": "chatbot",
-  "seo": {
-    "title": "Datus Web Chatbot — 浏览器里的 AI 数据分析师",
-    "description": "Datus Web Chatbot 是浏览器里的 AI 数据分析师——和数仓对话、把子代理共享给团队，免安装。底层由可演进的上下文引擎驱动。"
-  },
-  "hero": {
-    "title": "Datus Chatbot — 人人可用的<span class=\"marker-pink\">分析师级对话界面</span>",
-    "actions": [
-      {
-        "href": "https://docs.datus.ai/cli/introduction/",
-        "icon": "arrow-right",
-        "label": "阅读文档",
-        "external": true
-      },
-      {
-        "href": "#matrix",
-        "label": "对比各个入口"
-      }
-    ],
-    "description": "把驱动 CLI 的同一个 Agent 带进 Slack 和浏览器，让分析师和产品经理不碰终端也能拿到受治理的答案。"
-  },
-  "sections": [
-    {
-      "kind": "why_carousel",
-      "items": [
-        {
-          "body": "不是每个业务方都想用 SQL 编辑器或 BI 看板。他们只想在已经打开的工具里——Slack，或者一个浏览器标签页——问一句，然后拿到一个可信的答案。",
-          "title": "到用户干活的地方去"
-        },
-        {
-          "body": "每条回复都会标出它用到的表和指标，并回溯到语义层的血缘。不会编造列名，也不用猜口径——用的就是 CLI 那套上下文。",
-          "title": "可信、可追溯的答案"
-        },
-        {
-          "body": "加一次 <code class=\"font-mono text-[13px] px-1 rounded bg-muted\">--web</code> 就够了。同事打开一个网址就能提问——不用 pip、不用 Docker，也不用记一个周二就会忘的账号。",
-          "title": "业务方零安装"
-        }
-      ],
-      "title": "分析场景为什么要用 <span class=\"marker-pink\">Chatbot</span>？",
-      "description": "不是每个业务方都想用 SQL 编辑器或 BI 看板。他们只想在已经在用的地方问一句，然后拿到一个可信的答案。"
-    },
-    {
-      "id": "chatbot-use-cases",
-      "kind": "use_cases",
-      "items": [
-        {
-          "id": "self-serve-chat",
-          "jobId": "self-serve-chat",
-          "title": "在 Slack 里回答产品经理的问题，不用提工单",
-          "description": "产品经理在 #growth 里问「上周那次上线效果怎么样」。机器人直接回上受治理的 SQL、一张小图和血缘——不用提工单，数据团队也不用切换上下文。这个机器人包的是一个 [[/studio#self-serve-chat|在 Studio 里打包好的子代理]]，把 [[/data-analyst#self-serve-chat|分析师本来就信任的自助入口]]交到业务方手里。"
-        },
-        {
-          "id": "investigate-anomaly",
-          "jobId": "investigate-anomaly",
-          "title": "在 Slack 私聊里做值班数据诊断",
-          "description": "早上八点营收数字看着不对。在 Slack 里问一下机器人，它会拉出新鲜度检查、找到跑晚了的作业，并 @ 上负责人——赶在老板的私信到达之前。线索更深时，可以 [[/cli#investigate-anomaly|回到 CLI 继续做根因分析]]，用的还是 [[/data-analyst#investigate-anomaly|分析师那套异常排查流程]]。"
-        },
-        {
-          "id": "automate-reports",
-          "jobId": "automate-reports",
-          "title": "Slack 里的自助运营 Runbook",
-          "description": "把一个子代理包成 Slack 机器人，指向运营团队的 Skills 库。运营用大白话问「哪些发货延迟了」，Runbook 每次都用同一套受治理的 SQL 作答——当调用方是定时任务而不是人时，可以 [[/api#automate-reports|通过 API 触发同一个子代理]]。"
-        },
-        {
-          "id": "feedback-loop",
-          "jobId": "feedback-loop",
-          "title": "把对话里的反馈闭环回上下文",
-          "description": "分析师给管用的答案点赞，给不对的答案打标。每一次点赞和问题反馈——都附带会话链接——都会流回 [[/studio#feedback-loop|Studio 的评审队列]]，交给 [[/data-engineer#feedback-loop|调优这个子代理的数据工程师]]，让明天的问题得到更好的答案。"
-        }
-      ],
-      "title": "全公司范围的 Chatbot <span class=\"marker-amber\">使用场景</span>",
-      "columns": 2,
-      "description": "四类原本要走工单的对话——现在就发生在提问的那个会话里。"
-    },
-    {
-      "kind": "showcase_split",
-      "yaml": {
-        "code": "chatbot:\n  channels:\n    - kind: slack\n      workspace: T0123ABCD\n      allowed_channels: [growth, exec]\n    - kind: web\n      port: 8501\n      auth: sso\n  agent:\n    context: growth\n    skills: [mrr, funnel, cohort]\n    policy: read_only",
-        "filename": "chatbot.yml"
-      },
-      "title": "部署到 <span class=\"marker-pink\">Slack、Web，或者两者都要</span>",
-      "description": "一份配置，两个渠道。把 Slack 应用指向你的工作区，启动 Streamlit Web UI，或者让两者都跑在同一个 Agent 和同一份上下文上——每条消息都会经过同一层策略校验。"
-    },
-    {
-      "kind": "feature_grid",
-      "items": [
-        {
-          "body": "答案会标明用到了哪些表、指标与语义定义——不编造列名，也不含糊其辞。",
-          "title": "带上下文的对话"
-        },
-        {
-          "body": "每次对话都是一个可分享的网址，带完整记录、SQL 与工具调用。明天再打开，还能从刚才那一步接着走。",
-          "title": "会话可回溯"
-        },
-        {
-          "body": "每条回复都带一个遵循工作区权限策略的分享按钮。同事看到的是原始查询和结果，不是截图。",
-          "title": "受治理的分享"
-        }
-      ],
-      "title": "Chatbot 闭环：<span class=\"marker-cyan\">对话、回溯、分享</span>",
-      "columns": 3,
-      "description": "Datus Chatbot 能做而通用大模型对话界面做不到的三件事。"
-    },
-    {
-      "kind": "how_to",
-      "steps": [
-        {
-          "title": "安装 Agent",
-          "description": "从 PyPI 或 Homebrew 装上 Datus——CLI、Chatbot 与 API 用的是同一个二进制。"
-        },
-        {
-          "title": "开启一个渠道",
-          "description": "打开 Streamlit Web UI 或注册 Slack 应用——一个开关搞定，不用额外装依赖。"
-        },
-        {
-          "title": "把网址发出去",
-          "description": "把工作区网址发给同事，或者把机器人拉进 Slack 频道。他们用大白话就能开始提问。"
-        }
-      ],
-      "title": "<span class=\"marker-sage\">一分钟内</span>把 Chatbot 跑起来",
-      "schemaName": "启动 Datus Chatbot",
-      "description": "和 CLI 一样的安装方式。指向 Slack 或浏览器，然后把网址交给同事。",
-      "schemaDescription": "安装 Datus，开启 Web 或 Slack 渠道，然后把网址分享给团队。"
-    },
-    {
-      "kind": "interface_matrix"
-    }
+export const CHATBOT_CONTENT:Record<Locale,ChatbotContent> = {
+ en:{
+  eyebrow:'Datus Web Chatbot',
+  title:'An AI chatbot for data analytics, grounded in your business.',
+  lead:'Ask questions about your connected data, follow up on the result, and inspect how the answer was produced. Datus Agent brings business context into the conversation; DOSI supplies reusable metric definitions where configured.',
+  note:'Use Datus Studio in your browser. Connect a supported source and configure its context before asking about your own data.',
+  demoTitle:'A business question, a follow-up, and the evidence.',
+  demoLead:'Northstar, our fictional retail example, defines Premier customers using margin, delivered orders and return rate. The conversation explains who qualifies—and why a high-spending customer can still be excluded.',
+  jobsTitle:'What can you ask a data analytics chatbot?',
+  jobsLead:'Begin with the business question. Keep the definition, data scope and calculation open to review.',
+  jobs:[
+   {title:'Understand a metric',question:'“Who qualifies as a Premier customer?”',body:'Use the configured business rule instead of treating a familiar word like “Premier” as a complete specification. Check the period, filters and metric definition.',href:'/solutions/semantic-layer/',link:'Explore shared metric definitions'},
+   {title:'Investigate an exception',question:'“Why is Lucas excluded despite his high margin?”',body:'Follow the first result with a narrower question. In this example, Lucas has a 33.3% return rate against a 20% limit. Check source rows before turning an explanation into a business action.',href:'/solutions/retail-analytics/',link:'See the retail example'},
+   {title:'Turn checked results into an output',question:'“Create a report for the commercial team.”',body:'Use the appropriate Datus workflow to turn analysis into an HTML report or dashboard. Review the result and configure access before distributing it.',href:'/solutions/ai-bi/',link:'See reports and dashboards'},
   ],
-  "faqs": [
-    {
-      "answer": "面向分析师、产品经理和业务用户——他们想在浏览器里用大白话查数仓，而不必学 SQL 或安装 CLI。",
-      "question": "Datus Web Chatbot 是给谁用的？"
-    },
-    {
-      "answer": "Datus Chatbot 通过可演进的上下文引擎锚定在你的数仓、数据目录、指标与团队已认可的答案上，因此产出的是受治理的 SQL 和可追溯的结果，而不是幻觉。",
-      "question": "它和 ChatGPT 这类通用 AI 聊天机器人有什么不同？"
-    },
-    {
-      "answer": "是的。Web Chatbot 与 CLI 共用同一份 Apache 2.0 代码——用 `datus-cli --web` 就能在本地启动，也可以直接用托管的 Datus Studio。",
-      "question": "它是免费且开源的吗？"
-    },
-    {
-      "answer": "可以。每个会话都有稳定的网址，携带子代理、数据源与完整上下文，团队里任何人都能重新打开并继续这段对话。",
-      "question": "对话可以分享给团队吗？"
-    }
+  flowTitle:'How chatbot data analysis works in Datus',
+  flowLead:'The chat window is the entry point. The work behind it depends on the source, context and tools you configure.',
+  flow:[
+   {title:'Ask and clarify',body:'State the business question, time period and audience. Clarify ambiguous terms before interpreting the answer.'},
+   {title:'Find the relevant context',body:'Datus Agent can use configured schemas, Reference SQL and business knowledge. With DOSI, supported metric queries use reviewed semantic definitions.'},
+   {title:'Query the configured source',body:'The selected tools query the connected data. Database credentials and application policies determine the available access; a semantic model alone does not enforce every permission.'},
+   {title:'Inspect and follow up',body:'Review the returned result, available SQL and tool output. Ask a follow-up or use the checked analysis in a report.'},
   ],
-  "cta": {
-    "title": "给你的团队一个<span class=\"marker-amber\">浏览器数据聊天助手</span>",
-    "buttons": [
-      {
-        "href": studioCtaUrl(STUDIO_START_URL, "chatbot_closing", "zh"),
-        "icon": "arrow-right",
-        "label": UI.zh.common.tryStudio,
-        "external": true
-      }
-    ],
-    "description": "把一个网址发给分析师和产品经理，让他们直接和数仓对话、保存子代理——不用安装，也不用先学 SQL。"
-  }
+  compareTitle:'Evaluate the analysis behind the chat.',
+  compareLead:'A fluent answer is only the beginning. These are the checks that matter when a team uses a chatbot for business data.',
+  compareHeaders:['Check','What to look for in Datus'],
+  compareRows:[
+   ['Business meaning','Reusable definitions and context for the selected domain—not a new interpretation of the metric in every prompt.'],
+   ['Evidence','The query, tool output and data scope needed to check an answer. Availability depends on the workflow and tools used.'],
+   ['Access','A configured source and the appropriate identity and policies. Sharing a chat surface is not permission to access all underlying data.'],
+   ['Human review','A way to question the definition, narrow the request and verify the result. Context improves grounding; it does not guarantee every answer is correct.'],
+  ],
+  setupTitle:'Start in Studio. Prepare the context once.',
+  setup:[
+   {title:'Connect a supported data source',body:'Set up your project with the required connection and access. A browser interface does not remove warehouse configuration or security review.'},
+   {title:'Prepare the business context',body:'Add relevant business knowledge and Reference SQL. Where DOSI is used, review the semantic model and its metric results before sharing them.'},
+   {title:'Open the configured Agent conversation',body:'Ask a concrete question, check the returned evidence, then follow up. Published Subagents provide a focused chat experience; availability and access depend on the project configuration.'},
+  ],
+  closingTitle:'Bring your next business question to Datus.',
+  closingBody:'Explore Studio for your team’s data, or contact us about deployment, permissions and a demo for your use case.',
+  faqs:[
+   {q:'What is an AI chatbot for data analytics?',a:'It is a conversational interface for asking questions about data, requesting analysis and following up on results. In Datus, the Agent uses configured data sources and business context. DOSI can supply reviewed semantic definitions for supported metric queries.'},
+   {q:'Which data can Datus analyze?',a:'Datus works with supported database adapters, including Snowflake, Databricks, BigQuery and DuckDB. Configure the connection, permissions and relevant context first. Check the Databases page for the supported sources.'},
+   {q:'Can I inspect SQL and metric definitions?',a:'SQL and tool results are available in the relevant query workflows. Where a question uses a DOSI metric, inspect its semantic definition as well. Verify the selected metric, filters, time period and returned evidence rather than relying on the prose answer alone.'},
+   {q:'Does the chatbot guarantee correct answers or enforce all access controls?',a:'No. Business context helps ground the analysis, but the Agent can still misunderstand a request or choose an unsuitable tool. Configure database and application access controls, test the intended workflow and review important results before use.'},
+   {q:'Is Datus Studio the same as the open-source Datus Agent?',a:'Datus Agent is Apache-2.0 open source. Datus Studio is the hosted product, and DOSI uses Elastic License 2.0. Check the current pricing and deployment options for your team.'},
+  ],
+ },
+ zh:{
+  eyebrow:'Datus Web Chatbot',
+  title:'用懂业务的 AI 聊天助手，分析你的数据。',
+  lead:'围绕已连接的数据提问、追问，并核查答案的依据。Datus Agent 把业务上下文带入对话；配置 DOSI 后，可复用已审核的指标定义。',
+  note:'在浏览器中使用 Datus Studio。分析自己的数据前，先连接受支持的数据源并配置相关上下文。',
+  demoTitle:'从业务问题到追问，再到核查依据。',
+  demoLead:'虚构零售案例 Northstar 根据利润、已交付订单数与退货率定义 Premier 客户。这段对话解释谁符合条件，以及为什么高消费客户也可能未入选。',
+  jobsTitle:'数据分析聊天助手可以回答什么问题？',
+  jobsLead:'从业务问题出发，同时保留核查定义、数据范围与计算过程的空间。',
+  jobs:[
+   {title:'理解一个指标',question:'“哪些客户属于 Premier？”',body:'使用已配置的业务规则，不把“Premier”这个称呼本身当作完整定义。核对时间范围、筛选条件与指标口径。',href:'/solutions/semantic-layer/',link:'了解共享指标定义'},
+   {title:'调查一个例外',question:'“Lucas 的利润很高，为什么没有入选？”',body:'根据首次回答继续缩小问题范围。在这个案例中，Lucas 的退货率为 33.3%，超过 20% 的上限。采取业务行动前，先核对源数据记录。',href:'/solutions/retail-analytics/',link:'查看零售案例'},
+   {title:'把核查后的结果整理成交付物',question:'“给商业团队生成一份报告。”',body:'通过相应的 Datus 工作流，把分析整理成 HTML 报告或看板。分发前审核结果，并配置访问权限。',href:'/solutions/ai-bi/',link:'查看报告与看板'},
+  ],
+  flowTitle:'Datus 如何完成对话式数据分析？',
+  flowLead:'聊天窗口是入口，背后的分析取决于你配置的数据源、上下文与工具。',
+  flow:[
+   {title:'提问并澄清',body:'说明业务问题、时间范围和面向的对象。有歧义的术语，需要先澄清再解释结果。'},
+   {title:'查找相关上下文',body:'Datus Agent 可使用已配置的表结构、Reference SQL 与业务知识。配置 DOSI 后，受支持的指标查询可复用已审核的语义定义。'},
+   {title:'查询已配置的数据源',body:'所选工具查询已连接的数据。数据库凭证与应用策略决定可访问的范围；仅有语义模型并不代表所有权限都会自动生效。'},
+   {title:'核查并追问',body:'检查返回结果、可用的 SQL 与工具输出。继续追问，或把核查后的分析用于报告。'},
+  ],
+  compareTitle:'选型时，检查对话背后的分析能力。',
+  compareLead:'回答流畅只是起点。团队用聊天助手分析业务数据时，还需要检查这些方面。',
+  compareHeaders:['检查项','在 Datus 中关注什么'],
+  compareRows:[
+   ['业务含义','为所选业务域准备可复用的定义和上下文，避免每次提问都重新解释指标。'],
+   ['分析依据','保留核查答案所需的查询、工具输出和数据范围。具体内容取决于所用工作流与工具。'],
+   ['访问权限','配置数据源、身份和相应策略。共享一个聊天入口，不等于授权访问全部底层数据。'],
+   ['人工核查','允许质疑定义、缩小问题范围并验证结果。上下文帮助 Agent 理解业务，但不能保证每次回答都正确。'],
+  ],
+  setupTitle:'从 Studio 开始，先准备好业务上下文。',
+  setup:[
+   {title:'连接受支持的数据源',body:'为项目配置连接与访问权限。使用浏览器并不意味着可以跳过数仓配置或安全审核。'},
+   {title:'准备业务上下文',body:'加入相关业务知识和 Reference SQL。使用 DOSI 时，先审核语义模型与指标结果，再共享使用。'},
+   {title:'打开已配置的 Agent 对话',body:'提出具体问题，核查返回依据，再继续追问。已发布的子代理提供聚焦业务域的聊天入口；可用性与访问范围取决于项目配置。'},
+  ],
+  closingTitle:'带着下一个业务问题，开始使用 Datus。',
+  closingBody:'在 Studio 中探索团队的数据，或联系我们，讨论部署、权限和适合你业务场景的演示。',
+  faqs:[
+   {q:'什么是用于数据分析的 AI 聊天助手？',a:'它是一种对话式入口，用来查询数据、发起分析并围绕结果追问。在 Datus 中，Agent 使用已配置的数据源与业务上下文。配置 DOSI 后，受支持的指标查询可使用已审核的语义定义。'},
+   {q:'Datus 能分析哪些数据？',a:'Datus 通过受支持的数据库适配器连接 Snowflake、Databricks、BigQuery、DuckDB 等数据源。先配置连接、权限与相关上下文。具体支持范围请查看数据库页面。'},
+   {q:'可以核查 SQL 和指标定义吗？',a:'在相应的查询工作流中，可查看 SQL 与工具结果。使用 DOSI 指标时，也应检查语义定义。核对所选指标、筛选条件、时间范围与返回依据，不只阅读文字结论。'},
+   {q:'聊天助手能保证答案正确，或自动落实所有权限吗？',a:'不能。业务上下文帮助 Agent 理解问题，但它仍可能误解请求或选择不合适的工具。需要配置数据库与应用访问控制，测试实际工作流，并在使用重要结果前核查。'},
+   {q:'Datus Studio 与开源的 Datus Agent 是同一个产品吗？',a:'Datus Agent 采用 Apache-2.0 开源许可。Datus Studio 是托管产品，DOSI 采用 Elastic License 2.0。请结合当前定价与部署选项，为团队选择使用方式。'},
+  ],
+ },
 };
-
-export const CHATBOT_DATA: Record<Locale, InterfaceData> = { en: EN, zh: ZH };

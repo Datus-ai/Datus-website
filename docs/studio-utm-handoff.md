@@ -136,6 +136,7 @@ Each incoming campaign field is trimmed and limited to 100 characters. Empty, ov
 | Studio sign-up | `studio_closing_signup` |
 | Pricing free sign-up | `pricing_cloud_signup` |
 | Integrations closing | `integrations_closing` |
+| Chatbot hero | `chatbot_hero` |
 | Chatbot closing | `chatbot_closing` |
 | Converter Studio resource link | `semantic_converter_resources` |
 
