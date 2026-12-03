@@ -60,4 +60,14 @@ try {
   }
   await page.close(); console.log(`PASS ${path}, analytics ${consent}: validation, error/retry, retained input, acknowledgement and privacy`);
  }
-} finally {await browser.close();}
+ } finally {
+ let timer;
+ try {
+  await Promise.race([browser.close(), new Promise(resolve => {timer=setTimeout(resolve,5000);})]);
+ } finally {
+  clearTimeout(timer);
+  browser.disconnect();
+  const process = browser.process();
+  if (process && process.exitCode === null) process.kill('SIGKILL');
+ }
+}
