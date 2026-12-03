@@ -35,6 +35,13 @@ const converterImage = '/og/tools-semantic-model-converter-1200x630.png';
 
 /** Shared Vite inputs and HTML metadata; converter entries reuse their body copy. */
 export const PAGE_ENTRIES: PageEntry[] = [
+  {
+    path: "/solutions/retail-analytics/",
+    entry: "/src/pages/solutions/retail-analytics/main.tsx",
+    title: "AI Retail Analytics with Shared Business Metrics | Datus",
+    description: "Analyze retail customers with reviewed metrics. Explore Northstar customer qualification, inspect margin and returns, and share checked results with Datus.",
+    image: "/og/solutions-ai-bi-1200x630.png",
+  },
   ...historicalPages.map(page => ({
     ...page,
     structuredData: (structuredData as Record<string, unknown[]>)[page.path],

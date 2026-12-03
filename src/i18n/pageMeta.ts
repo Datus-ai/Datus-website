@@ -48,6 +48,12 @@ export const ZH_PAGE_META: Record<string, PageMeta> = {
     ogTitle: "DuckDB 语义层 — Datus",
     ogDescription: "用本地 DuckDB 数据审核指标定义，再复用到团队与 Agent 工作流。",
   },
+  "/solutions/retail-analytics/": {
+    title: "零售 AI 数据分析：客户资格与共享指标 — Datus",
+    description: "用 Datus 分析客户、订单和退货数据。通过 Northstar 示例核查客户资格、利润与退货率，审核业务定义，并分享有依据的分析结果。",
+    ogTitle: "零售客户分析与共享业务指标 — Datus",
+    ogDescription: "从客户资格问题出发，核查指标定义与分析结果。",
+  },
   "/solutions/ai-bi/": {
     title: "AI 商业智能与数据分析解决方案 — Datus",
     description: "使用 Datus Agent 和可审核的 DOSI 语义定义开展 AI 数据分析。提问、追查变化，并核查 SQL、指标定义与结果依据。",

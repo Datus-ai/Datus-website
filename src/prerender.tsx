@@ -1,3 +1,4 @@
+import RetailAnalytics from "./pages/solutions/retail-analytics/Page";
 import { renderToString } from "react-dom/server";
 import { createCache, extractStyle, StyleProvider } from "@ant-design/cssinjs";
 import App from "./App";
@@ -49,6 +50,7 @@ const PAGES: { path: string; page: () => JSX.Element }[] = [
   { path: "/", page: () => <App /> },
   { path: "/apache-ossie/", page: () => <ApacheOssiePage /> },
   { path: "/solutions/semantic-layer/", page: () => <SemanticLayerSolution /> },
+  { path: "/solutions/retail-analytics/", page: () => <RetailAnalytics /> },
   { path: "/solutions/ai-bi/", page: () => <AiBiSolution /> },
   { path: "/solutions/ontology/", page: () => <OntologyPage /> },
   { path: "/solutions/composable-analytics/", page: () => <ComposableAnalyticsPage /> },
