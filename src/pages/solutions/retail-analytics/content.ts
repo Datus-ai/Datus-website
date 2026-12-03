@@ -1,8 +1,9 @@
 import type { Locale } from '../../../i18n/config';
 const en = {
-  eyebrow: 'AI for retail analytics', title: 'Know which customers qualify. See why.',
+  eyebrow: 'AI for retail analytics', title: 'Turn retail questions into customer decisions.',
   lead: 'Ask retail questions against reviewed business definitions. Datus brings customer, order and return context into analysis, so your team can inspect the reasoning behind a customer segment.',
   primary: 'Explore in Datus Studio', secondary: 'Inspect the Northstar example',
+  workspace: 'Northstar / Customer intelligence', demoBadge: 'Interactive sample', askLabel: 'Ask Datus Agent', metricLabel: 'Reviewed Premier definition', evidenceLabel: 'Inspect the customer evidence', customerCount: 'Premier customers', marginLabel: 'Premier customer margin', ordersLabel: 'Delivered orders', chartTitle: 'Customer margin × delivered orders', axisX: 'Delivered orders', axisY: 'Customer margin ($)', experienceTitle: 'Start with the question your team needs answered.', experienceLead: 'Follow one retail dataset through three different questions. Switch the question to see the analysis change.', experiences: [{title:'Find the right customers',question:'Who qualifies for Premier?',answer:'Maya, Daniel and Sofia qualify under the reviewed rule. Lucas is excluded because his order return rate is too high.'},{title:'Compare customer margin',question:'Which Premier customers contribute the most margin?',answer:'Compare the recorded margin of the three qualifying customers. Use the same customer scope rather than switching to gross spending.'},{title:'Investigate returns',question:'Why does Lucas miss the Premier cut?',answer:'Lucas has 3 returned orders out of 9 delivered orders: 33.3%. The Premier limit is 20%. Meeting the margin threshold is not sufficient.'}], resultLabel: 'Recorded result', workflowLabel: 'How Datus fits', sourceLabel: 'Customer · Order · Return',
   example: 'Northstar · fictional retail example', question: 'Does a high-spending customer qualify for Premier?',
   answer: 'Not always. Lucas meets the margin and order thresholds, but his return rate exceeds the limit.',
   rule: 'One reviewed rule', ruleText: 'Margin ≥ $3,000 · delivered orders ≥ 6 · order return rate ≤ 20%',
@@ -50,9 +51,10 @@ const en = {
 export const RETAIL_CONTENT: Record<Locale, typeof en> = {
  en,
  zh: {
-  eyebrow: '零售 AI 数据分析', title: '客户是否符合条件？把依据讲清楚。',
+  eyebrow: '零售 AI 数据分析', title: '把零售数据，变成有依据的客户决策。',
   lead: '基于经过审核的业务定义，分析客户、订单与退货数据。Datus 将业务上下文带入分析流程，让团队能够核查客户分群的判断依据。',
   primary: '在 Datus Studio 中探索', secondary: '查看 Northstar 示例',
+  workspace: 'Northstar / 客户分析', demoBadge: '交互式样例', askLabel: '询问 Datus Agent', metricLabel: '经审核的 Premier 定义', evidenceLabel: '展开客户数据与判断依据', customerCount: 'Premier 客户', marginLabel: 'Premier 客户利润', ordersLabel: '已交付订单', chartTitle: '客户利润 × 已交付订单', axisX: '已交付订单', axisY: '客户利润（美元）', experienceTitle: '从团队真正关心的问题开始。', experienceLead: '同一组零售数据，支持不同的客户问题。切换问题，查看对应分析。', experiences: [{title:'识别目标客户',question:'谁符合 Premier 条件？',answer:'Maya、Daniel 和 Sofia 符合经审核的规则。Lucas 的订单退货率过高，因此被排除。'},{title:'对比客户利润',question:'哪些 Premier 客户贡献了更多利润？',answer:'对比三位符合条件的客户已记录的利润，保持客户范围不变，而不是中途改用消费总额。'},{title:'调查退货情况',question:'Lucas 为什么不符合 Premier 条件？',answer:'Lucas 的 9 单已交付订单中有 3 单发生退货，退货率为 33.3%，超过了 Premier 的 20% 上限。仅利润达标还不够。'}], resultLabel: '已记录结果', workflowLabel: 'Datus 如何参与', sourceLabel: '客户 · 订单 · 退货',
   example: 'Northstar · 虚构零售案例', question: '消费金额高的客户，就符合 Premier 条件吗？',
   answer: '不一定。Lucas 的利润和订单数达标，但退货率超过了上限。',
   rule: '一套经审核的规则', ruleText: '利润 ≥ 3,000 美元 · 已交付订单 ≥ 6 单 · 订单退货率 ≤ 20%',
