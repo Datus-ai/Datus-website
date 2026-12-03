@@ -23,6 +23,7 @@ try {
   click('https://studio.datus.ai/?token=secret','nav');
   click('https://github.com/Datus-ai/Datus-agent?secret=value','footer');
   click('mailto:contact@datus.ai?subject=private');
+  click('/zh/book-a-demo/?private=secret');
   click('https://github.com/unrelated/project');
   click('https://studio.datus.ai.evil.test/');
   click('https://studio.datus.ai/','main',true);
@@ -31,9 +32,9 @@ try {
   return {before,calls:window.calls};
  });
  assert.equal(run.before,0);
- assert.equal(run.calls.length,3);
- assert.deepEqual(run.calls.map(c=>c[2].destination),['studio','github','contact']);
- assert.deepEqual(run.calls.map(c=>c[2].placement),['navigation','footer','body']);
+ assert.equal(run.calls.length,4);
+ assert.deepEqual(run.calls.map(c=>c[2].destination),['studio','github','contact','demo']);
+ assert.deepEqual(run.calls.map(c=>c[2].placement),['navigation','footer','body','body']);
  assert(run.calls.every(c=>c[0]==='event'&&c[1]==='website_cta_click'&&c[2].locale==='zh'&&c[2].page_path==='/zh/solutions/ai-bi/'));
  assert(!JSON.stringify(run.calls).includes('secret'));
  console.log('PASS: consent states, expiry/version, revocation, nested/dynamic links, destination allowlist, placement, locale, cancelled clicks and parameter redaction.');

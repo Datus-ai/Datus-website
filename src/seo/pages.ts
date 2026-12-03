@@ -42,6 +42,7 @@ export const PAGE_ENTRIES: PageEntry[] = [
     description: "Analyze retail customers with reviewed metrics. Explore Northstar customer qualification, inspect margin and returns, and share checked results with Datus.",
     image: "/og/solutions-ai-bi-1200x630.png",
   },
+  {path: '/book-a-demo/', entry: '/src/pages/book-a-demo/main.tsx', title: 'Book a Datus Demo | Talk to Our Team', description: 'Book a Datus product demo. Share your data questions, business use case and deployment needs, and our team will follow up to arrange a relevant walkthrough.', image: '/og/solutions-ai-bi-1200x630.png'},
   ...historicalPages.map(page => ({
     ...page,
     structuredData: (structuredData as Record<string, unknown[]>)[page.path],

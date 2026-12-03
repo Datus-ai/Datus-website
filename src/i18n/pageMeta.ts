@@ -54,6 +54,7 @@ export const ZH_PAGE_META: Record<string, PageMeta> = {
     ogTitle: "零售客户分析与共享业务指标 — Datus",
     ogDescription: "从客户资格问题出发，核查指标定义与分析结果。",
   },
+  "/book-a-demo/": {title: "预约 Datus 产品演示 — 与团队交流", description: "留下联系方式与业务需求，预约 Datus 产品演示。与团队交流数据分析、业务定义、部署方式及权限要求，了解适合你的使用流程。", ogTitle: "预约 Datus 产品演示", ogDescription: "与 Datus 团队聊聊业务场景和数据问题。"},
   "/solutions/ai-bi/": {
     title: "AI 商业智能与数据分析解决方案 — Datus",
     description: "使用 Datus Agent 和可审核的 DOSI 语义定义开展 AI 数据分析。提问、追查变化，并核查 SQL、指标定义与结果依据。",

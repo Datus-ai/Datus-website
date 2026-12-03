@@ -95,6 +95,9 @@ export type UiMessages = {
   };
   common: {
     tryStudio: string;
+    bookDemo: string;
+    demoTitle: string;
+    demoLead: string;
     capabilities: string;
     whatYouGet: string;
     quickstart: string;
@@ -261,6 +264,9 @@ export const UI: Record<Locale, UiMessages> = {
     },
     common: {
       tryStudio: "Get Started Free",
+      bookDemo: "Book a demo",
+      demoTitle: "Talk to Datus about your use case.",
+      demoLead: "Explore your data questions, deployment needs and next steps with our team.",
       capabilities: "Capabilities",
       whatYouGet: "What you get",
       quickstart: "Quickstart",
@@ -424,6 +430,9 @@ export const UI: Record<Locale, UiMessages> = {
     },
     common: {
       tryStudio: "免费开始使用",
+      bookDemo: "预约演示",
+      demoTitle: "与 Datus 团队聊聊你的业务场景。",
+      demoLead: "一起了解数据问题、部署需求与适合团队的下一步。",
       capabilities: "核心能力",
       whatYouGet: "你能得到什么",
       quickstart: "快速开始",

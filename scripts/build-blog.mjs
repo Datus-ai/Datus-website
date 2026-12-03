@@ -1,3 +1,4 @@
+import { UI } from "../src/i18n/ui.ts";
 // Static blog generator — replaces VitePress.
 // Renders blog/posts/*.md into styled static HTML at /blog/<slug>/ (short URLs),
 // builds a lovable-style category index at /blog/, and emits meta-refresh
@@ -223,7 +224,8 @@ function navHtml() {
   <div class="site-nav__spacer"></div>
   <button id="theme-toggle" class="nordic-theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">☾</button>
   <a class="nav-ghost-btn" href="${GITHUB_URL}" target="_blank" rel="noopener noreferrer">${SVG.github}<span class="star">${SVG.star}</span><span id="gh-stars">1.2k</span></a>
-  <a class="btn btn-primary btn-sm" href="${STUDIO_NAV_URL}">Get Started Free</a>
+  <a class="btn btn-ghost btn-sm nav-studio-btn" href="${STUDIO_NAV_URL}">Get Started Free</a>
+  <a class="btn btn-primary btn-sm nav-demo-btn" href="/book-a-demo/">${esc(UI.en.common.bookDemo)}</a>
   <button class="site-nav__burger" type="button" aria-label="Menu" onclick="this.closest('.site-nav').classList.toggle('open')">${SVG.burger}</button>
 </div></header>`;
 }
@@ -238,7 +240,7 @@ fetch("https://api.github.com/repos/Datus-ai/Datus-agent").then(function(x){retu
 
 function footerHtml() {
   const year = new Date().getFullYear();
-  return `<footer class="site-foot"><div class="container site-foot__inner">
+  return `<footer class="site-foot"><div class="global-demo-band"><div><h2>${esc(UI.en.common.demoTitle)}</h2><p>${esc(UI.en.common.demoLead)}</p></div><a class="btn btn-primary" href="/book-a-demo/">${esc(UI.en.common.bookDemo)}</a></div><div class="container site-foot__inner">
   <div class="site-foot__brand">
     <a href="/" aria-label="Datus home"><img src="/logo_light.svg" alt="Datus" style="height:24px"/></a>
     <p class="site-foot__tagline">Trusted enterprise data context for AI agents. Business-aware. Agent-native. Audit-ready.</p>
@@ -253,7 +255,7 @@ function footerHtml() {
     <div class="site-foot__group"><h3>Solutions</h3><a href="/solutions/semantic-layer/">Semantic Layer</a><a href="/solutions/ontology/">Ontology for AI Agents</a><a href="/solutions/ai-bi/">AI/BI</a><a href="/solutions/composable-analytics/">Composable Analytics</a></div>
     <div class="site-foot__group site-foot__group--integrations"><h3>Integrations</h3><a href="/databases/snowflake/">Snowflake</a><a href="/databases/databricks/">Databricks</a><a href="/databases/bigquery/">BigQuery</a><a href="/databases/duckdb/">DuckDB</a><a href="/integrations/superset/">Apache Superset</a><a href="/databases/">All Databases</a><a href="/integrations/">All Integrations</a></div>
     <div class="site-foot__group"><h3>Resources</h3><a href="/pricing/">Pricing</a><a href="/blog/">Blog</a><a href="/glossary/">Glossary</a><a href="/apache-ossie/">Apache Ossie Guide</a><a href="/apache-ossie-converter/">Semantic Model Converter</a><a href="/faq/">FAQ</a><a href="/support/">Support</a><a href="https://docs.datus.ai/" target="_blank" rel="noopener noreferrer">Docs</a></div>
-    <div class="site-foot__group"><h3>Company</h3><a href="mailto:contact@datus.ai">Contact</a><a href="/security/">Security &amp; Privacy</a><a href="${GITHUB_URL}" target="_blank" rel="noopener noreferrer">GitHub</a><a href="/policies/cookies/">Cookie Policy</a><button type="button" data-cookie-settings>Cookie Settings</button></div>
+    <div class="site-foot__group"><h3>Company</h3><a href="/book-a-demo/">${esc(UI.en.common.bookDemo)}</a><a href="mailto:contact@datus.ai">Contact</a><a href="/security/">Security &amp; Privacy</a><a href="${GITHUB_URL}" target="_blank" rel="noopener noreferrer">GitHub</a><a href="/policies/cookies/">Cookie Policy</a><button type="button" data-cookie-settings>Cookie Settings</button></div>
   </nav>
   <span class="site-foot__copyright">© ${year} DatusAI, Inc.</span>
 </div><div class="container" style="padding-top:24px;font-size:11px;line-height:1.8;color:var(--ink-muted)"><p><a href="https://ossie.apache.org/" style="text-decoration:underline;text-underline-offset:3px">Apache Ossie (incubating)</a> is a project in the Apache Incubator at the <a href="https://www.apache.org/" style="text-decoration:underline;text-underline-offset:3px">Apache Software Foundation (ASF)</a>. Incubation involves reviewing community and governance practices; it is not an assessment of code maturity or stability, and the project has not yet received full ASF endorsement. Apache and Apache Ossie are trademarks of the ASF. Datus is an independent product and is not endorsed by the ASF.</p></div></footer>`;
@@ -545,7 +547,7 @@ function postPage(post) {
   const inner = `<div class="prose">${wrapTldr(cover.html)}</div>
     <div class="post-cta">
       <a class="btn btn-primary btn-lg" href="${STUDIO_URL}">Get Started Free</a>
-      <a class="btn btn-ghost btn-lg" href="${GITHUB_URL}" target="_blank" rel="noopener noreferrer">★ Star on GitHub</a>
+      <a class="btn btn-ghost btn-lg" href="/book-a-demo/">${esc(UI.en.common.bookDemo)}</a>
     </div>`;
   const body = articleBody({ crumbs, hero, inner, html: cover.html, canonical });
   return shell({
@@ -751,7 +753,7 @@ function buildReferencePages() {
     });
     const inner = `<div class="prose">${wrapTldr(cover.html)}</div>
       <div class="post-cta"><a class="btn btn-primary btn-lg" href="${STUDIO_URL}">Get Started Free</a>
-      <a class="btn btn-ghost btn-lg" href="${GITHUB_URL}" target="_blank" rel="noopener noreferrer">★ Star on GitHub</a></div>`;
+      <a class="btn btn-ghost btn-lg" href="/book-a-demo/">${esc(UI.en.common.bookDemo)}</a></div>`;
     const body = articleBody({ crumbs, hero, inner, html: cover.html, canonical });
     const html = shell({
       title: `${post.title} | Datus`, description: post.description, canonical, body,

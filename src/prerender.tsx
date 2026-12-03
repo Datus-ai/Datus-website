@@ -1,3 +1,4 @@
+import BookDemo from "./pages/book-a-demo/Page";
 import RetailAnalytics from "./pages/solutions/retail-analytics/Page";
 import { renderToString } from "react-dom/server";
 import { createCache, extractStyle, StyleProvider } from "@ant-design/cssinjs";
@@ -51,6 +52,7 @@ const PAGES: { path: string; page: () => JSX.Element }[] = [
   { path: "/apache-ossie/", page: () => <ApacheOssiePage /> },
   { path: "/solutions/semantic-layer/", page: () => <SemanticLayerSolution /> },
   { path: "/solutions/retail-analytics/", page: () => <RetailAnalytics /> },
+  { path: "/book-a-demo/", page: () => <BookDemo /> },
   { path: "/solutions/ai-bi/", page: () => <AiBiSolution /> },
   { path: "/solutions/ontology/", page: () => <OntologyPage /> },
   { path: "/solutions/composable-analytics/", page: () => <ComposableAnalyticsPage /> },

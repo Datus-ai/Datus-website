@@ -124,13 +124,7 @@ export function EnterpriseInquiryDialog({
           throw new Error(text || `Submission failed (${res.status})`);
         }
       } else {
-        await new Promise((r) => setTimeout(r, 600));
-        if (typeof console !== "undefined") {
-          console.warn(
-            "[EnterpriseInquiryDialog] VITE_FORMSPREE_ENDPOINT not set — simulating success.",
-            payload,
-          );
-        }
+        throw new Error(t.genericError + " contact@datus.ai");
       }
       setStatus("success");
     } catch (err) {
@@ -286,7 +280,7 @@ export function EnterpriseInquiryDialog({
               </button>
             </motion.div>
           ) : (
-            <form onSubmit={handleSubmit} noValidate>
+            <form onSubmit={handleSubmit}>
               <DialogPrimitive.Title asChild>
                 <h3
                   style={{

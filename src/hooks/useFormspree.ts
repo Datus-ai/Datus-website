@@ -6,9 +6,7 @@ const FORMSPREE_ENDPOINT = (import.meta as { env?: Record<string, string> }).env
   ?.VITE_FORMSPREE_ENDPOINT;
 
 /**
- * Shared Formspree submit logic — used by the homepage enquiry dialog and the
- * Enterprise-page inline form. Falls back to a simulated success in dev when
- * VITE_FORMSPREE_ENDPOINT is not configured.
+ * Shared inquiry submission logic for inline contact forms. Reports an error when no receiver is configured.
  */
 export function useFormspree() {
   const [status, setStatus] = useState<FormspreeStatus>("idle");
@@ -29,18 +27,15 @@ export function useFormspree() {
           const text = await res.text().catch(() => "");
           throw new Error(text || `Submission failed (${res.status})`);
         }
-      } else if (import.meta.env.DEV) {
-        await new Promise((r) => setTimeout(r, 600));
-        if (typeof console !== "undefined") {
-          console.warn("[useFormspree] VITE_FORMSPREE_ENDPOINT not set — simulating success.", payload);
-        }
       } else {
         throw new Error("Form submission is unavailable right now. Please email contact@datus.ai.");
       }
       setStatus("success");
+      return true;
     } catch (err) {
       setStatus("error");
       setError(err instanceof Error ? err.message : "Something went wrong. Try again.");
+      return false;
     }
   }
 

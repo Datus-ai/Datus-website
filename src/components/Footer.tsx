@@ -12,6 +12,7 @@ const Footer = ({ logoSrc = "/logo_dark.svg" }: { logoSrc?: string }) => {
 
   return (
     <footer className="site-footer">
+      <div className="global-demo-band"><div><h2>{UI[locale].common.demoTitle}</h2><p>{UI[locale].common.demoLead}</p></div><a className="btn btn-primary" href={l("/book-a-demo/")}>{UI[locale].common.bookDemo}</a></div>
       <div className="site-footer__inner">
         <div className="site-footer__brand">
           <a href={l("/")} className="site-footer__logo" aria-label="Datus">
@@ -88,6 +89,7 @@ const Footer = ({ logoSrc = "/logo_dark.svg" }: { logoSrc?: string }) => {
           <div className="site-footer__col">
             <h3 className="site-footer__heading">{t.company}</h3>
             <ul>
+              <li><a href={l("/book-a-demo/")}>{UI[locale].common.bookDemo}</a></li>
               <li><a href="mailto:contact@datus.ai">{t.contact}</a></li>
               <li><a href={l("/security/")}>{t.security}</a></li>
               <li>

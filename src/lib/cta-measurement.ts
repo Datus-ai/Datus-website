@@ -10,7 +10,9 @@ export function setupCtaMeasurement() {
     if (!link || link.hasAttribute("download")) return;
     let url: URL;
     try { url = new URL(link.href, location.href); } catch { return; }
-    const destination = url.protocol === "https:" && url.hostname === "studio.datus.ai"
+    const destination = url.origin === location.origin && /^\/(?:zh\/)?book-a-demo\/?$/.test(url.pathname)
+      ? "demo"
+      : url.protocol === "https:" && url.hostname === "studio.datus.ai"
       ? "studio"
       : url.protocol === "https:" && url.hostname === "github.com" && /^\/Datus-ai(?:\/|$)/i.test(url.pathname)
         ? "github"
