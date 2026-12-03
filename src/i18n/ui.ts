@@ -119,6 +119,7 @@ export type UiMessages = {
     genericError: string;
     other: string;
     close: string;
+    cancel: string;
     dialogTitle: string;
     dialogLead: string;
     dialogThanksBody: string;
@@ -287,6 +288,7 @@ export const UI: Record<Locale, UiMessages> = {
       genericError: "Something went wrong. Try again.",
       other: "Other",
       close: "Close",
+      cancel: "Cancel",
       dialogTitle: "Contact us about Enterprise & BYOC",
       dialogLead:
         "Tell us a little about your team and what you're trying to do. We'll get back within one business day.",
@@ -453,6 +455,7 @@ export const UI: Record<Locale, UiMessages> = {
       genericError: "出了点问题，请重试。",
       other: "其他",
       close: "关闭",
+      cancel: "取消",
       dialogTitle: "咨询企业版与 BYOC",
       dialogLead: "简单说说你的团队和想解决的问题，我们会在一个工作日内回复。",
       dialogThanksBody: "我们通常在一个工作日内回复。在此期间，也欢迎直接发邮件到 ",

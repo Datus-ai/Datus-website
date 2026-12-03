@@ -4,6 +4,7 @@ import { CONTACT_EMAIL } from "../config/nav";
 import { useFormspree } from "../hooks/useFormspree";
 import { useLocale } from "../i18n/LocaleContext";
 import { UI } from "../i18n/ui";
+import { trackLeadRequest } from "../lib/demo-tracking";
 
 // Vendor names are proper nouns; only the trailing "Other" is translated. The
 // submitted value stays English so the CRM sees one consistent vocabulary.
@@ -34,7 +35,8 @@ const inputStyle: React.CSSProperties = {
 };
 
 export default function EnterpriseForm() {
-  const t = UI[useLocale()].form;
+  const locale = useLocale();
+  const t = UI[locale].form;
   const { status, error, submit } = useFormspree();
   const [form, setForm] = useState({ name: "", email: "", company: "", problem: "" });
   const [stacks, setStacks] = useState<string[]>([]);
@@ -43,9 +45,10 @@ export default function EnterpriseForm() {
     setStacks((cur) => (cur.includes(s) ? cur.filter((x) => x !== s) : [...cur, s]));
   }
 
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    submit({
+    if (!e.currentTarget.reportValidity()) return;
+    const sent = await submit({
       name: form.name.trim(),
       email: form.email.trim(),
       company: form.company.trim(),
@@ -53,6 +56,7 @@ export default function EnterpriseForm() {
       problem: form.problem.trim(),
       source: "datus.ai — Enterprise page form",
     });
+    if (sent) trackLeadRequest(locale, "enterprise_page_form");
   }
 
   if (status === "success") {
@@ -74,12 +78,12 @@ export default function EnterpriseForm() {
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14 }}>
         <div>
           <label style={labelStyle} htmlFor="ent-name">{t.fullName}</label>
-          <input id="ent-name" style={inputStyle} required autoComplete="name"
+          <input id="ent-name" style={inputStyle} required pattern=".*\S.*" autoComplete="name"
             value={form.name} onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))} />
         </div>
         <div>
           <label style={labelStyle} htmlFor="ent-company">{t.company}</label>
-          <input id="ent-company" style={inputStyle} required autoComplete="organization"
+          <input id="ent-company" style={inputStyle} required pattern=".*\S.*" autoComplete="organization"
             value={form.company} onChange={(e) => setForm((f) => ({ ...f, company: e.target.value }))} />
         </div>
       </div>
@@ -119,7 +123,7 @@ export default function EnterpriseForm() {
       </div>
 
       {status === "error" && error && (
-        <p style={{ color: "#fca5a5", fontSize: 13, margin: 0 }}>{error}</p>
+        <p role="alert" style={{ color: "#fca5a5", fontSize: 13, margin: 0 }}>{t.genericError} <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
       )}
 
       <div>

@@ -4,6 +4,7 @@ import { motion } from "motion/react";
 import React, { useState } from "react";
 import { useLocale } from "../i18n/LocaleContext";
 import { UI } from "../i18n/ui";
+import { trackLeadRequest } from "../lib/demo-tracking";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
@@ -93,9 +94,9 @@ export function EnterpriseInquiryDialog({
     setErrorMsg(null);
   }
 
-  async function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (status === "submitting") return;
+    if (status === "submitting" || !e.currentTarget.reportValidity()) return;
 
     setStatus("submitting");
     setErrorMsg(null);
@@ -127,6 +128,7 @@ export function EnterpriseInquiryDialog({
         throw new Error(t.genericError + " contact@datus.ai");
       }
       setStatus("success");
+      trackLeadRequest(locale, "enterprise_inquiry_dialog");
     } catch (err) {
       setStatus("error");
       setErrorMsg(
@@ -319,6 +321,7 @@ export function EnterpriseInquiryDialog({
                     </label>
                     <input
                       id="enterprise-name"
+                      pattern=".*\S.*"
                       type="text"
                       required
                       autoComplete="name"
@@ -335,6 +338,7 @@ export function EnterpriseInquiryDialog({
                     </label>
                     <input
                       id="enterprise-company"
+                      pattern=".*\S.*"
                       type="text"
                       required
                       autoComplete="organization"
@@ -405,7 +409,7 @@ export function EnterpriseInquiryDialog({
               </div>
 
               {status === "error" && errorMsg && (
-                <p
+                <p role="alert"
                   style={{
                     marginTop: "0.85rem",
                     marginBottom: 0,
@@ -413,7 +417,7 @@ export function EnterpriseInquiryDialog({
                     color: "#FCA5A5",
                   }}
                 >
-                  {errorMsg}
+                  {t.genericError} <a href="mailto:contact@datus.ai">contact@datus.ai</a>
                 </p>
               )}
 
@@ -441,7 +445,7 @@ export function EnterpriseInquiryDialog({
                       cursor: "pointer",
                     }}
                   >
-                    Cancel
+                    {t.cancel}
                   </button>
                 </DialogPrimitive.Close>
                 <button
