@@ -1077,13 +1077,103 @@ land on the new article by design.
 
 
 
-## Building an AI Context Layer from SQL, Docs and Data Models
-- Slug: build-ai-context-layer; primary: AI context layer. Type: Tutorial. Gate A KEEP: multi-source evidence and meaning reconciliation; differs from SQL-to-business-metrics and procurement checklist.
-- Fictional sources: legacy completed-sales SQL, policy document and original gross-order-value model. Preserve original interpretations; illustrate explicit policy choice and a separate reviewed net-sales model. Review record is a suggested method, not product configuration or a real approval.
-- Project truth: current GitHub extract-knowledge, semantic-modeling and SQL-summary code; local SaaS Semantic Hub review code/docs. No automatic policy arbitration, production provenance, approval or LLM extraction claims.
-- Actual verification: DOSI CLI 0.2.2 on fresh synthetic DuckDB data; 450 / 250 / 230 totals, reviewed model agrees, regional East 130 and West 100. All models structurally validate; original legacy SQL retained as evidence, not executed as a raw analysis query.
-- Images: generated analyst/source illustration; responsive opening use-case, source-map and review-flow SVGs. Small downloadable source/review/verification fixture. Category: Semantic Layer.
-- Links: sql-to-business-metrics, data-context-layer-evaluation, data-ontology-example, semantic-layer-requirements, validate-business-rules-ai-agents; hub solutions/semantic-layer. Reciprocal from existing SQL-to-business-metrics article.
-- Checks: full build/SEO passed for 78 marketing routes and 126 articles; editorial 14 pass, 3 download-path warnings, 0 failures. Download paths checked separately.
-- Branch: blog/build-ai-context-layer. PR: https://github.com/Datus-ai/Datus-website/pull/155. Status: open; not merged or published.
-- Date: 2026-11-26
+## Operationalizing Semantic Models and Ontology with Datus
+- Slug: operationalize-semantic-model-ontology. Primary: operationalizing semantic models. Type: Product (implementation overview). Gate A KEEP: lifecycle and consumption, distinct from artifact-construction and validation tutorials. Operator selected.
+- Source direction: operator's 25-slide business-knowledge deck, especially slides 7–13, 15–18, 23–25; confirmed lifecycle: documents/schemas/BI/ETL evidence → agent draft → human review → Git-managed accepted changes → shared consumption. Northstar replaces fitness example. No Semantic Hub emphasis.
+- Scope: knowledge/model/ontology separation; qualification versus membership approval; Git is recommended team process, not automatic deployment; Datus Agent/Codex/Claude via configured supported tools; chatbot, reports, dashboards and apps; human confirmation of actions.
+- Boundaries: no automatic universal drift detection, Git deployment, approval of discovered rules, complete BI migration or ontology action authorization. DOSI ontology interface is marked experimental in current docs. SQL policy applies to configured supported live paths; exports are separate distribution events.
+- Sources: user's deck, Datus semantic_modeling/gen_visual_dashboard/gen_visual_report docs; DOSI agents/ontology reference; SaaS SQL Policy docs and review source inspected. Databricks reference is structural inspiration only; no copied passages/figures or vendor capability comparison.
+- Links: data-ontology-example, validate-business-rules-ai-agents, row-level-security-ai-analytics; solution hubs semantic-layer/composable-analytics. Reciprocal from retail example. Glossary unchanged. Category Semantic Layer.
+- Images: original native vector cover and responsive lifecycle. Editorial: 13 pass, 1 warning (6 authoritative links retained), 0 failures.
+- Branch: blog/operationalize-semantic-model-ontology. PR: https://github.com/Datus-ai/Datus-website/pull/157. Status: open; operator approved submission. Date: 2026-11-30.
+
+- Review update: nine per-step Northstar illustrations with desktop/mobile variants; graph, Git branch, consumer and permission details. Removed the duplicate lifecycle figure from the artifact section; prose preserved. Local review only.
+
+- Consumer figure correction: DOSI shared business definitions fan out to four peer experiences (chatbot, HTML report, dashboard, business application), with neutral connectors and no sequential arrows; mobile uses a shared branching spine.
+
+
+## AI Data Exploration: Investigate Changes with Shared Metrics
+- Slug ai-data-exploration; keyword AI data exploration. Type Product implementation overview. Gate A KEEP: complete investigation and evidence, distinct from the legacy Ask/Explore UI release or model authoring. Operator-selected; prior US export 70/month KD25, not newly refreshed.
+- Fictional Northstar dialogue clarifies customer value and compares candidate explanations, preserves calculation/scope and inspects linked records. No actual time-series result, simulated execution log or independent evaluation claimed.
+- Sources: current Datus AskMetrics source; OntologyAnalyst docs; DOSI attribution guide and ontology reference. Exa search verified intent. Attribution is accounting for change, not causal proof. New metrics/groupings require authoring and review; incomplete sources remain explicit.
+- Visuals: native vector investigative cover and responsive hypothesis/evidence diagram. Category Agentic Analytics. Reciprocal from retail ontology example.
+- Links: semantic-model-examples, data-ontology-example, validate-business-rules-ai-agents, row-level-security-ai-analytics, solutions/ai-bi; Studio CTA. Glossary unchanged.
+- Branch blog/ai-data-exploration. PR https://github.com/Datus-ai/Datus-website/pull/158. Status open; not merged. Date 2026-11-30.
+
+- Operator visual revision: replace the SVG cover with a built-in image-model editorial illustration following Datus VI (purple/ivory/charcoal, semantic lens and evidence paths). Web JPEG saved at blog/public/images/ai-data-exploration/cover-generated.jpg. Local review only.
+
+- Reused website media in exploration draft: existing 60-second compressed AI/BI film (preload none), Studio semantic explorer and Northstar concept/rule screenshot, all explicitly separate from this illustrative investigation. No duplicated media files.
+
+- Submission: rebased onto latest main; full build/SEO passed for 78 marketing routes and 127 articles. Final generated cover and reused website video/screens included.
+
+
+### Refreshed: dbt-semantic-layer-metricflow — 2026-11-30
+- Operator-approved refresh; preserve URL, title/description, author and publication date. lastmod updated; independent branch blog/refresh-metricflow-current. PR https://github.com/Datus-ai/Datus-website/pull/159; status open, not merged.
+- Correct engine/platform separation, version-scoped Ossie support and existing dbt MCP capability. Remove unqualified automatic correctness, feedback/PR-staleness claims, unverified adoption statistics, unsupported warehouse lists and sweeping portability/production-serving licensing history.
+- Replace inconsistent mixed-spec YAML with a transparent fictional calculation contract (230 net, 250 completed gross, 450 all orders; margin80/net230≈34.78%). Arithmetic checked, not a new MetricFlow integration test. Current YAML guide linked; no executable config claimed.
+- Add responsive BI/API/MCP parallel-consumer architecture, concrete existing-MetricFlow agent workflow, compatibility gates and scoped Datus authoring/runtime positioning. Preserve legacy numbered section anchors where possible.
+- Sources: current official MetricFlow overview, latest YAML spec, dbt MCP overview/tools and Semantic Layer consumption guide. Historical US/GSC reports motivate intent; no fresh traffic claim.
+- Checker retro: 12 pass, 1 converter-route warning, 0 failures; converter route verified HTTP 200. No new article/category/slug or metadata experiment.
+
+- Final refresh submission: rebased onto latest main; full build and SEO passed for 78 marketing routes and 127 articles.
+
+## What Is Decision Intelligence? BI, Ontology and AI Agents
+- Slug: decision-intelligence. Target: decision intelligence; supporting definition, BI comparison, platform architecture, ontology and AI agents.
+- Angle: educational definition and implementation guide with a verified fictional Northstar membership example. Article type: GlossaryTerm. Gate A: KEEP; operator-selected extension from metrics and ontology to accountable decision processes. Investment score: 4.2/5 (intent, product fit, evidence and differentiated worked example).
+- Sources: Nov 30 US keyword research (480/KD31 head;170/KD9 definition; platform320/KD5); OMG DMN; OntologyAnalyst docs; DOSI experimental ontology reference; existing executable Northstar fixture. No additional paid research.
+- Evidence: rebuilt synthetic fixture and reran DOSI verifier; eight customers, A IDs1/2/5, B ID1, multi-hop request and unchanged membership terms verified. No production actions or causal outcome claimed.
+- Audit: editorial checker 14 pass / 0 warn / 0 fail; manual audit 88/100, P0 pass. SEO metadata, five FAQs, internal links, responsive diagrams and desktop/mobile rendering verified.
+- Visuals: selected generated cover C, seven responsive diagram pairs. Unselected covers and superseded diagrams excluded from the submission.
+- Internal links added: data-ontology-example, row-level-security-ai-analytics, validate-business-rules-ai-agents, solutions/ontology; reciprocal link from retail example. Glossary updated: no. Category: Agentic Analytics.
+- Branch: blog/decision-intelligence. PR: https://github.com/Datus-ai/Datus-website/pull/160. Status: open; not merged. Date: 2026-12-01.
+
+
+## Generative AI for Data Analytics: A Verified Workflow
+- Slug: generative-ai-data-analytics. Primary keyword: generative ai for data analytics. Supporting: generative ai for analytics, how to use generative ai in data analytics, generative analytics.
+- Type: GlossaryTerm / implementation overview. Gate A: KEEP. Investment score: 4.2/5; operator selected from the November competitor roadmap. Distinct from ai-data-exploration's iterative investigation and platform selection posts.
+- Angle: separate question/definition, tool-executed calculation, explanation review and report distribution. Newly constructed Northstar posting-period example: gross +4.17%, net −4.55%, refunds reconcile the −$500 net change. Decimal arithmetic checked; not a product run or reused Premier membership dataset.
+- Sources: existing Nov24 US SEMrush 480/KD22 primary,140/KD31 analytics variant,40/KD26 how-to. Current web/Agent Reach Exa research; IBM generative BI, Google Cloud AI task separation, Anthropic first-party self-service account, current AskMetrics and HTML report docs and local node sources inspected. No performance/adoption statistics repeated.
+- Boundaries: AskMetrics existing metrics, no raw SQL fallback; generated HTML is a snapshot; report distribution separate from query permissions. No causal diagnosis or autonomous operational action claimed.
+- Visuals: built-in image generation using Datus palette and semantic-lens motif; optimized JPEG; three original desktop/mobile diagram pairs. Example JSON includes definitions, periods, inputs and expected arithmetic.
+- Internal links: ai-data-exploration, html-dashboard-data-permissions, validate-business-rules-ai-agents, solutions/ai-bi. Reciprocal from ai-data-exploration. Glossary updated: no. Category: Agentic Analytics.
+- Audit: checker14 pass,1 known download-path warning,0fail; full build/SEO pass(78marketing/129articles). Download verified in preview; responsive visual checks recorded locally.
+- Branch: codex/blog-generative-ai-data-analytics. PR: https://github.com/Datus-ai/Datus-website/pull/161. Status: open; not merged. Date: 2026-12-01.
+
+
+
+### Editorial covers refreshed — 2026-12-01
+- Scope: cover images for ai-data-exploration, decision-intelligence, generative-ai-data-analytics and operationalize-semantic-model-ontology.
+- Assets: article cover images, alt text and cover manifest; article text and dates unchanged.
+- Validation: blog build, SEO and desktop/mobile image checks passed.
+- PR: https://github.com/Datus-ai/Datus-website/pull/162. Status: merged.
+
+### augmented-analytics
+- Title: What Is Augmented Analytics? A Practical Business Example
+- Scope: category overview with a fictional retail example, shared metrics and human review.
+- Assets: article, cover image, responsive workflow diagrams and related-article links.
+- Category: Agentic Analytics. Date: 2026-12-01.
+- Validation: production build, SEO and desktop/tablet/mobile checks passed.
+- PR: https://github.com/Datus-ai/Datus-website/pull/163. Status: open; not merged.
+
+### sql-python-ai-analysis-workflow
+- Title: SQL and Python for AI Data Analysis: A Practical Workflow
+- Scope: a synthetic store refund-rate example connecting defined queries, complete result files, Python checks and a reproducible HTML report.
+- Includes: article, responsive workflow and result charts, cover, sample data, analysis script and report.
+- Category: Agentic Analytics. Date: 2026-12-02.
+- Validation: production build and SEO checks passed; example calculations and invalid-input checks passed.
+- PR: https://github.com/Datus-ai/Datus-website/pull/164. Status: open; not merged.
+
+### ai-data-analysis-tools
+- Title: AI Data Analysis Tools: How to Choose for Business Data
+- Scope: selecting tools by file analysis, inspectable investigation, shared answers and recurring reporting.
+- Includes: article, cover, responsive selection diagram, product starting-point comparison and pilot acceptance table.
+- Category: Agentic Analytics. Date: 2026-12-02.
+- Validation: production build and SEO checks passed.
+- PR: https://github.com/Datus-ai/Datus-website/pull/165. Status: open; not merged.
+
+
+### build-ai-context-layer
+- Title: Building an AI Context Layer from SQL, Docs and Data Models
+- Category: Semantic Layer
+- Article: /blog/build-ai-context-layer/
+- PR: https://github.com/Datus-ai/Datus-website/pull/155 — awaiting review; not published.

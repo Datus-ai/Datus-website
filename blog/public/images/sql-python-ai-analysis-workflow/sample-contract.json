@@ -1,0 +1,14 @@
+{
+  "example": "Synthetic Northstar illustration, not production output",
+  "cohort": "Orders delivered 2026-09-01 through 2026-09-30",
+  "refund_observation": "Any refund within 30 days of delivery; observation through 2026-10-30",
+  "grain": "One row per store; each eligible order counted once",
+  "expected_stores": [
+    "001",
+    "002",
+    "003",
+    "004"
+  ],
+  "expected_orders": 2040,
+  "expected_refunded_orders": 134
+}

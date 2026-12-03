@@ -84,7 +84,7 @@ Choose a converter by the file format your next step accepts. A vendor's name is
 | dbt MetricFlow Manifest | `semantic_manifest.json` | A consumer of the manifest; this is not dbt project source YAML |
 | Cube | YAML files | Dataset selection and the warehouse expressions |
 | Omni | YAML project files | Views, relationships, and topic structure |
-| Microsoft Power BI / Fabric | BIM JSON | Offline model import and target-side validation |
+| [Apache Ossie to Power BI BIM](/apache-ossie-converter/ossie-to-power-bi/) | BIM JSON | Offline model import and target-side validation |
 | Sigma | JSON | Destination model configuration |
 | WisdomAI | JSON | Destination model configuration |
 | Hex | YAML files | Project structure and expression dialect |

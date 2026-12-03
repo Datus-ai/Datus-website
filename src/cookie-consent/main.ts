@@ -1,6 +1,7 @@
 import { COOKIE_UI } from "../i18n/cookie";
 import { localeFromPathname, localizePath } from "../i18n/config";
 import { clearStoredWebsiteCampaign } from "../lib/studio-campaign";
+import { setupCtaMeasurement } from "../lib/cta-measurement";
 import {
   COOKIE_CHOICE_KEY as KEY,
   COOKIE_CHOICE_VERSION as VERSION,
@@ -218,3 +219,4 @@ window.addEventListener("focus", expire);
 scheduleExpiry();
 render();
 synchronizeAnalytics();
+setupCtaMeasurement();
