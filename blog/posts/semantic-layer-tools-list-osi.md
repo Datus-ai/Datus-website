@@ -96,7 +96,7 @@ The 16 options below solve different problems. The Apache Ossie column describes
 3. **Test portability.** If the model starts in a vendor format, run its Apache Ossie converter and compare results before and after. Record anything stored only in vendor-specific extensions.
 4. **Test the operational path.** Check the agent or BI interface, deployment location, query cost and who reviews metric changes. A portable file alone does not solve execution or governance.
 
-For a cross-warehouse agent workflow, [Dosi's Apache Ossie runtime](/blog/introducing-dosi/) offers a different choice from a semantic layer coupled to a BI or warehouse stack: the definitions stay in the open standard, while the runtime generates SQL for the selected warehouse. For dashboard traffic that needs pre-aggregation, a dedicated caching layer such as Cube can still be appropriate. These tools can coexist when the team has both requirements.
+For a cross-warehouse agent workflow, [Dosi's Apache Ossie runtime](/solutions/semantic-layer/) offers a different choice from a semantic layer coupled to a BI or warehouse stack: the definitions stay in the open standard, while the runtime generates SQL for the selected warehouse. For dashboard traffic that needs pre-aggregation, a dedicated caching layer such as Cube can still be appropriate. These tools can coexist when the team has both requirements.
 
 ## 5. Beyond the list: why OSI matters for AI agents specifically
 

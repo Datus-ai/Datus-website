@@ -101,7 +101,7 @@ Each option below uses the same five fields. Apache Ossie + DOSI comes first for
 
 ### DOSI for a coding-agent-led workflow
 
-DOSI provides a Rust semantic runtime and local interfaces. Its [coding-agent quickstart](https://dosi.datus.ai/agents/plugin-demo/) walks through installation, connecting a sample database, building a model, querying, inspecting calculations and explaining changes. Claude Code uses MCP tools; Codex and DeepSeek Harness follow the documented client paths, with client-specific differences.
+[DOSI](/solutions/semantic-layer/) provides a Rust semantic runtime and local interfaces. Its [coding-agent quickstart](https://dosi.datus.ai/agents/plugin-demo/) walks through installation, connecting a sample database, building a model, querying, inspecting calculations and explaining changes. Claude Code uses MCP tools; Codex and DeepSeek Harness follow the documented client paths, with client-specific differences.
 
 ```text
 Install Dosi by following https://dosi.datus.ai/agent-install.md
