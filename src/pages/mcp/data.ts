@@ -1,424 +1,77 @@
-// AUTO-PORTED from datus-design interfaces.mcp (Supabase seed). Content is the
-// SEO source of truth; do not paraphrase. Rendered by <InterfaceView>.
-import type { InterfaceData } from "../../components/InterfaceView";
-import type { Locale } from "../../i18n/config";
-
-const EN: InterfaceData = {
-  "slug": "mcp",
-  "name": "Datus MCP Server",
-  "breadcrumb": "MCP",
-  "matrix_slot": "mcp",
-  "seo": {
-    "title": "Datus MCP Server — Bring Your Data Stack into Claude, Cursor & More",
-    "jsonLd": {
-      "name": "Datus MCP Server",
-      "@type": "SoftwareApplication",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
-      "@context": "https://schema.org",
-      "description": "Model Context Protocol server exposing the Datus data engineering agent and its evolvable context to MCP-compatible AI clients.",
-      "operatingSystem": "macOS, Linux, Windows",
-      "applicationCategory": "DeveloperApplication"
-    },
-    "ogTitle": "Datus MCP Server — Data Agent for Claude, Cursor & MCP Clients",
-    "description": "Datus MCP Server exposes the Datus data engineering agent over the Model Context Protocol — connect Claude Desktop, Cursor, Cline and any MCP client to your warehouse with shared evolvable context.",
-    "ogDescription": "Plug your warehouse into Claude Desktop, Cursor and any MCP-compatible client. Tools, resources and prompts powered by the Datus context engine."
-  },
-  "hero": {
-    "title": "Datus MCP — <span class=\"marker-cyan\">Model Context Protocol</span> Server for Your Warehouse",
-    "visual": {
-      "kind": "none"
-    },
-    "actions": [
-      {
-        "href": "https://docs.datus.ai/cli/introduction/",
-        "icon": "arrow-right",
-        "label": "Read the docs",
-        "variant": "ink",
-        "external": true,
-        "iconPosition": "right"
-      },
-      {
-        "href": "#matrix",
-        "label": "Compare interfaces",
-        "variant": "cream"
-      }
-    ],
-    "description": "Expose the agent over MCP so Claude Desktop, Cursor and Windsurf can query, audit and reason about your warehouse with shared context."
-  },
-  "sections": [
-    {
-      "kind": "why_carousel",
-      "items": [
-        {
-          "alt": "A tool palette panel being called by external MCP hosts",
-          "body": "Instead of shipping a snapshot of your schema to the model, Datus MCP exposes tools the host calls on demand — the warehouse stays the source of truth, no stale metadata.",
-          "image": "mcp-why-tools",
-          "title": "Data Tools, Not Data Copies"
-        },
-        {
-          "alt": "A single MCP server connected to three separate application hosts",
-          "body": "Claude Desktop, Cursor, Windsurf, Cline — every serious AI client speaks MCP. Datus runs once and the same tools show up in whichever host your team prefers.",
-          "image": "mcp-why-hosts",
-          "title": "Any MCP Host, One Server"
-        },
-        {
-          "alt": "Audit-badged timeline of every tool invocation",
-          "body": "Every tool call passes through the same context, semantic layer and audit log as the CLI. What ships to your host is what your data platform team approved.",
-          "image": "mcp-why-governed",
-          "title": "Governed by the Same Policy"
-        }
-      ],
-      "title": "Why <span class=\"marker-cyan\">MCP</span> for a Data Agent?",
-      "description": "Every serious AI client — Claude Desktop, Cursor, Windsurf, Cline — speaks Model Context Protocol. Datus-MCP turns your warehouse into a native tool source those clients can call directly."
-    },
-    {
-      "id": "mcp-use-cases",
-      "kind": "use_cases",
-      "items": [
-        {
-          "id": "ground-external",
-          "jobId": "ground-external",
-          "title": "Ask Claude Desktop About Your Warehouse",
-          "description": "Register Datus once. Claude answers &ldquo;which orders shipped late last week?&rdquo; by calling <code class=\"font-mono text-[13px] px-1 rounded bg-muted\">query_sql</code> against your Snowflake, with lineage in every reply — the [[/api#ground-external|same governed surface API callers hit]], on top of the semantic layer [[/data-engineer|data engineers own]]."
-        },
-        {
-          "id": "author-sql",
-          "jobId": "author-sql",
-          "title": "Wire Cursor Into Your Semantic Layer",
-          "description": "Editing dbt models? Cursor calls <code class=\"font-mono text-[13px] px-1 rounded bg-muted\">explain_metric</code> to surface the definition, owner and lineage — no leaving the editor to grep for docs. It's the [[/cli#author-sql|same authoring tool you drive from the CLI]], reused by [[/data-engineer#author-sql|the engineers who author these models]]."
-        },
-        {
-          "id": "investigate-anomaly",
-          "jobId": "investigate-anomaly",
-          "title": "Reproducible Analysis in Windsurf",
-          "description": "Windsurf drafts SQL by calling <code class=\"font-mono text-[13px] px-1 rounded bg-muted\">draft_sql</code>. You review before it runs; every accepted query lands in the workspace transcript with full lineage — the [[/data-analyst#investigate-anomaly|same anomaly investigation loop analysts follow]], now inside the IDE, or [[/cli#investigate-anomaly|from the CLI]] when the pipeline lives in a shell."
-        },
-        {
-          "id": "any-host",
-          "jobId": "any-host",
-          "title": "Bring Your Own MCP-Compatible Host",
-          "description": "Cline, Continue, or a home-grown MCP client — Datus registers once and the same tools show up wherever the team prefers to work, no extra plumbing. Especially useful when [[/open-source|self-hosting the open-source stack]] and pointing your own host at it."
-        }
-      ],
-      "title": "MCP <span class=\"marker-amber\">Use Cases</span> Across AI Clients",
-      "columns": 2,
-      "description": "Four host integrations — register Datus once, and the same context tools show up wherever your team already codes."
-    },
-    {
-      "kind": "showcase_split",
-      "yaml": {
-        "code": "{\n  \"mcpServers\": {\n    \"datus\": {\n      \"command\": \"datus\",\n      \"args\": [\"mcp\", \"serve\"],\n      \"env\": {\n        \"DATUS_WORKSPACE\": \"growth\",\n        \"DATUS_DATASOURCE\": \"warehouse\"\n      }\n    }\n  }\n}",
-        "filename": "mcp.json"
-      },
-      "title": "Any MCP Host, <span class=\"marker-pink\">One Config</span>",
-      "description": "The Datus MCP server ships as a single binary. Register it in your client's config once and the same tool set appears in Claude Desktop, Cursor, Windsurf and Cline — no per-host adapter needed."
-    },
-    {
-      "kind": "endpoint_grid",
-      "items": [
-        {
-          "sym": "TOOL",
-          "body": "Actions the host invokes with structured arguments — query_sql, draft_sql, explain_metric, list_tables.",
-          "tone": "var(--hl-cyan)",
-          "title": "Callable tools"
-        },
-        {
-          "sym": "RES",
-          "body": "Read-only references — schemas, metric definitions, past sessions — the host can attach to a conversation.",
-          "tone": "var(--hl-amber)",
-          "title": "Resources"
-        },
-        {
-          "sym": "PROMPT",
-          "body": "Reusable prompt templates the host can invoke by name — \"weekly report\", \"cohort analysis\", \"on-call check\".",
-          "tone": "var(--hl-sage)",
-          "title": "Prompts"
-        }
-      ],
-      "title": "MCP Primitives: <span class=\"marker-cyan\">Tools, Resources, Prompts</span>",
-      "description": "The three building blocks of the Model Context Protocol — Datus implements all of them on top of your stack."
-    },
-    {
-      "kind": "feature_grid",
-      "items": [
-        {
-          "body": "Runs vetted SQL through the context and safety layer. Returns rows plus the lineage used to build them.",
-          "title": "query_sql"
-        },
-        {
-          "body": "Browse catalog tables and columns. The host attaches results as MCP resources, ready to reference.",
-          "title": "list_tables"
-        },
-        {
-          "body": "Semantic definition, lineage and owner for a named metric — grounded in the workspace's Context.",
-          "title": "explain_metric"
-        },
-        {
-          "body": "Drafts SQL for review before it runs. The host displays diffs; the user approves before execution.",
-          "title": "draft_sql"
-        }
-      ],
-      "title": "MCP Toolbox: <span class=\"marker-cyan\">Curated Data Tools</span> for the AI Host",
-      "columns": 4,
-      "description": "Four opinionated tools that turn a generic AI client into a data-aware assistant."
-    },
-    {
-      "kind": "how_to",
-      "steps": [
-        {
-          "title": "Install the agent",
-          "description": "Grab Datus from PyPI or Homebrew — the same binary powers the CLI, API and MCP server."
-        },
-        {
-          "title": "Register in your client",
-          "description": "Add Datus to your MCP host's config file (Claude Desktop, Cursor, Windsurf, Cline — all use the same shape)."
-        },
-        {
-          "title": "Restart and pick a tool",
-          "description": "Restart your client, open the tool picker, and start invoking query_sql, explain_metric and the rest."
-        }
-      ],
-      "title": "MCP Setup: <span class=\"marker-sage\">Three Steps to a Live Tool</span>",
-      "schemaName": "Register the Datus MCP server",
-      "description": "Add the server to your host's config, restart, and start invoking Datus tools.",
-      "schemaDescription": "Install Datus, register the MCP server in your host, and pick a tool."
-    },
-    {
-      "kind": "interface_matrix"
-    }
+import type { InterfaceData } from '../../components/InterfaceView';
+import type { Locale } from '../../i18n/config';
+const docs='https://docs.datus.ai/dev/integration/mcp/';
+export const MCP_CLIENT_EXAMPLE={mcpServers:{datus:{command:'uvx',args:['--from','datus-agent','datus-mcp','--datasource','your_datasource','--transport','stdio']}}};
+const example=JSON.stringify(MCP_CLIENT_EXAMPLE,null,2);
+export const MCP_DATA:Record<Locale,InterfaceData>={
+ en:{
+  slug:'mcp',name:'Datus MCP Server',breadcrumb:'MCP',matrix_slot:'mcp',
+  seo:{title:'Datus MCP Server: Data Tools for AI Clients',description:'Connect MCP clients to Datus database and context tools. Inspect tables, find reference SQL and use configured semantic metrics with a reviewable setup.'},
+  hero:{title:'Data and business context for your MCP client.',description:'Connect Claude Desktop, Claude Code or another compatible client to your configured Datus tools. Explore tables, find relevant SQL and query semantic metrics where available—without rebuilding a separate integration for every question.',actions:[{label:'Read the MCP setup guide',href:docs,external:true,icon:'book-open'},{label:'Explore Datus Agent',href:'/products/cli/',icon:'arrow-right'}]},
+  sections:[
+   {kind:'feature_grid',title:'Start with the task, then choose the tool',description:'The server exposes tools according to its datasource and configured capabilities. Inspect the active connection’s tools/list response before assuming a tool is available.',columns:4,items:[
+    {title:'Inspect data structure',body:'Use list_tables and describe_table to inspect the configured database. Confirm table grain and relevant fields before requesting a query.'},
+    {title:'Find existing business logic',body:'Use search_reference_sql and search_metrics to retrieve relevant context. A past query is evidence to review, not automatic approval of a business definition.'},
+    {title:'Query defined metrics',body:'Where semantic capabilities are configured, list_metrics, get_metric and query_metrics provide a separate path for defined measures. Not every SQL request passes through a semantic model.'},
+    {title:'Review SQL and results',body:'execute_sql is a database tool. Its access depends on the datasource and configuration; check the query, returned result and permitted scope before sharing an answer.'},
+   ]},
+   {kind:'showcase_split',title:'A documented stdio configuration',description:'This example follows the Datus MCP guide. Replace your_datasource with a datasource already configured in Datus. uvx must be available to the client process; client-specific configuration locations and remote connection methods can differ.',yaml:{filename:'mcp.json',code:example}},
+   {kind:'how_to',title:'Set up, inspect, then try one question',schemaName:'Configure a Datus MCP connection',schemaDescription:'Prepare a datasource, register the MCP server and verify the active tools.',description:'A connection is the starting point. Check the configured data scope before relying on an analytical answer.',steps:[
+    {title:'Prepare the datasource',description:'Configure and test the intended datasource using the Datus documentation. Use an account with the permissions appropriate to this workflow.'},
+    {title:'Register the server',description:'Add the stdio example to a compatible client, or follow the guide for HTTP/SSE. The package exposes the datus-mcp entry point; the example starts it through uvx.'},
+    {title:'Inspect the active tools',description:'Reconnect the client and inspect tools/list. Try a small question with a known answer, then review the result and relevant definition before expanding the workflow.'},
+   ]},
+   {kind:'endpoint_grid',title:'Choose the connection mode deliberately',description:'Transport, datasource selection and access control are separate setup decisions.',items:[
+    {sym:'STDIO',title:'A local client process',body:'The client launches datus-mcp with --datasource and --transport stdio. The client process needs access to the executable and Datus configuration.'},
+    {sym:'HTTP',title:'Streamable HTTP',body:'Use --transport http for a server connection. Static mode uses /mcp; dynamic mode uses /mcp/{datasource}. Bind locally for a local test and review network access before remote use.'},
+    {sym:'SSE',title:'SSE connections',body:'Use --transport sse when the client requires it. Static mode uses /sse; dynamic mode uses /sse/{datasource}. Follow the client-specific instructions rather than assuming one JSON shape works everywhere.'},
+   ]},
+   {kind:'use_cases',title:'Keep database tools and semantic definitions distinct',description:'Datus MCP exposes the data-engineering Agent’s configured capabilities. DOSI also has its own MCP interface for semantic models; these are related integration choices, not interchangeable server commands.',columns:2,items:[
+    {id:'database-context',title:'Investigate a data question',description:'Use the Datus MCP connection to inspect a table and retrieve reference SQL. Check the scope and source of the returned evidence. [[/products/cli/|Datus Agent]] provides the underlying data-engineering workflow.'},
+    {id:'semantic-context',title:'Reuse a defined business measure',description:'Check which semantic tools the active server exposes, or use the documented DOSI MCP interface for its model. A [[/solutions/semantic-layer/|shared semantic definition]] helps make the calculation reusable; it does not guarantee that every client selects the right measure or time range.'},
+   ]},
   ],
-  "faqs": [
-    {
-      "answer": "Any MCP-compatible client — Claude Desktop, Cursor, Cline, Continue, and custom clients built on the MCP SDK. Datus supports both stdio and HTTP transports.",
-      "question": "Which MCP clients does Datus work with?"
-    },
-    {
-      "answer": "The Datus MCP server wraps the warehouse with the same context engine, governance and approved-answer cache used by the CLI — so the host AI sees governed, scoped tools instead of an open SQL connection.",
-      "question": "What's the advantage over giving Claude raw warehouse credentials?"
-    },
-    {
-      "answer": "Yes. Configure exposed tools, allowed datasources, and read-only mode per server instance. Run separate `datus-mcp` processes for different teams or audiences.",
-      "question": "Can I scope the server to specific datasources or tools?"
-    },
-    {
-      "answer": "Yes — all four surfaces (CLI, chatbot, API, MCP) read from and write back to the same evolvable context store, so improvements made in one show up everywhere.",
-      "question": "Does the MCP server share context with the CLI and chatbot?"
-    }
+  faqs:[
+   {question:'Which command starts the Datus MCP server?',answer:'The documented entry point is datus-mcp. For a stdio connection through uvx, use the configuration shown on this page and replace your_datasource with a configured datasource. Install and configuration prerequisites are in the MCP setup guide. Do not substitute the Datus CLI’s /mcp extension commands: those configure tools the Agent consumes, rather than starting this server.'},
+   {question:'Will every tool be available on every Datus MCP connection?',answer:'No. Tool availability depends on the selected datasource and configured capabilities. Inspect tools/list for the active connection. Database, context-search and semantic tools serve different purposes; for example, a database SQL call is not automatically a semantic-metric query. Confirm the path and permissions you intend to use.'},
+   {question:'Does choosing HTTP or SSE configure authentication and data permissions?',answer:'No. A transport defines how the client communicates with the server. Review network exposure, authentication arrangements, datasource permissions and available tools separately before remote or team use. The local example is a setup aid, not a complete enterprise security configuration.'},
+   {question:'Do different Datus clients automatically share all context changes?',answer:'Only context and capabilities configured for the relevant workflow are available. Shared results depend on which server, datasource and context store the clients actually use. Connecting two clients over MCP does not by itself synchronize separate environments, approve newly learned rules or guarantee identical answers.'},
   ],
-  "cta": {
-    "title": "Plug Datus Into <span class=\"marker-pink\">Any MCP Client</span>",
-    "buttons": [
-      {
-        "href": "https://docs.datus.ai/cli/introduction/",
-        "icon": "book-open",
-        "label": "Read the MCP docs",
-        "variant": "ink",
-        "external": true,
-        "iconPosition": "right"
-      }
-    ],
-    "description": "One server exposes your warehouse, semantic layer and catalog as MCP tools — usable from Claude, Cursor, or any agent that speaks the protocol."
-  }
+  cta:{title:'Connect one client. Verify one data question.',description:'Use the official guide for your transport and client, then validate a small, known result before rolling out the workflow.',buttons:[{label:'Open the MCP setup guide',href:docs,external:true,icon:'book-open'},{label:'See shared semantic definitions',href:'/solutions/semantic-layer/',icon:'arrow-right'}]},
+ },
+ zh:{
+  slug:'mcp',name:'Datus MCP Server',breadcrumb:'MCP',matrix_slot:'mcp',
+  seo:{title:'Datus MCP Server：为 AI 客户端提供数据工具',description:'将 MCP 客户端连接到 Datus 的数据库与上下文工具，检查表结构、查找 Reference SQL，并在配置后查询语义指标。'},
+  hero:{title:'让 MCP 客户端使用数据与业务上下文。',description:'将 Claude Desktop、Claude Code 或其他兼容客户端连接到已配置的 Datus 工具。检查表结构、查找相关 SQL，并在条件具备时查询语义指标，无需为每个问题重新构建集成。',actions:[{label:'阅读 MCP 接入指南',href:docs,external:true,icon:'book-open'},{label:'了解 Datus Agent',href:'/products/cli/',icon:'arrow-right'}]},
+  sections:[
+   {kind:'feature_grid',title:'先明确任务，再选择工具',description:'服务暴露的工具取决于数据源与能力配置。请检查当前连接的 tools/list 返回结果，不要假设每项工具都已可用。',columns:4,items:[
+    {title:'检查数据结构',body:'使用 list_tables 和 describe_table 检查已配置的数据库。请求查询前，先确认表粒度与相关字段。'},
+    {title:'查找已有业务逻辑',body:'使用 search_reference_sql 和 search_metrics 检索相关上下文。历史查询是需要核对的依据，不代表业务定义已获批准。'},
+    {title:'查询已有指标',body:'配置语义能力后，可通过 list_metrics、get_metric 和 query_metrics 使用已定义的指标。并非每条 SQL 请求都会经过语义模型。'},
+    {title:'核查 SQL 与结果',body:'execute_sql 属于数据库工具，访问范围取决于数据源和配置。分享答案前，应核查查询、返回结果与允许的数据范围。'},
+   ]},
+   {kind:'showcase_split',title:'文档中的 stdio 配置示例',description:'此示例遵循 Datus MCP 指南。请将 your_datasource 替换为 Datus 中已配置的数据源，并确保客户端进程能找到 uvx。不同客户端的配置位置与远程连接方式可能不同。',yaml:{filename:'mcp.json',code:example}},
+   {kind:'how_to',title:'先配置连接，再核查工具与答案',schemaName:'配置 Datus MCP 连接',schemaDescription:'准备数据源、注册 MCP 服务，并核查当前连接的工具。',description:'连接成功只是起点。使用分析答案前，应确认配置的数据范围。',steps:[
+    {title:'准备数据源',description:'按照 Datus 文档配置并测试目标数据源，使用符合当前工作流权限要求的账号。'},
+    {title:'注册服务',description:'在兼容客户端中加入 stdio 示例，或按照指南配置 HTTP/SSE。软件包提供 datus-mcp 入口，示例通过 uvx 启动它。'},
+    {title:'核查当前工具',description:'重新连接客户端，检查 tools/list。先用一个已知答案的小问题验证结果及相关定义，再扩展使用范围。'},
+   ]},
+   {kind:'endpoint_grid',title:'按实际需要选择连接模式',description:'传输方式、数据源选择与访问控制是不同的配置事项。',items:[
+    {sym:'STDIO',title:'本地客户端进程',body:'客户端使用 --datasource 和 --transport stdio 启动 datus-mcp，需要能够访问可执行程序与 Datus 配置。'},
+    {sym:'HTTP',title:'Streamable HTTP',body:'使用 --transport http 建立服务连接。静态模式使用 /mcp，动态模式使用 /mcp/{datasource}。本地测试应绑定本机地址，远程使用前检查网络访问配置。'},
+    {sym:'SSE',title:'SSE 连接',body:'客户端需要 SSE 时，使用 --transport sse。静态模式使用 /sse，动态模式使用 /sse/{datasource}。请按客户端说明配置，不要假设所有宿主共用同一种 JSON 结构。'},
+   ]},
+   {kind:'use_cases',title:'区分数据库工具与语义定义',description:'Datus MCP 暴露数据工程 Agent 中已配置的能力。DOSI 也有面向语义模型的独立 MCP 接口，两者相关，但不能混用服务启动命令。',columns:2,items:[
+    {id:'database-context',title:'调查数据问题',description:'通过 Datus MCP 连接检查表结构、检索 Reference SQL，并核查返回依据的范围与来源。[[/products/cli/|Datus Agent]] 提供底层的数据工程工作流。'},
+    {id:'semantic-context',title:'复用已有业务指标',description:'先确认当前服务暴露了哪些语义工具，或按照文档使用 DOSI MCP 接口。[[/solutions/semantic-layer/|共享语义定义]]让计算可以复用，但不能保证每个客户端都选对指标与时间范围。'},
+   ]},
+  ],
+  faqs:[
+   {question:'用什么命令启动 Datus MCP 服务？',answer:'文档中的入口是 datus-mcp。通过 uvx 使用 stdio 时，可参考本页配置，并将 your_datasource 替换为已配置的数据源。安装与配置前提请参阅 MCP 接入指南。不要与 Datus CLI 中的 /mcp 扩展命令混淆：后者配置的是 Agent 调用的工具，不是启动这里的服务。'},
+   {question:'每个 Datus MCP 连接都能使用全部工具吗？',answer:'不能。工具是否可用取决于数据源和能力配置，请检查当前连接的 tools/list。数据库、上下文检索与语义工具各有用途，例如数据库 SQL 调用不等于语义指标查询。使用前应明确所需路径与权限。'},
+   {question:'选择 HTTP 或 SSE 后，身份验证与数据权限就配置好了吗？',answer:'没有。传输方式决定客户端与服务如何通信。远程或团队使用前，需要分别检查网络暴露范围、身份验证方式、数据源权限和可用工具。本地示例用于辅助接入，不代表完整的企业安全配置。'},
+   {question:'不同 Datus 客户端会自动共享全部上下文变化吗？',answer:'可用上下文与能力取决于具体工作流配置。共享结果需要看客户端实际使用哪个服务、数据源和上下文存储。仅通过 MCP 连接两个客户端，不会自动同步独立环境、批准新发现的业务规则，也不能保证答案完全一致。'},
+  ],
+  cta:{title:'连接一个客户端，核查一个数据问题。',description:'根据官方指南选择传输方式与客户端，先验证一个已知结果，再扩展到团队工作流。',buttons:[{label:'打开 MCP 接入指南',href:docs,external:true,icon:'book-open'},{label:'了解共享语义定义',href:'/solutions/semantic-layer/',icon:'arrow-right'}]},
+ },
 };
-
-// Chinese mirror of the same payload. Structure, ids, tool names, YAML and
-// `[[path|anchor]]` link tokens are identical — only prose is translated, so
-// /zh/mcp/ renders the same page with the same internal links.
-const ZH: InterfaceData = {
-  "slug": "mcp",
-  "name": "Datus MCP Server",
-  "breadcrumb": "MCP",
-  "matrix_slot": "mcp",
-  "seo": {
-    "title": "Datus MCP Server — 把数据栈接入 Claude、Cursor 等客户端",
-    "description": "Datus MCP Server 通过 Model Context Protocol 暴露 Datus 数据工程 Agent——让 Claude Desktop、Cursor、Cline 以及任意 MCP 客户端连上你的数仓，共享可演进的上下文。"
-  },
-  "hero": {
-    "title": "Datus MCP — 面向你数仓的 <span class=\"marker-cyan\">Model Context Protocol</span> 服务",
-    "actions": [
-      {
-        "href": "https://docs.datus.ai/cli/introduction/",
-        "icon": "arrow-right",
-        "label": "阅读文档",
-        "external": true
-      },
-      {
-        "href": "#matrix",
-        "label": "对比各个入口"
-      }
-    ],
-    "description": "把 Agent 通过 MCP 暴露出去，让 Claude Desktop、Cursor 和 Windsurf 都能带着共享上下文查询、审计并推理你的数仓。"
-  },
-  "sections": [
-    {
-      "kind": "why_carousel",
-      "items": [
-        {
-          "body": "Datus MCP 不会把表结构快照塞给模型，而是暴露一组工具供宿主按需调用——数仓始终是唯一事实来源，不存在过期元数据。",
-          "title": "给的是数据工具，不是数据副本"
-        },
-        {
-          "body": "Claude Desktop、Cursor、Windsurf、Cline——但凡正经的 AI 客户端都讲 MCP。Datus 跑一次，同一套工具就出现在团队偏好的任何宿主里。",
-          "title": "任意 MCP 宿主，一个服务端"
-        },
-        {
-          "body": "每一次工具调用都会经过与 CLI 相同的上下文、语义层与审计日志。送到宿主那边的，就是数据平台团队批准过的东西。",
-          "title": "受同一套策略治理"
-        }
-      ],
-      "title": "数据 Agent 为什么要用 <span class=\"marker-cyan\">MCP</span>？",
-      "description": "但凡正经的 AI 客户端——Claude Desktop、Cursor、Windsurf、Cline——都讲 Model Context Protocol。Datus-MCP 把你的数仓变成这些客户端可以直接调用的原生工具源。"
-    },
-    {
-      "id": "mcp-use-cases",
-      "kind": "use_cases",
-      "items": [
-        {
-          "id": "ground-external",
-          "jobId": "ground-external",
-          "title": "在 Claude Desktop 里问你的数仓",
-          "description": "注册一次 Datus。当你问「上周哪些订单延迟发货了？」，Claude 会调用 <code class=\"font-mono text-[13px] px-1 rounded bg-muted\">query_sql</code> 去查你的 Snowflake，并在每次回答里带上血缘——这是 [[/api#ground-external|API 调用方看到的同一个受治理接口]]，也建立在 [[/data-engineer|数据工程师维护的语义层]]之上。"
-        },
-        {
-          "id": "author-sql",
-          "jobId": "author-sql",
-          "title": "把 Cursor 接进你的语义层",
-          "description": "在改 dbt 模型？Cursor 会调用 <code class=\"font-mono text-[13px] px-1 rounded bg-muted\">explain_metric</code> 直接给出定义、负责人与血缘——不用离开编辑器去翻文档。这就是 [[/cli#author-sql|你在 CLI 里用的同一个编写工具]]，也被 [[/data-engineer#author-sql|编写这些模型的工程师]]复用。"
-        },
-        {
-          "id": "investigate-anomaly",
-          "jobId": "investigate-anomaly",
-          "title": "在 Windsurf 里做可复现的分析",
-          "description": "Windsurf 通过调用 <code class=\"font-mono text-[13px] px-1 rounded bg-muted\">draft_sql</code> 起草 SQL。执行前你先审阅；每条被采纳的查询都会带着完整血缘写入工作区记录——这就是 [[/data-analyst#investigate-anomaly|分析师排查异常的同一套流程]]，只是搬进了 IDE，管道在 shell 里时也可以 [[/cli#investigate-anomaly|从 CLI 走]]。"
-        },
-        {
-          "id": "any-host",
-          "jobId": "any-host",
-          "title": "自带任意兼容 MCP 的宿主",
-          "description": "Cline、Continue，或者你自研的 MCP 客户端——Datus 注册一次，同一套工具就出现在团队偏好的任何地方，不用额外接线。在 [[/open-source|自部署开源版]]并把自家宿主指向它时尤其好用。"
-        }
-      ],
-      "title": "跨 AI 客户端的 MCP <span class=\"marker-amber\">使用场景</span>",
-      "columns": 2,
-      "description": "四种宿主集成——注册一次 Datus，同一套上下文工具就出现在团队日常写代码的地方。"
-    },
-    {
-      "kind": "showcase_split",
-      "yaml": {
-        "code": "{\n  \"mcpServers\": {\n    \"datus\": {\n      \"command\": \"datus\",\n      \"args\": [\"mcp\", \"serve\"],\n      \"env\": {\n        \"DATUS_WORKSPACE\": \"growth\",\n        \"DATUS_DATASOURCE\": \"warehouse\"\n      }\n    }\n  }\n}",
-        "filename": "mcp.json"
-      },
-      "title": "任意 MCP 宿主，<span class=\"marker-pink\">一份配置</span>",
-      "description": "Datus MCP 服务端只是一个二进制。在客户端配置里注册一次，同一套工具就会出现在 Claude Desktop、Cursor、Windsurf 和 Cline 里——不需要为每个宿主写适配。"
-    },
-    {
-      "kind": "endpoint_grid",
-      "items": [
-        {
-          "sym": "TOOL",
-          "body": "宿主携带结构化参数调用的动作——query_sql、draft_sql、explain_metric、list_tables。",
-          "tone": "var(--hl-cyan)",
-          "title": "可调用工具"
-        },
-        {
-          "sym": "RES",
-          "body": "只读引用——表结构、指标定义、历史会话——宿主可以把它们附加到对话里。",
-          "tone": "var(--hl-amber)",
-          "title": "资源"
-        },
-        {
-          "sym": "PROMPT",
-          "body": "宿主可按名称调用的可复用提示词模板——「周报」「同期群分析」「值班巡检」。",
-          "tone": "var(--hl-sage)",
-          "title": "提示词"
-        }
-      ],
-      "title": "MCP 三要素：<span class=\"marker-cyan\">工具、资源、提示词</span>",
-      "description": "Model Context Protocol 的三块基石——Datus 在你的技术栈之上把它们全部实现了。"
-    },
-    {
-      "kind": "feature_grid",
-      "items": [
-        {
-          "body": "把审核过的 SQL 送过上下文与安全层执行，返回数据行以及构建它们所用的血缘。",
-          "title": "query_sql"
-        },
-        {
-          "body": "浏览数据目录中的表与列。宿主会把结果作为 MCP 资源附加上去，随时可引用。",
-          "title": "list_tables"
-        },
-        {
-          "body": "给出某个指标的语义定义、血缘与负责人——全部锚定在该工作区的上下文里。",
-          "title": "explain_metric"
-        },
-        {
-          "body": "先起草 SQL 供审阅再执行。宿主展示 diff，由用户确认后才运行。",
-          "title": "draft_sql"
-        }
-      ],
-      "title": "MCP 工具箱：<span class=\"marker-cyan\">为 AI 宿主精选的数据工具</span>",
-      "columns": 4,
-      "description": "四个有主张的工具，把通用 AI 客户端变成懂数据的助手。"
-    },
-    {
-      "kind": "how_to",
-      "steps": [
-        {
-          "title": "安装 Agent",
-          "description": "从 PyPI 或 Homebrew 装上 Datus——CLI、API 与 MCP 服务端用的是同一个二进制。"
-        },
-        {
-          "title": "在客户端里注册",
-          "description": "把 Datus 加到 MCP 宿主的配置文件里（Claude Desktop、Cursor、Windsurf、Cline 用的都是同一套格式）。"
-        },
-        {
-          "title": "重启并挑个工具",
-          "description": "重启客户端，打开工具选择器，就可以开始调用 query_sql、explain_metric 等等了。"
-        }
-      ],
-      "title": "MCP 接入：<span class=\"marker-sage\">三步跑通一个工具</span>",
-      "schemaName": "注册 Datus MCP 服务端",
-      "description": "把服务端加进宿主配置，重启，然后开始调用 Datus 工具。",
-      "schemaDescription": "安装 Datus，在宿主里注册 MCP 服务端，然后挑一个工具。"
-    },
-    {
-      "kind": "interface_matrix"
-    }
-  ],
-  "faqs": [
-    {
-      "answer": "任何兼容 MCP 的客户端——Claude Desktop、Cursor、Cline、Continue，以及基于 MCP SDK 自研的客户端。Datus 同时支持 stdio 与 HTTP 两种传输方式。",
-      "question": "Datus 能配合哪些 MCP 客户端？"
-    },
-    {
-      "answer": "Datus MCP 服务端用与 CLI 相同的上下文引擎、治理策略和已审核答案缓存把数仓包了一层——所以宿主 AI 看到的是受治理、有范围限制的工具，而不是一条敞开的 SQL 连接。",
-      "question": "相比直接把数仓账号给 Claude，这有什么好处？"
-    },
-    {
-      "answer": "可以。每个服务实例都能单独配置暴露哪些工具、允许哪些数据源，以及是否只读。也可以为不同团队或受众启动多个 `datus-mcp` 进程。",
-      "question": "能把服务端限制到特定数据源或工具吗？"
-    },
-    {
-      "answer": "共享。CLI、Chatbot、API、MCP 这四种入口都从同一份可演进的上下文存储读取并写回，因此在任何一处的改进都会在其他地方生效。",
-      "question": "MCP 服务端和 CLI、Chatbot 共享上下文吗？"
-    }
-  ],
-  "cta": {
-    "title": "把 Datus 接进<span class=\"marker-pink\">任意 MCP 客户端</span>",
-    "buttons": [
-      {
-        "href": "https://docs.datus.ai/cli/introduction/",
-        "icon": "book-open",
-        "label": "阅读 MCP 文档",
-        "external": true
-      }
-    ],
-    "description": "一个服务端就能把你的数仓、语义层与数据目录暴露成 MCP 工具——Claude、Cursor，或者任何会讲这套协议的 Agent 都能用。"
-  }
-};
-
-export const MCP_DATA: Record<Locale, InterfaceData> = { en: EN, zh: ZH };
