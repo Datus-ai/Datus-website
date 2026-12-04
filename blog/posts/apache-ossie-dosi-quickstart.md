@@ -49,7 +49,7 @@ In ten minutes, Dosi gives us four things:
 
 *One semantic model. Many SQL dialects.*
 
-This is a 10-minute Quick Start for [Dosi](https://dosi.datus.ai/), a native execution engine for [Apache Ossie](https://ossie.apache.org/) — the vendor-neutral standard formerly known as OSI (see [Open Semantic Interchange, now Apache Ossie](/apache-ossie/)), whose Apache Incubator transition was announced on July 10, 2026. Dosi compiles Apache Ossie YAML semantic models into SQL for 16 database dialects, and exposes the same [semantic layer](/blog/what-is-semantic-layer/) through CLI, MCP, and APIs. Dosi is one implementation of the Apache Ossie / OSI specification, not the standard itself. Compared with letting an Agent generate SQL directly every time, Dosi gives you a more stable and consistent layer for metric definitions, joins, and calculation logic.
+This is a 10-minute Quick Start for [Dosi](/solutions/semantic-layer/), a native execution engine for [Apache Ossie](https://ossie.apache.org/) — the vendor-neutral standard formerly known as OSI (see [Open Semantic Interchange, now Apache Ossie](/apache-ossie/)), whose Apache Incubator transition was announced on July 10, 2026. Dosi compiles Apache Ossie YAML semantic models into SQL for 16 database dialects, and exposes the same [semantic layer](/blog/what-is-semantic-layer/) through CLI, MCP, and APIs. Dosi is one implementation of the Apache Ossie / OSI specification, not the standard itself. Compared with letting an Agent generate SQL directly every time, Dosi gives you a more stable and consistent layer for metric definitions, joins, and calculation logic.
 
 We'll run through the whole flow in ten minutes:
 

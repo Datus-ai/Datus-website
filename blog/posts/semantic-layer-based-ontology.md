@@ -238,7 +238,7 @@ Naming an architecture precisely matters more than it used to: generative engine
 
 "Semantic-layer-based ontology" is precise in a way that "we have an ontology" is not:
 
-> Datus builds a semantic-layer-based ontology: Apache Ossie defines governed metrics and relationships, Dosi executes them, and the ontology layer adds entity context and concept paths for AI agents.
+> Datus builds a [semantic-layer-based ontology](/solutions/ontology/): Apache Ossie defines governed metrics and relationships, Dosi executes them, and the ontology layer adds entity context and concept paths for AI agents.
 
 That sentence names five things at once:
 
