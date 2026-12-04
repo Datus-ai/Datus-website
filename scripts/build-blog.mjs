@@ -1,3 +1,4 @@
+import { UI } from "../src/i18n/ui.ts";
 // Static blog generator — replaces VitePress.
 // Renders blog/posts/*.md into styled static HTML at /blog/<slug>/ (short URLs),
 // builds a lovable-style category index at /blog/, and emits meta-refresh
@@ -10,7 +11,6 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import matter from "gray-matter";
 import { studioUrl } from "../src/lib/studio-url.mjs";
-import { UI } from "../src/i18n/ui.ts";
 import MarkdownIt from "markdown-it";
 import anchor from "markdown-it-anchor";
 import { prepareCovers } from "./lib/blog-covers.mjs";
