@@ -71,6 +71,7 @@ export function siteNav(locale: Locale): NavItem[] {
       { label: t.semanticLayer, href: "/solutions/semantic-layer/", description: t.semanticLayerDesc },
       { label: t.ontology, href: "/solutions/ontology/", description: t.ontologyDesc },
       { label: t.aiBi, href: "/solutions/ai-bi/", description: t.aiBiDesc },
+      { label: t.aiChatbot, href: "/chatbot/", description: t.aiChatbotDesc },
       { label: t.composableAnalytics, href: "/solutions/composable-analytics/", description: t.composableAnalyticsDesc },
     ] },
     { label: t.integrations, children: integrationsNav(locale) },

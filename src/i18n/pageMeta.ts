@@ -185,12 +185,10 @@ export const ZH_PAGE_META: Record<string, PageMeta> = {
   },
   "/mcp/": {title: "Datus MCP Server：为 AI 客户端提供数据工具", description: "将 MCP 客户端连接到 Datus 的数据库与上下文工具，检查表结构、查找 Reference SQL，并在配置后查询语义指标。", ogTitle: "Datus MCP Server", ogDescription: "检查当前工具与数据范围，再验证分析结果。"},
   "/chatbot/": {
-    title: "Datus Web Chatbot — 浏览器里的 AI 数据分析师",
-    description:
-      "Datus Web Chatbot 是浏览器里的 AI 数据分析师——和数仓对话、把子代理共享给团队，免安装。底层由可演进的上下文引擎驱动。",
-    ogTitle: "Datus Web Chatbot — 浏览器里的 AI 数据分析师",
-    ogDescription:
-      "面向分析师与产品经理的浏览器数据聊天助手。和数仓对话、共享会话、直接交付答案——全部由 Datus 上下文引擎支撑。",
+    title: "AI 数据分析聊天助手 | Datus",
+    description: "用 Datus Agent 围绕业务数据提问和追问。查看 Northstar 对话案例，核查 SQL 与指标定义，并从 Datus Studio 开始使用。",
+    ogTitle: "AI 数据分析聊天助手 | Datus",
+    ogDescription: "在同一段对话中提出业务问题、追问结果并核查依据。了解 Datus 数据分析聊天助手。",
   },
   "/pricing/": {
     title: "定价 — Datus 对个人免费，对企业按需定制",

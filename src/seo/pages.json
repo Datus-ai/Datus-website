@@ -14,10 +14,10 @@
   {
     "path": "/chatbot/",
     "entry": "/src/pages/chatbot/main.tsx",
-    "title": "Datus Web Chatbot — AI Data Analyst in Your Browser",
-    "description": "Datus Web Chatbot is a browser-based AI data analyst — chat with your warehouse, share subagents with your team, no install. Powered by an evolvable context engine.",
+    "title": "AI Chatbot for Data Analytics | Datus",
+    "description": "Ask questions about your business data with Datus Agent. Explore a Northstar chat example, inspect SQL and metric definitions, and get started in Studio.",
     "image": "/og/chatbot-1200x630.png",
-    "ogDescription": "A browser data chatbot for analysts and PMs. Chat with your warehouse, share threads, ship answers — all backed by the Datus context engine."
+    "ogDescription": "Business questions, follow-up analysis and evidence in one conversation. Explore the Datus chatbot for data analytics."
   },
   {
     "path": "/databases/",

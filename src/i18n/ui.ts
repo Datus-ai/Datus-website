@@ -21,6 +21,8 @@ export type UiMessages = {
     semanticLayerDesc: string;
     aiBi: string;
     aiBiDesc: string;
+    aiChatbot: string;
+    aiChatbotDesc: string;
     ontology: string;
     ontologyDesc: string;
     composableAnalytics: string;
@@ -181,6 +183,8 @@ export const UI: Record<Locale, UiMessages> = {
       semanticLayerDesc: "Shared business definitions for teams and AI agents.",
       aiBi: "AI/BI",
       aiBiDesc: "AI business intelligence with reviewable answers.",
+      aiChatbot: "AI Chatbot",
+      aiChatbotDesc: "Ask, follow up and inspect analysis in your browser.",
       ontology: "Ontology for AI Agents",
       ontologyDesc: "Connect business concepts and relationships to data.",
       composableAnalytics: "Composable Analytics",
@@ -344,6 +348,8 @@ export const UI: Record<Locale, UiMessages> = {
       semanticLayerDesc: "让团队与 AI Agent 共享业务定义。",
       aiBi: "AI/BI",
       aiBiDesc: "基于业务上下文、答案可核查的 AI 商业智能。",
+      aiChatbot: "AI Chatbot",
+      aiChatbotDesc: "在浏览器中提问、追问，并核查分析依据。",
       ontology: "面向 AI Agent 的本体",
       ontologyDesc: "将业务概念与关系连接到数据。",
       composableAnalytics: "Composable Analytics",
