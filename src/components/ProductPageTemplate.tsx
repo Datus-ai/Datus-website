@@ -257,10 +257,10 @@ export default function ProductPageTemplate({
       {/* Closing CTA / form */}
       <section className="section" id="contact" style={{ scrollMarginTop: "var(--nav-h)" }}>
         <div className="container">
-          <div className="card" style={{
+          <div className={`card${data.formSlot ? " lead-form-surface" : ""}`} style={{
             textAlign: data.formSlot ? "left" : "center",
             padding: "48px 32px",
-            background: "radial-gradient(700px 300px at 50% -20%, var(--brand-soft), transparent 70%), var(--panel)",
+            background: data.formSlot ? "#ffffff" : "radial-gradient(700px 300px at 50% -20%, var(--brand-soft), transparent 70%), var(--panel)",
             borderColor: "var(--line-strong)",
           }}>
             <h2 className="h2" style={{ fontSize: "clamp(24px,3vw,34px)" }}>{data.closingCta.heading}</h2>

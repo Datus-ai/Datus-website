@@ -5,6 +5,7 @@ import React, { useState } from "react";
 import { useLocale } from "../i18n/LocaleContext";
 import { UI } from "../i18n/ui";
 import { trackLeadRequest } from "../lib/demo-tracking";
+import "./lead-form-surface.css";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
@@ -46,7 +47,6 @@ const inputBaseStyle: React.CSSProperties = {
   color: "var(--ink)",
   fontSize: 14,
   fontWeight: 500,
-  outline: "none",
   transition: "border-color 0.15s ease, box-shadow 0.15s ease",
 };
 
@@ -181,7 +181,7 @@ export function EnterpriseInquiryDialog({
             boxShadow:
               "0 30px 80px -20px var(--brand-soft), 0 20px 50px -20px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.05)",
           }}
-          className="data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95"
+          className="lead-form-surface data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95"
         >
           <DialogPrimitive.Close
             aria-label={t.close}
@@ -414,7 +414,7 @@ export function EnterpriseInquiryDialog({
                     marginTop: "0.85rem",
                     marginBottom: 0,
                     fontSize: 12,
-                    color: "#FCA5A5",
+                    color: "#a62532",
                   }}
                 >
                   {t.genericError} <a href="mailto:contact@datus.ai">contact@datus.ai</a>

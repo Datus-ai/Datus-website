@@ -1,0 +1,33 @@
+/* Contact forms stay on a white surface in both site themes. */
+.lead-form-surface {
+  color-scheme: light;
+  --bg: #ffffff;
+  --panel: #ffffff;
+  --panel-solid: #ffffff;
+  --ink: #252624;
+  --ink-dim: #54564f;
+  --ink-muted: #696b63;
+  --brand: #402df3;
+  --brand-bright: #402df3;
+  --brand-soft: #eeebfb;
+  --line: #dcded4;
+  --line-strong: #a0a69c;
+  --term-green: #436248;
+  background: #ffffff;
+  color: var(--ink);
+  box-shadow: 0 14px 44px #171a1714;
+}
+
+.lead-form-surface :is(input, textarea)::placeholder {
+  color: var(--ink-muted);
+  opacity: 1;
+}
+
+.lead-form-surface :is(input, textarea, button, a):focus-visible {
+  outline: 2px solid var(--brand-bright);
+  outline-offset: 3px;
+}
+
+.lead-form-surface[role="dialog"] form > h3 {
+  padding-right: 32px;
+}

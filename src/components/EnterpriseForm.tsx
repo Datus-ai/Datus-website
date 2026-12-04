@@ -6,6 +6,7 @@ import { useLocale } from "../i18n/LocaleContext";
 import { UI } from "../i18n/ui";
 import { trackLeadRequest } from "../lib/demo-tracking";
 import DataStackPicker from "./DataStackPicker";
+import "./lead-form-surface.css";
 
 const labelStyle: React.CSSProperties = {
   display: "block",
@@ -25,7 +26,6 @@ const inputStyle: React.CSSProperties = {
   border: "1px solid var(--line-strong)",
   color: "var(--ink)",
   fontSize: 14,
-  outline: "none",
 };
 
 export default function EnterpriseForm() {
@@ -94,7 +94,7 @@ export default function EnterpriseForm() {
       </div>
 
       {status === "error" && error && (
-        <p role="alert" style={{ color: "#fca5a5", fontSize: 13, margin: 0 }}>{t.genericError} <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
+        <p role="alert" style={{ color: "#a62532", fontSize: 13, margin: 0 }}>{t.genericError} <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
       )}
 
       <div>
