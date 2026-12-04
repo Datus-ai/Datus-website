@@ -11,6 +11,7 @@ import { AI_BI_CONTENT } from './content';
 import HeroVideo from './HeroVideo';
 import ContextProductExperience from './ContextProductExperience';
 import NorthstarReportGallery from './NorthstarReportGallery';
+import StackFit from './StackFit';
 import './style.css';
 import '../../../styles/home-narrative.css';
 
@@ -40,6 +41,8 @@ export default function AiBiSolution() {
 
     <ContextProductExperience/>
 
+    <StackFit/>
+
     <FAQ items={t.faqs} heading={t.faqTitle} currentUrl="/solutions/ai-bi/"/>
     <section className="container ai-bi-reading" aria-labelledby="ai-bi-reading-title"><h2 id="ai-bi-reading-title">{t.reading}</h2><div>{t.resources.map(item=><a key={item.href} href={l(item.href)}>{item.title}<ArrowUpRight size={15}/></a>)}</div></section>
     <section id="how-it-works" className="ai-bi-band ai-bi-flow" aria-labelledby="ai-bi-flow-title"><div className="container ai-bi-section">
@@ -47,6 +50,6 @@ export default function AiBiSolution() {
       <HomeArchitectureDiagram/>
       <p className="ai-bi-caption">{t.flow.caption}</p>
     </div></section>
-    <section className="ai-bi-band" aria-labelledby="ai-bi-closing-title"><div className="container ai-bi-section ai-bi-closing"><h2 id="ai-bi-closing-title">{t.closing}</h2><p className="lead">{t.closingLead}</p><a className="btn btn-primary btn-lg" href={studioCtaUrl(STUDIO_LOGIN_URL, 'ai_bi_closing', locale)}>{t.primary}<ArrowUpRight size={17}/></a></div></section>
+    <section className="ai-bi-band" aria-labelledby="ai-bi-closing-title"><div className="container ai-bi-section ai-bi-closing"><h2 id="ai-bi-closing-title">{t.closing}</h2><p className="lead">{t.closingLead}</p><div className="ai-bi-actions"><a className="btn btn-primary btn-lg" href={studioCtaUrl(STUDIO_LOGIN_URL, 'ai_bi_closing', locale)}>{t.primary}<ArrowUpRight size={17}/></a><a className="ai-bi-text-link" href={l('/products/enterprise/#contact')}>{t.contact}<ArrowUpRight size={16}/></a></div></div></section>
   </SiteLayout>;
 }
