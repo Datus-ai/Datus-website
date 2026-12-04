@@ -51,6 +51,7 @@ export const MIRRORED_PATHS = [
   "/solutions/semantic-layer/",
   "/solutions/ontology/",
   "/apache-ossie/",
+  "/book-a-demo/",
   "/solutions/ai-bi/",
   "/solutions/retail-analytics/",
   "/solutions/composable-analytics/",

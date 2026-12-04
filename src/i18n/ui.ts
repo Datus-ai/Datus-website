@@ -97,6 +97,9 @@ export type UiMessages = {
   };
   common: {
     tryStudio: string;
+    bookDemo: string;
+    demoTitle: string;
+    demoLead: string;
     capabilities: string;
     whatYouGet: string;
     quickstart: string;
@@ -109,6 +112,7 @@ export type UiMessages = {
     company: string;
     workEmail: string;
     dataStack: string;
+    optional: string;
     problem: string;
     submit: string;
     submitting: string;
@@ -118,6 +122,7 @@ export type UiMessages = {
     genericError: string;
     other: string;
     close: string;
+    cancel: string;
     dialogTitle: string;
     dialogLead: string;
     dialogThanksBody: string;
@@ -265,6 +270,9 @@ export const UI: Record<Locale, UiMessages> = {
     },
     common: {
       tryStudio: "Get Started Free",
+      bookDemo: "Book a demo",
+      demoTitle: "Talk to Datus about your use case.",
+      demoLead: "Explore your data questions, deployment needs and next steps with our team.",
       capabilities: "Capabilities",
       whatYouGet: "What you get",
       quickstart: "Quickstart",
@@ -275,7 +283,8 @@ export const UI: Record<Locale, UiMessages> = {
       fullName: "Full name *",
       company: "Company *",
       workEmail: "Work email *",
-      dataStack: "Data stack",
+      dataStack: "Which data platforms does your team use?",
+      optional: "(optional)",
       problem: "What are you trying to solve? (optional)",
       submit: "Request a meeting",
       submitting: "Sending…",
@@ -285,6 +294,7 @@ export const UI: Record<Locale, UiMessages> = {
       genericError: "Something went wrong. Try again.",
       other: "Other",
       close: "Close",
+      cancel: "Cancel",
       dialogTitle: "Contact us about Enterprise & BYOC",
       dialogLead:
         "Tell us a little about your team and what you're trying to do. We'll get back within one business day.",
@@ -430,6 +440,9 @@ export const UI: Record<Locale, UiMessages> = {
     },
     common: {
       tryStudio: "免费开始使用",
+      bookDemo: "预约演示",
+      demoTitle: "与 Datus 团队聊聊你的业务场景。",
+      demoLead: "一起了解数据问题、部署需求与适合团队的下一步。",
       capabilities: "核心能力",
       whatYouGet: "你能得到什么",
       quickstart: "快速开始",
@@ -440,7 +453,8 @@ export const UI: Record<Locale, UiMessages> = {
       fullName: "姓名 *",
       company: "公司 *",
       workEmail: "工作邮箱 *",
-      dataStack: "数据技术栈",
+      dataStack: "团队目前使用哪些数据平台？",
+      optional: "（选填）",
       problem: "你想解决什么问题？（选填）",
       submit: "预约沟通",
       submitting: "提交中…",
@@ -450,6 +464,7 @@ export const UI: Record<Locale, UiMessages> = {
       genericError: "出了点问题，请重试。",
       other: "其他",
       close: "关闭",
+      cancel: "取消",
       dialogTitle: "咨询企业版与 BYOC",
       dialogLead: "简单说说你的团队和想解决的问题，我们会在一个工作日内回复。",
       dialogThanksBody: "我们通常在一个工作日内回复。在此期间，也欢迎直接发邮件到 ",

@@ -5,7 +5,6 @@ import FAQ from "./components/FAQ";
 import IndustryUseCases from "./components/IndustryUseCases";
 import HomeResources from "./components/HomeResources";
 import RotatingPrompt from "./components/RotatingPrompt";
-import { EnterpriseInquiryDialog } from "./components/EnterpriseInquiryDialog";
 import { DOSI_URL, STUDIO_LOGIN_URL } from "./config/nav";
 import { useHref, useLocale, useT } from "./i18n/LocaleContext";
 import { studioCtaUrl } from "./lib/studio-cta";
@@ -40,6 +39,8 @@ function InstallCommand({ children }: { children?: ReactNode }) {
 
 function Hero({ t }: { t: HomeCopy }) {
   const studioHref = studioCtaUrl(STUDIO_LOGIN_URL, "home_hero", useLocale());
+  const l = useHref();
+  const shared = useT(UI).common;
   return <section className="nordic-hero nordic-wrap">
     <div className="nordic-hero__grid">
       <div className="nordic-hero__copy">
@@ -52,8 +53,7 @@ function Hero({ t }: { t: HomeCopy }) {
           </> : <>{t.hero.titleLead}<span>{t.hero.titleAccent}</span>{t.hero.titleTail}</>}
         </h1>
         <div className="nordic-lead">{t.hero.lead}</div>
-        <div className="nordic-actions"><a className="btn btn-primary btn-lg" href={studioHref}>{t.hero.ctaPrimary}<ArrowUpRight size={18}/></a><a className="nordic-text-link" href={DOSI_URL} target="_blank" rel="noopener noreferrer">{t.hero.ctaDeveloper}<ArrowUpRight size={16}/></a></div>
-        <EnterpriseInquiryDialog><button className="nordic-enterprise">{t.hero.contact}<ArrowRight size={15}/></button></EnterpriseInquiryDialog>
+        <div className="nordic-actions"><a className="btn btn-primary btn-lg" href={studioHref}>{t.hero.ctaPrimary}<ArrowUpRight size={18}/></a><a className="btn btn-ghost btn-lg home-demo-btn" href={l("/book-a-demo/")}>{shared.bookDemo}<ArrowRight size={16}/></a><a className="nordic-text-link" href={DOSI_URL} target="_blank" rel="noopener noreferrer">{t.hero.ctaDeveloper}<ArrowUpRight size={16}/></a></div>
       </div>
       <HeroTerminal t={t}/>
     </div>

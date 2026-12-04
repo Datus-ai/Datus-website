@@ -101,9 +101,11 @@ export default function SiteNav({ logoSrc = "/logo_dark.svg", controls }: { logo
           {formatStarCount(stars)}
         </a>
 
-        <a className="btn btn-primary btn-sm" href={studioHref}>
+        <a className="btn btn-ghost btn-sm nav-studio-btn" href={studioHref}>
           {UI[locale].common.tryStudio}
         </a>
+
+        <a className="btn btn-primary btn-sm nav-demo-btn" href={l("/book-a-demo/")}>{UI[locale].common.bookDemo}</a>
 
         <button
           className="site-nav__burger"
@@ -141,6 +143,7 @@ function MobileMenu({ onClose }: { onClose: () => void }) {
       onClick={onClose}
     >
       <div style={{ display: "grid", gap: 6 }}>
+        <a className="btn btn-primary btn-lg mobile-demo-btn" href={l("/book-a-demo/")}>{UI[locale].common.bookDemo}</a>
         {siteNav(locale).map((item) =>
           item.children ? (
             <div key={item.label} style={{ padding: "10px 0" }}>

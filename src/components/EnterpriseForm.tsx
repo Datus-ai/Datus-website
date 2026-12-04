@@ -4,13 +4,9 @@ import { CONTACT_EMAIL } from "../config/nav";
 import { useFormspree } from "../hooks/useFormspree";
 import { useLocale } from "../i18n/LocaleContext";
 import { UI } from "../i18n/ui";
-
-// Vendor names are proper nouns; only the trailing "Other" is translated. The
-// submitted value stays English so the CRM sees one consistent vocabulary.
-const DATA_STACKS = [
-  "Snowflake", "Databricks", "BigQuery", "Redshift", "StarRocks", "ClickHouse",
-  "Doris", "Greenplum", "PostgreSQL", "MySQL", "Hive", "Spark", "Trino", "Other",
-];
+import { trackLeadRequest } from "../lib/demo-tracking";
+import DataStackPicker from "./DataStackPicker";
+import "./lead-form-surface.css";
 
 const labelStyle: React.CSSProperties = {
   display: "block",
@@ -30,22 +26,19 @@ const inputStyle: React.CSSProperties = {
   border: "1px solid var(--line-strong)",
   color: "var(--ink)",
   fontSize: 14,
-  outline: "none",
 };
 
 export default function EnterpriseForm() {
-  const t = UI[useLocale()].form;
+  const locale = useLocale();
+  const t = UI[locale].form;
   const { status, error, submit } = useFormspree();
   const [form, setForm] = useState({ name: "", email: "", company: "", problem: "" });
   const [stacks, setStacks] = useState<string[]>([]);
 
-  function toggleStack(s: string) {
-    setStacks((cur) => (cur.includes(s) ? cur.filter((x) => x !== s) : [...cur, s]));
-  }
-
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    submit({
+    if (!e.currentTarget.reportValidity()) return;
+    const sent = await submit({
       name: form.name.trim(),
       email: form.email.trim(),
       company: form.company.trim(),
@@ -53,6 +46,7 @@ export default function EnterpriseForm() {
       problem: form.problem.trim(),
       source: "datus.ai — Enterprise page form",
     });
+    if (sent) trackLeadRequest(locale, "enterprise_page_form");
   }
 
   if (status === "success") {
@@ -74,12 +68,12 @@ export default function EnterpriseForm() {
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14 }}>
         <div>
           <label style={labelStyle} htmlFor="ent-name">{t.fullName}</label>
-          <input id="ent-name" style={inputStyle} required autoComplete="name"
+          <input id="ent-name" style={inputStyle} required pattern=".*\S.*" autoComplete="name"
             value={form.name} onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))} />
         </div>
         <div>
           <label style={labelStyle} htmlFor="ent-company">{t.company}</label>
-          <input id="ent-company" style={inputStyle} required autoComplete="organization"
+          <input id="ent-company" style={inputStyle} required pattern=".*\S.*" autoComplete="organization"
             value={form.company} onChange={(e) => setForm((f) => ({ ...f, company: e.target.value }))} />
         </div>
       </div>
@@ -90,26 +84,7 @@ export default function EnterpriseForm() {
           value={form.email} onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))} />
       </div>
 
-      <div>
-        <label style={labelStyle}>{t.dataStack}</label>
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-          {DATA_STACKS.map((s) => {
-            const on = stacks.includes(s);
-            return (
-              <button key={s} type="button" onClick={() => toggleStack(s)}
-                style={{
-                  fontFamily: "var(--font-mono)", fontSize: 13, cursor: "pointer",
-                  padding: "7px 13px", borderRadius: 999,
-                  border: `1px solid ${on ? "var(--brand-bright)" : "var(--line-strong)"}`,
-                  background: on ? "var(--brand-soft)" : "transparent",
-                  color: on ? "#fff" : "var(--ink-muted)",
-                }}>
-                {s === "Other" ? t.other : s}
-              </button>
-            );
-          })}
-        </div>
-      </div>
+      <DataStackPicker value={stacks} onChange={setStacks} disabled={status === "submitting"} />
 
       <div>
         <label style={labelStyle} htmlFor="ent-problem">{t.problem}</label>
@@ -119,7 +94,7 @@ export default function EnterpriseForm() {
       </div>
 
       {status === "error" && error && (
-        <p style={{ color: "#fca5a5", fontSize: 13, margin: 0 }}>{error}</p>
+        <p role="alert" style={{ color: "#a62532", fontSize: 13, margin: 0 }}>{t.genericError} <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
       )}
 
       <div>
