@@ -74,6 +74,7 @@ const CATEGORIES = [
       "dosi-vs-metricflow", "dosi-with-cube", "cube-semantic-layer-alternatives",
       "ai-native-semantic-layer", "dosi-semantic-layer-northstar-example", "apache-ossie-dosi-quickstart",
       "semantic-layer-vs-ontology", "from-semantic-layer-to-ontology",
+      "open-semantic-layer-apache-doris-data-agents",
       "semantic-layer-based-ontology", "ontology-for-ai-agents-five-approaches", "why-text-to-sql-fails-without-a-semantic-layer"] },
   { label: "Agentic Analytics", description: "AI agents that plan and run multi-step analytical work — and what has to be true underneath for it to be reliable.",
     slugs: ["ai-data-analysis-tools", "sql-python-ai-analysis-workflow", "augmented-analytics", "generative-ai-data-analytics", "decision-intelligence", "ai-data-exploration", "agentic-analytics-platforms", "agent-memory-approved-metrics", "ai-analytics-roi", "html-dashboard-data-permissions", "what-is-agentic-analytics", "what-is-conversational-bi", "row-level-security-ai-analytics", "validate-business-rules-ai-agents", "data-lineage-ai-analytics", "cube-agentic-analytics", "composable-analytics-agent-built-dashboards", "is-the-dashboard-dead"] },

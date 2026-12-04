@@ -530,5 +530,9 @@
   "generative-ai-data-analytics": {
     "image": "/images/generative-ai-data-analytics/cover-editorial.jpg",
     "source": "reused"
+  },
+  "open-semantic-layer-apache-doris-data-agents": {
+    "image": "/images/open-semantic-layer-apache-doris-data-agents/architecture.svg",
+    "source": "reused"
   }
 }

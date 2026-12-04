@@ -112,6 +112,13 @@ Data Contract, Medallion Architecture, Change Data Capture.
 
 ## New posts (written by this agent)
 
+### open-semantic-layer-apache-doris-data-agents
+- Title: An Open Semantic Layer for Data Agents on Apache Doris
+- Category: Semantic Layer
+- Article: /blog/open-semantic-layer-apache-doris-data-agents/
+- PR: https://github.com/Datus-ai/Datus-website/pull/156 — awaiting review; not published.
+
+
 ### what-is-headless-bi
 - Title: What Is Headless BI? Shared Metrics Beyond Dashboards
 - Target keyword: headless BI
