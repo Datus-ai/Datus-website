@@ -10,6 +10,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import matter from "gray-matter";
 import { studioUrl } from "../src/lib/studio-url.mjs";
+import { UI } from "../src/i18n/ui.ts";
 import MarkdownIt from "markdown-it";
 import anchor from "markdown-it-anchor";
 import { prepareCovers } from "./lib/blog-covers.mjs";
@@ -212,7 +213,13 @@ function navHtml() {
   <nav class="site-nav__links" aria-label="Primary">
     <div class="nav-dd"><button class="nav-link" type="button">Products ${SVG.chevron}</button>
       <div class="nav-dd__menu">${products}</div></div>
-    <div class="nav-dd"><button class="nav-link" type="button">Solutions ${SVG.chevron}</button><div class="nav-dd__menu"><a class="nav-dd__item" href="/solutions/semantic-layer/"><span class="nav-dd__item-title">Semantic Layer</span><span class="nav-dd__item-desc">Shared business definitions for teams and AI agents.</span></a><a class="nav-dd__item" href="/solutions/ai-bi/"><span class="nav-dd__item-title">AI/BI</span><span class="nav-dd__item-desc">AI business intelligence with reviewable answers.</span></a><a class="nav-dd__item" href="/solutions/composable-analytics/"><span class="nav-dd__item-title">Composable Analytics</span><span class="nav-dd__item-desc">Build adaptable views from shared metric definitions.</span></a></div></div>
+    <div class="nav-dd"><button class="nav-link" type="button">${esc(UI.en.nav.solutions)} ${SVG.chevron}</button><div class="nav-dd__menu">${[
+      ["/solutions/semantic-layer/", UI.en.nav.semanticLayer, UI.en.nav.semanticLayerDesc],
+      ["/solutions/ontology/", UI.en.nav.ontology, UI.en.nav.ontologyDesc],
+      ["/solutions/ai-bi/", UI.en.nav.aiBi, UI.en.nav.aiBiDesc],
+      ["/chatbot/", UI.en.nav.aiChatbot, UI.en.nav.aiChatbotDesc],
+      ["/solutions/composable-analytics/", UI.en.nav.composableAnalytics, UI.en.nav.composableAnalyticsDesc],
+    ].map(([href,label,description]) => `<a class="nav-dd__item" href="${href}"><span class="nav-dd__item-title">${esc(label)}</span><span class="nav-dd__item-desc">${esc(description)}</span></a>`).join("")}</div></div>
     <a class="nav-link" href="/integrations/">Integrations</a>
     <a class="nav-link" href="/pricing/">Pricing</a>
     <a class="nav-link" href="/blog/">Blog</a>
