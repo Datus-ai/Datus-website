@@ -5,13 +5,7 @@ import { useFormspree } from "../hooks/useFormspree";
 import { useLocale } from "../i18n/LocaleContext";
 import { UI } from "../i18n/ui";
 import { trackLeadRequest } from "../lib/demo-tracking";
-
-// Vendor names are proper nouns; only the trailing "Other" is translated. The
-// submitted value stays English so the CRM sees one consistent vocabulary.
-const DATA_STACKS = [
-  "Snowflake", "Databricks", "BigQuery", "Redshift", "StarRocks", "ClickHouse",
-  "Doris", "Greenplum", "PostgreSQL", "MySQL", "Hive", "Spark", "Trino", "Other",
-];
+import DataStackPicker from "./DataStackPicker";
 
 const labelStyle: React.CSSProperties = {
   display: "block",
@@ -40,10 +34,6 @@ export default function EnterpriseForm() {
   const { status, error, submit } = useFormspree();
   const [form, setForm] = useState({ name: "", email: "", company: "", problem: "" });
   const [stacks, setStacks] = useState<string[]>([]);
-
-  function toggleStack(s: string) {
-    setStacks((cur) => (cur.includes(s) ? cur.filter((x) => x !== s) : [...cur, s]));
-  }
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -94,26 +84,7 @@ export default function EnterpriseForm() {
           value={form.email} onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))} />
       </div>
 
-      <div>
-        <label style={labelStyle}>{t.dataStack}</label>
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-          {DATA_STACKS.map((s) => {
-            const on = stacks.includes(s);
-            return (
-              <button key={s} type="button" onClick={() => toggleStack(s)}
-                style={{
-                  fontFamily: "var(--font-mono)", fontSize: 13, cursor: "pointer",
-                  padding: "7px 13px", borderRadius: 999,
-                  border: `1px solid ${on ? "var(--brand-bright)" : "var(--line-strong)"}`,
-                  background: on ? "var(--brand-soft)" : "transparent",
-                  color: on ? "#fff" : "var(--ink-muted)",
-                }}>
-                {s === "Other" ? t.other : s}
-              </button>
-            );
-          })}
-        </div>
-      </div>
+      <DataStackPicker value={stacks} onChange={setStacks} disabled={status === "submitting"} />
 
       <div>
         <label style={labelStyle} htmlFor="ent-problem">{t.problem}</label>

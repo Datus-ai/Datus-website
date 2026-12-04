@@ -110,6 +110,7 @@ export type UiMessages = {
     company: string;
     workEmail: string;
     dataStack: string;
+    optional: string;
     problem: string;
     submit: string;
     submitting: string;
@@ -279,6 +280,7 @@ export const UI: Record<Locale, UiMessages> = {
       company: "Company *",
       workEmail: "Work email *",
       dataStack: "Data stack",
+      optional: "(optional)",
       problem: "What are you trying to solve? (optional)",
       submit: "Request a meeting",
       submitting: "Sending…",
@@ -446,6 +448,7 @@ export const UI: Record<Locale, UiMessages> = {
       company: "公司 *",
       workEmail: "工作邮箱 *",
       dataStack: "数据技术栈",
+      optional: "（选填）",
       problem: "你想解决什么问题？（选填）",
       submit: "预约沟通",
       submitting: "提交中…",

@@ -35,6 +35,14 @@ try {
    await page.$eval('[role=dialog]', async el => {await Promise.all(el.getAnimations().map(animation => animation.finished.catch(()=>{})));});
   }
   await page.evaluate(() => {window.testEvents=[]; window.gtag=(...args)=>window.testEvents.push(args);});
+  const hasStacks = fixture.prefix !== 'enterprise';
+  const expectedStack = hasStacks && consent ? 'Snowflake, BigQuery' : '';
+  if (hasStacks) {
+   for (const stack of ['Snowflake','BigQuery']) await page.click(`button[data-stack="${stack}"]`);
+   if (!consent) for (const stack of ['Snowflake','BigQuery']) await page.click(`button[data-stack="${stack}"]`);
+   assert.equal(posts.length,0,'Choosing a stack must not submit');
+   assert.equal(await page.$eval('button[data-stack="Snowflake"]',e=>e.getAttribute('aria-pressed')),String(consent));
+  }
   const submit = 'form button[type=submit]';
   const name = `#${fixture.prefix}-name`, email = `#${fixture.prefix}-email`, company = `#${fixture.prefix}-company`;
   await page.click(submit); assert.equal(posts.length,0);
@@ -47,16 +55,18 @@ try {
   await page.type(`#${fixture.prefix}-${fixture.message}`,'A sample business question');
   await page.click(submit); await page.waitForSelector('[role=alert]');
   assert.equal(posts.length,1); assert.equal(await page.$eval(email,e=>e.value),'reviewer@example.com');
+  if (hasStacks) {assert.equal(posts[0].data_stack,expectedStack); assert.equal(await page.$eval('button[data-stack="Snowflake"]',e=>e.getAttribute('aria-pressed')),String(consent));}
   assert.equal((await page.evaluate(()=>window.testEvents.filter(x=>x[1]==='generate_lead'))).length,0);
   mode='success'; await page.click(submit); await page.waitForSelector(email,{hidden:true});
   assert.equal(posts.length,2); assert.equal(posts[1].email,'reviewer@example.com');
+  if (hasStacks) assert.equal(posts[1].data_stack,expectedStack);
   if (fixture.prefix==='demo') {assert.equal(posts[1].page,path); assert.equal(posts[1].locale,locale);}
   const leads = await page.evaluate(()=>window.testEvents.filter(x=>x[1]==='generate_lead'));
   assert.equal(leads.length,consent?1:0);
   if (consent) {
    assert.deepEqual(Object.keys(leads[0][2]).sort(),['locale','method','page_path','transport_type']);
    assert.equal(leads[0][2].page_path,path); assert.equal(leads[0][2].method,fixture.method); assert.equal(leads[0][2].locale,locale);
-   assert(!/reviewer|private|sample business|Example Company/.test(JSON.stringify(leads)));
+   assert(!/reviewer|private|sample business|Example Company|Snowflake|BigQuery/.test(JSON.stringify(leads)));
   }
   await page.close(); console.log(`PASS ${path}, analytics ${consent}: validation, error/retry, retained input, acknowledgement and privacy`);
  }
