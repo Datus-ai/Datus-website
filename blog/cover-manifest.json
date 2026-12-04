@@ -1,4 +1,8 @@
 {
+  "build-ai-context-layer": {
+    "image": "/images/build-ai-context-layer/cover.jpg",
+    "source": "reused"
+  },
   "ai-data-analysis-tools": {
     "image": "/images/ai-data-analysis-tools/cover.jpg",
     "source": "reused"

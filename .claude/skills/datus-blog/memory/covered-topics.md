@@ -1170,3 +1170,10 @@ land on the new article by design.
 - Category: Agentic Analytics. Date: 2026-12-02.
 - Validation: production build and SEO checks passed.
 - PR: https://github.com/Datus-ai/Datus-website/pull/165. Status: open; not merged.
+
+
+### build-ai-context-layer
+- Title: Building an AI Context Layer from SQL, Docs and Data Models
+- Category: Semantic Layer
+- Article: /blog/build-ai-context-layer/
+- PR: https://github.com/Datus-ai/Datus-website/pull/155 — awaiting review; not published.

@@ -165,3 +165,5 @@ It demonstrates agreement for the checked data and query scope. It does not esta
 - [Data Lineage for AI Analytics: From Answers to Sources](/blog/data-lineage-ai-analytics/)
 
 To use those definitions in a checked analysis, see [SQL and Python for AI Data Analysis: A Practical Workflow](/blog/sql-python-ai-analysis-workflow/).
+
+When a query disagrees with policy documents or an existing model, see [building an AI context layer from SQL, docs and data models](/blog/build-ai-context-layer/) for the source-comparison and review process.
