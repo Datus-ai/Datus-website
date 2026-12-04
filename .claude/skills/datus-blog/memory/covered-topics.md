@@ -41,6 +41,7 @@ this agent)".
 
 ### Comparison / landscape
 - `best-data-engineering-agents-2026` — best DE agents 2026 (**canonical** comparison post); `best-data-engineering-agents` is a noindex redirect to it, not a second article.
+  - Refreshed 2026-12-04: updated documented product scopes, context and execution boundaries, added Genie Code and a blank pilot evaluation worksheet; retained the title, original date, author, and canonical URL.
 - `platform-native-data-agents-compared` — Cortex/Genie/BigQuery vs open cross-stack
 - `open-source-data-engineering-agents` — Datus/Wren/Altimate; when to self-host
 - `data-engineering-agent-vs-claude-code` — DE agent vs Claude Code
