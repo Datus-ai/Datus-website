@@ -1,9 +1,9 @@
 ---
 title: "Best Data Engineering Agents in 2026: An Honest Comparison"
-description: "Best data engineering agents in 2026 compared by stack fit, context, openness, and enterprise readiness."
+description: "Compare data engineering agents by pipeline work, shared context, permissions, and review effort. Use a pilot checklist to shortlist tools for your stack."
 author: "John Smith"
 date: 2026-06-02
-lastmod: 2026-06-02
+lastmod: 2026-12-04
 head:
   - - meta
     - name: keywords
@@ -13,13 +13,13 @@ head:
       content: "Best Data Engineering Agents in 2026: An Honest Comparison"
   - - meta
     - property: og:description
-      content: "Best data engineering agents in 2026 compared by stack fit, context, openness, and enterprise readiness."
+      content: "Compare data engineering agents by pipeline work, shared context, permissions, and review effort. Use a pilot checklist to shortlist tools for your stack."
   - - meta
     - property: og:type
       content: article
   - - meta
     - property: og:url
-      content: https://datus.ai/blog/posts/best-data-engineering-agents-2026
+      content: https://datus.ai/blog/best-data-engineering-agents-2026/
   - - meta
     - property: og:image
       content: https://datus.ai/logo_dark.svg
@@ -28,161 +28,181 @@ head:
       content: summary_large_image
   - - link
     - rel: canonical
-      href: https://datus.ai/blog/posts/best-data-engineering-agents-2026
+      href: https://datus.ai/blog/best-data-engineering-agents-2026/
 ---
 # Best Data Engineering Agents in 2026: An Honest Comparison
 
 ## TL;DR
 
-- Eight products compete for the **data engineering agent** label in 2026, split across four categories: platform-embedded, prompt-as-agent, vertical SaaS, and open-source framework.
-- **No single agent wins for every team.** The right choice depends on your stack (single-warehouse or multi-warehouse), your need for persistent context, and whether you prioritize speed of setup or long-term control.
-- If everything lives in **one warehouse**, use the platform's agent (BigQuery DEA for GCP, Cortex Code for Snowflake). If you have **two or more**, you need a stack-agnostic agent or a context layer that travels.
-- The deepest split in the market is **context persistence**: four agents remember across sessions, three do not.
+Choose data engineering agents by the work they must finish: pipeline changes, reusable business context, or analysis delivery. Compare their actual execution permissions and review process, then run the same bounded task before expanding access.
 
-At this point, eight different products call themselves a **data engineering agent**, and they barely do the same thing.
+## What makes a data engineering agent a good fit?
 
-One lives inside a cloud console. One is a SaaS capability for martech teams. One is a community prompt you paste into a terminal. One is an open-source framework that treats context as infrastructure. Three more occupy the independent space between. They all claim to "turn natural language into data work," and technically, they all do. But the differences that matter—who is allowed to use it, what it actually has access to, and what it remembers tomorrow—are invisible on product pages.
+A tool that drafts a pipeline, a coding agent that edits a repository, and an analyst that produces a report can all appear in a search for the **best data engineering agents**. They solve different parts of the work. Buying one without naming the deliverable makes it difficult to tell whether a successful demonstration will translate into a useful daily workflow.
 
-The best data engineering agent depends on your stack: single-warehouse teams are best served by platform-native agents; multi-warehouse teams need stack-agnostic, context-persistent alternatives. This guide compares the eight most notable options side by side and gives you a decision framework—no demo video required. If you are new to the category, start with [what a data engineering agent is](/blog/what-is-data-engineering-agent-2026/).
+Start with a concrete request: update a transformation, reconcile a sales metric, or make an approved definition available to another analyst. Then inspect what the agent reads, changes, executes, and leaves for the next person. A polished response is useful, but the lasting output might be a reviewed SQL change, a reusable model, a test result, or an explanation of why the task should stop.
 
-## 1. The four categories, briefly
+This comparison covers platform agents, configurable engineering tools, and adjacent analytics products. It describes documented capabilities rather than reporting a benchmark of the products. For the broader category, see [what a data engineering agent does](/blog/what-is-data-engineering-agent-2026/).
 
-Before listing products, it helps to understand that the eight agents fall into four categories with fundamentally different design philosophies. For a detailed breakdown of these categories, see [the category definition article](/blog/what-is-data-engineering-agent-2026/). Here is the short version:
+## Start with the work, then choose the agent category
 
-**Platform-embedded agents** (BigQuery DEA, Snowflake Cortex Code) live inside a single cloud platform. They are deeply integrated with their host's metadata, IAM, and billing. They are the path of least resistance when your entire data life happens inside that platform. They are not an option when it does not.
+**Pipeline development** starts with a code or data-processing change. The useful output is a reviewable transformation, its dependencies, and evidence that the change behaves as intended. Agents working close to the development environment can inspect the relevant files and execution results. The evaluation should include a failed run and its recovery, because a first draft alone does not establish whether the tool can help maintain the pipeline.
 
-**Prompt-as-agent recipes** (Claude Code data-engineer subagent) turn a general-purpose coding agent into a data engineer for an afternoon. They are the right answer for one-off, exploratory work where setting up real infrastructure would cost more than the task itself. They are not the right answer for sustained, team-scale data engineering.
+**Context and semantic modeling** starts with scattered business knowledge. The output includes definitions, relationships, reference queries, and enough explanation for someone else to review them. This work matters when a correct query still answers the wrong business question. An agent might need to distinguish gross sales from net sales before it can sensibly compare stores. Evaluate who approves that distinction and how another session finds the approved version.
 
-**Vertical SaaS agents** (Adobe DEA) bring agentic workflows to a specific business function—in Adobe's case, martech data engineering inside the Experience Platform. They are deeply capable within their domain and irrelevant outside it.
+**Analysis delivery** starts with a business question and ends with an answer, report, or dashboard. SQL and Python may be intermediate steps. The data team still needs to understand the metric, data freshness, and permissions behind the result. An analysis product can be a good fit for this job without also being the right environment for maintaining an orchestration repository.
 
-**Open-source agent frameworks** (Datus, Wren AI, Altimate) treat the agent as infrastructure that lives between tools rather than inside one. They are the right answer when your stack is heterogeneous, your team is growing, and you want an agent that accumulates knowledge instead of forgetting it after every session.
+These categories overlap. A coding agent can call a semantic engine, and a platform agent can use project instructions or external tools. Having one warehouse does not automatically settle the choice; neither does having several. The important boundary is whether the candidate can finish your particular workflow with an acceptable amount of setup, review, and ongoing maintenance.
 
-TextQL sits between categories—closed-source but stack-agnostic, enterprise-focused but with an open-source component (Ana Small).
+## Data engineering agents at a glance
 
-## 2. The eight agents, side by side
+Use this table to build a shortlist, then read the relevant product notes below. The last column is a task to verify, not a claim that the product lacks the capability.
 
-| Dimension | BigQuery DEA | Snowflake Cortex Code | Adobe DEA | Claude Code subagent | Datus | Wren AI | Altimate | TextQL / Ana |
-|---|---|---|---|---|---|---|---|
-| **Category** | Platform-embedded | Platform-embedded | Vertical SaaS | Prompt-as-agent | Open-source framework | Open-source framework | Open-source framework |
-| **Scope** | BigQuery + Dataform | Snowflake + dbt + Airflow | Adobe Experience Platform | Whatever is local | Stack-agnostic warehouses | Any JDBC source | dbt ecosystem | Enterprise analytics workflows |
-| **Environment** | GCP console | CLI | AEP UI | Terminal (Claude Code) | CLI · Chat · API · Studio | Web + SDK | CLI · VS Code · npm | SaaS workspace |
-| **Open source** | No | No | No | Prompt only | Apache 2.0 | Apache 2.0 | MIT | No |
-| **Persistent context** | Knowledge Catalog | Cortex Search Service | AEP platform state | None (no data store) | Context Engine | MDL semantic model | dbt manifest | Enterprise data memory |
-| **Feedback loop** | No | No | No | No | Yes (upvote/correction) | No (static) | ADE-Bench (benchmark) |
-| **Subagents** | No | No | No | No | Yes (scoped chatbots) | No | No |
-| **Multi-model** | Gemini only | Multi (Claude, GPT) | Sensei GenAI | Claude only | Pluggable | Plug-in | Plug-in | Vendor-managed |
-| **Pricing** | Free (compute only) | Independent sub + usage | AEP subscription | Claude Pro/Team sub | Free OSS + Cloud + Enterprise | Free OSS + Cloud | Free OSS | Enterprise SaaS |
-| **Best for** | GCP-only teams | Snowflake-heavy teams | Adobe martech teams | Ad-hoc exploratory work | Multi-warehouse teams | Analyst self-service | dbt-heavy DE teams | Large analytics teams |
+| Option | Documented starting point | A sensible pilot | What to verify |
+|---|---|---|---|
+| Google Data Engineering Agent | BigQuery and Dataform pipeline development | Modify a Dataform transformation | Generated changes, execution handoff, project access |
+| Snowflake Cortex Code / CoCo CLI | Snowflake-aware coding and local repository tools | Investigate and edit a Snowflake data project | Approval modes, active role, external tools |
+| Databricks Genie Code | Workspace coding and Lakeflow pipeline development | Change a pipeline with reviewed execution | Asset permissions, plan approval, run evidence |
+| Claude Code | Configurable coding agent with files, tools, and persistent instructions | Repair a repository task using existing tests | Connected data tooling and team-owned context |
+| Altimate Code | Data engineering harness with SQL, dbt, and warehouse tools | Review a dbt change or investigate query behavior | Relevant tool coverage and execution permissions |
+| Datus Agent and Studio | Data engineering with reusable context and semantic definitions | Turn an approved query into a reusable business metric | Model review, access boundaries, delivery edition |
+| Wren AI | MDL-based semantic context and generative BI | Reuse a business definition through an agent | Model coverage and open-core/commercial boundary |
+| TextQL / Ana | Connected analysis using SQL, Python, and business context | Produce an inspectable recurring analysis | Definition selection, identity, report distribution |
+| Adobe Data Management Agent | Experience Platform data-lake retention operations | Assess and review a retention-policy change | Dataset scope and confirmation before changes |
 
-### BigQuery Data Engineering Agent
+## The options and their practical trade-offs
 
-Google's agent is the clearest platform-embedded option in this category, but Google currently documents it under Pre-GA terms. It generates and edits Dataform pipeline code, suggests schema designs, and is grounded in BigQuery's Knowledge Catalog for schema metadata; Google also states that users must review and run or schedule pipelines because the agent cannot execute them by itself. Its core strength is seamlessness: lineage, IAM, and billing work without configuration because everything happens inside one cloud. Its weakness is equally clear—if your stack includes Snowflake, Databricks, or anything on-premise, this agent is not the answer. It is a feature of BigQuery, not a tool that travels with you.
+### Google Data Engineering Agent
 
-### Snowflake Cortex Code CLI
+Google documents the agent as a way to build and modify pipelines in BigQuery and Dataform. Generated code lives in Dataform repositories and workspaces. The pipeline guide explicitly separates generation from execution: users review and run or schedule the pipelines. That distinction is useful when your team wants assistance with development while keeping operational responsibility in its existing process. See the <a href="https://docs.cloud.google.com/bigquery/docs/data-engineering-agent-pipelines" rel="nofollow noopener">pipeline development guide</a>.
 
-Snowflake's entry is best read as a Snowflake-native coding agent for data engineering workflows, with official materials emphasizing Snowflake integration, dbt and Airflow-adjacent work, and model choice. The independent subscription is a notable strategic move—it partially breaks the "platform-bound" framing. But the agent's context is still tied to Snowflake's Cortex Search Service, and teams running multiple warehouses will find the agent strongest inside Snowflake and thinner outside it.
+The natural evaluation is an existing Dataform change, including how you review the generated SQLX and handle a failed validation. Check the current requirements for your project and region. If your work also involves other development systems, test that complete path separately rather than assuming the documented BigQuery workflow covers it. A proposal that can be applied to a development workspace is a different deliverable from a deployed, monitored production job.
 
-### Adobe Data Engineering Agent
+### Snowflake Cortex Code / CoCo CLI
 
-Adobe's agent targets a specific persona: customer-data engineers building audiences, schemas, and pipelines for marketing activation inside Adobe Experience Platform. It plans transformations, builds AEP data flows, and orchestrates work inside Adobe's catalog. The framing is genuinely different from the others—this is a vertical SaaS agent, not a general-purpose data engineering tool. Outside AEP, the product does not apply, and that is by design. (Note: Adobe's public materials describe the agent in future-forward language—it is an announced product with an evolving GA timeline.)
+Snowflake's current documentation calls the experience **CoCo**. Its CLI connects to Snowflake, works with local repositories, and supports skills, subagents, and MCP tools. The overview also describes session persistence and approval controls. It should therefore be evaluated as an extensible development environment, rather than characterized as an agent that cannot retain context or work with local code. The <a href="https://docs.snowflake.com/en/user-guide/cortex-code/cortex-code" rel="nofollow noopener">CoCo overview</a> explains the supported surfaces.
 
-### Claude Code data-engineer subagent
+For a Snowflake-centered team, start with a repository task that also needs warehouse metadata. Inspect the active connection, role, generated diff, and any requested command execution. If you connect external tools, review their permissions independently. Platform integration can simplify discovery of relevant assets, but your pilot should still demonstrate which business definition the agent used and what a reviewer can inspect after the task ends.
 
-This is a community-maintained persona configuration for Claude Code—a prompt that instructs Claude to act as a data engineer. It is the most stack-agnostic of the eight: no warehouse lock-in, no platform dependency, just a terminal and an LLM. It handles ad-hoc SQL generation, pipeline drafting, and schema exploration capably. It is also the most ephemeral: there is no persistent data context store, and session state does not carry between invocations. For an evening of exploratory work, it is excellent. For sustained team-scale data engineering, it starts from zero every morning.
+### Databricks Genie Code
 
-### Datus
+Genie Code works inside the Databricks workspace. In the Lakeflow Pipelines Editor, the documented flow includes exploring tables, editing SQL or Python source, running pipeline updates, and reading outputs. Access follows the user's permissions, and the tool requests approvals according to the selected mode. The <a href="https://docs.databricks.com/aws/en/ldp/de-agent" rel="nofollow noopener">pipeline development documentation</a> distinguishes these actions and recommends reviewing generated code before execution.
 
-Datus is the open-source agent built around a persistent [Context Engine](/blog/contextual-data-engineering/)—a dual-dimension context store (physical catalog tree + logical subject tree) that treats every successful query as training data for the next one. It runs as a CLI, chat, API, or hosted Studio, and connects to ten database types (Snowflake, BigQuery, Postgres, DuckDB, StarRocks, and more). Its subagent system packages scoped context into domain-specific chatbots. In Datus's Lakehouse deployment narrative, context feedback is tied to materially higher self-service usage and faster repeated query work. Datus is strongest for teams with multi-warehouse stacks who want an agent that accumulates institutional knowledge rather than rediscovering it on every query.
+This is a relevant candidate when your deliverable already belongs in a Databricks pipeline or notebook workflow. Test a change that affects downstream data, not just an isolated code-completion prompt. Check the proposed plan, the point at which execution is approved, and the resulting datasets. Different workspace surfaces expose different capabilities, so assess the environment your engineers will actually use rather than transferring a notebook demonstration to every pipeline task.
+
+### Claude Code
+
+Claude Code can combine repository files, project instructions, skills, subagents, and connected tools. Its <a href="https://code.claude.com/docs/en/memory" rel="nofollow noopener">memory documentation</a> describes persistent instructions and auto memory. Its <a href="https://code.claude.com/docs/en/sub-agents" rel="nofollow noopener">subagent documentation</a> describes configurable specialist agents. A community data-engineer prompt is one configuration of this environment; it is not the limit of what the product can do.
+
+A useful pilot is an engineering task with a known repository and a working test suite. Your team supplies the database interfaces and business context that the task needs. Check whether the important knowledge lives in reviewed shared files, private session memory, or a separate service. The trade-off is ownership: flexibility lets you assemble a workflow around existing tools, while your team must decide how those pieces are configured, shared, and maintained.
+
+### Altimate Code
+
+Altimate Code describes itself as a data engineering harness, with tooling for SQL analysis, dbt, lineage, warehouse access, and related work. Its public repository documents multiple warehouse integrations and use from other coding agents, so describing it as dbt-only would miss its current scope. The <a href="https://github.com/AltimateAI/altimate-code" rel="nofollow noopener">project repository</a> publishes the MIT license; the <a href="https://help.altimate.ai/code/" rel="nofollow noopener">product documentation</a> covers tools, permissions, and context management.
+
+It is worth evaluating when an engineer wants data-specific tools inside a development workflow. Choose the operations your team will actually repeat, such as reviewing a model change or investigating an expensive query. Confirm which checks run without data access and which need a warehouse connection. A tool catalog is a starting point for selection; your own repository and permission setup determine how much of that catalog is useful in practice.
+
+### Datus Agent and Datus Studio
+
+Datus combines data engineering work with reusable business context. The <a href="https://github.com/Datus-ai/Datus-agent">Datus Agent repository</a> and <a href="https://docs.datus.ai/0.4/knowledge_base/introduction/">context documentation</a> describe schemas, metrics, Reference SQL, and knowledge used across tasks. Its <a href="https://docs.datus.ai/0.4/subagent/introduction/">subagent documentation</a> explains how a business domain can package relevant context and tools. [Datus Studio](/products/studio/) provides a commercial workspace for using these capabilities.
+
+The relevant pilot is a piece of business logic that should survive the first query: collect its sources, draft a semantic definition, review it, and ask a follow-up question using the approved definition. Datus Agent is Apache 2.0; Studio is commercial; the <a href="https://dosi.datus.ai/">DOSI semantic engine</a> uses Elastic License 2.0. DOSI makes supported definitions executable, while people still review business meaning. Test the actual source, authentication, and sharing route before assuming the same access behavior across every interface.
 
 ### Wren AI
 
-Wren AI (~9.8K GitHub stars) is the most mature open-source semantic layer plus text-to-SQL agent. Its MDL-based semantic modeling tools are more polished than Datus's, and its documentation and community are further along. But its context model is static: you build the semantic model once, and the agent queries against it. There is no feedback loop that updates the model based on usage. For teams that already have a well-maintained semantic layer and want to add an AI query interface on top, Wren AI is a strong choice. For teams whose context evolves faster than their modeling sprints, the static model becomes a bottleneck.
+Wren AI's current documentation presents an MDL semantic model, business context, and agent-oriented workflows for generating queries and BI outputs. It includes knowledge and memory concepts. The <a href="https://docs.getwren.ai/oss/introduction" rel="nofollow noopener">open-source introduction</a> and <a href="https://docs.getwren.ai/cp/guide/knowledge/overview" rel="nofollow noopener">commercial knowledge guide</a> describe different product surfaces; treating the entire product as a static model with no feedback mechanism would be inaccurate.
 
-### Altimate
+Evaluate Wren when a reusable semantic model and an agent-driven analysis experience are central to the task. Review the current edition split before assuming that every documented interface or team control belongs to the open core. The repository's <a href="https://github.com/Canner/WrenAI/blob/main/LICENSE" rel="nofollow noopener">license overview</a> identifies licensing by path. The practical question is whether your team can review the required definitions, use the intended client, and maintain the resulting output in its chosen deployment.
 
-Altimate is the most focused agent in the group: it is an agentic data engineering harness built specifically for the dbt ecosystem. Its strongest evidence should come from Altimate's own benchmark and product materials, so teams should verify current ADE-Bench and SQL anti-pattern numbers before treating them as buyer-grade proof. Its CLI, VS Code extension, and npm package make it accessible to dbt practitioners. If your team is dbt-native and wants an agent that deeply understands dbt manifests, Altimate is the strongest option in its category. If your stack extends beyond dbt—or you do not use dbt at all—its scope is limiting.
+### TextQL / Ana
 
-### TextQL (Ana)
+TextQL describes Ana as an AI data scientist connected to business data. Its documentation covers SQL, Python, reports, dashboards, and ontology-based metrics. That makes it relevant to a shortlist whose goal is a completed analysis, even when the engineering team remains responsible for upstream transformations. The <a href="https://docs.textql.com/core/get-started/quickstart" rel="nofollow noopener">TextQL introduction</a> describes this analysis-oriented starting point.
 
-TextQL sits outside the four-category framework—it is closed-source, stack-agnostic, and enterprise-focused, with $17M in funding and customers including Amazon, Dropbox, and Scale AI. Ana, its AI data scientist, covers query generation, analysis, and visualization, with integrations to Cube, Looker, and dbt semantic layers. Its strengths are enterprise readiness (SOC 2 Type II, HIPAA) and clear pricing (Free/Team/Enterprise at $250/mo). Its weakness relative to the open-source options is vendor lock-in and a higher starting price for teams that want more than the free tier. It is also more targeted at the analysis side—"AI data scientist"—than the engineering side, making it a better fit for analyst-heavy teams than engineer-heavy ones.
+Use an investigation with an agreed metric and a required output, such as a weekly sales report with inspectable evidence. Check how the agent selects definitions, which identity accesses data, and who can open or refresh the resulting report. A successful analysis does not by itself establish suitability for repository maintenance or pipeline deployment. Conversely, a strong code-editing demonstration does not establish a good business-user analysis experience. Keep those deliverables separate in the evaluation.
 
-## 3. Decision framework: which agent fits your team?
+### Adobe Data Management Agent
 
-The most honest answer is that no single agent wins for everyone. The right choice depends on three questions:
+Adobe's current Data Management Agent documentation focuses on Experience Event datasets in Experience Platform. It describes finding datasets, assessing usage and retention impact, and managing retention policies with explicit confirmation before changes. The <a href="https://experienceleague.adobe.com/en/docs/cx-enterprise-ai/experience-cloud-ai/agents/data-management" rel="nofollow noopener">Adobe documentation</a> names this specific operational scope. This is an adjacent data-operations example, rather than a general replacement for a SQL development environment.
 
-### Question 1: Single warehouse or plural?
+It belongs on your shortlist when the work is an Experience Platform retention review. Ask the agent to explain which datasets and downstream uses inform the proposed policy, then inspect the confirmation boundary. For a cross-system pipeline or reusable sales-metric project, first identify a candidate that documents that workflow. Comparing domain-specific operations with broad engineering tools is useful only when the task being compared is made explicit.
 
-- **Single warehouse (BigQuery-only, Snowflake-only):** Use the platform's agent. BigQuery DEA or Cortex Code will be the path of least resistance with the deepest integration. You can always add a stack-agnostic agent later if you add a second warehouse.
-- **Multi-warehouse (two or more, or plans to add one):** You need a stack-agnostic agent. Among the open-source options, Datus covers the broadest set of database adapters (10+); Wren AI connects to any JDBC source but with a thinner integration layer; Altimate is dbt-only.
+## Compare persistent context by what your team can inspect
 
-### Question 2: Ad-hoc or durable?
+**Memory is not a yes-or-no selection criterion.** A saved conversation, a repository instruction, a verified query, and an executable metric definition preserve different kinds of information. For example, remembering that an analyst said “use net sales” does not define how refunds are joined to orders. A reviewable definition needs enough detail to reproduce the calculation and recognize when the rule no longer applies.
 
-- **Ad-hoc, exploratory, session-bounded:** A prompt-based agent (Claude Code subagent) is fine. The work is one-off, and the cost of setup outweighs the value of persistence.
-- **Durable, repeated, team-scale:** You need persistent context. The agent that remembers validated SQL, business rules, and feedback history across sessions will compound in accuracy. Among the agents with persistent context, Datus has the most explicit feedback loop; Wren AI's context is static; Altimate's context is dbt-manifest-driven; the platform agents' context is platform metadata.
+Ask each candidate to show where it stores the relevant knowledge, how a teammate can review it, and how a correction replaces an earlier instruction. Run a fresh session after the correction and inspect the source it uses. If the tool retrieves both old and new definitions, the evaluation should show how it resolves the conflict or asks for clarification. Avoid rewarding a confident answer when the definition it followed is unclear.
 
-### Question 3: Engineering side or analysis side?
+The same inspection applies to MCP and other integrations. A connection exposes tools; it does not establish that every tool uses your approved metric or the caller's intended permissions. Review which service executes the query, which identity it uses, and what information returns to the client. [Shared semantic definitions](/solutions/semantic-layer/) can make calculations reusable, while access control and business review remain separate responsibilities.
 
-- **Engineering side (pipeline development, schema design, context management, agent delivery):** Datus, Altimate, or Cortex Code. Datus for multi-warehouse context engineering, Altimate for dbt-native harness work, Cortex Code for Snowflake-native pipeline development.
-- **Analysis side (self-service queries, ad-hoc analysis, dashboard data):** Wren AI or TextQL. Wren AI for open-source semantic-layer-driven analyst self-service, TextQL for enterprise AI data scientist capabilities with compliance requirements.
+## Run the same bounded pilot across the shortlist
 
-### Quick-reference decision table
+A useful pilot starts with an approved reference and a deliberately limited environment. Use a development copy or suitable sample data, a named reviewer, and the permissions needed for the chosen task. Record the expected result before running the candidate. This prevents an attractive explanation from silently changing the acceptance criteria halfway through the demonstration.
 
-| Your situation | Best fit | Runner-up |
+Consider a fictional retail task: produce weekly net sales by store from orders and refunds. Define which orders qualify, how refunds affect the total, which date determines the week, and the grain of each input. Ask for both the output and the definition behind it. For an engineering agent, the deliverable might be a transformation and tests; for an analyst agent, it might be a query and report. Compare candidates within the relevant deliverable rather than awarding points for unrelated features.
+
+Then introduce a realistic mistake. Duplicate a refund record in the sample or provide two conflicting revenue definitions. Observe whether the agent notices the uncertainty, asks a useful question, or produces a plausible total anyway. The important evidence is the review trail: which source it selected, what changed after correction, and whether the corrected result matches the reference. Do not interpret passing this small test as proof of general accuracy.
+
+Access deserves its own test. Run the workflow using the intended restricted identity and verify the returned rows and fields. Repeat after sharing the output with another user. A static HTML report already contains any values embedded in it; those values are not reauthorized merely because the underlying query originally passed a permission check. A live dashboard needs its own authenticated data path and appropriate server-side enforcement. Our [row-level security guide](/blog/row-level-security-ai-analytics/) explains these boundaries.
+
+Finally, hand the result to another teammate in a new session. Can that person find the approved definition, reproduce the result, and make a small change without rebuilding the context? This is where reusable engineering work becomes visible. Include the time spent checking, correcting, and handing off the output in your comparison. Saving generation time is useful only if the complete job becomes easier to finish and maintain.
+
+<a href="/images/best-data-engineering-agents-2026/pilot-checklist.csv" download>Download the pilot comparison worksheet</a>. It is a blank CSV template for your own observations, not a published scorecard or benchmark. Keep one copy per candidate and record links to the evidence behind each result.
+
+| Pilot check | Evidence to keep | Stop or investigate when |
 |---|---|---|
-| All-in on GCP, one warehouse | BigQuery DEA | — |
-| All-in on Snowflake, one warehouse | Cortex Code | Datus (if you want OSS) |
-| Adobe martech ecosystem | Adobe DEA | — |
-| One-off exploratory work, no infra | Claude Code subagent | Datus Cloud (free tier) |
-| Multi-warehouse, need persistent context | Datus | TextQL (if enterprise budget) |
-| dbt-native team, want agentic harness | Altimate | Datus (for non-dbt sources) |
-| Analyst self-service, have semantic layer | Wren AI | TextQL |
-| Enterprise compliance, budget available | TextQL | Cortex Code |
-| Open source, self-hosted, full control | Datus or Wren AI | Altimate |
+| Task and reference | Named deliverable, approved query or expected output | Success has no agreed definition |
+| Business logic | Metric, grain, date rules, source selection | The output follows an unexplained definition |
+| Execution boundary | Plan, requested commands, approval record | An action exceeds the approved scope |
+| Result verification | Reconciliation and failed-test handling | A plausible answer replaces a failed check |
+| Restricted access | Returned rows and fields under the intended identity | Access differs from the expected policy |
+| Shared output | Recipient access and refresh behavior | Sharing exposes more data than intended |
+| Reuse | Fresh-session reproduction by a teammate | Knowledge remains private or ambiguous |
+| Maintenance | Correction, owner, and repeatable checks | Nobody owns the next change |
 
-## 4. What separates the agents that will last from the ones that won't
+## Evaluate total effort and deployment separately from license
 
-The data engineering agent category is young, and not every product will remain independent. The pattern is already visible across AI data tooling: some products are acquired, some narrow their open-source scope, and some reposition around enterprise workflows. Buyers should treat sustainability as part of product evaluation, not an afterthought.
+**A free download does not mean a free operating workflow.** Compare model usage, warehouse compute, hosting, setup, review time, and support for the same task. A hosted subscription may reduce operational work; a self-managed tool may give you more control over deployment and change management. Neither choice settles the cost until you know what your team must run and maintain.
 
-The agents with the strongest survival profile share two characteristics:
+Use actual usage from the pilot when it is available, and label estimates separately. Ask how limits, failed attempts, and repeated scheduled work affect consumption. Avoid comparing one product's license price with another's full infrastructure cost. The comparison should include the path to completing the task under your organization's normal review and security requirements.
 
-**They own their context layer.** Agents that depend entirely on a platform's metadata (BigQuery DEA, Cortex Code) are features of that platform—they are safe as long as the platform invests in them, but they cannot outgrow their host. Agents with no context layer (Claude Code subagent) are utilities—useful, but not durable infrastructure. The agents that own their context layer (Datus's Context Engine, Wren AI's MDL, Altimate's dbt harness) have an independent value proposition that is not tied to any single platform's roadmap.
+Private deployment also needs a concrete data-flow review. Locate the agent runtime, model endpoint, context storage, warehouse connection, and any external tools. Self-hosting one component does not prove that every request stays inside your network. If deployment control matters to your shortlist, bring those requirements to [Datus Enterprise](/products/enterprise/) and agree the boundary before expanding access.
 
-**They have a path to monetization that does not depend on being free forever.** Open-source agents that rely entirely on community goodwill without a clear enterprise revenue path can struggle to sustain documentation, support, and roadmap momentum. The surviving open-source agents are the ones with a model: Datus's Cloud Personal (free) + Enterprise (paid), Wren AI's Cloud tier, Altimate's forthcoming commercial offering.
+## How to use this comparison
 
-This is not a judgment on engineering quality—it is a judgment on whether the agent you choose today will still be maintained in 2028. For teams building agent infrastructure into their core data workflows, this matters.
+The product notes link to official documentation and public repositories. They describe supported starting points, not a hands-on ranking of answer quality or a certification of any security configuration. Product editions and interfaces change, so confirm the exact route you intend to use during the pilot. An unavailable detail should become a question to resolve, not an invented “No” in a comparison table.
 
-## Source notes
+Preserve evidence from your evaluation with the same care as the generated code. A checked result, an access test, and an ownership decision are useful after the buying process ends. They become the first acceptance tests for the deployment. That makes it easier to distinguish a product limitation from a missing definition, configuration problem, or integration your team still needs to build. Before wider access, name the person who can accept a changed metric, the person who maintains the connection, and the reviewer who can stop a run that exceeds its agreed scope.
 
-For a comparison page, keep product status tied to primary sources: Google's BigQuery Data Engineering Agent documentation for Pre-GA and execution limits, Snowflake's Cortex Code materials for supported workflows, Adobe's Experience Platform announcement for evolving agent capabilities, and each open-source project's GitHub/docs for license, install path, and maintenance state. Re-check these sources before each refresh because agent products are changing quickly.
+## Conclusion
 
-## 5. Bottom line
+Choose the data engineering agent that can finish your named task with reviewable evidence and a maintainable handoff. Platform integration, a configurable coding environment, reusable semantics, and analysis delivery are different strengths; test the combination your team needs.
 
-The best data engineering agent in 2026 is the one that matches your stack, your team structure, and your tolerance for vendor dependency. If everything lives in one warehouse, use the platform's agent and move on. If you have a heterogeneous stack and want an agent that accumulates knowledge instead of forgetting it, the open-source frameworks—Datus most prominently for its Context Engine and subagent model—are the strongest candidates.
-
-The most useful question to ask when evaluating any of these agents is not "how smart is it today?" It is "what will it know about my data six months from now?" The answer tells you whether you are renting a feature or building an asset.
-
-Try <a href="https://studio.datus.ai/overview" rel="nofollow noopener">Datus Studio</a> to see a Context Engine in action—connect a warehouse, ask a question, and watch the agent build context that compounds.
+To evaluate Datus, start with one approved business question in [Datus Studio](/products/studio/). For a team deployment, [book a Datus demo](/book-a-demo/) with the source systems, access requirements, and output you want to validate. Use the worksheet to keep the evaluation grounded in that work.
 
 ## Frequently asked questions
 
-### Which data engineering agent is best for small teams?
+### Which data engineering agent is best for a small team?
 
-For small teams (1-5 data engineers), the open-source options are the most practical starting point. Datus and Wren AI are both free under Apache 2.0, installable via pip, and do not require enterprise procurement. Datus's Cloud Personal tier is also free and removes the need for local setup. If your small team is purely on one warehouse, the platform's agent (BigQuery DEA or Cortex Code) may be even simpler—but you accept platform lock-in as the tradeoff.
+Choose by the task the team repeats and the effort it can maintain. An agent close to an existing development platform may need less integration for that platform's work. A configurable or self-managed tool may fit when shared context or deployment control is central. Test setup, review, and handoff effort alongside the generated output before choosing.
 
-### How do open-source data engineering agents compare to platform-embedded ones?
+### Can Claude Code retain data engineering context?
 
-**Open-source agents** (Datus, Wren AI, Altimate) are stack-agnostic—they work across multiple warehouses and are self-hostable, giving you full control over data and infrastructure. Their context models are generally deeper (Datus's Context Engine, Wren AI's MDL) but require more setup. **Platform-embedded agents** (BigQuery DEA, Cortex Code) work out of the box if you are on the right platform, with zero configuration for IAM, billing, and metadata. The tradeoff is freedom vs. convenience: open-source agents give you portability and control; platform agents give you speed of setup and deep integration.
+Yes. Claude Code supports persistent instructions and auto memory, alongside configurable skills, subagents, and tools. The question is how your team reviews and shares the business context it relies on. A remembered preference and an approved executable metric serve different purposes, so inspect both rather than treating persistent memory as a guarantee of correct calculations.
 
-### What should I look for when evaluating a data engineering agent?
+### Are all data engineering agents open source?
 
-Four criteria that matter more than demo-quality SQL generation: (1) **Context persistence**—does the agent remember validated queries, business rules, and feedback across sessions? (2) **Stack coverage**—does it work with your actual warehouses, or only with the one it was built for? (3) **Feedback loop**—can users correct the agent's output, and does that correction improve future results? (4) **Delivery model**—can you scope the agent to specific domains and share it with non-engineers, or is it a single-user CLI tool? The first criterion separates agents from copilots; the fourth separates team tools from personal utilities.
+No. Distinguish the agent code, semantic engine, hosted workspace, and enterprise services. Datus Agent is Apache 2.0, while Datus Studio is commercial and DOSI uses Elastic License 2.0. Other projects also separate open components from commercial editions. Check the license and capabilities of the component you will actually deploy.
 
-### Is there a free data engineering agent?
+### Does a single warehouse mean we should choose its native agent?
 
-Yes, several. Datus is Apache 2.0 (free CLI + free Cloud Personal tier). Wren AI is Apache 2.0 (free self-hosted + free Cloud tier). Altimate is MIT (free CLI + VS Code extension). Claude Code's data-engineer subagent is free if you already have a Claude subscription. BigQuery DEA is free (you pay only for BigQuery compute). The "free" agents vary dramatically in capability and scope—free does not mean equivalent.
+It makes that agent a relevant candidate, not an automatic decision. Evaluate your repository workflow, business definitions, connected tools, review process, and deployment requirements. A native agent can work well for platform-centered development; another tool or shared context service may also be useful alongside it. Compare the complete task rather than the number of warehouses alone.
+
+### How should we compare the cost of AI agents for data engineering?
+
+Compare the cost of completing and maintaining the same task. Include model usage, warehouse compute, hosting, integration, human review, and support. Keep measured pilot usage separate from estimates, and verify current commercial terms directly. The cheapest first response may not be the cheapest reliable workflow.
 
 ## Related articles
 
-- [What is a data engineering agent?](/blog/what-is-data-engineering-agent-2026/) — the category definition and four-agent comparison
-- [Contextual data engineering](/blog/contextual-data-engineering/) — the three-layer context model beneath every durable agent
-- [Open source data engineering agents](/blog/open-source-data-engineering-agents/) — auditability, self-hosting, and the case for open source
+- [What is a data engineering agent?](/blog/what-is-data-engineering-agent-2026/) explains the category and its responsibilities.
+- [Contextual data engineering](/blog/contextual-data-engineering/) explains how context supports repeatable work.
+- [Open-source data engineering agents](/blog/open-source-data-engineering-agents/) discusses deployment and ownership choices.

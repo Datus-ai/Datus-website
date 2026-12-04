@@ -1,0 +1,10 @@
+Candidate,Edition or version,Task,Check,Acceptance criterion,Observed result,Evidence link,Reviewer,Date,Status (not tested/pass/fail/needs review)
+,,,Task and reference,Define the deliverable and expected output before the pilot.,,,,,not tested
+,,,Business logic,"Record metric definition, grain, dates, and selected sources.",,,,,not tested
+,,,Execution boundary,"Record the plan, requested actions, and approvals.",,,,,not tested
+,,,Result verification,Reconcile the output and inspect failed-test recovery.,,,,,not tested
+,,,Restricted access,Verify returned rows and fields under the intended identity.,,,,,not tested
+,,,Shared output,Verify recipient access and refresh; distinguish embedded values from live queries.,,,,,not tested
+,,,Reuse,Repeat in a fresh session with another teammate.,,,,,not tested
+,,,Maintenance,"Record a correction, its owner, and how the next run finds it.",,,,,not tested
+,,,Operating effort,"Record setup, usage, review, correction, and maintenance effort.",,,,,not tested
