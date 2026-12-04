@@ -225,16 +225,6 @@ export const ZH_PAGE_META: Record<string, PageMeta> = {
     twitterDescription:
       "MetricFlow、Cube、LookML、AtScale、Snowflake、GoodData、Power BI 与 Databricks 到 Open Semantic Interchange 的逐字段映射。",
   },
-  "/tools/osi-playground/": {
-    title: "MetricFlow 转 OSI 转换器、校验器与 Diff — Datus Playground",
-    description:
-      "免费的浏览器端 OSI Playground：校验 MetricFlow YAML、转换成 Open Semantic Interchange，并左右对比两种格式的差异。无需注册，不上传数据。",
-    ogTitle: "MetricFlow 转 OSI 转换器、校验器与 Diff — Datus Playground",
-    ogDescription:
-      "免费的浏览器端 OSI Playground：校验 MetricFlow YAML、转换成 Open Semantic Interchange，并左右对比两种格式的差异。无需注册，不上传数据。",
-    twitterDescription:
-      "在浏览器里校验 MetricFlow YAML、转换成 Open Semantic Interchange，并左右对比差异。",
-  },
 };
 
 /** Fail the build early if a mirrored path is missing its Chinese metadata. */

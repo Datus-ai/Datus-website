@@ -16,3 +16,9 @@ limitations are documented by Apache at:
 - https://github.com/apache/ossie-converters
 
 Changing examples should include a real conversion check, not only JSON parsing.
+
+The dbt example uses `orders.order_id` as the order key and
+`customers.customer_id` as the customer key. Its foreign entity is
+`orders.customer_id`, so the expected relationship joins the two `customer_id`
+fields. Keep those entity names consistent when modifying the manifest; two
+unrelated primary keys called `id` do not describe a customer-order relationship.

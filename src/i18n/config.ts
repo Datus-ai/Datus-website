@@ -72,7 +72,6 @@ export const MIRRORED_PATHS = [
   "/policies/cookies/",
   "/glossary/",
   "/osi-field-mapping/",
-  "/tools/osi-playground/",
   ...CONVERTER_PATHS,
 ] as const;
 

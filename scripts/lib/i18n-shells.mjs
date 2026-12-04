@@ -203,8 +203,14 @@ export function buildLocaleShells(dist, i18n) {
 
   for (const locale of LOCALES) {
     const prefix = locale === 'zh' ? '/zh' : '';
-    write(join(dist, shellFile(`${prefix}${i18n.LEGACY_CONVERTER_PATH}`)),
-      converterRedirectStub(`${SITE}${prefix}${i18n.CONVERTER_PATH}`, locale));
+    for (const redirect of i18n.CONVERTER_REDIRECTS) {
+      write(join(dist, shellFile(`${prefix}${redirect.path}`)),
+        converterRedirectStub(`${SITE}${prefix}${redirect.target}`, locale));
+    }
+  }
+  for (const redirect of i18n.CONVERTER_REDIRECTS) {
+    write(join(dist, shellFile(`/en${redirect.path}`)),
+      converterRedirectStub(`${SITE}${redirect.target}`, 'en'));
   }
 
   write(join(dist, "sitemap-pages.xml"), buildPagesSitemap(i18n, BUILD_DATE));

@@ -1,6 +1,6 @@
 import historicalPages from './pages.json';
 import structuredData from './shell-structured-data.json';
-import { CONVERTER_PATH, CONVERTER_FLOWS, LEGACY_CONVERTER_PATH } from '../modules/semantic-converter/routes';
+import { CONVERTER_PATH, CONVERTER_FLOWS, CONVERTER_REDIRECTS } from '../modules/semantic-converter/routes';
 import { converterPage } from '../pages/tools/semantic-model-converter/content';
 import { flowCopy } from '../pages/tools/semantic-model-converter/flows';
 
@@ -63,4 +63,4 @@ export const PAGE_ENTRIES: PageEntry[] = [
   })),
 ];
 
-export const PAGE_REDIRECTS = [{ path: LEGACY_CONVERTER_PATH, target: CONVERTER_PATH }];
+export const PAGE_REDIRECTS = CONVERTER_REDIRECTS;

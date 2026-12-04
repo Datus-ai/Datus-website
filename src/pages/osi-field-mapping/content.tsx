@@ -178,13 +178,12 @@ const EN: OsiMappingCopy = {
   useCases: [
     {
       id: "one-metric-every-tool",
-      title: "One metric definition across every BI tool",
+      title: "Review mappings before reusing a definition",
       description: (
         <>
-          OSI turns <InlineCode>metrics[].aggregation</InlineCode>, <InlineCode>fields[]</InlineCode>{" "}
-          and <InlineCode>relationships[]</InlineCode> into a vendor-neutral contract. The same revenue
-          or retention definition ships to Cube, Looker, Metabase and a Python notebook without silent
-          drift. Validate conversions in the <L href="/tools/osi-playground/">OSI Playground</L>.
+          Apache Ossie gives teams a reviewable format for metric definitions, fields, and relationships.
+          Supported platforms still need compatible mappings and a result check. Try a supported import
+          or export and inspect its diagnostics in the <L href="/apache-ossie-converter/">Apache Ossie Converter</L>.
         </>
       ),
     },
@@ -228,10 +227,10 @@ const EN: OsiMappingCopy = {
   faqLead:
     "LookML, Snowflake AI context, Cube joins, dimension_group timeframes, round-tripping and MAQL — how OSI handles each.",
   closing: {
-    heading: "Try the OSI Playground.",
-    lead: "Paste your MetricFlow YAML, get OSI back — validation, conversion and diff all run in your browser.",
+    heading: "Convert a supported model to Apache Ossie.",
+    lead: "Import a supported model, inspect the conversion diagnostics, and download the result for review. Source files are sent to Datus when you choose Convert.",
     signupCta: UI.en.common.tryStudio,
-    cta: "Open OSI Playground",
+    cta: "Open Apache Ossie Converter",
   },
 };
 
@@ -352,13 +351,12 @@ const ZH: OsiMappingCopy = {
   useCases: [
     {
       id: "one-metric-every-tool",
-      title: "一份指标定义，通吃所有 BI 工具",
+      title: "复用业务定义前，先核查映射",
       description: (
         <>
-          OSI 把 <InlineCode>metrics[].aggregation</InlineCode>、<InlineCode>fields[]</InlineCode> 和{" "}
-          <InlineCode>relationships[]</InlineCode> 变成厂商中立的契约。同一份营收或留存定义可以同时下发到
-          Cube、Looker、Metabase 和 Python Notebook，不会悄悄跑偏。转换结果可以在
-          <L href="/tools/osi-playground/">OSI Playground</L> 里校验。
+          Apache Ossie 为指标定义、字段和关系提供可审核的格式。不同平台仍需检查映射兼容性，
+          并核查转换后的结果。可以在 <L href="/apache-ossie-converter/">Apache Ossie 转换器</L> 中
+          试用受支持的导入或导出路径，查看转换诊断。
         </>
       ),
     },
@@ -401,10 +399,10 @@ const ZH: OsiMappingCopy = {
   faqLead:
     "LookML、Snowflake AI 上下文、Cube 的 join、dimension_group timeframes、双向转换与 MAQL——OSI 各是怎么处理的。",
   closing: {
-    heading: "去试试 OSI Playground。",
-    lead: "贴进你的 MetricFlow YAML，拿回 OSI——校验、转换与 diff 全部在浏览器里完成。",
+    heading: "将受支持的模型转换为 Apache Ossie。",
+    lead: "导入受支持的模型，检查转换诊断，再下载结果进行审核。点击转换时，源文件会发送至 Datus。",
     signupCta: UI.zh.common.tryStudio,
-    cta: "打开 OSI Playground",
+    cta: "打开 Apache Ossie 转换器",
   },
 };
 
