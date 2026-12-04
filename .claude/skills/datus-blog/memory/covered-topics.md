@@ -10,6 +10,10 @@ this agent)".
 
 ---
 
+## Article updates
+
+- 2026-12-04 — `what-is-agentic-analytics`: **What Is Agentic Analytics? How It Works and Examples**. Updated the definition, investigation workflow, Northstar example, and access boundaries. Original article URL and publication date retained. [PR #175](https://github.com/Datus-ai/Datus-website/pull/175), open.
+
 ## Already published (seed — do NOT re-write these topics/angles)
 
 ### Glossary / "What is X" (definitional)
