@@ -19,7 +19,7 @@ export default function DataStackPicker({ value, onChange, disabled = false }: P
         const selected = value.includes(stack);
         return <button key={stack} type="button" data-stack={stack} aria-pressed={selected}
           onClick={() => onChange(selected ? value.filter(item => item !== stack) : [...value, stack])}>
-          <Check size={14} aria-hidden="true" style={{ opacity: selected ? 1 : 0 }}/>
+          {selected && <Check size={14} aria-hidden="true"/>}
           {stack === 'Other' ? t.other : stack}
         </button>;
       })}
