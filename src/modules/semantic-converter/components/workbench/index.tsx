@@ -217,6 +217,7 @@ export function SemanticConverterWorkbench({initialDirection = 'export'}: {initi
             </ConverterTips>
           </div>
         )}
+        <div className="sc-source-notes">{t.privacy_hint}</div>
         <div className="sc-body">
           {importing ? (
             <ImportConfiguration
@@ -265,7 +266,6 @@ export function SemanticConverterWorkbench({initialDirection = 'export'}: {initi
             )}
           </div>
         </div>
-        <div className="sc-source-notes">{t.privacy_hint}</div>
       </section>
       {state.contextHolder}
     </ConfigProvider>

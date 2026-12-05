@@ -212,7 +212,7 @@ const EN: HomeCopy = {
         problem: "Useful business knowledge sits across documents, warehouses, and ETL scripts.",
         solution: (
           <>
-            Datus Agent helps gather that knowledge into <A href="/tools/osi-playground/">semantic
+            Datus Agent helps gather that knowledge into <A href="/solutions/semantic-layer/">semantic
             models</A> your team can review and refine.
           </>
         ),
@@ -266,7 +266,7 @@ const EN: HomeCopy = {
     lead: (
       <>
         Datus Agent helps draft a model from what your team already knows. Your team reviews the
-        business meaning; DOSI validates compatible <A href="/tools/osi-playground/">Apache Ossie
+        business meaning; DOSI validates compatible <A href="/solutions/semantic-layer/">Apache Ossie
         models</A> and compiles supported requests to native SQL.
       </>
     ),
@@ -417,7 +417,7 @@ const ZH: HomeCopy = {
         solution: (
           <>
             Datus Agent 帮助团队将这些知识整理成可审核、可完善的
-            <A href="/tools/osi-playground/">语义模型</A>。
+            <A href="/solutions/semantic-layer/">语义模型</A>。
           </>
         ),
       },
@@ -468,7 +468,7 @@ const ZH: HomeCopy = {
     lead: (
       <>
         Datus Agent 根据团队已有的知识辅助构建模型；团队审核业务口径；
-        DOSI 校验兼容的 <A href="/tools/osi-playground/">Apache Ossie 模型</A>，
+        DOSI 校验兼容的 <A href="/solutions/semantic-layer/">Apache Ossie 模型</A>，
         将支持范围内的请求编译为原生 SQL。
       </>
     ),

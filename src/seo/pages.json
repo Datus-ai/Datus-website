@@ -250,14 +250,6 @@
     "ogDescription": "Find answers. Keep moving. Datus Studio guides, common questions, and ways to reach the team."
   },
   {
-    "path": "/tools/osi-playground/",
-    "entry": "/src/pages/tools/osi-playground/main.tsx",
-    "title": "MetricFlow to OSI Converter, Validator & Diff — Datus Playground",
-    "description": "Free browser-based OSI Playground: validate MetricFlow YAML, convert it to Open Semantic Interchange, and diff both formats side-by-side. No signup, no upload.",
-    "image": "/og/tools-osi-playground-1200x630.png",
-    "twitterDescription": "Validate MetricFlow YAML, convert it to Open Semantic Interchange, and diff both side-by-side — in your browser."
-  },
-  {
     "path": "/wechat/",
     "entry": "/src/pages/wechat/main.tsx",
     "title": "Datus Studio · 预约 1 周快速 POC",

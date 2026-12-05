@@ -55,15 +55,22 @@ try {
   writeFileSync(join(temporary, 'scripts/templates/page.html'), template);
   const options = { root: temporary, pages, redirects, site: SITE };
   const plugin = pageShells(options);
-  const redirectScript = readFileSync(join(temporary, 'tools/semantic-model-converter/index.html'), 'utf8')
-    .match(/<script>(.*?)<\/script>/s)[1];
-  for (const prefix of ['', '/zh']) {
-    let destination;
-    runInNewContext(redirectScript, { location: {
-      pathname: `${prefix}/tools/semantic-model-converter/`, search: '?platform=cube', hash: '#converter',
-      replace: value => { destination = value; },
-    } });
-    assert.equal(destination, `${prefix}/apache-ossie-converter/?platform=cube#converter`);
+  assert(redirects.some(r => r.path === '/tools/osi-playground/' && r.target === '/apache-ossie-converter/dbt-to-ossie/'));
+  for (const redirect of redirects) {
+    assert(!MIRRORED_PATHS.includes(redirect.path), 'Redirect aliases are not indexable marketing pages');
+    const stub = readFileSync(join(temporary, redirect.path, 'index.html'), 'utf8');
+    assert(stub.includes('noindex, follow'));
+    assert(stub.includes(`href="${SITE}${redirect.target}"`));
+    assert(stub.includes(`content="0;url=${redirect.target}"`));
+    const redirectScript = stub.match(/<script>(.*?)<\/script>/s)[1];
+    for (const prefix of ['', '/zh', '/en']) {
+      let destination;
+      runInNewContext(redirectScript, { location: {
+        pathname: `${prefix}${redirect.path}`, search: '?utm_source=example', hash: '#converter',
+        replace: value => { destination = value; },
+      } });
+      assert.equal(destination, `${prefix === '/zh' ? '/zh' : ''}${redirect.target}?utm_source=example#converter`);
+    }
   }
   const file = join(temporary, 'index.html');
   const timestamp = statSync(file).mtimeMs;

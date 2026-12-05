@@ -202,7 +202,7 @@ export default function OsiFieldMappingPage() {
               <a className="btn btn-lg btn-primary" href={studioCtaUrl(STUDIO_START_URL, "osi_field_mapping_closing", locale)}>
                 {t.closing.signupCta} <ArrowRight size={17} />
               </a>
-              <a className="btn btn-lg btn-ghost" href={l("/tools/osi-playground/")}>
+              <a className="btn btn-lg btn-ghost" href={l("/apache-ossie-converter/")}>
                 {t.closing.cta} <ArrowRight size={17} />
               </a>
             </div>

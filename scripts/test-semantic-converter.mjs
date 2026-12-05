@@ -36,6 +36,19 @@ try {
   const { importExample } = await vite.ssrLoadModule(
     '/src/modules/semantic-converter/examples/index.ts',
   );
+  check(() => {
+    const manifest = JSON.parse(importExample('dbt')[0].content);
+    const orders = manifest.semantic_models.find(model => model.name === 'orders');
+    const customers = manifest.semantic_models.find(model => model.name === 'customers');
+    const orderKey = orders.entities.find(entity => entity.type === 'primary');
+    const foreignCustomer = orders.entities.find(entity => entity.type === 'foreign');
+    const customerKey = customers.entities.find(entity => entity.type === 'primary');
+    assert.equal(orderKey.name, 'order_id');
+    assert.equal(foreignCustomer.name, customerKey.name, 'The customer relationship uses a shared business entity');
+    assert.equal(customerKey.name, 'customer_id');
+    assert.notEqual(orderKey.name, customerKey.name, 'Order and customer primary keys describe different entities');
+    assert.equal(manifest.metrics.find(metric => metric.name === 'order_count').type_params.expr, orderKey.name);
+  });
   const { readWorkbenchLink, resolveWorkbenchLink, workbenchUrl } =
     await vite.ssrLoadModule('/src/modules/semantic-converter/utils/url-state.ts');
   const targets = { targets: ['omni', 'dbt', 'snowflake'].map((id) => ({ id })) };

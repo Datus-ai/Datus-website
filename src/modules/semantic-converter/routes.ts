@@ -1,6 +1,10 @@
 // Public names stay independent of converter API IDs (Power BI = microsoft).
 export const CONVERTER_PATH = '/apache-ossie-converter/';
 export const LEGACY_CONVERTER_PATH = '/tools/semantic-model-converter/';
+export const CONVERTER_REDIRECTS = [
+  { path: LEGACY_CONVERTER_PATH, target: CONVERTER_PATH },
+  { path: '/tools/osi-playground/', target: `${CONVERTER_PATH}dbt-to-ossie/` },
+];
 export const CONVERTER_FLOWS = [
   { slug: 'cube-to-ossie', platformSlug: 'cube', name: 'Cube → Ossie', platform: 'cube', direction: 'import', example: 'cube' },
   { slug: 'ossie-to-cube', platformSlug: 'cube', name: 'Ossie → Cube', platform: 'cube', direction: 'export', example: 'omni' },

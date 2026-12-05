@@ -23,4 +23,4 @@ export {
 
 export { ZH_PAGE_META, missingZhMeta } from "./pageMeta";
 
-export { CONVERTER_PATH, LEGACY_CONVERTER_PATH } from "../modules/semantic-converter/routes";
+export { CONVERTER_PATH, LEGACY_CONVERTER_PATH, CONVERTER_REDIRECTS } from "../modules/semantic-converter/routes";

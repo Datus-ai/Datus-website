@@ -159,7 +159,7 @@ function ConverterPageContent() {
               <a href="/blog/apache-ossie-converters/">{t.convertersArticle}</a>
             </li>
             <li>
-              <a href={l('/tools/osi-playground/')}>{t.playground}</a>
+              <a href={l('/apache-ossie/')}>{t.playground}</a>
             </li>
             <li>
               <a href="/blog/semantic-model-examples/">{t.examplesArticle}</a>
