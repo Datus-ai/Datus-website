@@ -1,4 +1,5 @@
 import type { Locale } from "../../../i18n/config";
+import { studioCtaUrl } from "../../../lib/studio-cta";
 
 const en = {
   boundary: {
@@ -23,7 +24,7 @@ const en = {
     title: "Evaluate the workflow, then agree the deployment.",
     cards: [
       { title: "Start with hosted Studio", body: "Explore the workspace and analysis experience before planning infrastructure. Use suitable sample data or sources approved for the hosted service.", action: "Explore Datus Studio", href: "/products/studio/" },
-      { title: "Plan a private deployment", body: "Discuss your cloud or on-premises environment, network access, model service, identity, and operating responsibilities. Request the installation package and deployment guidance from Datus.", action: "Read the deployment guide", href: "https://studio.datus.ai/deployment" },
+      { title: "Plan a private deployment", body: "Discuss your cloud or on-premises environment, network access, model service, identity, and operating responsibilities. Request the installation package and deployment guidance from Datus.", action: "Read the deployment guide", href: studioCtaUrl("https://studio.datus.ai/deployment", "enterprise_deployment_guide", "en") },
     ],
   },
   pilot: {
@@ -38,7 +39,7 @@ const en = {
     links: [
       { label: "How shared semantic definitions work", href: "/solutions/semantic-layer/" },
       { label: "See analytics and report workflows", href: "/solutions/ai-bi/" },
-      { label: "Read SQL Policy coverage and limits", href: "https://studio.datus.ai/docs?doc=security/sql-policy" },
+      { label: "Read SQL Policy coverage and limits", href: studioCtaUrl("https://studio.datus.ai/docs?doc=security/sql-policy", "enterprise_sql_policy_guide", "en") },
     ],
   },
   faq: {
@@ -77,7 +78,7 @@ export const enterpriseEvaluation: Record<Locale, typeof en> = { en, zh: {
     title: "先验证工作流程，再确定部署方案。",
     cards: [
       { title: "先体验托管 Studio", body: "规划基础设施前，先了解工作空间与分析体验。使用适合的示例数据，或经过批准、可用于托管服务的数据源。", action: "了解 Datus Studio", href: "/products/studio/" },
-      { title: "规划私有部署", body: "讨论自有云或本地基础设施、网络访问、模型服务、身份管理，以及运行维护的责任。向 Datus 获取安装包与部署指导。", action: "阅读部署指南", href: "https://studio.datus.ai/deployment" },
+      { title: "规划私有部署", body: "讨论自有云或本地基础设施、网络访问、模型服务、身份管理，以及运行维护的责任。向 Datus 获取安装包与部署指导。", action: "阅读部署指南", href: studioCtaUrl("https://studio.datus.ai/deployment", "enterprise_deployment_guide", "zh") },
     ],
   },
   pilot: {
@@ -92,7 +93,7 @@ export const enterpriseEvaluation: Record<Locale, typeof en> = { en, zh: {
     links: [
       { label: "了解如何共享语义定义", href: "/solutions/semantic-layer/" },
       { label: "查看分析与报表工作流程", href: "/solutions/ai-bi/" },
-      { label: "阅读 SQL Policy 的覆盖范围与限制", href: "https://studio.datus.ai/docs?doc=security/sql-policy" },
+      { label: "阅读 SQL Policy 的覆盖范围与限制", href: studioCtaUrl("https://studio.datus.ai/docs?doc=security/sql-policy", "enterprise_sql_policy_guide", "zh") },
     ],
   },
   faq: {
