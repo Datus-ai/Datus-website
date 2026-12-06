@@ -18,6 +18,7 @@ const t = COOKIE_UI[locale];
 const win = window as unknown as Record<string, any>;
 let choice = read();
 let analyticsStarted = false;
+let pageCached = false;
 let lastStorage: "granted" | "denied" | undefined;
 let dismissed = false;
 let returnFocus: HTMLElement | null = null;
@@ -36,7 +37,8 @@ function clearCookies() {
       document.cookie = `${name}=; Max-Age=0; Path=/; SameSite=Lax${domain ? `; Domain=${domain}` : ""}`;
   }
 }
-function synchronizeAnalytics() {
+function synchronizeAnalytics(restored = false) {
+  if (pageCached) return;
   const selected = current();
   const allowed = selected?.analytics === true;
   const blocked = selected?.analytics === false;
@@ -78,8 +80,9 @@ function synchronizeAnalytics() {
     cookie_expires: 15_552_000,
     allow_google_signals: false,
     allow_ad_personalization_signals: false,
+    ...(restored ? { send_page_view: false, navigation_type: "back_forward_cache" } : {}),
     page_location: location.origin + location.pathname,
-    page_referrer: document.referrer
+    page_referrer: !restored && document.referrer
       ? new URL(document.referrer).origin + new URL(document.referrer).pathname
       : "",
   });
@@ -214,7 +217,27 @@ const expire = () => {
     scheduleExpiry();
   }
 };
-window.addEventListener("pageshow", expire);
+window.addEventListener("pagehide", (event) => { pageCached = event.persisted; });
+window.addEventListener("pageshow", (event) => {
+  if (!event.persisted) {
+    expire();
+    return;
+  }
+  pageCached = false;
+  choice = read(choice?.analytics === false ? choice : null);
+  render();
+  synchronizeAnalytics(true);
+  scheduleExpiry();
+  if (analyticsStarted && current()?.analytics !== false) {
+    // Suppress a new SDK's automatic view on restore, then record exactly one.
+    win.gtag("event", "page_view", {
+      navigation_type: "back_forward_cache",
+      page_location: location.origin + location.pathname,
+      // The cached referrer describes the original arrival, not this return.
+      page_referrer: "",
+    });
+  }
+});
 window.addEventListener("focus", expire);
 scheduleExpiry();
 render();
