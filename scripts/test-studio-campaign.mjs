@@ -101,7 +101,7 @@ try {
     });
     await campaign(page, '#dynamic-studio', { utm_source: 'youtube', next: '/project' });
     await go(page, '/blog/', 'https://www.google.com/');
-    await campaign(page, nav, { utm_source: 'google', utm_medium: 'organic', utm_content: 'blog_header' });
+    await campaign(page, nav, { utm_source: 'google', utm_medium: 'organic', utm_content: 'blog_index_header' });
     await context.close();
     console.log('All support and blog links preserve external sources; untagged dynamic links and Google search use the shared handoff');
   }
@@ -288,7 +288,7 @@ try {
     await go(page, '/zh/pricing/', base + '/');
     await campaign(page, nav, { utm_content: 'zh_pricing_header', ...claude });
     await go(page, '/blog/', base + '/zh/pricing/');
-    await campaign(page, nav, { utm_content: 'blog_header', ...claude });
+    await campaign(page, nav, { utm_content: 'blog_index_header', ...claude });
     await go(page, '/?utm_source=chatgpt.com', 'https://claude.ai/');
     await campaign(page, hero, { utm_source: 'chatgpt.com', utm_content: 'home_hero' });
     await go(page, '/?utm_campaign=partial', 'https://claude.ai/');
@@ -337,7 +337,7 @@ try {
     const saved = await page.evaluate(key => JSON.parse(sessionStorage.getItem(key)), KEY);
     assert.deepEqual(saved.fields, referral);
     assert.ok(!JSON.stringify(saved).includes('private'));
-    for (const [path, content] of [['/zh/pricing/', 'zh_pricing_header'], ['/support/', 'support_header'], ['/blog/', 'blog_header']]) {
+    for (const [path, content] of [['/zh/pricing/', 'zh_pricing_header'], ['/support/', 'support_header'], ['/blog/', 'blog_index_header']]) {
       await go(page, path, base + '/');
       await campaign(page, nav, { ...referral, utm_content: content });
       assert.equal(await page.evaluate(key => JSON.parse(sessionStorage.getItem(key)).capturedAt, KEY), saved.capturedAt);
@@ -346,7 +346,7 @@ try {
   }
   for (const [analytics, blocked] of [[undefined, false], [false, false], [true, true]]) {
     const { context, page } = await newScenario(analytics, blocked);
-    for (const [path, content] of [['/', 'home_header'], ['/zh/support/', 'zh_support_header'], ['/blog/', 'blog_header']]) {
+    for (const [path, content] of [['/', 'home_header'], ['/zh/support/', 'zh_support_header'], ['/blog/', 'blog_index_header']]) {
       await go(page, path, 'https://news.example/article?secret=private');
       await campaign(page, nav, { utm_source: 'news.example', utm_medium: 'referral', utm_content: content });
     }

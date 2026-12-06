@@ -150,7 +150,7 @@ Chinese pages add `zh_`, for example `zh_home_hero`. See the [CTA inventory](stu
 |---|---|
 | All website links to Studio | Read explicit UTM or complete a missing source from an external Referrer, cache according to consent, and decorate Studio URLs |
 | Locale and theme | Preserve existing behavior; language changes can retain valid campaign data |
-| Blog articles and CTAs | Share the marketing fallback and handoff; navigation uses `blog_header`, generated body CTAs use `blog_cta`; existing Studio links retain their paths and no longer receive the old blog medium or campaign |
+| Blog articles and CTAs | Share the marketing fallback and handoff; navigation and generated CTAs identify the public canonical page (`blog_{slug}_header` / `blog_{slug}_cta`); untagged article links receive `_body`; authored placement tags and destination paths remain unchanged. The index uses `blog_index_*`, and historical generic tags remain unspecified |
 | Support actions | Preserve functional destinations, use the relevant button identifiers, and apply shared source handling |
 | Studio registration flow | Product-side responsibility: retain incoming parameters through login, SSO, and registration redirects |
 | GA4 and registration attribution | Complete attribution configuration and registration-success events are outside this website change |
