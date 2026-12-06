@@ -145,12 +145,12 @@ export const ZH_PAGE_META: Record<string, PageMeta> = {
     ogDescription: "整合文件、SQL、结果与 Agent 对话，让团队协作开展数据工程与分析。",
   },
   "/products/enterprise/": {
-    title: "Datus 企业版 — 可治理的企业 Agent 团队",
+    title: "Datus 企业版 — 私有部署与 BYOC",
     description:
-      "Datus 企业版为数据组织提供共享上下文引擎、治理能力、SSO 与长时运行 Agent，并部署在你自己的环境中。不靠堆人也能扩大数据产出。",
-    ogTitle: "Datus 企业版 — 可治理的企业 Agent 团队",
-    ogDescription: "面向数据团队的共享上下文、治理、SSO 与长时运行 Agent——部署在你自己的环境中。",
-    twitterDescription: "面向数据团队的共享上下文、治理、SSO 与长时运行 Agent。",
+      "在你的环境中部署 Datus，复用业务上下文、审核语义模型，配置身份与访问控制。通过范围明确的试点，核对数据流、模型服务和运维责任，讨论企业版与 BYOC 需求。",
+    ogTitle: "Datus 企业版 — 私有部署与 BYOC",
+    ogDescription: "在你的环境中部署 Datus，核对数据流、模型服务、访问策略，以及团队试点与运维安排。",
+    twitterDescription: "私有部署 Datus，复用业务上下文、审核语义定义，并明确数据访问与运维边界。",
   },
   "/integrations/superset/": {
     title: "Apache Superset AI Agent 集成：指标、报告与看板 | Datus",
