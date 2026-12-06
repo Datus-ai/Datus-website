@@ -38,7 +38,7 @@ export const ZH_PAGE_META: Record<string, PageMeta> = {
   },
   "/databases/bigquery/": {
     title: "BigQuery 语义层：共享指标与原生 SQL — Datus",
-    description: "在 Google BigQuery 上使用 Apache Ossie 语义模型。DOSI 通过实验性连接器执行指标查询；Datus Agent 另有 BigQuery 原生适配器。",
+    description: "为 BigQuery Agent 共享已审核的语义指标。查看编译后的 GoogleSQL，对比 MCP 接入方式，并在试点前核对服务账号、权限与实验性连接器的配置。",
     ogTitle: "BigQuery 语义层 — Datus",
     ogDescription: "为 BigQuery 数据建立可审核的业务定义，并检查原生 SQL。",
   },

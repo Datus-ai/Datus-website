@@ -1,0 +1,19 @@
+{
+  "engine": "dosi 0.2.2",
+  "metric": "net_order_revenue",
+  "timeDimension": "orders.order_date",
+  "cases": [
+    {
+      "key": "region",
+      "groupBy": "orders.region",
+      "start": "2026-10-01",
+      "end": "2026-12-01"
+    },
+    {
+      "key": "month",
+      "groupBy": "orders.order_date:month",
+      "start": "2026-10-01",
+      "end": "2026-12-01"
+    }
+  ]
+}
