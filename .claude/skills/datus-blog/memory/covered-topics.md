@@ -878,8 +878,10 @@ land on the new article by design.
 - Internal links added: what-is-semantic-layer, what-is-conversational-bi, what-is-headless-bi, enterprise-data-engineering-agent, security.
 - Glossary updated: no — no dedicated glossary term.
 - Category: Agentic Analytics
-- PR: https://github.com/Datus-ai/Datus-website/pull/136   Status: open
+- PR: https://github.com/Datus-ai/Datus-website/pull/136   Status: merged
 - Date: 2026-11-09
+
+- Refreshed: 2026-12-06 — updated Studio SQL Policy coverage, shared SQL/metric row rules, column masking, publication policy modes, and live-versus-snapshot sharing. Replaced the implementation diagram with desktop and mobile versions; original URL, title, author, and publication date retained.
 
 ### validate-business-rules-ai-agents
 - Title: How Should AI Agents Validate Business Rules Before Reusing Them?

@@ -3,7 +3,7 @@ title: "Row-Level Security for AI Analytics: A Practical Guide"
 description: "Row-level security for AI analytics keeps each answer within the caller's data scope. Learn where to enforce policies and test agents, dashboards, and reports."
 author: "Evan Paul"
 date: 2026-11-09
-lastmod: 2026-11-09
+lastmod: 2026-12-06
 heroImage: "/images/row-level-security-ai-analytics/cover.svg"
 heroImageAlt: "Three enterprise roles ask the same analytics question but see only the stores their access permits."
 head:
@@ -134,26 +134,44 @@ Model context deserves equal attention. An agent may retrieve sample rows to cho
 
 ## How Datus implements row-level access
 
-Datus separates metric meaning from permission. DOSI supplies a reviewed semantic definition built on the open Apache Ossie standard; Datus Agent uses that definition while answering questions. In Studio, a project-level SQL Policy can use the signed-in caller's attributes to restrict supported data reads. The policy is configured outside the prompt, so changing the wording of a question does not change the caller's authorized stores. The [Datus security page](/security/) describes the prerequisites and scope of this control.
+Datus Studio separates **metric meaning**, **object access**, and **query-time protection**. A reviewed semantic model defines repeat purchase rate. Project and publication permissions determine who can open the work. SQL Policy restricts the rows and sensitive column values returned through supported SQL and metric query paths. Its [SQL Policy documentation](https://studio.datus.ai/docs?doc=security/sql-policy) describes the current coverage and limits.
 
-[![Illustrative Datus implementation flow: Studio configures the store scope, resolves a regional manager's authenticated attributes, and sends request-specific context to Datus Agent. Direct SQL and DOSI metric reads use separate policy paths before returning an authorized answer.](/images/row-level-security-ai-analytics/datus-policy-flow.svg)](/images/row-level-security-ai-analytics/datus-policy-flow.svg)
+Studio resolves security attributes from the authenticated caller on the server. The prompt cannot grant the East regional manager access to West stores. SQL Policy is built into the project's runtime; administrators do not upload a separate policy plugin. The runtime must support the configured controls, so check its capabilities before enabling protection.
 
-*Illustrative flow, not a product screenshot. The SQL and metric policy paths require separate configuration and checks; open the diagram to inspect the steps.*
+<picture>
+  <source media="(max-width: 640px)" srcset="/images/row-level-security-ai-analytics/datus-policy-flow-mobile.svg">
+  <img src="/images/row-level-security-ai-analytics/datus-policy-flow.svg" alt="Datus Studio resolves the caller and effective project or artifact policy. Datus Agent requests SQL or a DOSI metric; a shared SQL Policy gate applies row filters and column masking before execution. Live results and published snapshots have different sharing boundaries." loading="lazy" width="1200" height="960">
+</picture>
 
-### Configure the retailer example in Studio
+### Use one policy for SQL and metric reads
 
-The following is an **illustrative setup**, based on the Studio SQL Policy flow; table names and attribute values are examples, not a copy of a deployed Datus project.
+For the fictional retailer, the administrator defines a security attribute such as `store_ids`, assigns the permitted stores, and configures a row filter on the relevant physical tables. The store manager gets `S101`; the East manager gets `S101`, `S102`, and `S103`. The executive receives an explicitly approved company scope. An unset attribute does not mean unrestricted access.
 
-1. Use a project with the Dosi semantic adapter, confirm an administrator has installed the SQL policy plugin, and mark a user attribute such as `store_ids` as a security-policy input. Give the store manager `S101`, the East regional manager `S101` through `S103`, and the executive the approved company scope. Project access and row scope are separate: a person first needs permission to enter the project.
-2. As a Project Owner or Admin, open **Project → SQL Policy → New Policy**. For a new policy, choose **SQL row_filter**, select the relevant data source and physical tables, then set the filter condition to `store_id` **in** the `store_ids` attribute. The example must cover every table whose rows contribute to the numerator or denominator. Use the table-scope preview to check that each selected table really has `store_id`; a broad wildcard may catch tables that do not.
-3. In **Dry run**, choose the store manager as the trial user and click **Check**. Inspect the rewritten sample SQL and confirm it limits `store_id` to `S101`. Repeat as the regional manager and a user with no `store_ids` value. The latter should be denied. A dry run checks the configured scope against catalog metadata and rewrites a sample query; it does **not** execute and validate every possible production query.
-4. **Save as draft** while adjusting the rule; a draft does not filter reads. After the checks pass, use **Save and enable**. Then repeat the same question through the real chat, SQL, dashboard, and metric paths under each test identity. A successful sample rewrite alone is not an end-to-end authorization test.
+The same physical-table row rule protects supported direct SQL and DOSI metric reads. It does not require a second metric-only rule. Still test both routes: a correct raw query is not proof that the metric's joins, population, and aggregation behave as intended. A required attribute that is missing or has an unresolved conflict causes a denial; this is different from a project that has no effective policy configured.
 
-At request time, Studio resolves the enabled policy and the caller's attributes on the server, then supplies a request-specific `policy_context` to Datus Agent. The browser and the model do not get to choose its `store_ids` values. Missing required attributes or an unresolved conflict in a single-valued attribute cause a denial rather than a wider read. The [Agent SQL Policy documentation](https://docs.datus.ai/latest/configuration/sql_policy/) describes the runtime: it checks the context, validates the original read, runs the policy hook, validates any rewritten SQL, and only then executes the query. The filter is applied to the source rows before the result is returned.
+Validate the scope with the intended users before enabling it. Studio's row-filter check inspects catalog coverage and compiles a sample query without executing a business query. It does not exercise every table or future schema change. Review missing-column warnings: when the runtime confirms that a matched table lacks the filter column, that rule is skipped for that table. Narrow the scope or fix the table, then verify actual SQL and metric results under each identity.
 
-**Check metric queries separately.** Studio's new-policy flow creates SQL `row_filter` rules for direct SQL reads. Existing `metric_row_filter` rules cover a different path and remain separately manageable; a passed SQL-policy check does not prove a DOSI metric query is scoped. If repeat purchase rate comes through a semantic metric, verify the metric path with both identities and confirm its authorized population before aggregation. Do not infer coverage from the policy name or the diagram above.
+### Protect sensitive fields alongside the row scope
 
-The [security page](/security/) also distinguishes live views from static output. A signed-in viewer's live Subagent or Dashboard read can use that viewer's scope, while a published Report is a snapshot and is **not filtered again for each reader**. Anonymous Dashboard and Subagent links stop serving when a row policy is enabled because no caller identity is available. The policy does not cover direct warehouse access or an out-of-process tool that bypasses Agent, and it does not provide column permissions or masking. Keep source credentials least privileged and test each external read path. Datus Agent is open-source; DOSI is source-available under Elastic License 2.0.
+Column masking can hide email addresses, retain only trailing characters, or return NULL. Profiles can apply to everyone or be selected through a security-marked, single-valued user attribute. In attribute-based mode, a missing or unmapped value denies the read. An owner or administrator does not automatically receive unmasked values.
+
+These controls affect query execution, not just the appearance of a chart. **Row filters use original physical-table values; masking follows before business filters, joins, and aggregation.** Masking a customer identifier used in repeat purchase rate could change the calculation. Choose the fields and rules deliberately, and validate the metric with the policy enabled. Permission to see an order and permission to see the customer's email remain separate decisions.
+
+### Check the effective policy on the shared output
+
+A project supplies a default policy. A published report, dashboard, or standalone Subagent can select how its live queries use that policy:
+
+| Publication mode | What its live queries use |
+| --- | --- |
+| Follow Project | The project's current row filters and masking; the default for newly published artifacts |
+| Custom | The artifact's own rules, replacing the project policy rather than adding to it |
+| No Policy | No SQL Policy row filters or masking for that artifact; object access grants still apply |
+
+An authenticated live dashboard or standalone Subagent uses the caller's attributes with its effective policy. Dashboard follow-up questions use the dashboard's policy. A report's live follow-up queries use the report's policy, while its published HTML remains a **snapshot**. Changing the policy does not remove sensitive values already stored in that snapshot.
+
+An effective SQL Policy pauses anonymous dashboard and Subagent links. A valid public link to a report snapshot can remain accessible, so review the report's contents and sharing separately. Scheduled dashboard delivery uses each recipient's identity; automated Mission runs currently use the workspace creator's attributes. Test the execution route instead of assuming every background job uses the person who requested it.
+
+Keep source credentials minimally privileged. External tools, workflow SQL, result transfers, direct database access, and users able to change enforcement need separate review; write access can also move data outside a protected path. Start with the [security overview](/security/) and discuss a [private Enterprise deployment](/products/enterprise/#contact) when your team needs to review these boundaries in its own environment. Datus Agent is open-source under Apache 2.0; DOSI uses Elastic License 2.0, and Studio is commercial.
 
 ## A practical RLS test before launch
 
@@ -163,7 +181,7 @@ Use a small, approved dataset with two regional users and one administrator. Giv
 2. **Check the direct read.** Can either regional user retrieve another region's order by ID, through a join, or with an aggregate question? A denied or empty result is different from a plausible but wrong number.
 3. **Check the metric path.** Ask for the same measure by region, month, and customer segment. Confirm that the metric uses one definition and filters source rows before aggregation.
 4. **Check every output.** Repeat through chat, any MCP-connected agent, live dashboard, report generation, and export. Verify which views requery per viewer and which are snapshots.
-5. **Check failure and change.** Remove a user's access attribute, change their group, and retry. Inspect policy decisions and query logs. An unrecognized identity or missing attribute should not broaden the result.
+5. **Check failure and change.** Remove a required access attribute, change a group, and retry. Inspect policy decisions and query logs. Test masked fields and each publication policy mode as well as row scope. A missing required attribute should not broaden the result.
 
 Keep the expected answers and the test identities as a regression set. Re-run it when you change a model, policy, data-source account, agent tool, or publishing flow. An agent can change how it arrives at SQL; your access invariant should remain the same.
 
@@ -192,6 +210,10 @@ It depends on how the warehouse policy identifies the caller. A policy based on 
 ### Are published AI reports filtered for every reader?
 
 Not necessarily. A live dashboard may issue a new query for each viewer, while a published report can be a fixed snapshot. Datus's [security page](/security/) says its static report content is fixed at publication and is not filtered again for each viewer. Review the contents and sharing settings before distributing it.
+
+### Does Datus apply the same policy to SQL and metric queries?
+
+Yes, on supported read paths, Studio's physical-table row filters protect both direct SQL and DOSI metric queries, alongside configured column masking. The effective policy may come from the project or the published artifact. Check the runtime, caller identity, table scope, and artifact mode, then test both routes. A compile-only policy check does not establish that every real query or external tool is protected. See the [SQL Policy guide](https://studio.datus.ai/docs?doc=security/sql-policy) for coverage and exceptions.
 
 ### Is row-level security enough to protect personal information?
 
