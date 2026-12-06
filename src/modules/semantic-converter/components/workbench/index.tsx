@@ -1,4 +1,4 @@
-import { useEffect, useId, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { ConfigProvider, theme } from 'antd';
 import enUS from 'antd/locale/en_US';
 import zhCN from 'antd/locale/zh_CN';
@@ -16,6 +16,7 @@ import { ResultFiles } from '../result-files';
 import { ResultToolbar } from '../result-toolbar';
 import { Diagnostics } from '../diagnostics';
 import { ConverterTips } from '../tips';
+import { ResultNextSteps } from '../result-next-steps';
 import '../../styles.css';
 
 export function SemanticConverterWorkbench({initialDirection = 'export'}: {initialDirection?: IDirection} = {}) {
@@ -27,6 +28,7 @@ export function SemanticConverterWorkbench({initialDirection = 'export'}: {initi
   const { session, direction, busy } = state;
   const importing = direction === 'import';
   const result = session.result;
+  const resultsRef = useRef<HTMLElement>(null);
   const [stacked, setStacked] = useState(false);
   useEffect(() => {
     const media = window.matchMedia('(max-width: 900px)');
@@ -59,7 +61,7 @@ export function SemanticConverterWorkbench({initialDirection = 'export'}: {initi
     />
   );
   const output = (
-    <section className="sc-results" aria-label={t.results_status}>
+    <section className="sc-results" aria-label={t.results_status} ref={resultsRef}>
       <div className="sc-panel-title">
         <strong>{t.results_status}</strong>
         <span className="sc-secondary">
@@ -265,6 +267,18 @@ export function SemanticConverterWorkbench({initialDirection = 'export'}: {initi
             )}
           </div>
         </div>
+        {result && !busy && !session.error && <ResultNextSteps
+          result={result}
+          importing={importing}
+          stale={state.stale}
+          onReview={() => {
+            state.update({ view: 'diagnostics' });
+            resultsRef.current?.scrollIntoView({
+              block: 'center',
+              behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+            });
+          }}
+        />}
         <div className="sc-source-notes">{t.privacy_hint}</div>
       </section>
       {state.contextHolder}

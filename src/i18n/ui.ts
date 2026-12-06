@@ -769,3 +769,47 @@ export const HOME_WALKTHROUGH_UI:Record<Locale,{pause:string;play:string;selectL
  en:{pause:'Pause automatic steps',play:'Play automatic steps',selectLayer:'Explore the connected layers',inspect:'Explore the product walkthrough',close:'Close product walkthrough',next:'Next step'},
  zh:{pause:'暂停自动切换',play:'播放自动步骤',selectLayer:'查看相连的业务上下文',inspect:'查看产品流程演示',close:'关闭产品流程演示',next:'下一步'},
 };
+
+/** Result guidance shared by every converter direction and locale. */
+export const SEMANTIC_CONVERTER_NEXT_STEPS: Record<Locale, {
+  title: Record<'success' | 'partial' | 'blocked' | 'stale' | 'empty', string>;
+  importBody: string; exportBody: string; blockedBody: string; staleBody: string; emptyBody: string;
+  workflow: string; demo: string; diagnostics: string; newTab: string;
+}> = {
+  en: {
+    title: {
+      success: 'Conversion complete. Check a business metric next.',
+      partial: 'Review the warnings before reusing these definitions.',
+      blocked: 'Resolve the conversion issues before continuing.',
+      stale: 'Convert the updated source before reviewing it.',
+      empty: 'Review the result before continuing.',
+    },
+    importBody: 'Download the generated model, review expressions and relationships, and compare one metric with a trusted result. Recheck access rules in the target runtime.',
+    exportBody: 'Download the files, review target-specific expressions and access rules, and verify a representative result in the destination platform.',
+    blockedBody: 'Open the diagnostics, adjust the source or settings, and convert again. Discuss complex mappings with the Datus team if you need help.',
+    staleBody: 'These files belong to an earlier source or configuration. Convert again to review the current version.',
+    emptyBody: 'No output files were returned. Check the diagnostics and source settings before retrying, or discuss a complex mapping with the Datus team.',
+    workflow: 'See the Datus model review workflow',
+    demo: 'Discuss your model migration',
+    diagnostics: 'Review diagnostics',
+    newTab: ' (opens in a new tab)',
+  },
+  zh: {
+    title: {
+      success: '格式转换完成，接下来核对一个业务指标。',
+      partial: '复用这些定义前，先检查转换警告。',
+      blocked: '先处理转换问题，再继续使用。',
+      stale: '先重新转换，再审核更新后的定义。',
+      empty: '先检查转换结果，再继续使用。',
+    },
+    importBody: '下载生成的模型，审核表达式与关联，并将一个指标与可信结果对账。还需在目标运行时核查权限规则。',
+    exportBody: '下载文件，审核目标平台的表达式与权限规则，再在目标平台验证一个有代表性的指标结果。',
+    blockedBody: '查看诊断，调整源文件或配置后重新转换。如果映射较复杂，可以与 Datus 团队沟通。',
+    staleBody: '这些文件来自之前的源文件或配置。请重新转换，再审核当前版本。',
+    emptyBody: '没有返回产物文件。请检查诊断与源文件配置后重试；如果映射较复杂，也可以与 Datus 团队沟通。',
+    workflow: '了解 Datus 的模型审核流程',
+    demo: '沟通模型迁移需求',
+    diagnostics: '查看转换诊断',
+    newTab: '（在新标签页打开）',
+  },
+};
