@@ -355,7 +355,7 @@ Data Contract, Medallion Architecture, Change Data Capture.
 - Date: 2026-08-21
 
 ### what-is-claude-data-plugin
-- Title: What Is the Claude Data Plugin? SQL, Charts & Warehouse MCP
+- Title: What Is the Claude Data Plugin? Setup and Data Access
 - Target keyword: Claude Data plugin (Anthropic Data plugin, Claude Code data, Cowork, warehouse MCP, Claude SQL charts, Claude vs Genie vs Cortex Analyst)
 - Angle: Anthropic's Data plugin across Cowork and Claude Code for SQL/charts/dashboards over warehouse MCP; how it differs from Genie and Cortex Analyst (general agent + MCP vs platform-native)
 - Source direction: operator draft 45-what-is-claude-data-plugin.md
@@ -365,6 +365,8 @@ Data Contract, Medallion Architecture, Change Data Capture.
 - Category: "Data Engineering Agent"
 - PR: https://github.com/Datus-ai/Datus-website/pull/71   Status: open
 - Date: 2026-08-22
+
+- Refreshed 2026-12-06: updated installation, available skills, connection prerequisites, data-path diagrams, review boundaries and shared-metric usage.
 
 ### introducing-datus-knowledge
 - Title: Introducing Datus Knowledge: The Memory Layer for Data Engineering Agents
