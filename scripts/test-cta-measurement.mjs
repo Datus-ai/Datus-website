@@ -10,6 +10,7 @@ try {
  await page.goto('https://datus.ai/zh/solutions/ai-bi/?private=value');
  await page.evaluate(()=>{window.calls=[];window.gtag=(...x)=>window.calls.push(x);});
  await page.addScriptTag({content:bundle.outputFiles[0].text});
+ await page.evaluate(()=>document.addEventListener('click',event=>event.preventDefault()));
  const run=await page.evaluate(()=>{
   const key='datus_website_cookie_consent';
   const consent=(analytics,extra={})=>localStorage.setItem(key,JSON.stringify({necessary:true,analytics,version:'2026-10-15',savedAt:Date.now(),...extra}));

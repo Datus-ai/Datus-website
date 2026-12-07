@@ -82,7 +82,9 @@
     "preview": "vite preview --port 4173",
     "test:cta-measurement": "node scripts/test-cta-measurement.mjs",
     "test:cookie-consent": "node scripts/test-cookie-consent.mjs",
+    "test:analytics-restoration": "node scripts/test-analytics-restoration.mjs",
     "test:studio-campaign": "node scripts/test-studio-campaign.mjs",
+    "test:blog-studio-attribution": "node scripts/test-blog-studio-attribution.mjs",
     "test:support": "node scripts/test-support.mjs",
     "test:site-theme": "node scripts/test-site-theme.mjs",
     "test:semantic-converter": "node scripts/test-semantic-converter.mjs",
@@ -92,6 +94,7 @@
     "test:page-shells": "node scripts/test-page-shells.mjs",
     "test:retail-analytics": "node scripts/test-retail-analytics.mjs",
     "test:demo-form": "node scripts/test-demo-form.mjs",
-    "test:seo": "node scripts/test-seo.mjs"
+    "test:seo": "node scripts/test-seo.mjs",
+    "test:analytics-host": "node scripts/test-analytics-host.mjs"
   }
 }

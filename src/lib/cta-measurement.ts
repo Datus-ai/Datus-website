@@ -1,7 +1,9 @@
 import { readCookieChoice } from "../cookie-consent/choice";
+import { isWebsiteAnalyticsHost } from "./analytics-host";
 
 /** Measure navigation intent only; a click is not a completed signup. */
 export function setupCtaMeasurement() {
+  if (!isWebsiteAnalyticsHost()) return;
   document.addEventListener("click", (event) => {
     if (event.defaultPrevented || readCookieChoice()?.analytics !== true) return;
     const target = event.target;

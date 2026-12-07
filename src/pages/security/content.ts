@@ -85,13 +85,13 @@ interface ISecurityPageCopy {
 }
 
 // Update both locales and this date whenever a public security statement changes.
-export const SECURITY_UPDATED_AT = "2026-10-15";
+export const SECURITY_UPDATED_AT = "2026-12-05";
 
 const EN: ISecurityPageCopy = {
   eyebrow: "Datus Security",
   title: "Security & Privacy",
   updated: "Updated",
-  date: "October 15, 2026",
+  date: "December 5, 2026",
   scope: "Applies to Datus Studio · Private deployment differences below",
   trustCenter: "Visit Trust Center",
   contactAction: "Contact the Datus Team",
@@ -189,7 +189,7 @@ const EN: ISecurityPageCopy = {
     title: "Protecting Each Step of Data Access",
     lead: "Security measures across your connections, task execution, and shared work.",
     detailsLabel: "View Controls",
-    note: "SQL Policy requires project and plugin prerequisites, covers supported execution paths, and currently does not provide column-level permissions or data masking.",
+    note: "SQL Policy supports configured row filters and column masking on supported read paths. Coverage depends on the effective project or artifact policy and runtime; external tools and static report content need separate review.",
     cards: [
       {
         title: "Credential & Transport Protection",
@@ -224,7 +224,7 @@ const EN: ISecurityPageCopy = {
           {
             title: "Data Access and Least Privilege",
             paragraphs: [
-              "Use data source accounts with only the permissions required for a task. Where project and plugin prerequisites are met, SQL row-filter policies can restrict data in supported read paths according to the caller's attributes.",
+              "Use data source accounts with only the permissions required for a task. On supported read paths, SQL Policy applies configured row filters and column masking. Check the effective project or artifact policy, runtime capabilities, and identity used by the execution route; external tools require their own review.",
             ],
           },
         ],
@@ -344,7 +344,7 @@ const ZH: ISecurityPageCopy = {
   eyebrow: "Datus 安全",
   title: "安全与隐私",
   updated: "更新于",
-  date: "2026 年 10 月 15 日",
+  date: "2026 年 12 月 5 日",
   scope: "适用于 Datus Studio · 私有部署差异见下文",
   trustCenter: "访问信任中心",
   contactAction: "联系 Datus 团队",
@@ -442,7 +442,7 @@ const ZH: ISecurityPageCopy = {
     title: "保护每一次数据访问",
     lead: "从连接到执行，再到分享，把安全措施落实到具体环节。",
     detailsLabel: "查看措施",
-    note: "SQL Policy 需满足项目与插件条件，仅覆盖支持的执行路径，当前不提供列级权限或脱敏。",
+    note: "SQL Policy 可在受支持的读取路径应用已配置的行过滤与列脱敏。覆盖范围取决于实际生效的项目或发布对象策略及运行时；外部工具和静态报表内容需单独审核。",
     cards: [
       {
         title: "凭据与传输保护",
@@ -477,7 +477,7 @@ const ZH: ISecurityPageCopy = {
           {
             title: "数据访问与最小权限",
             paragraphs: [
-              "建议为 Datus 配置仅具备任务所需权限的数据源账号。在满足项目与插件条件时，可配置 SQL 行级过滤策略，按调用者属性限制受支持读取路径中的数据范围。",
+              "建议为 Datus 配置仅具备任务所需权限的数据源账号。在受支持的读取路径，SQL Policy 应用已配置的行过滤与列脱敏。应核查实际生效的项目或发布对象策略、运行时能力，以及执行路径使用的身份；外部工具需单独评估。",
             ],
           },
         ],
