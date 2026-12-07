@@ -1,10 +1,18 @@
-// Use a local dev server with VITE_FORMSPREE_ENDPOINT=https://datus-forms.test/demo.
-// The receiver and all other external requests are intercepted. No real enquiries are sent.
+// Starts an isolated local server by default. An explicit DATUS_FORM_TEST_URL
+// must serve the fake receiver configuration. External requests are intercepted.
 import puppeteer from 'puppeteer';
 import assert from 'node:assert/strict';
-const base = process.env.DATUS_FORM_TEST_URL || 'http://127.0.0.1:4251';
+import { createServer } from 'vite';
 const receiver = 'https://datus-forms.test/demo';
-const browser = await puppeteer.launch({headless:true, ...(process.env.PUPPETEER_EXECUTABLE_PATH ? {executablePath:process.env.PUPPETEER_EXECUTABLE_PATH} : {})});
+let server;
+let base = process.env.DATUS_FORM_TEST_URL;
+if (!base) {
+ process.env.VITE_FORMSPREE_ENDPOINT = receiver;
+ server = await createServer({server:{host:'127.0.0.1',port:0,allowedHosts:['datus.ai']}});
+ await server.listen();
+ base = `http://datus.ai:${server.httpServer.address().port}`;
+}
+const browser = await puppeteer.launch({headless:true,args:['--host-resolver-rules=MAP datus.ai 127.0.0.1','--no-proxy-server'], ...(process.env.PUPPETEER_EXECUTABLE_PATH ? {executablePath:process.env.PUPPETEER_EXECUTABLE_PATH} : {})});
 const forms = [
  {route:'/book-a-demo/', prefix:'demo', message:'message', method:'website_demo_form'},
  {route:'/products/enterprise/', prefix:'ent', message:'problem', method:'enterprise_page_form'},
@@ -54,13 +62,23 @@ try {
   await page.$eval(email,e=>e.select()); await page.type(email,'reviewer@example.com');
   await page.type(`#${fixture.prefix}-${fixture.message}`,'A sample business question');
   await page.click(submit); await page.waitForSelector('[role=alert]');
-  assert.equal(posts.length,1); assert.equal(await page.$eval(email,e=>e.value),'reviewer@example.com');
+  assert.equal(posts.length,1);
+  const failedEvents=await page.evaluate(()=>window.testEvents);
+  assert.equal(failedEvents.filter(x=>x[1]==='lead_form_start').length,consent?1:0,'Start once per edited form');
+  assert.equal(failedEvents.filter(x=>x[1]==='lead_form_submit').length,consent?1:0,'Only valid attempts');
+  assert.equal(failedEvents.filter(x=>x[1]==='lead_form_error').length,consent?1:0,'Receiver failure is a separate outcome');
+  assert.equal(await page.$eval(email,e=>e.value),'reviewer@example.com');
   if (hasStacks) {assert.equal(posts[0].data_stack,expectedStack); assert.equal(await page.$eval('button[data-stack="Snowflake"]',e=>e.getAttribute('aria-pressed')),String(consent));}
   assert.equal((await page.evaluate(()=>window.testEvents.filter(x=>x[1]==='generate_lead'))).length,0);
   mode='success'; await page.click(submit); await page.waitForSelector(email,{hidden:true});
   assert.equal(posts.length,2); assert.equal(posts[1].email,'reviewer@example.com');
   if (hasStacks) assert.equal(posts[1].data_stack,expectedStack);
   if (fixture.prefix==='demo') {assert.equal(posts[1].page,path); assert.equal(posts[1].locale,locale);}
+  const allEvents=await page.evaluate(()=>window.testEvents);
+  assert.equal(allEvents.filter(x=>x[1]==='lead_form_start').length,consent?1:0);
+  assert.equal(allEvents.filter(x=>x[1]==='lead_form_submit').length,consent?2:0);
+  assert.equal(allEvents.filter(x=>x[1]==='lead_form_error').length,consent?1:0);
+  assert(!/reviewer|private|sample business|Example Company|Snowflake|BigQuery/.test(JSON.stringify(allEvents)), 'No form values in any event');
   const leads = await page.evaluate(()=>window.testEvents.filter(x=>x[1]==='generate_lead'));
   assert.equal(leads.length,consent?1:0);
   if (consent) {
@@ -79,5 +97,6 @@ try {
   browser.disconnect();
   const process = browser.process();
   if (process && process.exitCode === null) process.kill('SIGKILL');
+  await server?.close();
  }
 }

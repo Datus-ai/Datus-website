@@ -11,6 +11,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import matter from "gray-matter";
 import { studioUrl } from "../src/lib/studio-url.mjs";
+import { blogStudioUrl } from "./lib/blog-studio-url.mjs";
 import MarkdownIt from "markdown-it";
 import anchor from "markdown-it-anchor";
 import { prepareCovers } from "./lib/blog-covers.mjs";
@@ -301,7 +302,7 @@ function shell({
 ${head}
 ${gaHtml()}
 </head><body><div class="site-root">${navHtml()}<main>${body}</main>${footerHtml()}</div>${navScript()}<script type="module" src="/assets/site-motion.js"></script></body></html>`.replace(/(<a\b[^>]*\bhref=)(["'])(https:\/\/studio\.datus\.ai(?:[/?#][^"']*)?)\2/gi,
-    (_, prefix, quote, href) => `${prefix}${quote}${esc(studioUrl(href.replace(/&amp;/g, "&")))}${quote}`);
+    (_, prefix, quote, href) => `${prefix}${quote}${esc(blogStudioUrl(href.replace(/&amp;/g, "&"), canonical))}${quote}`);
 }
 
 /* ----------------------------- breadcrumbs ----------------------------- */

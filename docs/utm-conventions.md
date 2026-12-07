@@ -1,6 +1,6 @@
 # Datus UTM Conventions
 
-Updated: 2026-11-02. Applies to website development, external marketing assets, and links prepared for colleagues to publish.
+Updated: 2026-12-06. Applies to website development, external marketing assets, and links prepared for colleagues to publish.
 
 Use this document when creating links or reviewing attribution changes. This extends #115 (shared source fallback) and #116 (AI referral recognition) with missing-source completion at campaign capture time. See the [Studio handoff specification](studio-utm-handoff.md) for implementation details and the [CTA inventory](studio-cta-tags.csv) for recorded website placements. The inventory is a maintained snapshot of static base URLs, not an automatically generated live list; update it when adding pages or buttons. Runtime Referrer completion does not change its placement identifiers or fallback URLs.
 
@@ -144,7 +144,9 @@ Do not forward complete referrer URLs, search terms, `utm_term`, external `utm_c
 
 Blog, Support, and marketing pages share the same website fallback and external-source handoff. `scripts/build-blog.mjs` processes Studio links with `studioUrl()` at build time; `src/site-motion.ts` enables the shared handoff when the Blog loads.
 
-- Blog headers use `utm_content=blog_header`; generated body CTAs use `blog_cta`.
+- Blog headers use `utm_content=blog_{slug}_header`; generated closing CTAs use `blog_{slug}_cta`. Slug hyphens become underscores. The index uses `blog_index_header` / `blog_index_cta`; reference pages include their canonical path. Untagged article links receive `blog_{slug}_body`. Existing explicit placement tags remain unchanged.
+- Tags come from the public canonical path at build time, excluding query strings and fragments. External arrival source, medium and campaign still pass through the existing consent-aware handoff; no additional data storage or events are added.
+- Historical `blog_header` and `blog_cta` values do not identify an article. Keep them as legacy unspecified placements; do not assign them retrospectively to individual articles.
 - Do not reintroduce the legacy combination `utm_source=datus.ai&utm_medium=blog&utm_campaign=get_started`. The shared builder replaces those historical campaign fields.
 - Preserve existing Studio destination paths. Functional Support links, including feedback, also use the shared attribution rules; do not turn their destinations into registration pages.
 
@@ -157,6 +159,6 @@ The website can ensure eligible links carry parameters. The Studio team must ver
 - Deliver complete URLs per publishing platform. Match source, medium, campaign, and content to the placement, remove placeholders, and preserve destination paths and fragments.
 - Verify all three campaign fields, missing-source Referrer completion, same-host navigation, campaign replacement, cross-page retention, organic search, AI referrals, no-source fallback, refusal, withdrawal, expiry, and unavailable storage.
 - Verify Chinese pages, mobile menus, new-tab navigation, and prerendering. Never embed a visitor's external campaign into static HTML.
-- For implementation changes, run `npm run build:all`, then `npm run test:studio-campaign`. For consent or storage changes, also run `npm run test:cookie-consent`. Documentation-only changes require checking consistency with code, examples, and local links.
+- For implementation changes, run `npm run build:all`, then `npm run test:studio-campaign` and `npm run test:blog-studio-attribution`. For consent or storage changes, also run `npm run test:cookie-consent`. Documentation-only changes require checking consistency with code, examples, and local links.
 
 Implementation entry points: `src/lib/studio-url.mjs`, `src/lib/studio-cta.ts`, `src/lib/studio-campaign.ts`, `src/lib/referrer-attribution.ts`, and `src/components/SiteLayout.tsx`. Blog generation lives in `scripts/build-blog.mjs`; consent state lives in `src/cookie-consent/choice.ts`.

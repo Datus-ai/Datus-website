@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="760" viewBox="0 0 1120 760" role="img" aria-labelledby="title desc">
+  <title id="title">Cube agentic analytics: definitions, execution and context</title>
+  <desc id="desc">Analytics experiences and external agents send requests through interfaces to Cube's governed semantic model and query runtime. Queries may use matching pre-aggregations or upstream warehouse execution. External MCP tools supply context to agents; humans review proposed model changes.</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#6655b2" stroke-width="1.5"/></marker></defs>
+  <style>text{font-family:Inter,system-ui,Arial,sans-serif;fill:#202822}.heading{font-size:29px;font-weight:650}.label{font-size:22px;font-weight:620}.body{font-size:20px;fill:#515953}.small{font-size:18px;fill:#606863}.box{fill:#fff;stroke:#d9dcd5;stroke-width:1.5}.flow{fill:none;stroke:#6655b2;stroke-width:2.3;marker-end:url(#arrow)}</style>
+  <rect width="1120" height="760" fill="#f7f7f2"/>
+  <text x="40" y="48" class="heading">One model. Several ways to ask.</text>
+  <text x="40" y="78" class="small">Cube.dev · conceptual architecture</text>
+  <rect x="40" y="110" width="720" height="102" rx="12" class="box"/>
+  <text x="68" y="150" class="label">Analytics experiences + external agents</text>
+  <text x="68" y="184" class="body">Chat · workbooks · dashboards · MCP clients</text>
+  <path class="flow" d="M400 212v42"/>
+  <rect x="40" y="266" width="720" height="80" rx="12" class="box"/>
+  <text x="68" y="300" class="label">Interfaces</text>
+  <text x="68" y="329" class="body">Semantic SQL · REST · GraphQL · MCP</text>
+  <path class="flow" d="M400 346v42"/>
+  <rect x="40" y="400" width="720" height="112" rx="12" fill="#eeebff" stroke="#b7aaef" stroke-width="1.5"/>
+  <text x="68" y="440" class="label">Governed model + query runtime</text>
+  <text x="68" y="474" class="body">Measures · dimensions · joins · access rules</text>
+  <path class="flow" d="M400 512v26H210v35"/>
+  <path class="flow" d="M400 538h190v35"/>
+  <rect x="40" y="584" width="340" height="106" rx="12" class="box"/>
+  <text x="64" y="624" class="label">Warehouse execution</text>
+  <text x="64" y="658" class="body">Upstream query path</text>
+  <rect x="420" y="584" width="340" height="106" rx="12" class="box"/>
+  <text x="444" y="624" class="label">Pre-aggregations</text>
+  <text x="444" y="658" class="body">When the query matches</text>
+  <rect x="810" y="110" width="270" height="204" rx="12" class="box"/>
+  <text x="834" y="150" class="label">External context</text>
+  <text x="834" y="187" class="body">Documents · tickets</text>
+  <text x="834" y="218" class="body">Enabled MCP tools</text>
+  <text x="834" y="272" class="small">Separate authorization</text>
+  <path class="flow" stroke-dasharray="6 5" d="M810 168h-47"/>
+  <rect x="810" y="400" width="270" height="180" rx="12" class="box"/>
+  <text x="834" y="440" class="label">Human review</text>
+  <text x="834" y="480" class="body">Proposed definitions</text>
+  <text x="834" y="512" class="body">Reference results</text>
+  <text x="834" y="544" class="body">Access tests</text>
+  <path class="flow" stroke-dasharray="6 5" d="M810 456h-47"/>
+  <text x="40" y="731" class="small">Matching, refresh and rollup-only settings determine the execution path.</text>
+</svg>
