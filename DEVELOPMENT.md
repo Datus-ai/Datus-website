@@ -128,8 +128,15 @@ Analytics uses three states: no choice loads the SDK with analytics storage
 loading a second SDK; explicit rejection or withdrawal sets the GA property
 disable flag and clears GA cookies in place. No consent transition reloads or
 navigates the page, including cross-tab refusal and expiry, so unsaved input
-survives. A saved refusal prevents loading GA on subsequent visits. If storage
-is blocked, refusal still disables GA for the current visit. Reacceptance updates
+survives. Back/forward-cache restores reread the current choice before recording
+one restored page view. A tag first initialized on restore has its automatic
+view disabled; normal loads keep the SDK's automatic view. Restored-view URLs exclude query
+strings and fragments and do not replay the document's original referrer.
+They carry `navigation_type=back_forward_cache` so restored views can be
+distinguished when reviewing a measurement change.
+An unavailable store preserves a valid cached refusal. A failed preference write
+cannot replace a newer refusal with older saved consent. A saved refusal prevents
+loading GA on subsequent visits. If storage is blocked, refusal still disables GA for the current visit. Reacceptance updates
 consent while reusing the SDK.
 Advertising storage, Google signals, and advertising personalization stay off.
 
@@ -142,7 +149,8 @@ a Studio-specific section disclosing default
 first-party product events, independent of the Google Analytics choice. Necessary
 settings and diagnostic logging also remain independent.
 
-After `npm run build:all`, run `npm run test:cookie-consent`. External analytics
+After `npm run build:all`, run `npm run test:cookie-consent` and
+`npm run test:analytics-restoration`. External analytics
 is mocked. Verify initial denied-mode measurement without analytics cookies,
 acceptance without duplicate initialization, full stop after rejection,
 withdrawal, expired choices, storage failures, and centered responsive dialogs
