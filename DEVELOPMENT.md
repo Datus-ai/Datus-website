@@ -190,13 +190,21 @@ No new event collector, visitor ID, cross-domain consent, or registration event
 is added. Studio must retain incoming parameters through its own sign-up flow.
 See [the handoff specification](docs/studio-utm-handoff.md).
 The static blog uses the same campaign handoff; its generated CTAs identify
-placement with `blog_header` / `blog_cta`. Raw article links and support actions
+the canonical page and placement, such as `blog_osi_vs_rdf_owl_header` /
+`blog_osi_vs_rdf_owl_cta` (the index uses `blog_index_*`). Existing authored
+`utm_content` tags remain stable; untagged article links receive a page-specific
+`_body` tag. Only public canonical paths enter these tags, never queries or fragments.
+Raw article links and support actions
 retain their destinations and use the same source fallback and handoff.
 
 After `npm run build:all`, run `npm run test:studio-campaign` to check URL
 allowlisting, source/medium/campaign handoff, consent, expiration, locale and
 mobile navigation, blocked storage, and campaign replacement. External requests
 are mocked. Run `npm run test:cookie-consent` after consent-related changes.
+
+Run `npm run test:blog-studio-attribution` after building the blog to check
+page-specific Studio tags across generated articles, index and reference pages,
+authored tag retention, destination handling and campaign separation.
 
 ## Public support center
 
