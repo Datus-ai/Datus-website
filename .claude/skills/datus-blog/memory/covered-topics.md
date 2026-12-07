@@ -281,6 +281,7 @@ Data Contract, Medallion Architecture, Change Data Capture.
 - Category: "Semantic Layer"
 - PR: https://github.com/Datus-ai/Datus-website/pull/70   Status: open
 - Date: 2026-08-09
+- Refreshed 2026-12-06: Clarified RDF/OWL, analytical execution and ontology-mapping boundaries; updated the model example, retail evaluation checks and Datus evaluation links. Original title, URL, byline and publication date retained. PR: https://github.com/Datus-ai/Datus-website/pull/186 (open).
 
 ### osi-vs-cube
 - Title: OSI vs Cube: Headless Semantic Layer Meets Open Standard
