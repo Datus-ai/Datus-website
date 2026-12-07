@@ -150,7 +150,7 @@ const bigquery: EnginePageData = {
     en: {
       eyebrow: 'Datus + Google BigQuery', heading: 'A semantic layer for BigQuery, with business meaning built in.',
       lead: 'Keep data in BigQuery while your team reviews metrics in an Apache Ossie model. DOSI compiles a metric request into GoogleSQL and sends it to BigQuery; Datus Agent has a separate native BigQuery adapter for data work.',
-      setupLink: 'See the connection steps',
+      setupLink: 'Inspect a metric query',
       facts: ['Project + dataset aware', 'Native BigQuery queries', 'Experimental DOSI execution'],
       diagram: { label: 'How the pieces connect', input: 'Existing SQL + business rules', review: 'Team review', model: 'Apache Ossie model', access: 'Agents + apps · MCP / API / CLI', engine: 'DOSI', target: 'BigQuery project + dataset', sql: 'GoogleSQL via jobs.query', result: 'Results return through DOSI to your tools', caption: 'DOSI sends a query to the configured BigQuery project; BigQuery owns execution and billing.' },
       value: { eyebrow: 'Where Datus fits', heading: 'Two ways to model metrics over BigQuery.', lead: 'Looker can model BigQuery data in LookML for dashboards and applications. DOSI uses a separately reviewed Apache Ossie model to serve named metrics through agent-friendly interfaces; BigQuery still executes the query.', items: [
@@ -165,6 +165,7 @@ const bigquery: EnginePageData = {
         caption: 'Both paths keep query execution in BigQuery. BigQuery also supports SQL views for reusable query logic.',
         sources: [
           { label: 'Google: Looker with BigQuery', href: 'https://docs.cloud.google.com/bigquery/docs/looker' },
+          { label: 'Google: BigQuery MCP tools', href: 'https://docs.cloud.google.com/bigquery/docs/reference/mcp' },
           { label: 'DOSI BigQuery connector', href: 'https://dosi.datus.ai/connectors/bigquery/' },
         ],
       },
@@ -193,7 +194,7 @@ const bigquery: EnginePageData = {
     zh: {
       eyebrow: 'Datus + Google BigQuery', heading: '为 BigQuery 数据建立有业务含义的语义层。',
       lead: '数据保留在 BigQuery。团队在 Apache Ossie 模型中审核指标，DOSI 将指标请求编译为 GoogleSQL 并发送给 BigQuery。Datus Agent 另有独立的 BigQuery 原生适配器。',
-      setupLink: '查看连接步骤',
+      setupLink: '查看指标查询示例',
       facts: ['明确项目与数据集', '原生 BigQuery 查询', 'DOSI 执行仍为实验性'],
       diagram: { label: '各部分如何协作', input: '已有 SQL 与业务规则', review: '团队审核', model: 'Apache Ossie 模型', access: 'Agent 与应用 · MCP / API / CLI', engine: 'DOSI', target: 'BigQuery 项目与数据集', sql: '通过 jobs.query 执行 GoogleSQL', result: '结果经 DOSI 返回给工具', caption: 'DOSI 向指定的 BigQuery 项目发送查询；执行和计费由 BigQuery 负责。' },
       value: { eyebrow: 'Datus 的作用', heading: '在 BigQuery 之上建模指标的两种架构。', lead: 'Looker 可以用 LookML 为 BigQuery 数据建模，供仪表板和应用使用。DOSI 则使用单独审核的 Apache Ossie 模型，通过面向 Agent 的接口提供已命名指标；查询仍由 BigQuery 执行。', items: [
@@ -208,6 +209,7 @@ const bigquery: EnginePageData = {
         caption: '两条路径都由 BigQuery 执行查询。BigQuery 也支持用 SQL View 复用查询逻辑。',
         sources: [
           { label: 'Google：Looker 与 BigQuery', href: 'https://docs.cloud.google.com/bigquery/docs/looker' },
+          { label: 'Google：BigQuery MCP 工具', href: 'https://docs.cloud.google.com/bigquery/docs/reference/mcp' },
           { label: 'DOSI BigQuery 连接器', href: 'https://dosi.datus.ai/connectors/bigquery/' },
         ],
       },

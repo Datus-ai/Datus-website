@@ -288,7 +288,7 @@
     "path": "/databases/bigquery/",
     "entry": "/src/pages/databases/bigquery/main.tsx",
     "title": "BigQuery Semantic Layer for AI Agents | Datus",
-    "description": "Share reviewed Apache Ossie metrics for BigQuery. DOSI compiles metric requests into native GoogleSQL; see setup, project boundaries and experimental status.",
+    "description": "Add a semantic layer for BigQuery agents. Inspect compiled GoogleSQL, compare MCP access paths, and review service-account setup before a scoped Datus pilot.",
     "image": "https://datus.ai/og/solutions-semantic-layer-1200x630.png"
   },
   {
