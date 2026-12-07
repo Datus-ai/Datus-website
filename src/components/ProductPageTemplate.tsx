@@ -69,9 +69,11 @@ export default function ProductPageTemplate({
   data,
   breadcrumb,
   afterHero,
+  beforeClosing,
 }: {
   data: ProductPageData;
   afterHero?: ReactNode;
+  beforeClosing?: ReactNode;
   breadcrumb?: { items: Crumb[]; currentUrl: string };
 }) {
   const locale = useLocale();
@@ -253,6 +255,8 @@ export default function ProductPageTemplate({
           </div>
         </section>
       )}
+
+      {beforeClosing}
 
       {/* Closing CTA / form */}
       <section className="section" id="contact" style={{ scrollMarginTop: "var(--nav-h)" }}>

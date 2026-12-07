@@ -173,11 +173,12 @@
   {
     "path": "/products/enterprise/",
     "entry": "/src/pages/products/enterprise/main.tsx",
-    "title": "Datus Enterprise — Governed data agent teams",
-    "description": "Datus Enterprise gives data orgs a shared context engine, governance, SSO, and long-running agents — deployed in your environment. Scale data output without scaling headcount.",
+    "title": "Private Data Engineering Agents & BYOC | Datus",
+    "description": "Plan a private Datus deployment with shared business context, reviewable semantic models, identity controls, and a pilot for your data stack. Discuss BYOC.",
     "image": "/og/products-enterprise-1200x630.png",
-    "ogDescription": "Shared context, governance, SSO, and long-running agents for data teams — deployed in your environment.",
-    "twitterDescription": "Shared context, governance, SSO, and long-running agents for data teams."
+    "ogDescription": "Deploy Datus in your environment. Review data flows, model services, access policies, and a bounded pilot with your team.",
+    "twitterDescription": "Private Datus deployment: shared context, reviewable definitions, and clear data-access boundaries.",
+    "ogTitle": "Datus Enterprise — Private Deployment & BYOC"
   },
   {
     "path": "/products/studio/",

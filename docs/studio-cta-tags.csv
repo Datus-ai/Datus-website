@@ -39,6 +39,8 @@
 /products/cli/,en,mobile_menu,Get Started Free,products_cli_mobile_menu,https://studio.datus.ai/?utm_source=datus.ai&utm_content=products_cli_mobile_menu
 /products/enterprise/,en,header,Get Started Free,products_enterprise_header,https://studio.datus.ai/?utm_source=datus.ai&utm_content=products_enterprise_header
 /products/enterprise/,en,mobile_menu,Get Started Free,products_enterprise_mobile_menu,https://studio.datus.ai/?utm_source=datus.ai&utm_content=products_enterprise_mobile_menu
+/products/enterprise/,en,resource,Read the deployment guide,enterprise_deployment_guide,https://studio.datus.ai/deployment?utm_source=datus.ai&utm_content=enterprise_deployment_guide
+/products/enterprise/,en,resource,Read SQL Policy coverage and limits,enterprise_sql_policy_guide,https://studio.datus.ai/docs?utm_source=datus.ai&doc=security%2Fsql-policy&utm_content=enterprise_sql_policy_guide
 /products/studio/,en,body,Get Started Free,studio_closing_signup,https://studio.datus.ai/?utm_source=datus.ai&utm_content=studio_closing_signup
 /products/studio/,en,body,Get Started Free,studio_hero_signup,https://studio.datus.ai/?utm_source=datus.ai&utm_content=studio_hero_signup
 /products/studio/,en,header,Get Started Free,products_studio_header,https://studio.datus.ai/?utm_source=datus.ai&utm_content=products_studio_header
@@ -102,6 +104,8 @@
 /zh/products/cli/,zh,mobile_menu,免费开始使用,zh_products_cli_mobile_menu,https://studio.datus.ai/?utm_source=datus.ai&utm_content=zh_products_cli_mobile_menu
 /zh/products/enterprise/,zh,header,免费开始使用,zh_products_enterprise_header,https://studio.datus.ai/?utm_source=datus.ai&utm_content=zh_products_enterprise_header
 /zh/products/enterprise/,zh,mobile_menu,免费开始使用,zh_products_enterprise_mobile_menu,https://studio.datus.ai/?utm_source=datus.ai&utm_content=zh_products_enterprise_mobile_menu
+/zh/products/enterprise/,zh,resource,阅读部署指南,zh_enterprise_deployment_guide,https://studio.datus.ai/deployment?utm_source=datus.ai&utm_content=zh_enterprise_deployment_guide
+/zh/products/enterprise/,zh,resource,阅读 SQL Policy 的覆盖范围与限制,zh_enterprise_sql_policy_guide,https://studio.datus.ai/docs?utm_source=datus.ai&doc=security%2Fsql-policy&utm_content=zh_enterprise_sql_policy_guide
 /zh/products/studio/,zh,body,免费开始使用,zh_studio_closing_signup,https://studio.datus.ai/?utm_source=datus.ai&utm_content=zh_studio_closing_signup
 /zh/products/studio/,zh,body,免费开始使用,zh_studio_hero_signup,https://studio.datus.ai/?utm_source=datus.ai&utm_content=zh_studio_hero_signup
 /zh/products/studio/,zh,header,免费开始使用,zh_products_studio_header,https://studio.datus.ai/?utm_source=datus.ai&utm_content=zh_products_studio_header
