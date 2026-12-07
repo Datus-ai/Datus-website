@@ -42,6 +42,7 @@ npm run typecheck:semantic-converter
 npm run build:all
 npm run test:semantic-converter-links
 npm run test:semantic-converter-theme
+npm run test:semantic-converter-handoff
 npm run preview
 ```
 
@@ -49,6 +50,35 @@ The browser theme checks cover both locales and directions, default/saved/live
 selection, preserved source and result editors, dropdowns, portaled popovers and
 confirmation dialogs, mobile layout, unavailable storage, and the no-JS fallback.
 Screenshots are written to `/tmp/datus-converter-themes/`.
+
+## Result review and measurement
+
+Completed requests show localized next steps for success, partial and blocked
+results. Changed source/settings show a stale-result notice instead. Diagnostics
+remain available, and the related model-review and demo links do not transfer
+files or options into another page. Related pages open in a new tab so the
+conversion buffers remain available. File conversion is not execution verification.
+
+With valid analytics acceptance, the existing Google tag receives
+`semantic_converter_start`, `semantic_converter_result` and
+`semantic_converter_download`. A result records the converter's validated
+`success`, `partial` or `blocked` status, or a generic `error`, `timeout`
+or user `cancelled` outcome. A download means the browser was asked to download
+an artifact; it does not prove the visitor saved or deployed it.
+
+Parameters contain only allowlisted direction/format, sample-versus-custom
+input, outcome, locale and canonical page context; download also records whether
+the output was edited. No filenames, source text, SQL, options, model names,
+diagnostics or request identifiers are included. Unknown format IDs are grouped
+as `other`. Query strings, fragments and referrers are excluded from these events.
+No new cookies, storage, analytics SDK or GA4 administration changes are added.
+These events are not leads, signups or key events. Reporting by custom parameters
+requires the corresponding GA4 custom dimensions to be configured separately.
+
+Consent is checked at each actual action; acceptance does not replay earlier
+activity. A request can have a missing start or result when consent changes,
+navigation interrupts the request, or analytics is unavailable. Counts describe
+the consented, observed actions, not all visitors or a complete historical funnel.
 
 The browser link checks use mocked public catalogs and cover both locales,
 refresh, fallback, delayed catalogs, retries, cancellation, mobile links,

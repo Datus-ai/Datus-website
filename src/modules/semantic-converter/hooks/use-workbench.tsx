@@ -28,6 +28,7 @@ import {
   type IWorkbenchLink,
 } from '../utils/url-state';
 import { replaceLocation } from '../../../lib/location-change';
+import { createConverterMeasurement, type ConverterMeasurement } from '../measurement';
 
 export function useWorkbench(initialDirection: IDirection = 'export') {
   const t = useConverterCopy();
@@ -71,6 +72,7 @@ export function useWorkbench(initialDirection: IDirection = 'export') {
   const controller = useRef<AbortController | null>(null);
   const mounted = useRef(true);
   const locked = useRef(false);
+  const resultMeasurement = useRef<Partial<Record<IDirection, ConverterMeasurement>>>({});
   const readingRef = useRef(false);
   const directionRef = useRef(direction);
   directionRef.current = direction;
@@ -322,6 +324,7 @@ export function useWorkbench(initialDirection: IDirection = 'export') {
     controller.current = abort;
     let timer: ReturnType<typeof setTimeout> | undefined;
     let timedOut = false;
+    let measurement: ConverterMeasurement | undefined;
     try {
       if (current.result?.artifacts.length && !(await confirm())) {
         return;
@@ -331,6 +334,8 @@ export function useWorkbench(initialDirection: IDirection = 'export') {
       }
       setConverting(true);
       update({ error: '' }, side);
+      measurement = createConverterMeasurement(side, current.formatId, Boolean(current.sampleId && !current.inputDirty));
+      measurement.start();
       timer = setTimeout(() => {
         timedOut = true;
         abort.abort();
@@ -362,6 +367,8 @@ export function useWorkbench(initialDirection: IDirection = 'export') {
               abort.signal,
             );
       if (!abort.signal.aborted) {
+        measurement.result(result.status);
+        resultMeasurement.current[side] = measurement;
         update(
           (old) => ({
             result,
@@ -375,6 +382,7 @@ export function useWorkbench(initialDirection: IDirection = 'export') {
         );
       }
     } catch (failure) {
+      if (mounted.current) measurement?.result(timedOut ? 'timeout' : abort.signal.aborted ? 'cancelled' : 'error');
       if (mounted.current && (!abort.signal.aborted || timedOut)) {
         update(
           {
@@ -414,6 +422,9 @@ export function useWorkbench(initialDirection: IDirection = 'export') {
         .replace(/\.[^.]+$/, '')
         .replace(/[^\p{L}\p{N}_-]/gu, '_');
       await downloadArtifacts(artifacts, `${stem}-${session.result.target}`);
+      resultMeasurement.current[direction]?.download(
+        artifacts.some((file, index) => file.content !== session.result?.artifacts[index]?.content),
+      );
     } catch {
       if (mounted.current) {
         update({ error: t.download_failed });
