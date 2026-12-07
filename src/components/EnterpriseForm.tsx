@@ -2,6 +2,7 @@ import { CheckCircle2 } from "lucide-react";
 import { useState } from "react";
 import { CONTACT_EMAIL } from "../config/nav";
 import { useFormspree } from "../hooks/useFormspree";
+import { useLeadFormTracking } from "../hooks/useLeadFormTracking";
 import { useLocale } from "../i18n/LocaleContext";
 import { UI } from "../i18n/ui";
 import { trackLeadRequest } from "../lib/demo-tracking";
@@ -30,6 +31,7 @@ const inputStyle: React.CSSProperties = {
 
 export default function EnterpriseForm() {
   const locale = useLocale();
+  const tracking = useLeadFormTracking(locale, "enterprise_page_form");
   const t = UI[locale].form;
   const { status, error, submit } = useFormspree();
   const [form, setForm] = useState({ name: "", email: "", company: "", problem: "" });
@@ -37,7 +39,8 @@ export default function EnterpriseForm() {
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (!e.currentTarget.reportValidity()) return;
+    if (status === "submitting" || !e.currentTarget.reportValidity()) return;
+    tracking.submit();
     const sent = await submit({
       name: form.name.trim(),
       email: form.email.trim(),
@@ -47,6 +50,7 @@ export default function EnterpriseForm() {
       source: "datus.ai — Enterprise page form",
     });
     if (sent) trackLeadRequest(locale, "enterprise_page_form");
+    else tracking.error();
   }
 
   if (status === "success") {
@@ -64,7 +68,7 @@ export default function EnterpriseForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} style={{ marginTop: 26, display: "grid", gap: 16, maxWidth: 560 }}>
+    <form onSubmit={handleSubmit} onChangeCapture={tracking.start} style={{ marginTop: 26, display: "grid", gap: 16, maxWidth: 560 }}>
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14 }}>
         <div>
           <label style={labelStyle} htmlFor="ent-name">{t.fullName}</label>
@@ -84,7 +88,7 @@ export default function EnterpriseForm() {
           value={form.email} onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))} />
       </div>
 
-      <DataStackPicker value={stacks} onChange={setStacks} disabled={status === "submitting"} />
+      <DataStackPicker value={stacks} onChange={value => { tracking.start(); setStacks(value); }} disabled={status === "submitting"} />
 
       <div>
         <label style={labelStyle} htmlFor="ent-problem">{t.problem}</label>

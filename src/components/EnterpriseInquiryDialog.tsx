@@ -5,6 +5,7 @@ import React, { useState } from "react";
 import { useLocale } from "../i18n/LocaleContext";
 import { UI } from "../i18n/ui";
 import { trackLeadRequest } from "../lib/demo-tracking";
+import { useLeadFormTracking } from "../hooks/useLeadFormTracking";
 import "./lead-form-surface.css";
 
 type Status = "idle" | "submitting" | "success" | "error";
@@ -78,6 +79,7 @@ export function EnterpriseInquiryDialog({
   source?: string;
 }) {
   const locale = useLocale();
+  const tracking = useLeadFormTracking(locale, "enterprise_inquiry_dialog");
   const t = UI[locale].form;
   const [open, setOpen] = useState(false);
   const [status, setStatus] = useState<Status>("idle");
@@ -89,6 +91,7 @@ export function EnterpriseInquiryDialog({
   }
 
   function reset() {
+    tracking.reset();
     setForm(initialForm);
     setStatus("idle");
     setErrorMsg(null);
@@ -97,6 +100,7 @@ export function EnterpriseInquiryDialog({
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (status === "submitting" || !e.currentTarget.reportValidity()) return;
+    tracking.submit();
 
     setStatus("submitting");
     setErrorMsg(null);
@@ -130,6 +134,7 @@ export function EnterpriseInquiryDialog({
       setStatus("success");
       trackLeadRequest(locale, "enterprise_inquiry_dialog");
     } catch (err) {
+      tracking.error();
       setStatus("error");
       setErrorMsg(
         err instanceof Error ? err.message : UI[locale].form.genericError,
@@ -282,7 +287,7 @@ export function EnterpriseInquiryDialog({
               </button>
             </motion.div>
           ) : (
-            <form onSubmit={handleSubmit}>
+            <form onSubmit={handleSubmit} onChangeCapture={tracking.start}>
               <DialogPrimitive.Title asChild>
                 <h3
                   style={{
