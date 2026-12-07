@@ -3,6 +3,7 @@ import ProductPageTemplate from "../../../components/ProductPageTemplate";
 import { useLocale, useT } from "../../../i18n/LocaleContext";
 import { UI } from "../../../i18n/ui";
 import { enterprisePage } from "./content";
+import { DeploymentBoundary, DeploymentEvaluation } from "./DeploymentEvaluation";
 
 export default function EnterprisePage() {
   const data = useT(enterprisePage);
@@ -10,6 +11,8 @@ export default function EnterprisePage() {
   return (
     <ProductPageTemplate
       data={{ ...data, formSlot: <EnterpriseForm /> }}
+      afterHero={<DeploymentBoundary />}
+      beforeClosing={<DeploymentEvaluation />}
       breadcrumb={{
         currentUrl: "/products/enterprise/",
         items: [

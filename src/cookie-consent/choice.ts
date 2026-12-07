@@ -10,19 +10,26 @@ export interface CookieChoice {
   savedAt: number;
 }
 
-export function readCookieChoice(): CookieChoice | null {
+function isCurrentChoice(value: unknown): value is CookieChoice {
+  if (!value || typeof value !== "object") return false;
+  const choice = value as Partial<CookieChoice>;
+  const age = Date.now() - (choice.savedAt ?? NaN);
+  return choice.version === COOKIE_CHOICE_VERSION &&
+    choice.necessary === true &&
+    typeof choice.analytics === "boolean" &&
+    Number.isFinite(choice.savedAt) && age >= 0 && age < COOKIE_CHOICE_AGE;
+}
+
+export function readCookieChoice(cachedRefusal: CookieChoice | null = null): CookieChoice | null {
+  const refusal = isCurrentChoice(cachedRefusal) && cachedRefusal.analytics === false
+    ? cachedRefusal : null;
   try {
-    const value = JSON.parse(localStorage.getItem(COOKIE_CHOICE_KEY) || "null");
-    const age = Date.now() - value?.savedAt;
-    if (
-      value?.version === COOKIE_CHOICE_VERSION &&
-      value.necessary === true &&
-      typeof value.analytics === "boolean" &&
-      Number.isFinite(value.savedAt) &&
-      age >= 0 && age < COOKIE_CHOICE_AGE
-    ) return value;
+    const value: unknown = JSON.parse(localStorage.getItem(COOKIE_CHOICE_KEY) || "null");
+    const stored = isCurrentChoice(value) ? value : null;
+    // A failed write must not replace a newer in-memory refusal with old consent.
+    if (refusal && (!stored || refusal.savedAt > stored.savedAt)) return refusal;
+    return stored;
   } catch {
-    // Unavailable storage does not imply consent.
+    return refusal;
   }
-  return null;
 }

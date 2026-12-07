@@ -1,68 +1,58 @@
-import { GitBranch, History, Lock, Network, ShieldCheck, Users } from "lucide-react";
+import { FileCheck2, History, Lock, Network, ShieldCheck, Users } from "lucide-react";
 import type { ProductPageData } from "../../../components/ProductPageTemplate";
 import type { Locale } from "../../../i18n/config";
 
 const EN: ProductPageData = {
   eyebrow: "Datus Enterprise",
-  positioning: "Shared context, governance, and long-running agents for teams.",
-  subhead:
-    "Give your data org one evolving context engine, governed access, and reliable long-running agents, deployed in your environment. Scale data output without scaling headcount.",
+  positioning: "Private deployment for data engineering agents.",
+  subhead: "Run Datus Studio and Agent workflows in your environment. Give your team reusable business context, reviewable semantic models, and access controls matched to the deployment you agree.",
   heroCtas: [
-    { label: "Contact us", href: "#contact", variant: "primary" },
-    { label: "Try cloud version first", href: "/products/studio/", variant: "ghost" },
+    { label: "Discuss private deployment", href: "#contact", variant: "primary" },
+    { label: "See the deployment boundary", href: "#deployment-boundary", variant: "ghost" },
   ],
   problem: {
-    heading: "Reusable systems, not repeated manual effort.",
-    body: "Individual productivity is the start. The enterprise value is turning every solved problem into shared, versioned context your whole team, and its agents, can reuse, safely and auditably.",
-    bullets: [
-      "An org-level data context engine with versioning",
-      "Governance: access control, sandboxing, and approvals",
-      "Long-running agents that operate reliably over time",
-    ],
+    heading: "Turn specialist knowledge into shared data work.",
+    body: "Bring business documents, existing SQL, and data-source metadata into a workflow your team can review. Approve the definitions, decide who can use them, and reuse that context in subsequent data tasks.",
+    bullets: ["Review business meaning before sharing a model", "Test the intended identities and query paths", "Agree who maintains the deployment and its definitions"],
   },
   capabilities: [
-    { icon: Network, title: "Data context engine", body: "An org-level, versioned knowledge graph of semantics, metrics, and validated SQL, shared across every agent and engineer." },
-    { icon: ShieldCheck, title: "Governance & safety", body: "Role-based access control, sandboxed execution, and human approval gates for sensitive actions." },
-    { icon: History, title: "Versioning & audit", body: "Every change to context and every agent action is versioned and auditable." },
-    { icon: Lock, title: "SSO & deployment", body: "SSO, BYOC, and deployment inside your own cloud and network boundary." },
-    { icon: Users, title: "Agent teams", body: "Domain-specific subagents that collaborate on a shared context graph across the org." },
-    { icon: GitBranch, title: "Long-running agents", body: "Agents that run continuously, monitoring, maintaining, and improving data systems over time." },
+    { icon: Network, title: "Reusable business context", body: "Bring schemas, Reference SQL, and business knowledge into repeated engineering and analysis tasks." },
+    { icon: FileCheck2, title: "Reviewable semantic models", body: "Draft and review Apache Ossie definitions. DOSI compiles supported metric requests into native SQL." },
+    { icon: Lock, title: "Identity & roles", body: "Configure OIDC SSO where appropriate and manage access to workspaces, projects, and published objects." },
+    { icon: ShieldCheck, title: "SQL Policy", body: "Configure row filters and column masking for supported read paths. Check the effective policy and intended identity in your pilot." },
+    { icon: History, title: "Audit & operations", body: "Inspect audit records for key platform actions. Agree responsibilities for network configuration, keys, backups, upgrades, and support." },
+    { icon: Users, title: "Deliver to your team", body: "Package curated context into Subagents, reports, and dashboards. Review each output's access and sharing behavior." },
   ],
   closingCta: {
-    heading: "Contact us about Enterprise & BYOC",
-    body: "Tell us about your stack and what you're trying to do. We'll get back within one business day.",
+    heading: "Discuss your Enterprise & BYOC requirements",
+    body: "Tell us your data stack, deployment constraints, and the first workflow you want to validate. We'll discuss the scope, responsibilities, and next steps with you.",
   },
 };
 
 const ZH: ProductPageData = {
   eyebrow: "Datus 企业版",
-  positioning: "面向团队的共享上下文、治理能力与长时运行 Agent。",
-  subhead:
-    "为你的数据组织提供一套可演进的上下文引擎、受治理的访问控制，以及稳定可靠的长时运行 Agent，并部署在你自己的环境中。不靠堆人也能扩大数据产出。",
+  positioning: "私有部署面向团队的数据工程 Agent。",
+  subhead: "在你的环境中运行 Datus Studio 和 Agent 工作流程。让团队复用业务上下文、审核语义模型，并按双方确认的部署方案配置访问控制。",
   heroCtas: [
-    { label: "联系我们", href: "#contact", variant: "primary" },
-    { label: "先试试云端版本", href: "/products/studio/", variant: "ghost" },
+    { label: "咨询私有部署", href: "#contact", variant: "primary" },
+    { label: "查看部署边界", href: "#deployment-boundary", variant: "ghost" },
   ],
   problem: {
-    heading: "沉淀成可复用的系统，而不是重复的人力投入。",
-    body: "个人效率只是起点。企业级的价值，在于把每一个已解决的问题都变成共享、带版本的上下文，让整个团队及其 Agent 都能安全、可审计地复用。",
-    bullets: [
-      "组织级、带版本管理的数据上下文引擎",
-      "治理能力：访问控制、沙箱执行与审批流",
-      "能长期稳定运行的长时 Agent",
-    ],
+    heading: "把专家知识沉淀为团队可复用的数据工作成果。",
+    body: "将业务文档、已有 SQL 和数据源表结构纳入可审核的工作流程。确认业务定义，决定谁可以使用，再将这些上下文复用到后续数据任务中。",
+    bullets: ["共享模型前，先审核业务含义", "验证预期身份与查询路径", "明确部署环境和业务定义的维护责任"],
   },
   capabilities: [
-    { icon: Network, title: "数据上下文引擎", body: "一张组织级、带版本的知识图谱，涵盖语义、指标与经过校验的 SQL，供每个 Agent 和工程师共享。" },
-    { icon: ShieldCheck, title: "治理与安全", body: "基于角色的访问控制、沙箱执行，以及敏感操作的人工审批卡点。" },
-    { icon: History, title: "版本与审计", body: "上下文的每一次变更、Agent 的每一个动作，都有版本记录、都可审计。" },
-    { icon: Lock, title: "SSO 与部署", body: "支持 SSO、BYOC，以及在你自己的云和网络边界内部署。" },
-    { icon: Users, title: "Agent 团队", body: "面向不同业务域的子代理，在一张共享的上下文图谱上跨组织协作。" },
-    { icon: GitBranch, title: "长时运行 Agent", body: "持续在线的 Agent，长期监控、维护并改进你的数据系统。" },
+    { icon: Network, title: "可复用的业务上下文", body: "将表结构、Reference SQL 和业务知识用于持续的数据工程与分析任务。" },
+    { icon: FileCheck2, title: "可审核的语义模型", body: "生成并审核 Apache Ossie 定义，由 DOSI 将受支持的指标请求编译为原生 SQL。" },
+    { icon: Lock, title: "身份与角色", body: "按需配置 OIDC SSO，管理工作空间、项目和发布对象的访问权限。" },
+    { icon: ShieldCheck, title: "SQL Policy", body: "为受支持的读取路径配置行过滤与列脱敏，在试点中核对实际生效的策略和预期身份。" },
+    { icon: History, title: "审计与运维", body: "查看关键平台操作的审计记录，明确网络配置、密钥、备份、升级与支持的责任分工。" },
+    { icon: Users, title: "交付给团队使用", body: "将整理后的上下文用于子代理、报表与看板，并审核各项成果的访问和分享方式。" },
   ],
   closingCta: {
-    heading: "咨询企业版与 BYOC",
-    body: "告诉我们你的技术栈和想解决的问题，我们会在一个工作日内回复。",
+    heading: "讨论企业版与 BYOC 需求",
+    body: "告诉我们你的技术栈、部署限制，以及第一个想验证的工作流程。我们会与你讨论范围、责任分工和后续安排。",
   },
 };
 

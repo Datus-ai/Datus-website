@@ -22,10 +22,10 @@ const mockGA = `(() => {
   window.gtag = function () { window.dataLayer.push(arguments); command(arguments); };
   window.__cookieTestGALoaded = true;
 })();`;
-const server = await preview({ preview: { host: '127.0.0.1', port: 0 } });
+const server = await preview({ preview: { host: '127.0.0.1', port: 0, allowedHosts: ['datus.ai'] } });
 const address = server.httpServer.address();
-const base = `http://127.0.0.1:${address.port}`;
-const browser = await puppeteer.launch({ headless: true });
+const base = `http://datus.ai:${address.port}`;
+const browser = await puppeteer.launch({ headless: true, args: ['--host-resolver-rules=MAP datus.ai 127.0.0.1', '--no-proxy-server'] });
 try {
   for (const path of ['/', '/zh/security/', '/policies/cookies/', '/zh/policies/cookies/', '/blog/']) {
     const context = await browser.createBrowserContext();

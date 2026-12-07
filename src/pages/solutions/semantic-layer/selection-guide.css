@@ -8,3 +8,14 @@
 .selection-guide__sources{margin:18px 0 42px;font-size:13px}.selection-guide__sources summary{cursor:pointer;color:var(--brand-bright)}.selection-guide__sources ul{display:flex;gap:12px 24px;flex-wrap:wrap;padding-left:20px;margin-top:16px}.selection-guide__sources a{text-decoration:underline;text-underline-offset:3px}
 .selection-guide__evidence-title{font-size:clamp(24px,2.6vw,32px);font-weight:500;margin:0 0 18px}.selection-guide__boundary{border-left:2px solid var(--brand-bright);padding-left:20px;margin-top:36px}
 .selection-guide__scroll:focus-visible{outline:2px solid var(--brand-bright);outline-offset:4px}
+.selection-guide__worksheet{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;margin-top:40px;padding:32px;border:1px solid var(--line-strong);border-radius:16px;background:var(--bg)}
+.selection-guide__worksheet h3{font-size:clamp(24px,2.3vw,30px);line-height:1.3;font-weight:500;margin:12px 0 16px}
+.selection-guide__worksheet p{font-size:15px;line-height:1.7;color:var(--ink-dim);margin:0 0 18px}
+.selection-guide__worksheet ul{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.selection-guide__worksheet li{display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:1.6}
+.selection-guide__worksheet li svg{flex:none;margin-top:3px;color:var(--brand-bright)}
+.selection-guide__worksheet-actions{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:12px;min-width:0}
+.selection-guide__worksheet-actions .btn{white-space:normal;text-align:left;line-height:1.5;max-width:100%;height:auto;min-height:44px}
+.selection-guide__worksheet-actions p{margin:8px 0 0}
+.selection-guide__converter{font-size:13px!important;margin-top:8px}
+@media(max-width:760px){.selection-guide__worksheet{grid-template-columns:1fr;gap:24px;padding:24px}.selection-guide__worksheet-actions{align-items:stretch}.selection-guide__worksheet-actions .btn{justify-content:center}.selection-guide__worksheet-actions .solution-link{align-self:flex-start}}
