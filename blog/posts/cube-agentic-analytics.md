@@ -1,168 +1,184 @@
 ---
-title: "Cube.dev: From Semantic Layer Pioneer to Agentic Analytics Platform"
-description: "How Cube.dev evolved from an open-source semantic layer to the D3 Agentic Analytics platform, and what its trajectory means for data engineering."
+title: "Cube.dev Agentic Analytics: Semantic Layer and AI Agents"
+description: "Understand Cube.dev agentic analytics: Cube Core, model authoring, MCP, caching and Ossie conversion. Compare the architecture with Datus and plan a pilot."
 author: "Evan Paul"
 date: 2026-06-09
-lastmod: 2026-10-30
+lastmod: 2026-12-06
+heroImage: "/images/cube-agentic-analytics/editorial-cover.svg"
+heroImageAlt: "Shared business definitions connect different analytics experiences"
 head:
   - - meta
     - name: keywords
-      content: "Cube.dev, Cube semantic layer, Cube Agentic Analytics, Cube D3 platform, Cube vs dbt semantic layer, Cube AI agents, headless BI Cube"
+      content: "Cube.dev agentic analytics, Cube semantic layer, Cube Core, Cube D3, Cube MCP server, Cube data models, Apache Ossie, Datus"
   - - meta
     - property: og:title
-      content: "Cube.dev: From Semantic Layer Pioneer to Agentic Analytics Platform"
+      content: "Cube.dev Agentic Analytics: Semantic Layer and AI Agents"
   - - meta
     - property: og:description
-      content: "How Cube.dev evolved from an open-source semantic layer to the D3 Agentic Analytics platform, and what its trajectory means for data engineering."
+      content: "Understand Cube.dev agentic analytics: Cube Core, model authoring, MCP, caching and Ossie conversion. Compare the architecture with Datus and plan a pilot."
   - - meta
     - property: og:type
       content: article
   - - meta
     - property: og:url
-      content: https://datus.ai/blog/posts/cube-agentic-analytics
+      content: https://datus.ai/blog/cube-agentic-analytics/
   - - meta
     - property: og:image
-      content: https://datus.ai/logo_dark.svg
+      content: https://datus.ai/images/cube-agentic-analytics/editorial-cover.svg
   - - meta
     - name: twitter:card
       content: summary_large_image
   - - link
     - rel: canonical
-      href: https://datus.ai/blog/posts/cube-agentic-analytics
+      href: https://datus.ai/blog/cube-agentic-analytics/
 ---
-
-# Cube.dev: From Semantic Layer Pioneer to Agentic Analytics Platform
 
 ## TL;DR
 
-- **Cube** started as Cube.js (2019), an open-source dashboard framework. It evolved into a universal **headless semantic layer** — defining metrics, dimensions, and relationships in code (JS/YAML/Python), serving them through SQL, REST, and GraphQL APIs.
-- **D3** (June 2025) is Cube's **agentic analytics platform**: AI Data Analyst and AI Data Engineer agents that generate semantic models, answer analytical questions, and create data apps — all grounded in the semantic layer.
-- Cube's core architecture: **cube data models** define data sources (measures, dimensions, joins) → **CubeSQL** (Postgres-compatible SQL) + REST/GraphQL APIs serve them → **CubeStore** (Rust-based OLAP engine) caches hot queries to <50ms → **D3 agents** orchestrate on top of the entire stack.
-- Cube and Datus are **directionally convergent** — both moving toward "semantic layer + agent" — but from opposite starting points: Cube from the consumption/API side upward, Datus from the engineering/context side downward.
-- The key architectural difference: Cube embeds agents as **consumers** of the semantic layer (agents query Cube's API). Datus treats agents as **producers and evolvers** of context (agents build and refine the semantic layer itself).
+Cube.dev combines a semantic layer with agents for modeling, analysis and presentation. Cube Core supplies the open-source foundation; the commercial platform adds integrated experiences. Evaluate the model, permissions, query path and review workflow together. Datus offers another approach centered on reusable business context and Apache Ossie-native execution through DOSI.
 
-In 2019, Cube was an open-source framework for building analytics dashboards — a React component library with a caching layer. By 2022, it had repositioned as a headless semantic layer — the dashboards were still there, but the real product was the API that served governed metrics to any frontend. In June 2025, it launched D3, a platform built around AI agents that consume those metrics — not as an add-on feature, but as the primary interface. That arc — from dashboard framework to semantic infrastructure to agentic platform — is not a pivot. It is a thesis playing out in three acts: the dashboard is a commodity, the semantic layer is the durable asset, and AI agents are its natural consumers. This article traces Cube's evolution, examines its architecture, and explains what its trajectory toward agentic analytics means for the [data engineering agent](/blog/what-is-data-engineering-agent/) category — including where Cube and Datus converge and where they make fundamentally different architectural bets.
+**Cube.dev agentic analytics** connects AI-assisted work to a shared semantic model: people and agents can build definitions, investigate questions and present results. This article concerns Cube.dev, the analytics platform, rather than Cube the financial-planning product. For the broader category, start with [what agentic analytics means](/blog/what-is-agentic-analytics/).
 
-## 1. Cube's evolution: three eras
+The useful evaluation question is what happens after someone asks, “Why did sales fall?” A platform must select the intended measure, execute an appropriate query, preserve access restrictions and show enough evidence for a person to check the explanation. A polished conversation demonstrates the interface; the workflow behind the conversation determines whether the answer is usable.
 
-### Era 1: Cube.js — the open-source dashboard framework (2019–2022)
+## Cube Core, the commercial platform and the former D3 name
 
-Cube started as **Cube.js**, an open-source framework for building analytics dashboards. The core insight: every analytics application re-implements the same infrastructure — a metrics layer, a caching layer, a query API, a charting library. Cube.js bundled those into a framework and let developers build custom analytics applications faster.
+Cube Core and the commercial Cube platform are related products with different scopes. Cube's <a href="https://cube.dev/blog/cube-core-and-cube" rel="nofollow noopener">explanation of the two products</a> places modeling, access control, caching and APIs in the open-source foundation. The commercial platform brings those capabilities together with integrated analytics experiences. Compare the component you intend to operate, rather than assuming a Core installation includes every cloud feature.
 
-This era established Cube's technical DNA: **API-first design**, **multi-database support** (20+ data sources), and **pre-aggregation caching** — the CubeStore OLAP engine that materializes hot queries for sub-50ms response times. It also built Cube's open-source community: 20K+ GitHub stars, 90K+ server installs, thousands of contributors.
+**D3 is an earlier product name.** Cube introduced D3 in June 2025, then announced general availability as Cube Agentic Analytics and dropped the D3 name in October 2025. The <a href="https://cube.dev/blog/cube-agentic-analytics" rel="nofollow noopener">GA announcement</a> describes a Semantic Model Agent, Analytics Chat, workbooks, dashboards and embedded experiences. Older D3 material remains useful background, but the current product is broader than an analyst chatbot placed above a static model.
 
-### Era 2: The universal semantic layer (2022–2025)
+The licensing distinction also matters when evaluating deployment. The <a href="https://github.com/cube-js/cube/blob/master/README.md#license" rel="nofollow noopener">Cube Core repository</a> identifies Apache 2.0 for its backend and MIT for its client libraries. Those licenses do not make the commercial cloud product open source. Likewise, an open-source runtime does not by itself supply your hosting, operational ownership or commercial support arrangement. Establish those boundaries before comparing prices or estimating migration effort.
 
-Around 2022, Cube repositioned from "dashboard framework" to **"headless BI"** and then to **"universal semantic layer."** The shift was architectural: Cube's metrics layer — previously the plumbing for dashboard applications — became the product. Teams could define metrics in Cube, govern them centrally, and consume them through any frontend: Cube's own dashboards, embedded analytics, custom React apps, BI tools, or machine learning pipelines.
+## How Cube's semantic layer and agents work together
 
-Key architectural decisions from this era:
+The architecture separates the analytics experience from the definitions and execution underneath it. Cube's <a href="https://docs.cube.dev/docs/introduction" rel="nofollow noopener">architecture introduction</a> describes agents working through Semantic SQL against the governed model. The model resolves business members and the runtime applies its configured rules before the request reaches an execution path. That is the important relationship to inspect: which layer decides what the number means, and which layer is allowed to calculate it?
 
-- **Multi-protocol API**: CubeSQL (Postgres-compatible SQL), REST, and GraphQL — so any tool that speaks SQL or HTTP can consume Cube metrics.
-- **Cube data models**: JavaScript or YAML definitions that map physical tables to business concepts — measures, dimensions, segments, joins, pre-aggregations.
-- **Cube Store rewritten in Rust**: The caching engine was rewritten in Rust for orders-of-magnitude performance gains — reflecting Cube's bet that query caching is the hardest problem in headless analytics at scale.
-- **Dresner #1 ranking**: Cube was ranked #1 in Dresner Advisory's 2025 Semantic Layer Market Study, validating the category and Cube's leadership position.
+<picture>
+  <source media="(max-width: 640px)" srcset="/images/cube-agentic-analytics/architecture-mobile.svg">
+  <img src="/images/cube-agentic-analytics/architecture.svg" alt="Cube analytics architecture: humans and external agents use interfaces to reach the governed model and query runtime. Matching pre-aggregations and warehouse execution are separate paths. External MCP tools supply surrounding context, not metric definitions." loading="lazy" width="1120" height="760">
+</picture>
 
-### Era 3: D3 and agentic analytics (2025–present)
+Model authoring is part of this workflow. Cube's <a href="https://docs.cube.dev/docs/data-modeling/concepts/syntax" rel="nofollow noopener">model syntax documentation</a> specifies YAML and JavaScript; Python and Jinja support dynamic YAML generation. Review the model files and any generation logic that determines their contents. For an evaluator, the practical artifact is the proposed model change: the selected source, measure expression, dimensions and relationships that a reviewer can inspect.
 
-On June 2, 2025, Cube launched **D3** — an agentic analytics platform that introduces **AI data co-workers** as first-class platform features:
+Serving and acceleration are separate responsibilities. Cube's <a href="https://docs.cube.dev/docs/pre-aggregations/matching-pre-aggregations" rel="nofollow noopener">pre-aggregation matching documentation</a> explains that an eligible query can use a matching pre-aggregation; otherwise it falls back to the upstream source unless rollup-only mode applies. A diagram that sends every request through Cube Store obscures that distinction. So does a blanket latency claim that ignores model shape, cache state, warehouse work and concurrency.
 
-- **AI Data Analyst**: Natural-language analytics grounded in the semantic layer. Generates trusted Semantic SQL, auto-generates visualizations, and builds interactive data apps — all constrained by governed metric definitions.
-- **AI Data Engineer**: Automates semantic model creation from cloud data sources. Continuously optimizes definitions based on query patterns and usage.
+The distinction becomes visible during exploration. An executive's weekly regional total may match an existing rollup, while a follow-up question adds a product attribute or a different date grain. Evaluate both requests. Record the path each one used, the data's freshness and the time needed to obtain a complete answer. A fast first chart tells you little about the cost of the investigation that follows it.
 
-The core architectural bet: **LLMs query through the semantic layer, not around it.** Instead of giving an AI agent raw database access and hoping it generates correct SQL, Cube routes every agent query through its semantic API. The semantic layer acts as a **trusted data proxy** — enforcing metric definitions, access controls, and query governance automatically. Cube calls this "the Cursor moment for data analytics."
+Modeling, access control and query acceleration also need different review owners. An analytics engineer may check joins, a security owner may check the requesting identity, and an operator may check refresh behavior. Combining those capabilities in a platform can simplify the workflow, but it does not eliminate the individual checks. Keep the accepted definition and the evidence from those checks together so later model changes can be assessed against the same expectations.
 
-## 2. Cube's architecture: how the pieces fit together
+## Follow one question from intent to evidence
 
-```
-┌─────────────────────────────────────────────────┐
-│                 D3 AGENT LAYER                    │
-│  AI Data Analyst  ·  AI Data Engineer            │
-│  Natural-language → semantic-grounded analytics  │
-├─────────────────────────────────────────────────┤
-│              SEMANTIC API LAYER                   │
-│  CubeSQL (Postgres)  ·  REST  ·  GraphQL         │
-│  "One API for all metrics, all tools"            │
-├─────────────────────────────────────────────────┤
-│            SEMANTIC MODEL LAYER                   │
-│  Cube data models (JS/YAML/Python)               │
-│  Measures · Dimensions · Joins · Pre-aggregations │
-├─────────────────────────────────────────────────┤
-│              QUERY EXECUTION LAYER                │
-│  CubeStore (Rust OLAP cache)  ·  Multi-DB SQL    │
-│  27+ data sources: Snowflake, BigQuery, etc.     │
-└─────────────────────────────────────────────────┘
-```
+An agentic workflow should preserve the business question across follow-ups. Consider a fictional retail example with two completed weeks, a single currency and the same store population. Gross sales rise from $120,000 to $125,000. Refunds rise from $10,000 to $20,000. If the business reviews net sales after refunds, the relevant comparison is $110,000 against $105,000: a $5,000 decline, even though gross sales increased.
 
-The critical design principle: the **semantic layer sits between every consumer and the database**. No consumer — human analyst, BI tool, embedded dashboard, AI agent — accesses raw tables directly. Every query passes through Cube's semantic API, which resolves metric definitions, enforces access control, applies pre-aggregation caching, and generates optimized SQL. For AI agents specifically, this means the model never sees raw schema — it sees governed business objects, and the semantic layer handles the translation to physical SQL.
+| Question to settle | What to inspect | Why it changes the answer |
+|---|---|---|
+| Which sales measure? | The definition of net sales and eligible transactions | Gross and net sales move in opposite directions in this example |
+| Which refund period? | Refund date or original-order date | The two choices answer different business questions |
+| Which population? | Store scope, customer scope and permitted rows | A regional result cannot silently become a company-wide claim |
+| Which execution? | Selected members, filters, dates and generated query | A familiar metric name does not prove the intended request ran |
+| Which explanation? | Contributions and supporting records | Locating a decline does not establish its business cause |
 
-Cube's competitive framing: **"LLMs should not query databases. LLMs should query semantic layers that query databases."** This is the argument that a semantic layer is mandatory infrastructure in the AI era — not optional governance, but the only safe path to AI-powered analytics.
+The first useful agent action is to clarify the definition when the request is ambiguous. “Sales” could mean booked orders, fulfilled orders or recognized revenue. A semantic model makes a chosen definition reusable, but the agent still has to select the appropriate definition for the question. A calculation can be correct under one measure and still answer the wrong business question. Ask the pilot user to inspect that selection before treating the result as a finding.
 
-## 3. Cube and Datus: convergent trajectories, different starting points
+The second action is to preserve the comparison. Both weeks should use the same currency, store population, status rules and treatment of refunds. If the second week is incomplete, the agent should identify that limitation rather than interpret the gap as a completed-period decline. If the refund policy changed, establish which effective definition applies. These are acceptance conditions for the analysis, independent of the platform that produces it.
 
-Cube and Datus are moving toward the same destination — a world where AI agents work reliably on top of governed data context — from opposite directions:
+The next action is to investigate without losing those conditions. A store breakdown can show where the $5,000 change occurred. An order-level follow-up can supply records for review. Neither result, by itself, proves that a promotion, delivery problem or product issue caused the decline. A useful answer separates the calculated change, the evidence that supports an explanation and the questions that remain open.
 
-| Dimension | Cube | Datus |
-| --- | --- | --- |
-| **Starting point** | Consumption: "How do we serve metrics to any tool?" | Engineering: "How do we build and evolve data context?" |
-| **Core abstraction** | Cube data models — define a data source, serve it through APIs | Context Engine — dual-dimension tree (Physical Catalog × Logical Subject) |
-| **Agent role** | Agents **consume** the semantic layer — they query Cube's API | Agents **produce and evolve** context — they build semantic models, generate metrics, capture validated SQL |
-| **Delivery model** | Cloud platform + open-source core (MIT) | Open-source core (Apache 2.0) + Cloud Personal + Enterprise |
-| **Primary user** | Analytics developers, BI teams building data products | Data engineers building agent infrastructure |
-| **Caching strategy** | CubeStore (Rust OLAP) — materialized pre-aggregation | Context caching — validated SQL and semantic models reused across queries |
-| **Feedback loop** | Query-level — agent-generated SQL validated by semantic constraints | Continuous — user upvotes, issue reports, and corrections feed back into context evolution |
+Finally, inspect the deliverable that leaves the chat. A screenshot with a large number is difficult to reconcile later. A report should preserve the measure, scope, comparison period and relevant evidence, while respecting the audience's access. Keep this simple example as a regression case when changing a model or adding another agent interface. It tests whether the workflow keeps its meaning, rather than whether a model can repeat a successful prompt.
 
-The two are not direct competitors — they occupy different tiers of the data agent stack (see [what is a data agent](/blog/what-is-data-agent/)). Cube is the **consumer tier**: a platform for serving governed metrics to any tool, including AI agents. Datus is the **producer tier**: a system for building and continuously evolving the context that both human analysts and AI agents consume.
+Also check what the agent leaves out. Suppose a response includes a preview of ten stores while the analysis covers a much larger population. The summary should establish whether the calculation used the complete result, a deliberate sample or the preview alone. A legitimate subtotal can become a misleading company-wide answer when that boundary disappears. Ask the evaluator to trace one displayed figure back to its complete query result and compare it with the trusted reference. This tests the handoff between execution, analysis and presentation rather than another variation of the opening prompt.
 
-In a fully realized architecture, they are complementary: Datus generates and evolves semantic models and metrics; Cube serves them through APIs with caching, access control, and multi-tool distribution. An organization could use both — Datus for context creation and evolution, Cube for context distribution and consumption.
+## External agents and external tools are different MCP connections
 
-## 4. What Cube's trajectory signals about the market
+Cube's MCP server lets an external assistant reach Cube; MCP Connectors let Cube's agent reach external tools. These are opposite directions of access. The current <a href="https://docs.cube.dev/docs/integrations/mcp-server" rel="nofollow noopener">MCP server documentation</a> describes authenticated clients, role-dependent tools and administrator controls. Its tool surface includes query and discovery as well as model and analytics-content operations. Connecting an assistant is therefore a permission decision, not merely pasting an endpoint into a settings screen.
 
-Cube's evolution from dashboard framework → headless semantic layer → agentic analytics platform is not a unique path — it reflects a broader market pattern:
+For an initial read-only pilot, inspect what the user can discover and query before enabling authoring. A client may be technically capable of invoking an editing tool while the particular user should only inspect results. Test the actual account and deployed configuration, including a request that should be refused. A successful login establishes connectivity; it does not establish an appropriate access boundary for every tool the server exposes.
 
-**Signal 1: The semantic layer is infrastructure, not a feature.** Cube bet its entire product on this thesis years ago, and the market has validated it. When Databricks Ventures invested $25M in Cube, they were investing in semantic infrastructure — not dashboard tooling. The OSI standard (now Apache Ossie; see [Apache Ossie guide](/apache-ossie/)) further validates this: metrics are becoming portable infrastructure, not tool-specific features.
+Cube's <a href="https://cube.dev/blog/introducing-mcp-connectors" rel="nofollow noopener">MCP Connectors announcement</a> describes the other direction: administrator-enabled tools bring documents, tickets or other contextual material into the agent's workflow. This also applies to model-building work. The tools can support both the creation of definitions and the analysis that consumes them. Inspect which context reaches each activity and how a reviewer checks it.
 
-**Signal 2: AI agents need a governed semantic layer to be trustworthy.** Cube's "LLMs query semantic layers, not databases" argument is increasingly the consensus. Giving an AI agent raw database access produces confident wrong answers. Routing agent queries through a governed semantic layer produces answers grounded in certified business logic. This is not a Cube-specific insight — it is an architectural requirement for any production AI analytics deployment.
+A document retrieved through a connector supplies evidence that still needs interpretation. For example, a note about a return-policy change may explain why an analyst should compare two refund definitions. It should not silently override the reviewed metric in the middle of an answer. Establish who may promote a discovered rule into the shared model, what evidence accompanies that proposal and which existing reports need to be retested. The interface standard does not make those governance decisions for the team.
 
-**Signal 3: Agentic analytics is the next battleground.** Cube's D3 launch signals that the semantic layer is not the end state — it is the foundation for an agentic layer on top. The question is not "do you have a semantic layer?" but "what agents operate on top of it, and how do they improve it over time?" This is where Datus's approach — agents as producers and evolvers of context, not just consumers — represents a different architectural bet.
+## Evaluate correctness, permissions and performance separately
 
-**Signal 4: Consolidation is likely.** With Cube, MetricFlow, OSI, and multiple BI-native semantic layers converging on the same problem space, the semantic layer market is heading toward consolidation. The players that survive will be the ones that either own the consumption surface (Cube, Looker) or the creation/evolution surface (Datus, Altimate) — and ideally, those surfaces interoperate through standards like OSI.
+A useful Cube pilot tests more than whether the agent returns a plausible answer. Keep a trusted reference result for the net-sales case, an expected refusal for a restricted user and a record of the requests used during exploration. Those artifacts let different reviewers discuss the same workflow without treating an attractive chart as evidence for every underlying capability. They also make it possible to repeat the comparison after a model change.
 
-## 5. What data engineers should watch
+Start with a definition test that includes an easy-to-miss boundary. A refunded order may produce multiple line records, or a customer may have several memberships. Ask how those relationships affect aggregation. If an agent proposes a new measure, review its population and grain before reusing it. The fact that a query compiles is useful evidence about syntax and supported semantics; the business owner must still confirm that the chosen rule answers the intended question.
 
-**Cube's Rust rewrite.** CubeStore and the Tesseract query optimizer are now predominantly Rust (52.2% of the repo). This is not a cosmetic change — it reflects a bet that query caching and pre-aggregation at scale require systems-level performance that JavaScript/TypeScript cannot deliver. Data engineering teams evaluating Cube should understand the caching architecture in detail: pre-aggregation works beautifully for predictable workloads and can struggle with highly ad-hoc query patterns.
+Next, repeat the question as users with different access. Look for the identity that reaches the runtime, which objects remain discoverable and what the denied request returns. Repeat the check for a shared artifact, because a previously generated result and a fresh query can have different distribution risks. A correct regional total does not justify attaching unrestricted underlying records. Define the expected audience before generating an export or sharing an analytical summary.
 
-**D3 agent reliability.** The AI Data Analyst and AI Data Engineer agents are new (June 2025). The core question for production adoption: how often do they generate wrong answers, and what is the correction path? Cube's semantic layer grounding should reduce hallucination relative to raw-schema agents, but the feedback loop — when an agent gets something wrong, how does the correction propagate — is the metric that separates demo-ready from production-trustworthy.
+Include one report that needs to remain useful after its author leaves the project. A reviewer should be able to find the owner of the measure, identify the version behind the reported value and determine how the next refresh will run. Ask what happens if that owner's access changes or the source is temporarily unavailable. These questions turn a successful personal demonstration into an operating plan. They are particularly useful when choosing between a self-managed semantic runtime and a managed analytics platform, because the products may leave different responsibilities with your team.
 
-**Cube + dbt integration.** Cube can read dbt models and metadata, but the integration is not as deep as MetricFlow's native dbt integration. Teams using dbt for transformations and Cube for semantics should validate that the two systems stay synchronized — particularly around model changes, column renames, and deprecation.
+Then test performance with the requests that investigation actually generates. Include a familiar aggregate and a less predictable follow-up. Ask how the team will notice a stale pre-aggregation, an expensive fallback query or a result that was truncated before the agent summarized it. Evaluate the total work required to reach a checked conclusion, including human review. Avoid treating a vendor benchmark, a warm-cache demonstration or one fast response as the expected result for your own workload.
 
-**OSI compatibility as an exit strategy.** Cube's participation in OSI is a strong signal that they are committed to open standards. Teams adopting Cube should explicitly validate that their metric definitions can be exported in OSI format — ensuring portability if the semantic layer landscape shifts.
+## What Apache Ossie portability carries—and what it does not
+
+**A portable model file and a portable analytics deployment are different deliverables.** Cube's <a href="https://docs.cube.dev/docs/integrations/apache-ossie" rel="nofollow noopener">Apache Ossie integration documentation</a>, checked in December 2026, describes bidirectional conversion in preview, activated through support. Export produces an Ossie model; import produces Cube model files. For a team evaluating another runtime, this provides a concrete conversion path to test before deciding how the definition will be maintained.
+
+Conversion still requires review. The documentation explains that Cube-specific features, including pre-aggregations and access policies, can remain in Cube extensions that other tools ignore. It also documents conversion issues around constructs such as fan-out-sensitive measures and templated files. A file that converts successfully is therefore a starting artifact for validation. Do not assume the target runtime enforces a source policy because the policy's configuration text appears somewhere in the exported YAML.
+
+Test portability with a measure that represents your real requirements. Include its joins, time interpretation and a restricted consumer. Compare the source result with the target result at the intended grain, then inspect any warnings and extensions. Repeat the restricted-user test separately. The acceptance criterion is a working definition under the required execution and access rules, rather than a clean-looking file or a vendor's participation in an interoperability initiative.
+
+Choose one owner for each accepted definition if two runtimes remain in use. Record how changes move between them and what happens when a construct has no equivalent. A pair of independently edited models can diverge even when their metric names match. Treat [Apache Ossie and semantic models](/apache-ossie/) as the interchange foundation, with an explicit review process around the supported mappings. That keeps a useful migration experiment from becoming an unnoticed second source of business logic.
+
+## Where Datus fits in this architecture
+
+Datus focuses on making business knowledge reusable across data work and analytical experiences. [Datus Agent](https://github.com/Datus-ai/Datus-agent) can help author SQL and semantic models using existing context; people review the proposed definitions and results. DOSI provides Apache Ossie-native execution for supported models. The relevant difference is the authoring and runtime arrangement your team wants, rather than a claim that Cube's agents consume models while Datus's agents alone build them.
+
+| Decision | Cube-centered workflow | Datus-centered workflow |
+|---|---|---|
+| Shared definition | Cube models, with documented Ossie conversion in preview | Apache Ossie models executed by DOSI, with supported Datus extensions |
+| Modeling work | Cube's model authoring and agent assistance | Datus Agent works with existing SQL, documents and data context; people review drafts |
+| Analysis experience | Integrated chat, workbooks, dashboards and embedding | Datus Studio analysis, scoped agents, HTML reports and dashboards |
+| External agents | Cube's authenticated MCP tools | DOSI semantic tools through MCP or supported agent integrations |
+| Performance design | Model-dependent caching and pre-aggregation paths | DOSI compiles and pushes supported metric queries to the configured data source |
+| Operating choice | Open-source Core or the commercial platform, with different scopes | Apache 2.0 Datus Agent, commercial Studio and ELv2 DOSI |
+
+An existing Cube deployment may already meet the requirement for governed metrics and embedded analytics. Adding a second runtime needs a specific reason: an Ossie model the team wants to execute directly, a different agent-oriented workflow or a requirement to reuse definitions outside the current serving arrangement. Datus is not a drop-in replacement for Cube Store or Cube's embedding components. A conversion experiment also does not establish an automatic, bidirectional synchronization service between the products.
+
+For teams starting from scattered SQL and business documents, the [Datus semantic layer workflow](/solutions/semantic-layer/) shows how model authoring, review and reuse fit together. The [DOSI documentation](https://dosi.datus.ai/) describes the native runtime and its interfaces; its extensions need compatibility checks in other consumers. Datus Agent is open source under Apache 2.0; DOSI uses Elastic License 2.0 and Studio is commercial. Choose the operating model alongside the modeling approach, especially when hosting and access responsibilities affect procurement.
+
+## Run a pilot around a checked business answer
+
+Begin with an existing measure and the people who own its meaning. Choose a completed comparison period, one authorized audience and a trusted result. Have the user ask the initial question and a follow-up that changes the breakdown without changing the measure. Save what the agent selected and how the runtime calculated it. This produces a much more useful evaluation artifact than a collection of unrelated successful prompts.
+
+Use a proposed definition change to test the maintenance path. For the retail example, ask what should happen when refunds switch from original-order date to refund date. The expected outcome is a reviewed change with an explicit scope, not a silent alteration of historical reports. Check which consumers adopt the change and which comparisons need to be rerun. Ask the team to explain how it would recover if the proposal were incorrect.
+
+Have procurement and the technical owner review the same evidence. The pilot should identify which required capabilities belong to the selected product and plan, which are provided by existing infrastructure and which still need implementation. Capture the expected workload and support responsibilities without turning a small demonstration into a capacity promise. If a second runtime is being proposed, record the specific requirement that justifies operating it. That makes the buying decision more concrete than comparing the longest feature lists or counting how many assistants can connect to an endpoint.
+
+Finish by identifying the work required after the demonstration: modeling, permissions, refresh, hosting and ongoing review. If the workflow is already well served by Cube, retain that investment while testing any additional requirement separately. If reusable business context and an Ossie-native runtime are the missing pieces, [discuss a Datus evaluation](/book-a-demo/) using the same measure and reference result. A bounded pilot makes the selection about your stack and responsibilities rather than a general contest between product labels.
 
 ## Conclusion
 
-Cube's arc — dashboard framework → headless semantic layer → agentic analytics — is the industry's arc in miniature. The semantic layer, once a feature of the BI tool, has become the platform's center of gravity. The consumption surface, once the product, has become a commodity. And the question that Cube's D3 raises — "what agents operate on top of the semantic layer, and who builds the context they consume?" — is the question every data team will need to answer within the next two years. Cube's answer is that agents should consume the semantic layer through governed APIs, with the semantic layer acting as a trusted proxy that constrains what agents can query and how. This is the right answer for the consumption tier. The complementary question — who builds and continuously evolves the semantic layer that Cube's agents consume — is where the producer tier operates. Cube provides excellent distribution. The creation and evolution of what gets distributed is a separate problem, and the organizations that treat it as such — investing in both the consumption surface and the context-creation pipeline — will field agents that are not only well-served but continuously improving.
+Cube.dev now spans model authoring, analytics and presentation, with an open-source semantic foundation and a broader commercial platform. Evaluate that current architecture. For Datus, the useful comparison is how reviewed business context and DOSI's Ossie-native execution support the workflow your team needs. Select the arrangement that preserves meaning, access and evidence through both the first answer and the next change.
 
 ## Frequently asked questions
 
 ### What is Cube.dev?
 
-**Cube.dev** is an open-source universal semantic layer and, since June 2025, an **agentic analytics platform** (D3). It lets teams define metrics, dimensions, and relationships in code (JS/YAML/Python), serve them through SQL, REST, and GraphQL APIs, and now deploy AI agents (AI Data Analyst, AI Data Engineer) that operate on top of the governed semantic layer. ~20K GitHub stars, used by 5M+ users, $46.7M funding.
+Cube.dev is an analytics platform built on a semantic layer, with experiences for modeling, exploration and presentation. Cube Core is its open-source foundation; the commercial platform adds integrated capabilities. It is distinct from Cube the financial-planning product. When evaluating it, identify whether you need to operate the semantic layer itself, use the commercial analytics experience or embed analytics in an application. Those choices involve different implementation and operating responsibilities.
 
-### What is Cube D3?
+### Is Cube D3 still the current product name?
 
-**D3** is Cube's agentic analytics platform, launched June 2025. It introduces AI Data Analyst (natural-language analytics grounded in semantics) and AI Data Engineer (automated semantic model creation) as first-class platform features, with the semantic layer acting as a trusted proxy that constrains AI agent queries to governed definitions.
+No. Cube introduced D3 as an agentic analytics offering in June 2025, then dropped that name when announcing Cube Agentic Analytics in general availability in October 2025. Older D3 articles explain the product's origins, but current documentation should guide an implementation. Check the commercial product and the specific account features you intend to use rather than treating an early preview description as today's capability list.
 
-### How is Cube different from dbt Semantic Layer / MetricFlow?
+### Can Cube agents build semantic models as well as query them?
 
-Cube is **API-centric** — metrics served through SQL, REST, and GraphQL APIs for any tool to consume. MetricFlow is **Git-centric** — metrics defined in YAML in a dbt project, governed through PRs and CI/CD. Cube is strongest in embedded analytics and multi-tool distribution; MetricFlow is strongest in dbt-native transformation environments. Both participate in OSI and are moving toward agentic analytics.
+Yes. Cube documents model-building assistance alongside analytics and presentation. Its MCP server also documents authoring operations governed by user roles and administrator settings. The meaningful evaluation question is how proposed changes are reviewed and published, and how the team verifies their effects on existing measures. An agent's ability to produce a model does not replace the need to establish business meaning, check data mappings and test representative results.
 
-### Is Cube a competitor to Datus?
+### Is Cube's agentic analytics platform open source?
 
-Not directly — they occupy different tiers of the data agent stack. Cube is the **consumer/distribution tier**: serve governed metrics to any tool, including AI agents. Datus is the **producer/evolution tier**: build and continuously refine the context (semantic models, metrics, reference SQL) that both humans and agents consume. They are architecturally complementary: Datus generates context; Cube distributes it.
+Cube Core is open source, but the commercial platform has a broader scope. The upstream repository distinguishes Apache 2.0 backend licensing from MIT client-library licensing. Do not assume every commercial agent, collaboration or operational feature is included in a Core deployment. Compare the specific component, license and hosting arrangement against your requirements. Datus likewise has distinct licenses for Datus Agent, Studio and DOSI.
+
+### Can I move a Cube model to Apache Ossie?
+
+Cube documents import and export in preview, with account activation through support. Inspect the conversion issues and the constructs carried in vendor extensions before relying on the output in another runtime. Measures, joins, time rules and access controls need separate validation; preserving configuration in an extension does not make a different engine execute it. The right test is a representative result and permission check in the intended target environment.
+
+### When should a Cube user consider Datus?
+
+Consider Datus when there is a concrete requirement around business-context authoring, direct execution of an Apache Ossie model or the team's agent-oriented analysis workflow. Existing Cube metrics and embedded applications may already satisfy the current need. If both products are involved, establish the authoritative definition, supported mapping, permission boundary and update process. Compare them using the same business question and trusted results rather than assuming the two models stay synchronized automatically.
 
 ## Related articles
 
-- [dbt Semantic Layer & MetricFlow: A Complete Guide](/blog/dbt-semantic-layer-metricflow/) — the Git-managed alternative to Cube
-- [Cube.dev alternatives](/blog/cube-semantic-layer-alternatives/) — when to leave Cube, for what, and when to stay
-- [What is a metric layer?](/blog/what-is-metric-layer/) — the concept Cube implements
-- [Apache Ossie guide](/apache-ossie/) — the standard that makes semantics portable
-- [What is agentic analytics?](/blog/what-is-agentic-analytics/) — the definition, the vendor landscape, and why it needs a semantic layer
+- [Cube.dev alternatives](/blog/cube-semantic-layer-alternatives/) — a separate guide to replacement and coexistence decisions.
+- [dbt Semantic Layer and MetricFlow](/blog/dbt-semantic-layer-metricflow/) — the dbt-centered modeling and serving path.
+- [What Is a Semantic Layer?](/blog/what-is-semantic-layer/) — the role of shared definitions in an analytics architecture.

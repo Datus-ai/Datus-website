@@ -49,6 +49,7 @@ this agent)".
 - `osi-vs-metricflow` — standard vs execution engine
 - `dbt-semantic-layer-metricflow` — dbt Semantic Layer / MetricFlow guide
 - `cube-agentic-analytics` — Cube.dev → agentic analytics
+  - Refreshed 2026-12-06: updated the Cube Core/platform distinction, current agent capabilities, MCP directions and Ossie conversion preview; added a responsive architecture diagram and a business-answer evaluation example. Original URL and publication date retained.
 - `what-is-gooddata` — GoodData BI → AI-native
 
 ### Thought-leadership / concept
