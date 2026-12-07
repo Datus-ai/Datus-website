@@ -25,9 +25,9 @@ const mockGA = `(() => {
   window.gtag = function () { window.dataLayer.push(arguments); command(arguments); };
 })();`;
 const key = 'datus_website_cookie_consent';
-const server = await preview({ preview: { host: '127.0.0.1', port: 0 } });
-const base = `http://127.0.0.1:${server.httpServer.address().port}`;
-const browser = await puppeteer.launch({ headless: true, ignoreDefaultArgs: ['--disable-back-forward-cache'] });
+const server = await preview({ preview: { host: '127.0.0.1', port: 0, allowedHosts: ['datus.ai'] } });
+const base = `http://datus.ai:${server.httpServer.address().port}`;
+const browser = await puppeteer.launch({ headless: true, ignoreDefaultArgs: ['--disable-back-forward-cache'], args: ['--host-resolver-rules=MAP datus.ai 127.0.0.1', '--no-proxy-server'] });
 let passed = 0;
 async function scenario(initial, path, change, forward = false) {
   const context = await browser.createBrowserContext(), page = await context.newPage();
