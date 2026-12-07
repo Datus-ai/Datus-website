@@ -156,6 +156,15 @@ acceptance without duplicate initialization, full stop after rejection,
 withdrawal, expired choices, storage failures, and centered responsive dialogs
 across marketing, Chinese, policy, and blog routes.
 
+
+Production website analytics is restricted to `datus.ai` and `www.datus.ai`.
+Local, private-network, preview and other hostnames do not load the website GA
+SDK or send its CTA/lead events. Cookie controls remain usable on those hosts.
+See [Website analytics events](docs/website-analytics-events.md) for form-stage
+semantics and the Studio registration boundary. Run `npm run test:analytics-host`
+and `npm run test:demo-form`; both isolate external services. The form test starts
+its own local server with a fake receiver unless a test URL is supplied.
+
 ## Studio CTA link tags
 
 Start with [Datus UTM conventions](docs/utm-conventions.md) for parameter ownership, external channel defaults, naming, examples and Studio source fallback. Keep this policy and the [CTA inventory](docs/studio-cta-tags.csv) current when adding links.
@@ -198,13 +207,21 @@ No new event collector, visitor ID, cross-domain consent, or registration event
 is added. Studio must retain incoming parameters through its own sign-up flow.
 See [the handoff specification](docs/studio-utm-handoff.md).
 The static blog uses the same campaign handoff; its generated CTAs identify
-placement with `blog_header` / `blog_cta`. Raw article links and support actions
+the canonical page and placement, such as `blog_osi_vs_rdf_owl_header` /
+`blog_osi_vs_rdf_owl_cta` (the index uses `blog_index_*`). Existing authored
+`utm_content` tags remain stable; untagged article links receive a page-specific
+`_body` tag. Only public canonical paths enter these tags, never queries or fragments.
+Raw article links and support actions
 retain their destinations and use the same source fallback and handoff.
 
 After `npm run build:all`, run `npm run test:studio-campaign` to check URL
 allowlisting, source/medium/campaign handoff, consent, expiration, locale and
 mobile navigation, blocked storage, and campaign replacement. External requests
 are mocked. Run `npm run test:cookie-consent` after consent-related changes.
+
+Run `npm run test:blog-studio-attribution` after building the blog to check
+page-specific Studio tags across generated articles, index and reference pages,
+authored tag retention, destination handling and campaign separation.
 
 ## Public support center
 
