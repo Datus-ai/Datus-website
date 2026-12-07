@@ -148,6 +148,15 @@ acceptance without duplicate initialization, full stop after rejection,
 withdrawal, expired choices, storage failures, and centered responsive dialogs
 across marketing, Chinese, policy, and blog routes.
 
+
+Production website analytics is restricted to `datus.ai` and `www.datus.ai`.
+Local, private-network, preview and other hostnames do not load the website GA
+SDK or send its CTA/lead events. Cookie controls remain usable on those hosts.
+See [Website analytics events](docs/website-analytics-events.md) for form-stage
+semantics and the Studio registration boundary. Run `npm run test:analytics-host`
+and `npm run test:demo-form`; both isolate external services. The form test starts
+its own local server with a fake receiver unless a test URL is supplied.
+
 ## Studio CTA link tags
 
 Start with [Datus UTM conventions](docs/utm-conventions.md) for parameter ownership, external channel defaults, naming, examples and Studio source fallback. Keep this policy and the [CTA inventory](docs/studio-cta-tags.csv) current when adding links.

@@ -2,6 +2,7 @@ import { COOKIE_UI } from "../i18n/cookie";
 import { localeFromPathname, localizePath } from "../i18n/config";
 import { clearStoredWebsiteCampaign } from "../lib/studio-campaign";
 import { setupCtaMeasurement } from "../lib/cta-measurement";
+import { isWebsiteAnalyticsHost } from "../lib/analytics-host";
 import {
   COOKIE_CHOICE_KEY as KEY,
   COOKIE_CHOICE_VERSION as VERSION,
@@ -37,6 +38,10 @@ function clearCookies() {
   }
 }
 function synchronizeAnalytics() {
+  if (!isWebsiteAnalyticsHost()) {
+    win[`ga-disable-${GA_ID}`] = true;
+    return;
+  }
   const selected = current();
   const allowed = selected?.analytics === true;
   const blocked = selected?.analytics === false;
