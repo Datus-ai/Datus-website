@@ -1,0 +1,252 @@
+version: "0.2.0.dev0"
+
+name: lakeshore_retail
+description: >-
+  Microsoft Lakeshore Retail sample on StarRocks. Sales, inventory snapshots,
+  shipments and refrigeration readings retain their distinct grains.
+datasets:
+  - name: locations
+    description: Stores and distribution centers; location_type distinguishes their roles.
+    source: lakeshore_retail.lakeshore_locations
+    primary_key: [location_id]
+    fields:
+      - {name: location_id, expression: {dialects: [{dialect: STARROCKS, expression: location_id}]}}
+      - {name: location_type, expression: {dialects: [{dialect: STARROCKS, expression: location_type}]}}
+      - {name: name, expression: {dialects: [{dialect: STARROCKS, expression: name}]}}
+      - {name: region, expression: {dialects: [{dialect: STARROCKS, expression: region}]}}
+      - {name: city, expression: {dialects: [{dialect: STARROCKS, expression: city}]}}
+      - {name: state_province, expression: {dialects: [{dialect: STARROCKS, expression: state_province}]}}
+      - {name: country, expression: {dialects: [{dialect: STARROCKS, expression: country}]}}
+      - {name: priority_tier, expression: {dialects: [{dialect: STARROCKS, expression: priority_tier}]}}
+      - {name: operating_status, expression: {dialects: [{dialect: STARROCKS, expression: operating_status}]}}
+      - {name: selling_area_sq_ft, expression: {dialects: [{dialect: STARROCKS, expression: selling_area_sq_ft}]}}
+      - {name: storage_capacity_pallets, expression: {dialects: [{dialect: STARROCKS, expression: storage_capacity_pallets}]}}
+
+  - name: suppliers
+    source: lakeshore_retail.lakeshore_suppliers
+    primary_key: [supplier_id]
+    fields:
+      - {name: supplier_id, expression: {dialects: [{dialect: STARROCKS, expression: supplier_id}]}}
+      - {name: supplier_name, expression: {dialects: [{dialect: STARROCKS, expression: supplier_name}]}}
+      - {name: country, expression: {dialects: [{dialect: STARROCKS, expression: country}]}}
+      - name: service_level_target_pct
+        expression: {dialects: [{dialect: STARROCKS, expression: service_level_target_pct}]}
+        custom_extensions:
+          - {vendor_name: DATUS, data: '{"v":"1.14","is_dimension":false}'}
+      - {name: primary_contact_role, expression: {dialects: [{dialect: STARROCKS, expression: primary_contact_role}]}}
+      - {name: active, expression: {dialects: [{dialect: STARROCKS, expression: active}]}}
+
+  - name: products
+    source: lakeshore_retail.lakeshore_products
+    primary_key: [product_id]
+    fields:
+      - {name: product_id, expression: {dialects: [{dialect: STARROCKS, expression: product_id}]}}
+      - {name: product_name, expression: {dialects: [{dialect: STARROCKS, expression: product_name}]}}
+      - {name: brand, expression: {dialects: [{dialect: STARROCKS, expression: brand}]}}
+      - {name: category, expression: {dialects: [{dialect: STARROCKS, expression: category}]}}
+      - {name: subcategory, expression: {dialects: [{dialect: STARROCKS, expression: subcategory}]}}
+      - {name: storage_class, expression: {dialects: [{dialect: STARROCKS, expression: storage_class}]}}
+      - {name: minimum_storage_temp_c, expression: {dialects: [{dialect: STARROCKS, expression: minimum_storage_temp_c}]}}
+      - {name: maximum_storage_temp_c, expression: {dialects: [{dialect: STARROCKS, expression: maximum_storage_temp_c}]}}
+      - {name: shelf_life_days, expression: {dialects: [{dialect: STARROCKS, expression: shelf_life_days}]}}
+      - name: sell_by_date_required
+        expression: {dialects: [{dialect: STARROCKS, expression: sell_by_date_required}]}
+        dimension: {is_time: false}
+        custom_extensions:
+          - {vendor_name: DATUS, data: '{"v":"1.14","is_dimension":false}'}
+      - {name: supplier_id, expression: {dialects: [{dialect: STARROCKS, expression: supplier_id}]}}
+      - name: standard_unit_price
+        expression: {dialects: [{dialect: STARROCKS, expression: standard_unit_price}]}
+        custom_extensions:
+          - {vendor_name: DATUS, data: '{"v":"1.14","is_dimension":false}'}
+      - name: standard_unit_cost
+        expression: {dialects: [{dialect: STARROCKS, expression: standard_unit_cost}]}
+        custom_extensions:
+          - {vendor_name: DATUS, data: '{"v":"1.14","is_dimension":false}'}
+
+  - name: sales
+    description: One sale line; sale_timestamp has no verified timezone in the PBIX.
+    source: lakeshore_retail.lakeshore_sales
+    primary_key: [sale_id]
+    fields:
+      - {name: sale_id, expression: {dialects: [{dialect: STARROCKS, expression: sale_id}]}}
+      - {name: store_id, expression: {dialects: [{dialect: STARROCKS, expression: store_id}]}}
+      - {name: product_id, expression: {dialects: [{dialect: STARROCKS, expression: product_id}]}}
+      - name: sale_timestamp
+        expression: {dialects: [{dialect: STARROCKS, expression: sale_timestamp}]}
+        dimension: {is_time: true}
+      - {name: units, expression: {dialects: [{dialect: STARROCKS, expression: units}]}}
+      - {name: net_sales_amount, expression: {dialects: [{dialect: STARROCKS, expression: net_sales_amount}]}}
+      - {name: cost_amount, expression: {dialects: [{dialect: STARROCKS, expression: cost_amount}]}}
+      - {name: discount_amount, expression: {dialects: [{dialect: STARROCKS, expression: discount_amount}]}}
+      - {name: channel, expression: {dialects: [{dialect: STARROCKS, expression: channel}]}}
+
+  - name: inventory_positions
+    description: Store-product inventory snapshot with a row-level safety-stock flag for queryable ontology subtypes.
+    source: >-
+      SELECT *, on_hand_quantity < safety_stock_quantity AS below_safety_stock
+      FROM lakeshore_retail.lakeshore_inventory_positions
+    primary_key: [store_id, product_id, snapshot_date_time]
+    fields:
+      - {name: store_id, expression: {dialects: [{dialect: STARROCKS, expression: store_id}]}}
+      - {name: product_id, expression: {dialects: [{dialect: STARROCKS, expression: product_id}]}}
+      - name: snapshot_date_time
+        expression: {dialects: [{dialect: STARROCKS, expression: snapshot_date_time}]}
+        dimension: {is_time: true}
+      - {name: on_hand_quantity, expression: {dialects: [{dialect: STARROCKS, expression: on_hand_quantity}]}}
+      - {name: safety_stock_quantity, expression: {dialects: [{dialect: STARROCKS, expression: safety_stock_quantity}]}}
+      - {name: below_safety_stock, expression: {dialects: [{dialect: STARROCKS, expression: "on_hand_quantity < safety_stock_quantity"}]}}
+      - name: reorder_point_quantity
+        expression: {dialects: [{dialect: STARROCKS, expression: reorder_point_quantity}]}
+        custom_extensions:
+          - {vendor_name: DATUS, data: '{"v":"1.14","is_dimension":false}'}
+      - name: inbound_quantity
+        expression: {dialects: [{dialect: STARROCKS, expression: inbound_quantity}]}
+        custom_extensions:
+          - {vendor_name: DATUS, data: '{"v":"1.14","is_dimension":false}'}
+      - {name: shelf_available_units, expression: {dialects: [{dialect: STARROCKS, expression: shelf_available_units}]}}
+      - {name: shelf_capacity_units, expression: {dialects: [{dialect: STARROCKS, expression: shelf_capacity_units}]}}
+      - name: next_delivery_date_time
+        expression: {dialects: [{dialect: STARROCKS, expression: next_delivery_date_time}]}
+        dimension: {is_time: true}
+      - {name: inventory_status, expression: {dialects: [{dialect: STARROCKS, expression: inventory_status}]}}
+
+  - name: shipments
+    description: One planned shipment with a row-level four-hour-late flag; origin and destination are distinct location roles.
+    source: >-
+      SELECT *, UNIX_TIMESTAMP(estimated_arrival) - UNIX_TIMESTAMP(scheduled_arrival) > 14400 AS late_replenishment
+      FROM lakeshore_retail.lakeshore_shipments
+    primary_key: [shipment_id]
+    fields:
+      - {name: shipment_id, expression: {dialects: [{dialect: STARROCKS, expression: shipment_id}]}}
+      - {name: from_location_id, expression: {dialects: [{dialect: STARROCKS, expression: from_location_id}]}}
+      - {name: to_store_id, expression: {dialects: [{dialect: STARROCKS, expression: to_store_id}]}}
+      - {name: product_id, expression: {dialects: [{dialect: STARROCKS, expression: product_id}]}}
+      - {name: quantity, expression: {dialects: [{dialect: STARROCKS, expression: quantity}]}}
+      - name: scheduled_arrival
+        expression: {dialects: [{dialect: STARROCKS, expression: scheduled_arrival}]}
+        dimension: {is_time: true}
+      - name: estimated_arrival
+        expression: {dialects: [{dialect: STARROCKS, expression: estimated_arrival}]}
+        dimension: {is_time: true}
+      - {name: late_replenishment, expression: {dialects: [{dialect: STARROCKS, expression: "UNIX_TIMESTAMP(estimated_arrival) - UNIX_TIMESTAMP(scheduled_arrival) > 14400"}]}}
+      - {name: status, expression: {dialects: [{dialect: STARROCKS, expression: status}]}}
+      - {name: carrier, expression: {dialects: [{dialect: STARROCKS, expression: carrier}]}}
+      - {name: temperature_controlled, expression: {dialects: [{dialect: STARROCKS, expression: temperature_controlled}]}}
+
+  - name: refrigeration_units
+    description: Refrigeration unit assigned to a store, not to a product.
+    source: lakeshore_retail.lakeshore_refrigeration_units
+    primary_key: [unit_id]
+    fields:
+      - {name: unit_id, expression: {dialects: [{dialect: STARROCKS, expression: unit_id}]}}
+      - {name: store_id, expression: {dialects: [{dialect: STARROCKS, expression: store_id}]}}
+      - {name: model, expression: {dialects: [{dialect: STARROCKS, expression: model}]}}
+      - {name: zone, expression: {dialects: [{dialect: STARROCKS, expression: zone}]}}
+      - {name: minimum_safe_temp_c, expression: {dialects: [{dialect: STARROCKS, expression: minimum_safe_temp_c}]}}
+      - {name: maximum_safe_temp_c, expression: {dialects: [{dialect: STARROCKS, expression: maximum_safe_temp_c}]}}
+      - name: commissioned_date
+        expression: {dialects: [{dialect: STARROCKS, expression: commissioned_date}]}
+        dimension: {is_time: true}
+      - {name: active, expression: {dialects: [{dialect: STARROCKS, expression: active}]}}
+
+  - name: refrigeration_telemetry
+    description: Five-minute sensor reading for one refrigeration unit.
+    source: lakeshore_retail.lakeshore_refrigeration_telemetry
+    primary_key: [telemetry_id]
+    fields:
+      - {name: telemetry_id, expression: {dialects: [{dialect: STARROCKS, expression: telemetry_id}]}}
+      - {name: unit_id, expression: {dialects: [{dialect: STARROCKS, expression: unit_id}]}}
+      - name: timestamp
+        expression: {dialects: [{dialect: STARROCKS, expression: timestamp}]}
+        dimension: {is_time: true}
+      - {name: temperature_c, expression: {dialects: [{dialect: STARROCKS, expression: temperature_c}]}}
+      - name: humidity_pct
+        expression: {dialects: [{dialect: STARROCKS, expression: humidity_pct}]}
+        custom_extensions:
+          - {vendor_name: DATUS, data: '{"v":"1.14","is_dimension":false}'}
+      - {name: door_open, expression: {dialects: [{dialect: STARROCKS, expression: door_open}]}}
+      - {name: sensor_status, expression: {dialects: [{dialect: STARROCKS, expression: sensor_status}]}}
+
+relationships:
+  - {name: products_to_suppliers, from: products, to: suppliers, from_columns: [supplier_id], to_columns: [supplier_id]}
+  - {name: sales_to_products, from: sales, to: products, from_columns: [product_id], to_columns: [product_id]}
+  - {name: sales_to_stores, from: sales, to: locations, from_columns: [store_id], to_columns: [location_id]}
+  - {name: inventory_to_products, from: inventory_positions, to: products, from_columns: [product_id], to_columns: [product_id]}
+  - {name: inventory_to_stores, from: inventory_positions, to: locations, from_columns: [store_id], to_columns: [location_id]}
+  - {name: shipments_to_products, from: shipments, to: products, from_columns: [product_id], to_columns: [product_id]}
+  - {name: shipments_to_origins, from: shipments, to: locations, from_columns: [from_location_id], to_columns: [location_id]}
+  - {name: shipments_to_destinations, from: shipments, to: locations, from_columns: [to_store_id], to_columns: [location_id]}
+  - {name: units_to_stores, from: refrigeration_units, to: locations, from_columns: [store_id], to_columns: [location_id]}
+  - {name: telemetry_to_units, from: refrigeration_telemetry, to: refrigeration_units, from_columns: [unit_id], to_columns: [unit_id]}
+
+metrics:
+  - name: net_sales
+    description: Net sales from the embedded Power BI model; amount in sample currency.
+    expression: {dialects: [{dialect: STARROCKS, expression: "SUM(sales.net_sales_amount)"}]}
+  - name: sales_cost
+    description: Total recorded sales cost in the same sale-line population as net_sales.
+    expression: {dialects: [{dialect: STARROCKS, expression: "SUM(sales.cost_amount)"}]}
+  - name: gross_margin_amount
+    description: Net sales less recorded cost; same basis as the Power BI gross-margin measure.
+    expression: {dialects: [{dialect: STARROCKS, expression: "SUM(sales.net_sales_amount) - SUM(sales.cost_amount)"}]}
+    custom_extensions:
+      - vendor_name: DATUS
+        data: '{"v":"1.14","derive":{"type":"compose","expr":"net_sales - sales_cost"}}'
+  - name: gross_margin_ratio
+    description: Gross margin divided by net sales (0-1); matches Power BI Gross Margin %.
+    expression: {dialects: [{dialect: STARROCKS, expression: "(SUM(sales.net_sales_amount) - SUM(sales.cost_amount)) / NULLIF(SUM(sales.net_sales_amount), 0)"}]}
+    custom_extensions:
+      - vendor_name: DATUS
+        data: '{"v":"1.14","derive":{"type":"compose","expr":"gross_margin_amount / NULLIF(net_sales, 0)"}}'
+  - name: units_sold
+    description: Units sold from sale lines.
+    expression: {dialects: [{dialect: STARROCKS, expression: "SUM(sales.units)"}]}
+  - name: sale_line_count
+    description: Number of sale lines; sale_id is unique in this sample.
+    expression: {dialects: [{dialect: STARROCKS, expression: "COUNT(sales.sale_id)"}]}
+  - name: total_discount
+    description: Discounts recorded on sale lines.
+    expression: {dialects: [{dialect: STARROCKS, expression: "SUM(sales.discount_amount)"}]}
+  - name: shelf_available_units
+    description: Shelf units available at a single inventory snapshot.
+    expression: {dialects: [{dialect: STARROCKS, expression: "SUM(inventory_positions.shelf_available_units)"}]}
+  - name: shelf_capacity_units
+    description: Shelf capacity units at a single inventory snapshot.
+    expression: {dialects: [{dialect: STARROCKS, expression: "SUM(inventory_positions.shelf_capacity_units)"}]}
+  - name: on_shelf_availability_ratio
+    description: Available shelf units divided by total shelf capacity (0-1), at a single inventory snapshot.
+    expression: {dialects: [{dialect: STARROCKS, expression: "1.0 * SUM(inventory_positions.shelf_available_units) / NULLIF(SUM(inventory_positions.shelf_capacity_units), 0)"}]}
+    custom_extensions:
+      - vendor_name: DATUS
+        data: '{"v":"1.14","derive":{"type":"compose","expr":"1.0 * shelf_available_units / NULLIF(shelf_capacity_units, 0)"}}'
+  - name: on_hand_units
+    description: Units on hand at a single inventory snapshot; do not sum across snapshots.
+    expression: {dialects: [{dialect: STARROCKS, expression: "SUM(inventory_positions.on_hand_quantity)"}]}
+  - name: inventory_position_count
+    description: Number of store-product positions at a single inventory snapshot.
+    expression: {dialects: [{dialect: STARROCKS, expression: "COUNT(inventory_positions.product_id)"}]}
+  - name: below_safety_stock_positions
+    description: Store-product positions where on-hand is below safety stock; avoids contradictory source status code.
+    expression: {dialects: [{dialect: STARROCKS, expression: "COUNT(CASE WHEN inventory_positions.below_safety_stock = TRUE THEN 1 END)"}]}
+    custom_extensions:
+      - vendor_name: DATUS
+        data: '{"v":"1.14","derive":{"type":"filter","base":"inventory_position_count","where":"inventory_positions.below_safety_stock = TRUE"}}'
+  - name: inventory_shortfall_units
+    description: Total units needed to bring below-safety-stock positions up to their safety stock.
+    expression: {dialects: [{dialect: STARROCKS, expression: "SUM(CASE WHEN inventory_positions.on_hand_quantity < inventory_positions.safety_stock_quantity THEN inventory_positions.safety_stock_quantity - inventory_positions.on_hand_quantity ELSE 0 END)"}]}
+  - name: shipment_count
+    description: Count of shipment records.
+    expression: {dialects: [{dialect: STARROCKS, expression: "COUNT(shipments.shipment_id)"}]}
+  - name: shipped_units
+    description: Sum of shipment quantities across shipment records.
+    expression: {dialects: [{dialect: STARROCKS, expression: "SUM(shipments.quantity)"}]}
+  - name: telemetry_reading_count
+    description: Number of five-minute refrigeration telemetry records.
+    expression: {dialects: [{dialect: STARROCKS, expression: "COUNT(refrigeration_telemetry.telemetry_id)"}]}
+  - name: above_safe_temp_readings
+    description: Readings above their refrigeration unit's safe maximum; counts readings, not incidents.
+    expression: {dialects: [{dialect: STARROCKS, expression: "COUNT(CASE WHEN refrigeration_telemetry.temperature_c > refrigeration_units.maximum_safe_temp_c THEN refrigeration_telemetry.telemetry_id END)"}]}
+    custom_extensions:
+      - vendor_name: DATUS
+        data: '{"v":"1.14","derive":{"type":"filter","base":"telemetry_reading_count","where":"refrigeration_telemetry.temperature_c > refrigeration_units.maximum_safe_temp_c"}}'

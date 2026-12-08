@@ -292,3 +292,21 @@ After `npm run build:all`, run `npm run test:semantic-converter-links` for direc
 routes, clean configuration URLs, metadata/locale updates, state preservation
 and legacy redirects. Run `npm run test:semantic-converter-theme` for editor and
 control theme behavior, and `npm run test:seo` for canonical/hreflang/SSR output.
+
+## Embedded analytics and runnable templates
+
+The bilingual solution and template catalog live in `src/pages/growth/`. Template cards contain localized Agent prompts, copyable CLI commands and direct GitHub project links for Lakeshore Retail and AI Runner Tracker. Each demo has an independent, bilingual detail route: `/templates/retail-dashboard/`, `/templates/retail-inventory-analysis/` and `/templates/running-analytics-dashboard/`. The catalog stays compact; each detail page supplies its own use case, preview, definition context, setup and FAQ. Fitness uses the owner-provided project screenshot for the catalog and its matching detail preview (`RunnerPreview.tsx`). The local-run quickstart uses the project’s separate fictional fixture. No raw personal fitness dataset is copied into the website. Keep the fictional-fixture attribution in `src/public/templates/running-analytics/`. The Lakeshore sample assets live in `src/public/templates/lakeshore-retail/`. The sample is a captured DOSI result, not a live query or an authorization demonstration. The host-app store selector filters presentation only.
+
+After editing public reference assets, run `npm run templates:pack` to regenerate the deterministic ZIP, then `npm run build:all`. Only the explicit file allowlist is packaged. Never add connection settings or customer data. Sample attribution and the Microsoft license are included in the pack.
+
+With a built preview running, set `DATUS_PREVIEW_URL` to its local address and run `npm run test:report-templates`. It checks both languages, three viewport widths, both themes, the host-to-frame store interaction and the reference pack opened offline, plus catalog project destinations and local-run instructions. All external requests are intercepted.
+
+## Desktop section composition
+
+New or redesigned sections follow CLAUDE.md §12: one complete readable desktop composition at 1366 × 768 and 1440 × 900, after allowing for the fixed header. The current template and embedded-analytics pages can be checked with `DATUS_PREVIEW_URL=http://127.0.0.1:4173 npm run test:desktop-compositions`. It checks both locales and themes, section bounds, and nested iframe document bounds. Small screens are checked for readability and overflow, but are exempt from the single-viewport limit.
+
+`dashboard-summary.html` and `report-summary.html` are deliberately compact previews of the public DOSI snapshot. The full `dashboard.html` and `report.html` open separately. The branded host app embeds the compact view, so its header, controls and report remain visible together.
+
+The rollout section uses localized native interface-detail compositions in `RolloutVisual.tsx`. These are workflow illustrations, not live migration, usage-analytics or access-administration screens. Use verified model/query examples and do not imply automatic tenant provisioning or unsupported dashboard conversion.
+
+Template resource engagement uses `template_action` (`copy_prompt`, `copy_cli`, `open_project`) with an allowlisted template ID and page path. Prompt and CLI events are sent only after clipboard success. This is not a lead, signup or completed local run, and is not a GA key event. Existing Studio and demo links retain `website_cta_click`. The event requires current analytics consent on the production website; local/preview hosts never send it. It carries no prompt text, copied commands, project URL, query parameters or user identity. Run `npm run test:template-measurement` to check consent, host isolation, privacy, clipboard success/failure and component wiring without live GA requests.

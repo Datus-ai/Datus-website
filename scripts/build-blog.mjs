@@ -1,4 +1,4 @@
-import { UI } from "../src/i18n/ui.ts";
+import { UI, GROWTH_UI } from "../src/i18n/ui.ts";
 // Static blog generator — replaces VitePress.
 // Renders blog/posts/*.md into styled static HTML at /blog/<slug>/ (short URLs),
 // builds a lovable-style category index at /blog/, and emits meta-refresh
@@ -221,10 +221,12 @@ function navHtml() {
       ["/solutions/ai-bi/", UI.en.nav.aiBi, UI.en.nav.aiBiDesc],
       ["/chatbot/", UI.en.nav.aiChatbot, UI.en.nav.aiChatbotDesc],
       ["/solutions/composable-analytics/", UI.en.nav.composableAnalytics, UI.en.nav.composableAnalyticsDesc],
+      ["/solutions/embedded-analytics/", GROWTH_UI.en.embeddedNav, GROWTH_UI.en.embeddedDesc],
     ].map(([href,label,description]) => `<a class="nav-dd__item" href="${href}"><span class="nav-dd__item-title">${esc(label)}</span><span class="nav-dd__item-desc">${esc(description)}</span></a>`).join("")}</div></div>
     <a class="nav-link" href="/integrations/">Integrations</a>
     <a class="nav-link" href="/pricing/">Pricing</a>
-    <a class="nav-link" href="/blog/">Blog</a>
+    <div class="nav-dd"><button class="nav-link" type="button">${esc(UI.en.nav.resources)} ${SVG.chevron}</button>
+      <div class="nav-dd__menu"><a class="nav-dd__item" href="/blog/"><span class="nav-dd__item-title">${esc(UI.en.nav.blog)}</span></a><a class="nav-dd__item" href="/templates/"><span class="nav-dd__item-title">${esc(GROWTH_UI.en.templatesNav)}</span><span class="nav-dd__item-desc">${esc(GROWTH_UI.en.templatesDesc)}</span></a></div></div>
     <a class="nav-link" href="/support/">Support</a>
     <div class="nav-dd"><button class="nav-link" type="button">Community ${SVG.chevron}</button>
       <div class="nav-dd__menu">${community}</div></div>
@@ -260,9 +262,9 @@ function footerHtml() {
   </div>
   <nav class="site-foot__nav site-foot__nav--grouped" aria-label="Footer navigation">
     <div class="site-foot__group"><h3>Products</h3><a href="/products/studio/">Datus Studio</a><a href="/products/cli/">Datus Agent</a><a href="https://dosi.datus.ai/" target="_blank" rel="noopener noreferrer">DOSI</a><a href="/products/vscode/">VS Code Extension</a><a href="/products/enterprise/">Enterprise</a></div>
-    <div class="site-foot__group"><h3>Solutions</h3><a href="/solutions/semantic-layer/">Semantic Layer</a><a href="/solutions/ontology/">Ontology for AI Agents</a><a href="/solutions/ai-bi/">AI/BI</a><a href="/solutions/composable-analytics/">Composable Analytics</a></div>
+    <div class="site-foot__group"><h3>Solutions</h3><a href="/solutions/semantic-layer/">Semantic Layer</a><a href="/solutions/ontology/">Ontology for AI Agents</a><a href="/solutions/ai-bi/">AI/BI</a><a href="/solutions/composable-analytics/">Composable Analytics</a><a href="/solutions/embedded-analytics/">${esc(GROWTH_UI.en.embeddedNav)}</a></div>
     <div class="site-foot__group site-foot__group--integrations"><h3>Integrations</h3><a href="/databases/snowflake/">Snowflake</a><a href="/databases/databricks/">Databricks</a><a href="/databases/bigquery/">BigQuery</a><a href="/databases/duckdb/">DuckDB</a><a href="/integrations/superset/">Apache Superset</a><a href="/databases/">All Databases</a><a href="/integrations/">All Integrations</a></div>
-    <div class="site-foot__group"><h3>Resources</h3><a href="/pricing/">Pricing</a><a href="/blog/">Blog</a><a href="/glossary/">Glossary</a><a href="/apache-ossie/">Apache Ossie Guide</a><a href="/apache-ossie-converter/">Semantic Model Converter</a><a href="/faq/">FAQ</a><a href="/support/">Support</a><a href="https://docs.datus.ai/" target="_blank" rel="noopener noreferrer">Docs</a></div>
+    <div class="site-foot__group"><h3>Resources</h3><a href="/pricing/">Pricing</a><a href="/blog/">Blog</a><a href="/templates/">${esc(GROWTH_UI.en.templatesNav)}</a><a href="/glossary/">Glossary</a><a href="/apache-ossie/">Apache Ossie Guide</a><a href="/apache-ossie-converter/">Semantic Model Converter</a><a href="/faq/">FAQ</a><a href="/support/">Support</a><a href="https://docs.datus.ai/" target="_blank" rel="noopener noreferrer">Docs</a></div>
     <div class="site-foot__group"><h3>Company</h3><a href="/book-a-demo/">${esc(UI.en.common.bookDemo)}</a><a href="mailto:contact@datus.ai">Contact</a><a href="/security/">Security &amp; Privacy</a><a href="${GITHUB_URL}" target="_blank" rel="noopener noreferrer">GitHub</a><a href="/policies/cookies/">Cookie Policy</a><button type="button" data-cookie-settings>Cookie Settings</button></div>
   </nav>
   <span class="site-foot__copyright">© ${year} DatusAI, Inc.</span>

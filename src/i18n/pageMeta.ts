@@ -24,6 +24,12 @@ export type PageMeta = {
 };
 
 export const ZH_PAGE_META: Record<string, PageMeta> = {
+"/templates/retail-dashboard/": {"title": "零售 Dashboard 模板：销售、毛利与门店指标 | Datus", "description": "体验包含销售、毛利与门店运营的零售看板，用 DOSI 在本地运行 Lakeshore 示例，核查共享指标定义。", "ogTitle": "零售 Dashboard 模板：销售、毛利与门店指标 | Datus", "ogDescription": "体验包含销售、毛利与门店运营的零售看板，用 DOSI 在本地运行 Lakeshore 示例，核查共享指标定义。"},
+"/templates/retail-inventory-analysis/": {"title": "零售库存分析报告模板 | Datus", "description": "通过 HTML 报告调查库存异常，分别核查库存、货运与设备证据。预览 Lakeshore 门店调查，并用 DOSI 在本地运行。", "ogTitle": "零售库存分析报告模板 | Datus", "ogDescription": "通过 HTML 报告调查库存异常，分别核查库存、货运与设备证据。预览 Lakeshore 门店调查，并用 DOSI 在本地运行。"},
+"/templates/running-analytics-dashboard/": {"title": "跑步分析 Dashboard 模板：DOSI 与本地示例 | Datus", "description": "体验包含跑量、训练目标与可审阅建议上下文的跑步分析看板，用虚构数据、DuckDB 与 DOSI 指标定义在本地开始。", "ogTitle": "跑步分析 Dashboard 模板：DOSI 与本地示例 | Datus", "ogDescription": "体验包含跑量、训练目标与可审阅建议上下文的跑步分析看板，用虚构数据、DuckDB 与 DOSI 指标定义在本地开始。"},
+"/solutions/embedded-analytics/": {"title": "嵌入式分析：把共享指标带入业务应用 | Datus", "description": "在业务应用中嵌入已审阅的看板与报告。体验 Lakeshore 参考应用，了解 Datus 的共享定义、访问方式与结果刷新。", "ogTitle": "嵌入式分析：把共享指标带入业务应用 | Datus", "ogDescription": "在业务应用中嵌入已审阅的看板与报告。体验 Lakeshore 参考应用，了解 Datus 的共享定义、访问方式与结果刷新。"},
+"/templates/": {"title": "可运行的 HTML 报告与 Dashboard 模板 | Datus", "description": "用 DOSI 与 DuckDB 在本地运行零售和跑步分析示例，复制 Agent 提示词与 CLI 命令，在 GitHub 查看完整项目。", "ogTitle": "可运行的 HTML 报告与 Dashboard 模板 | Datus", "ogDescription": "用 DOSI 与 DuckDB 在本地运行零售和跑步分析示例，复制 Agent 提示词与 CLI 命令，在 GitHub 查看完整项目。"},
+
   "/apache-ossie/": {
     title: "Apache Ossie：面向 AI 与 BI 的开放语义模型 | Datus",
     description: "了解 Apache Ossie（原名 OSI）的项目历史、社区治理、YAML 与 JSON 模型、跨工具转换路径，以及 DOSI 原生执行。",

@@ -1,6 +1,6 @@
 import { GITHUB_URL } from "../hooks/useGitHubStars";
 import type { Locale } from "../i18n/config";
-import { UI } from "../i18n/ui";
+import { UI, GROWTH_UI } from "../i18n/ui";
 
 export { GITHUB_URL };
 
@@ -64,10 +64,12 @@ export function integrationsNav(locale: Locale): NavLink[] {
 }
 
 export function siteNav(locale: Locale): NavItem[] {
+  const growth = GROWTH_UI[locale];
   const t = UI[locale].nav;
   return [
     { label: t.products, children: productsNav(locale) },
     { label: t.solutions, children: [
+      {label:growth.embeddedNav, href:"/solutions/embedded-analytics/",description:growth.embeddedDesc},
       { label: t.semanticLayer, href: "/solutions/semantic-layer/", description: t.semanticLayerDesc },
       { label: t.ontology, href: "/solutions/ontology/", description: t.ontologyDesc },
       { label: t.aiBi, href: "/solutions/ai-bi/", description: t.aiBiDesc },
@@ -76,7 +78,13 @@ export function siteNav(locale: Locale): NavItem[] {
     ] },
     { label: t.integrations, children: integrationsNav(locale) },
     { label: t.pricing, href: "/pricing/" },
-    { label: t.blog, href: "/blog/", external: true },
+    {
+      label: t.resources,
+      children: [
+        { label: t.blog, href: "/blog/" },
+        { label: growth.templatesNav, href: "/templates/", description: growth.templatesDesc },
+      ],
+    },
     { label: t.support, href: "/support/" },
     {
       label: t.community,

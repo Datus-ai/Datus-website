@@ -1,0 +1,130 @@
+version: 0.2.0.dev0
+name: lakeshore_retail_mapping
+description: Binds Lakeshore Retail business concepts to the StarRocks semantic model.
+ontology_ref: {name: LakeshoreRetail, iri: ./ontology.yaml}
+semantic_model_ref: {name: lakeshore_retail, iri: ./model.yaml}
+
+concept_mappings:
+  - concept: Location
+    object_mappings:
+      - referent_mappings: [{relationship: id, expression: locations.location_id}]
+    link_mappings:
+      - object_mapping: {referent_mappings: [{relationship: id, expression: locations.location_id}]}
+        children:
+          - {relationship: name, object_mapping: {concept: String, expression: locations.name}}
+          - {relationship: region, object_mapping: {concept: String, expression: locations.region}}
+          - {relationship: location_type, object_mapping: {concept: String, expression: locations.location_type}}
+          - {relationship: priority_tier, object_mapping: {concept: String, expression: locations.priority_tier}}
+
+  - concept: Supplier
+    object_mappings:
+      - referent_mappings: [{relationship: id, expression: suppliers.supplier_id}]
+    link_mappings:
+      - object_mapping: {referent_mappings: [{relationship: id, expression: suppliers.supplier_id}]}
+        children:
+          - {relationship: name, object_mapping: {concept: String, expression: suppliers.supplier_name}}
+
+  - concept: Product
+    object_mappings:
+      - referent_mappings: [{relationship: id, expression: products.product_id}]
+    link_mappings:
+      - object_mapping: {referent_mappings: [{relationship: id, expression: products.product_id}]}
+        children:
+          - {relationship: name, object_mapping: {concept: String, expression: products.product_name}}
+          - {relationship: category, object_mapping: {concept: String, expression: products.category}}
+          - {relationship: storage_class, object_mapping: {concept: String, expression: products.storage_class}}
+          - relationship: supplied_by
+            object_mapping:
+              concept: Supplier
+              referent_mappings: [{relationship: id, expression: products.supplier_id}]
+
+  - concept: Sale
+    object_mappings:
+      - referent_mappings: [{relationship: id, expression: sales.sale_id}]
+    link_mappings:
+      - object_mapping: {referent_mappings: [{relationship: id, expression: sales.sale_id}]}
+        children:
+          - {relationship: sold_at, object_mapping: {concept: DateTime, expression: sales.sale_timestamp}}
+          - {relationship: net_amount, object_mapping: {concept: Decimal, expression: sales.net_sales_amount}}
+          - relationship: occurs_at
+            object_mapping:
+              concept: Store
+              referent_mappings: [{relationship: id, expression: sales.store_id}]
+          - relationship: for_product
+            object_mapping:
+              concept: Product
+              referent_mappings: [{relationship: id, expression: sales.product_id}]
+
+  - concept: InventoryPosition
+    object_mappings:
+      - referent_mappings:
+          - {relationship: store_id, expression: inventory_positions.store_id}
+          - {relationship: product_id, expression: inventory_positions.product_id}
+          - {relationship: snapshot_at, expression: inventory_positions.snapshot_date_time}
+    link_mappings:
+      - object_mapping:
+          referent_mappings:
+            - {relationship: store_id, expression: inventory_positions.store_id}
+            - {relationship: product_id, expression: inventory_positions.product_id}
+            - {relationship: snapshot_at, expression: inventory_positions.snapshot_date_time}
+        children:
+          - {relationship: on_hand_quantity, object_mapping: {concept: Integer, expression: inventory_positions.on_hand_quantity}}
+          - {relationship: safety_stock_quantity, object_mapping: {concept: Integer, expression: inventory_positions.safety_stock_quantity}}
+          - {relationship: below_safety_stock, object_mapping: {concept: Boolean, expression: inventory_positions.below_safety_stock}}
+          - {relationship: shelf_available_units, object_mapping: {concept: Integer, expression: inventory_positions.shelf_available_units}}
+          - {relationship: shelf_capacity_units, object_mapping: {concept: Integer, expression: inventory_positions.shelf_capacity_units}}
+          - relationship: stocked_at
+            object_mapping:
+              concept: Store
+              referent_mappings: [{relationship: id, expression: inventory_positions.store_id}]
+          - relationship: for_product
+            object_mapping:
+              concept: Product
+              referent_mappings: [{relationship: id, expression: inventory_positions.product_id}]
+
+  - concept: Shipment
+    object_mappings:
+      - referent_mappings: [{relationship: id, expression: shipments.shipment_id}]
+    link_mappings:
+      - object_mapping: {referent_mappings: [{relationship: id, expression: shipments.shipment_id}]}
+        children:
+          - {relationship: scheduled_arrival, object_mapping: {concept: DateTime, expression: shipments.scheduled_arrival}}
+          - {relationship: estimated_arrival, object_mapping: {concept: DateTime, expression: shipments.estimated_arrival}}
+          - {relationship: late_replenishment, object_mapping: {concept: Boolean, expression: shipments.late_replenishment}}
+          - relationship: originates_at
+            object_mapping:
+              concept: DistributionCenter
+              referent_mappings: [{relationship: id, expression: shipments.from_location_id}]
+          - relationship: delivers_to
+            object_mapping:
+              concept: Store
+              referent_mappings: [{relationship: id, expression: shipments.to_store_id}]
+          - relationship: contains_product
+            object_mapping:
+              concept: Product
+              referent_mappings: [{relationship: id, expression: shipments.product_id}]
+
+  - concept: RefrigerationUnit
+    object_mappings:
+      - referent_mappings: [{relationship: id, expression: refrigeration_units.unit_id}]
+    link_mappings:
+      - object_mapping: {referent_mappings: [{relationship: id, expression: refrigeration_units.unit_id}]}
+        children:
+          - {relationship: maximum_safe_temp_c, object_mapping: {concept: Decimal, expression: refrigeration_units.maximum_safe_temp_c}}
+          - relationship: operates_at
+            object_mapping:
+              concept: Store
+              referent_mappings: [{relationship: id, expression: refrigeration_units.store_id}]
+
+  - concept: RefrigerationReading
+    object_mappings:
+      - referent_mappings: [{relationship: id, expression: refrigeration_telemetry.telemetry_id}]
+    link_mappings:
+      - object_mapping: {referent_mappings: [{relationship: id, expression: refrigeration_telemetry.telemetry_id}]}
+        children:
+          - {relationship: observed_at, object_mapping: {concept: DateTime, expression: refrigeration_telemetry.timestamp}}
+          - {relationship: temperature_c, object_mapping: {concept: Decimal, expression: refrigeration_telemetry.temperature_c}}
+          - relationship: observed_on
+            object_mapping:
+              concept: RefrigerationUnit
+              referent_mappings: [{relationship: id, expression: refrigeration_telemetry.unit_id}]

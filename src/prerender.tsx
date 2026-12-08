@@ -1,3 +1,4 @@
+import { EmbeddedPage, TemplatesPage, TemplateDetailPage } from './pages/growth/Pages';
 import BookDemo from "./pages/book-a-demo/Page";
 import RetailAnalytics from "./pages/solutions/retail-analytics/Page";
 import { renderToString } from "react-dom/server";
@@ -48,6 +49,12 @@ import { LOCALES, isMirrored, localizePath, type Locale } from "./i18n/config";
  * contract in src/i18n/config.ts.
  */
 const PAGES: { path: string; page: () => JSX.Element }[] = [
+  {path: "/templates/retail-dashboard/", page: () => <TemplateDetailPage/>},
+  {path: "/templates/retail-inventory-analysis/", page: () => <TemplateDetailPage/>},
+  {path: "/templates/running-analytics-dashboard/", page: () => <TemplateDetailPage/>},
+  { path: "/solutions/embedded-analytics/", page: () => <EmbeddedPage/> },
+  { path: "/templates/", page: () => <TemplatesPage/> },
+
   { path: "/", page: () => <App /> },
   { path: "/apache-ossie/", page: () => <ApacheOssiePage /> },
   { path: "/solutions/semantic-layer/", page: () => <SemanticLayerSolution /> },
