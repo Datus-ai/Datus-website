@@ -292,3 +292,11 @@ After `npm run build:all`, run `npm run test:semantic-converter-links` for direc
 routes, clean configuration URLs, metadata/locale updates, state preservation
 and legacy redirects. Run `npm run test:semantic-converter-theme` for editor and
 control theme behavior, and `npm run test:seo` for canonical/hreflang/SSR output.
+
+## Embedded analytics and runnable templates
+
+The bilingual solution and template pages live in `src/pages/growth/`. The Lakeshore sample assets live in `src/public/templates/lakeshore-retail/`. The sample is a captured DOSI result, not a live query or an authorization demonstration. The host-app store selector filters presentation only.
+
+After editing public reference assets, run `npm run templates:pack` to regenerate the deterministic ZIP, then `npm run build:all`. Only the explicit file allowlist is packaged. Never add connection settings or customer data. Sample attribution and the Microsoft license are included in the pack.
+
+With a built preview running, set `DATUS_PREVIEW_URL` to its local address and run `npm run test:report-templates`. It checks both languages, three viewport widths, both themes, the host-to-frame store interaction and the actual downloaded pack opened offline. All external requests are intercepted.

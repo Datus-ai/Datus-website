@@ -1,6 +1,6 @@
 import { GITHUB_URL } from "../hooks/useGitHubStars";
 import type { Locale } from "../i18n/config";
-import { UI } from "../i18n/ui";
+import { UI, GROWTH_UI } from "../i18n/ui";
 
 export { GITHUB_URL };
 
@@ -64,10 +64,12 @@ export function integrationsNav(locale: Locale): NavLink[] {
 }
 
 export function siteNav(locale: Locale): NavItem[] {
+  const growth = GROWTH_UI[locale];
   const t = UI[locale].nav;
   return [
     { label: t.products, children: productsNav(locale) },
     { label: t.solutions, children: [
+      {label:growth.embeddedNav, href:"/solutions/embedded-analytics/",description:growth.embeddedDesc},
       { label: t.semanticLayer, href: "/solutions/semantic-layer/", description: t.semanticLayerDesc },
       { label: t.ontology, href: "/solutions/ontology/", description: t.ontologyDesc },
       { label: t.aiBi, href: "/solutions/ai-bi/", description: t.aiBiDesc },
@@ -81,6 +83,7 @@ export function siteNav(locale: Locale): NavItem[] {
     {
       label: t.community,
       children: [
+        { label: growth.templatesNav, href: "/templates/", description:growth.templatesDesc },
         { label: t.github, href: GITHUB_URL, external: true },
         { label: t.slack, href: SLACK_URL, external: true },
         { label: t.docs, href: DOCS_URL, external: true },

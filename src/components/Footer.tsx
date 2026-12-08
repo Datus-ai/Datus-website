@@ -1,6 +1,6 @@
 import "./Footer.css";
 import { useHref, useLocale } from "../i18n/LocaleContext";
-import { UI } from "../i18n/ui";
+import { UI, GROWTH_UI } from "../i18n/ui";
 import { TRUST_CENTER_URL } from "../config/nav";
 
 const Footer = ({ logoSrc = "/logo_dark.svg" }: { logoSrc?: string }) => {
@@ -50,6 +50,8 @@ const Footer = ({ logoSrc = "/logo_dark.svg" }: { logoSrc?: string }) => {
               <li><a href={l("/solutions/semantic-layer/")}>{UI[locale].nav.semanticLayer}</a></li>
               <li><a href={l("/solutions/ontology/")}>{UI[locale].nav.ontology}</a></li>
               <li><a href={l("/solutions/ai-bi/")}>{UI[locale].nav.aiBi}</a></li>
+              <li><a href={l("/solutions/embedded-analytics/")}>{GROWTH_UI[locale].embeddedNav}</a></li>
+              <li><a href={l("/templates/")}>{GROWTH_UI[locale].templatesNav}</a></li>
               <li><a href={l("/solutions/composable-analytics/")}>{UI[locale].nav.composableAnalytics}</a></li>
             </ul>
           </div>

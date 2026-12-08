@@ -1,0 +1,169 @@
+version: 0.2.0.dev0
+name: LakeshoreRetail
+description: >-
+  Business concepts for the Microsoft Lakeshore Retail sample: where goods are
+  sold, stocked, replenished, and monitored for refrigeration conditions.
+
+ontology:
+  - {concept: LocationId, type: ValueType, extends: [String]}
+  - {concept: SupplierId, type: ValueType, extends: [String]}
+  - {concept: ProductId, type: ValueType, extends: [String]}
+  - {concept: SaleId, type: ValueType, extends: [String]}
+  - {concept: ShipmentId, type: ValueType, extends: [String]}
+  - {concept: RefrigerationUnitId, type: ValueType, extends: [String]}
+  - {concept: ReadingId, type: ValueType, extends: [String]}
+
+  - concept: Location
+    type: EntityType
+    description: A physical store or distribution center.
+    identify_by: [id]
+    relationships:
+      - {name: id, roles: [{concept: LocationId}], multiplicity: OneToOne}
+      - {name: name, roles: [{concept: String}], multiplicity: ManyToOne}
+      - {name: region, roles: [{concept: String}], multiplicity: ManyToOne}
+      - {name: location_type, roles: [{concept: String}], multiplicity: ManyToOne}
+      - {name: priority_tier, roles: [{concept: String}], multiplicity: ManyToOne}
+
+  - concept: Store
+    type: EntityType
+    extends: [Location]
+    description: A retail location where products are sold and stocked.
+    derived_by: ["Location.location_type == 'STORE'"]
+
+  - concept: DistributionCenter
+    type: EntityType
+    extends: [Location]
+    description: A distribution center that originates shipments.
+    derived_by: ["Location.location_type == 'DC'"]
+
+  - concept: Supplier
+    type: EntityType
+    description: A supplier responsible for a product.
+    identify_by: [id]
+    relationships:
+      - {name: id, roles: [{concept: SupplierId}], multiplicity: OneToOne}
+      - {name: name, roles: [{concept: String}], multiplicity: ManyToOne}
+
+  - concept: Product
+    type: EntityType
+    description: A sellable item; storage class distinguishes frozen, perishable and ambient goods.
+    identify_by: [id]
+    relationships:
+      - {name: id, roles: [{concept: ProductId}], multiplicity: OneToOne}
+      - {name: name, roles: [{concept: String}], multiplicity: ManyToOne}
+      - {name: category, roles: [{concept: String}], multiplicity: ManyToOne}
+      - {name: storage_class, roles: [{concept: String}], multiplicity: ManyToOne}
+      - name: supplied_by
+        roles: [{concept: Supplier}]
+        multiplicity: ManyToOne
+        verbalizes: ["{Product} is supplied by {Supplier}"]
+
+  - concept: FrozenProduct
+    type: EntityType
+    extends: [Product]
+    description: A product whose storage class is FROZEN.
+    derived_by: ["Product.storage_class == 'FROZEN'"]
+
+  - concept: PerishableProduct
+    type: EntityType
+    extends: [Product]
+    description: A product whose storage class is PERISHABLE.
+    derived_by: ["Product.storage_class == 'PERISHABLE'"]
+
+  - concept: Sale
+    type: EntityType
+    description: One sale line at a store for one product.
+    identify_by: [id]
+    relationships:
+      - {name: id, roles: [{concept: SaleId}], multiplicity: OneToOne}
+      - {name: sold_at, roles: [{concept: DateTime}], multiplicity: ManyToOne}
+      - {name: net_amount, roles: [{concept: Decimal}], multiplicity: ManyToOne}
+      - name: occurs_at
+        roles: [{concept: Store}]
+        multiplicity: ManyToOne
+        verbalizes: ["{Sale} occurs at {Store}"]
+      - name: for_product
+        roles: [{concept: Product}]
+        multiplicity: ManyToOne
+        verbalizes: ["{Sale} is for {Product}"]
+
+  - concept: InventoryPosition
+    type: EntityType
+    description: Store-product stock position at one snapshot time; a position is not a sale.
+    identify_by: [store_id, product_id, snapshot_at]
+    relationships:
+      - {name: store_id, roles: [{concept: LocationId}], multiplicity: ManyToOne}
+      - {name: product_id, roles: [{concept: ProductId}], multiplicity: ManyToOne}
+      - {name: snapshot_at, roles: [{concept: DateTime}], multiplicity: ManyToOne}
+      - {name: on_hand_quantity, roles: [{concept: Integer}], multiplicity: ManyToOne}
+      - {name: safety_stock_quantity, roles: [{concept: Integer}], multiplicity: ManyToOne}
+      - {name: below_safety_stock, roles: [{concept: Boolean}], multiplicity: ManyToOne}
+      - {name: shelf_available_units, roles: [{concept: Integer}], multiplicity: ManyToOne}
+      - {name: shelf_capacity_units, roles: [{concept: Integer}], multiplicity: ManyToOne}
+      - name: stocked_at
+        roles: [{concept: Store}]
+        multiplicity: ManyToOne
+        verbalizes: ["{InventoryPosition} is stocked at {Store}"]
+      - name: for_product
+        roles: [{concept: Product}]
+        multiplicity: ManyToOne
+        verbalizes: ["{InventoryPosition} records stock for {Product}"]
+
+  - concept: BelowSafetyStockPosition
+    type: EntityType
+    extends: [InventoryPosition]
+    description: A stock position with on-hand quantity below its safety stock quantity.
+    derived_by: ["InventoryPosition.below_safety_stock == true"]
+
+  - concept: Shipment
+    type: EntityType
+    description: One inbound replenishment shipment from a distribution center to a store.
+    identify_by: [id]
+    relationships:
+      - {name: id, roles: [{concept: ShipmentId}], multiplicity: OneToOne}
+      - {name: scheduled_arrival, roles: [{concept: DateTime}], multiplicity: ManyToOne}
+      - {name: estimated_arrival, roles: [{concept: DateTime}], multiplicity: ManyToOne}
+      - {name: late_replenishment, roles: [{concept: Boolean}], multiplicity: ManyToOne}
+      - name: originates_at
+        roles: [{concept: DistributionCenter}]
+        multiplicity: ManyToOne
+        verbalizes: ["{Shipment} originates at {DistributionCenter}"]
+      - name: delivers_to
+        roles: [{concept: Store}]
+        multiplicity: ManyToOne
+        verbalizes: ["{Shipment} delivers to {Store}"]
+      - name: contains_product
+        roles: [{concept: Product}]
+        multiplicity: ManyToOne
+        verbalizes: ["{Shipment} replenishes {Product}"]
+
+  - concept: LateShipment
+    type: EntityType
+    extends: [Shipment]
+    description: A shipment whose estimated arrival is more than four hours after scheduled arrival.
+    derived_by: ["Shipment.late_replenishment == true"]
+
+  - concept: RefrigerationUnit
+    type: EntityType
+    description: Refrigeration equipment assigned to a store.
+    identify_by: [id]
+    relationships:
+      - {name: id, roles: [{concept: RefrigerationUnitId}], multiplicity: OneToOne}
+      - {name: maximum_safe_temp_c, roles: [{concept: Decimal}], multiplicity: ManyToOne}
+      - name: operates_at
+        roles: [{concept: Store}]
+        multiplicity: ManyToOne
+        verbalizes: ["{RefrigerationUnit} operates at {Store}"]
+
+  - concept: RefrigerationReading
+    type: EntityType
+    description: One timestamped temperature reading from a refrigeration unit.
+    identify_by: [id]
+    relationships:
+      - {name: id, roles: [{concept: ReadingId}], multiplicity: OneToOne}
+      - {name: observed_at, roles: [{concept: DateTime}], multiplicity: ManyToOne}
+      - {name: temperature_c, roles: [{concept: Decimal}], multiplicity: ManyToOne}
+      - name: observed_on
+        roles: [{concept: RefrigerationUnit}]
+        multiplicity: ManyToOne
+        verbalizes: ["{RefrigerationReading} was observed on {RefrigerationUnit}"]

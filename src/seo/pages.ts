@@ -35,6 +35,9 @@ const converterImage = '/og/tools-semantic-model-converter-1200x630.png';
 
 /** Shared Vite inputs and HTML metadata; converter entries reuse their body copy. */
 export const PAGE_ENTRIES: PageEntry[] = [
+  {"path": "/solutions/embedded-analytics/", "entry": "/src/pages/growth/EmbeddedPage-main.tsx", "title": "Embedded Analytics with Shared Business Metrics | Datus", "description": "Embed reviewed dashboards and reports in your business application. Explore a working Lakeshore example and plan identity, data access and refresh with Datus.", "image": "/og/solutions-ai-bi-1200x630.png"},
+  {"path": "/templates/", "entry": "/src/pages/growth/TemplatesPage-main.tsx", "title": "Runnable HTML Report and Dashboard Templates | Datus", "description": "Open and download runnable HTML dashboard and report templates, with a DOSI result snapshot, inspectable SQL and a reviewed-model starting point.", "image": "/og/solutions-ai-bi-1200x630.png"},
+  {"path": "/templates/lakeshore-retail/", "entry": "/src/pages/growth/LakeshorePage-main.tsx", "title": "Retail Dashboard and Investigation Report Templates | Datus", "description": "Explore the Lakeshore Retail dashboard and Seattle investigation report. Download the HTML, shared DOSI snapshot, semantic model and embedded-app example.", "image": "/og/solutions-ai-bi-1200x630.png"},
   {
     path: "/solutions/retail-analytics/",
     entry: "/src/pages/solutions/retail-analytics/main.tsx",

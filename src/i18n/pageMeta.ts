@@ -24,6 +24,10 @@ export type PageMeta = {
 };
 
 export const ZH_PAGE_META: Record<string, PageMeta> = {
+"/solutions/embedded-analytics/": {"title": "嵌入式分析：把共享指标带入业务应用 | Datus", "description": "在业务应用中嵌入已审阅的看板与报告。体验 Lakeshore 参考应用，了解 Datus 的共享定义、访问方式与结果刷新。", "ogTitle": "嵌入式分析：把共享指标带入业务应用 | Datus", "ogDescription": "在业务应用中嵌入已审阅的看板与报告。体验 Lakeshore 参考应用，了解 Datus 的共享定义、访问方式与结果刷新。"},
+"/templates/": {"title": "可运行的 HTML 报告与 Dashboard 模板 | Datus", "description": "打开并下载可运行的 HTML 报告和 Dashboard 模板，包含 DOSI 结果快照、可核查 SQL 与语义模型参考。", "ogTitle": "可运行的 HTML 报告与 Dashboard 模板 | Datus", "ogDescription": "打开并下载可运行的 HTML 报告和 Dashboard 模板，包含 DOSI 结果快照、可核查 SQL 与语义模型参考。"},
+"/templates/lakeshore-retail/": {"title": "零售 Dashboard 与门店调查报告模板 | Datus", "description": "体验 Lakeshore 零售经营看板与 Seattle 调查报告，下载 HTML、共享 DOSI 结果快照、语义模型和嵌入式应用示例。", "ogTitle": "零售 Dashboard 与门店调查报告模板 | Datus", "ogDescription": "体验 Lakeshore 零售经营看板与 Seattle 调查报告，下载 HTML、共享 DOSI 结果快照、语义模型和嵌入式应用示例。"},
+
   "/apache-ossie/": {
     title: "Apache Ossie：面向 AI 与 BI 的开放语义模型 | Datus",
     description: "了解 Apache Ossie（原名 OSI）的项目历史、社区治理、YAML 与 JSON 模型、跨工具转换路径，以及 DOSI 原生执行。",
