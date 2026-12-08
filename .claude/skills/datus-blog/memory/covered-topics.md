@@ -1142,6 +1142,8 @@ land on the new article by design.
 - Branch: blog/decision-intelligence. PR: https://github.com/Datus-ai/Datus-website/pull/160. Status: open; not merged. Date: 2026-12-01.
 
 
+- Refresh prepared 2026-12-08: clarify AI decisioning and DI, separate analytical evidence from policy services and authorized actions, add Northstar acceptance cases and update the responsive architecture diagram. Preserve URL, publication date, title and cover. PR: https://github.com/Datus-ai/Datus-website/pull/191. Status: draft; not merged.
+
 ## Generative AI for Data Analytics: A Verified Workflow
 - Slug: generative-ai-data-analytics. Primary keyword: generative ai for data analytics. Supporting: generative ai for analytics, how to use generative ai in data analytics, generative analytics.
 - Type: GlossaryTerm / implementation overview. Gate A: KEEP. Investment score: 4.2/5; operator selected from the November competitor roadmap. Distinct from ai-data-exploration's iterative investigation and platform selection posts.
