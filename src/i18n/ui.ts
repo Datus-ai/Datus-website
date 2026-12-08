@@ -17,6 +17,8 @@ export type UiMessages = {
     support: string;
     products: string;
     solutions: string;
+    byUseCase: string;
+    byIndustry: string;
     semanticLayer: string;
     semanticLayerDesc: string;
     aiBi: string;
@@ -186,6 +188,8 @@ export const UI: Record<Locale, UiMessages> = {
       support: "Support",
       products: "Products",
       solutions: "Solutions",
+      byUseCase: "By use case",
+      byIndustry: "By industry",
       semanticLayer: "Semantic Layer",
       semanticLayerDesc: "Shared business definitions for teams and AI agents.",
       aiBi: "AI/BI",
@@ -358,6 +362,8 @@ export const UI: Record<Locale, UiMessages> = {
       support: "支持与帮助",
       products: "产品",
       solutions: "解决方案",
+      byUseCase: "按应用场景",
+      byIndustry: "按行业",
       semanticLayer: "语义层",
       semanticLayerDesc: "让团队与 AI Agent 共享业务定义。",
       aiBi: "AI/BI",
