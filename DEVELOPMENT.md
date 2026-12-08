@@ -90,6 +90,10 @@ Run `DATUS_PREVIEW_URL=http://127.0.0.1:4173 node scripts/test-semantic-evaluati
 against a production preview to check the localized download and demo paths,
 prerendered copy, responsive layout, themes, and reference links.
 
+### Browser-only evaluation plan
+
+The semantic-layer page includes a browser-only evaluation planner (`EvaluationPlanner.tsx`). It generates a checklist, not a test result or a compatibility guarantee. Metric names stay in component state and user-requested clipboard/download output; they must never enter analytics, URLs or storage. `semantic_evaluation_copy` and `semantic_evaluation_download` record allowlisted copy/download intent only with current analytics consent on the production website. They are separate event names so basic counts do not need custom dimensions; neither is a key event. Existing demo CTA measurement remains separate. `evaluationPlan.ts` owns the localized five-check plan. Run `npm run test:semantic-evaluation` against a local production preview to check plan variants, privacy gates, copy/download, manual comparison tabs, desktop composition and bilingual links. Retain the existing blank PDF worksheets as an alternative.
+
 ## Adding a Blog Post
 
 > For a full SEO post (research, house style, wiring, PR, anti-duplication
@@ -292,5 +296,3 @@ After `npm run build:all`, run `npm run test:semantic-converter-links` for direc
 routes, clean configuration URLs, metadata/locale updates, state preservation
 and legacy redirects. Run `npm run test:semantic-converter-theme` for editor and
 control theme behavior, and `npm run test:seo` for canonical/hreflang/SSR output.
-
-The semantic-layer page includes a browser-only evaluation planner (`EvaluationPlanner.tsx`). It generates a checklist, not a test result or a compatibility guarantee. Metric names stay in component state and user-requested clipboard/download output; they must never enter analytics, URLs or storage. `semantic_evaluation_copy` and `semantic_evaluation_download` record allowlisted copy/download intent only with current analytics consent on the production website. They are separate event names so basic counts do not need custom dimensions; neither is a key event. Existing demo CTA measurement remains separate. `evaluationPlan.ts` owns the localized five-check plan. Run `npm run test:semantic-evaluation` against a local production preview to check plan variants, privacy gates, copy/download, manual comparison tabs, desktop composition and bilingual links. Retain the existing blank PDF worksheets as an alternative.
