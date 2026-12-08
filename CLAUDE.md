@@ -166,6 +166,7 @@ page.
 | Models | 模型 |
 | Documentation / Docs | 文档 |
 | Blog | 博客 |
+| Retail Analytics | 零售分析 |
 | Community | 社区 |
 | Glossary | 术语表 |
 | FAQ | 常见问题 |

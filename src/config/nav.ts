@@ -73,6 +73,7 @@ export function siteNav(locale: Locale): NavItem[] {
       { label: t.aiBi, href: "/solutions/ai-bi/", description: t.aiBiDesc },
       { label: t.aiChatbot, href: "/chatbot/", description: t.aiChatbotDesc },
       { label: t.composableAnalytics, href: "/solutions/composable-analytics/", description: t.composableAnalyticsDesc },
+      { label: t.retailAnalytics, href: "/solutions/retail-analytics/", description: t.retailAnalyticsDesc },
     ] },
     { label: t.integrations, children: integrationsNav(locale) },
     { label: t.pricing, href: "/pricing/" },

@@ -27,6 +27,8 @@ export type UiMessages = {
     ontologyDesc: string;
     composableAnalytics: string;
     composableAnalyticsDesc: string;
+    retailAnalytics: string;
+    retailAnalyticsDesc: string;
     integrations: string;
     pricing: string;
     blog: string;
@@ -194,6 +196,8 @@ export const UI: Record<Locale, UiMessages> = {
       ontologyDesc: "Connect business concepts and relationships to data.",
       composableAnalytics: "Composable Analytics",
       composableAnalyticsDesc: "Build adaptable views from shared metric definitions.",
+      retailAnalytics: "Retail Analytics",
+      retailAnalyticsDesc: "Review customer margin, returns and loyalty eligibility.",
       integrations: "Integrations",
       pricing: "Pricing",
       blog: "Blog",
@@ -364,6 +368,8 @@ export const UI: Record<Locale, UiMessages> = {
       ontologyDesc: "将业务概念与关系连接到数据。",
       composableAnalytics: "Composable Analytics",
       composableAnalyticsDesc: "基于共享指标定义，快速组合不同分析视图。",
+      retailAnalytics: "零售分析",
+      retailAnalyticsDesc: "分析客户利润、退货与会员候选人群。",
       integrations: "集成",
       pricing: "定价",
       blog: "博客",

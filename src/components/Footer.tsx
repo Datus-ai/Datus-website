@@ -51,6 +51,7 @@ const Footer = ({ logoSrc = "/logo_dark.svg" }: { logoSrc?: string }) => {
               <li><a href={l("/solutions/ontology/")}>{UI[locale].nav.ontology}</a></li>
               <li><a href={l("/solutions/ai-bi/")}>{UI[locale].nav.aiBi}</a></li>
               <li><a href={l("/solutions/composable-analytics/")}>{UI[locale].nav.composableAnalytics}</a></li>
+              <li><a href={l("/solutions/retail-analytics/")}>{UI[locale].nav.retailAnalytics}</a></li>
             </ul>
           </div>
 
