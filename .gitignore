@@ -55,3 +55,8 @@ yarn-debug.log*
 /solutions/ontology/index.html
 
 /integrations/superset/index.html
+
+# Generated template detail entries.
+/templates/retail-dashboard/index.html
+/templates/retail-inventory-analysis/index.html
+/templates/running-analytics-dashboard/index.html

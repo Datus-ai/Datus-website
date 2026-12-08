@@ -51,7 +51,6 @@ const Footer = ({ logoSrc = "/logo_dark.svg" }: { logoSrc?: string }) => {
               <li><a href={l("/solutions/ontology/")}>{UI[locale].nav.ontology}</a></li>
               <li><a href={l("/solutions/ai-bi/")}>{UI[locale].nav.aiBi}</a></li>
               <li><a href={l("/solutions/embedded-analytics/")}>{GROWTH_UI[locale].embeddedNav}</a></li>
-              <li><a href={l("/templates/")}>{GROWTH_UI[locale].templatesNav}</a></li>
               <li><a href={l("/solutions/composable-analytics/")}>{UI[locale].nav.composableAnalytics}</a></li>
             </ul>
           </div>
@@ -75,6 +74,7 @@ const Footer = ({ logoSrc = "/logo_dark.svg" }: { logoSrc?: string }) => {
               <li><a href={l("/pricing/")}>{t.pricing}</a></li>
               {/* The blog is English-only — no /zh mirror, so the href is left bare. */}
               <li><a href="/blog/">{t.blog}</a></li>
+              <li><a href={l("/templates/")}>{GROWTH_UI[locale].templatesNav}</a></li>
               <li><a href={l("/glossary/")}>{t.glossary}</a></li>
               <li><a href={l("/apache-ossie/")}>{t.apacheOssieGuide}</a></li>
               <li><a href={l("/apache-ossie-converter/")}>{t.semanticConverter}</a></li>

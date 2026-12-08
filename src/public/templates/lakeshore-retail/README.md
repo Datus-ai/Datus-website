@@ -1,6 +1,6 @@
 # Lakeshore Retail report templates
 
-Open dashboard.html, report.html or application.html in a browser. No installation or cloud account is needed to explore the bundled snapshot. You can also serve this folder with `python3 -m http.server 8080`.
+Open dashboard.html, report.html or application.html in a browser. The host application embeds dashboard-summary.html; report-summary.html is the matching compact investigation preview. Both keep the full artifact available in a separate view. No installation or cloud account is needed to explore the bundled snapshot. You can also serve this folder with `python3 -m http.server 8080`.
 
 These are static, interactive HTML views, not a hosted analytics service. All bundled data is a fictional Microsoft Lakeshore Retail sample. Store selection changes presentation; it is not authorization. Do not put confidential data in a publicly distributed HTML or JSON snapshot.
 

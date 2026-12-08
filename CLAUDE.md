@@ -320,3 +320,14 @@ Follow [the UTM conventions](./docs/utm-conventions.md) for website code and ext
 # 11. Database page architecture comparisons
 
 Every database detail page includes a responsive, labeled comparison diagram: the platform's relevant native or same-vendor modeling path alongside that database with Datus / DOSI. Show where definitions live, which tools consume them, and which engine executes queries. Use the actual platform and Datus logos in the hero and comparison diagrams. Explain the difference in nearby copy and FAQ, in both English and Chinese, and link to primary product documentation. Compare like capabilities fairly: do not describe SQL views, a separate BI product, or DOSI as an ontology product, and preserve the documented maturity and integration boundaries of each connector.
+
+# 12. Complete sections in one desktop viewport
+
+- On normal desktop screens, every new or materially redesigned website section must fit as a complete readable composition in one available viewport. Check at **1366 × 768** and **1440 × 900**, allowing for the fixed site header and comfortable space below it. This is a desktop rule, not a limit for mobile or other small screens.
+- Product walkthroughs, generated dashboards, HTML reports and embedded demos must not require either page scrolling within the section or a second scroll inside a preview to understand the complete demonstrated state. Keep the application brand/header, essential controls and the report area visible together.
+- Compose a concise preview with the useful metrics, chart and explanation, then offer the complete long report in a separate view. Split an oversized section into focused sections or use accessible, manually selectable states when necessary. Labels must distinguish a preview from the full artifact.
+- Do **not** meet this rule with clipping, `overflow: hidden`, an unreadably scaled screenshot, concealed meaningful content, or excessive text shrinking. Redesign the composition and amount of content instead.
+- Keep screenshots and generated illustrations within the same section budget. Prefer short copy and a balanced image/text composition; diagrams and metric cards should remain readable at typical desktop sizes.
+- Check both locales and themes. Validate the visible section bounds and the preview's own document bounds, not just the outer iframe rectangle. Expanded optional technical reference material and a separately opened full report are separate reading states, not the initial demonstration.
+
+- Static interface-detail illustrations may deliberately show a selected part of a product UI. Keep the entire intended composition visible; this is not permission to truncate a functioning demo or conceal its required controls.

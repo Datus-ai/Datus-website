@@ -19,18 +19,42 @@ async function pageAt(url,width=1440,theme='light'){
  return {page,context,errors,posts,ga};
 }
 try{
- for(const route of ['/solutions/embedded-analytics/','/templates/','/templates/lakeshore-retail/'])for(const zh of [false,true])for(const width of [1440,768,390])for(const theme of ['light','dark']){
+ const blogIndex=await readFile('dist/blog/index.html','utf8');
+ assert.equal((blogIndex.match(/href="\/solutions\/embedded-analytics\/"/g)||[]).length,2,'Blog navigation and footer both link the solution');
+ assert.equal((blogIndex.match(/href="\/templates\/"/g)||[]).length,2,'Blog navigation and footer both link Resources templates');
+ for(const route of ['/solutions/embedded-analytics/','/templates/','/templates/retail-dashboard/','/templates/retail-inventory-analysis/','/templates/running-analytics-dashboard/'])for(const zh of [false,true])for(const width of [1440,768,390])for(const theme of ['light','dark']){
   if(process.env.DATUS_TEMPLATE_SMOKE && !(route==='/solutions/embedded-analytics/'&&!zh&&width===1440&&theme==='light'))continue;
   const path=(zh?'/zh':'')+route;const t=await pageAt(base+path,width,theme),p=t.page;
   assert.equal(await p.$eval('html',e=>e.lang),zh?'zh-CN':'en-US');assert.equal(await p.$eval('link[rel=canonical]',e=>e.href),'https://datus.ai'+path);
   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),path+' overflow');assert.equal(await p.$eval('html',e=>e.dataset.theme),theme);
   assert.equal((await fetch(base+path)).status,200);
-  if(route!='/templates/'){
+  if(route==='/templates/'){
+   const cards=await p.$$('.g-template-card');assert.equal(cards.length,3);
+   const hrefs=await p.$$eval('.g-template-runner .g-project-link',es=>es.map(e=>e.href));
+   assert.deepEqual(hrefs,['https://github.com/Datus-ai/lakeshore-retail-dosi-demo','https://github.com/Datus-ai/lakeshore-retail-dosi-demo','https://github.com/joannahe/AI-Runner-Tracker']);
+   assert.equal(await p.$$eval('main a',es=>es.filter(e=>e.getAttribute('href')==='/templates/lakeshore-retail/').length),0);
+   assert.equal(await p.$$eval('.g-run .g-prompt',es=>es.filter(e=>e.textContent.includes('DOSI')).length),3);
+   await p.$eval('.g-run details',e=>e.open=true);
+   assert((await p.$eval('.g-run details pre',e=>e.textContent)).includes('--db warehouse/lakeshore_retail.duckdb'));
+  }
+  if(route==='/solutions/embedded-analytics/'){
+   assert.equal((await p.$$('.g-preview-tabs')).length,0);
+   const host=await(await p.$('.g-embedded-preview iframe')).contentFrame();await host.waitForSelector('#store');
+   const report=await(await host.$('#view')).contentFrame();await report.waitForSelector('#store-panel h3');
+   await host.select('#store','Boston Market');await report.waitForFunction(()=>document.querySelector('#store-panel h3').textContent==='Boston Market');
+  }
+  if(route==='/templates/running-analytics-dashboard/'){
+   assert((await p.$eval('.runner-project-kpis',e=>e.textContent)).includes('31.92'));
+   const load=await p.$$('.runner-project-toolbar button');await load[1].evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));await load[1].click();
+   await p.waitForSelector('.runner-source-load');assert((await p.$eval('.runner-source-load img',e=>e.getAttribute('src'))).includes('overview-screenshot.png'));
+  }
+  if(route!='/templates/'&&route!='/templates/running-analytics-dashboard/'&&route!='/solutions/embedded-analytics/'){
+
    await p.$eval('iframe',e=>e.scrollIntoView({block:'center',behavior:'instant'}));
-   const frame=await(await p.$('iframe')).contentFrame();await frame.waitForFunction(()=>document.querySelector('#dashboard,#report,#view'));
+   const frame=await(await p.$('iframe')).contentFrame();await frame.waitForFunction(()=>document.querySelector('#store-panel,#screening table,#view'));
    await frame.waitForFunction(theme=>document.documentElement.dataset.theme===(theme==='dark'?'dark':undefined),{},theme);
    const buttons=await p.$$('.g-preview-tabs button');await buttons[1].evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));await buttons[1].click();
-   await p.waitForFunction(()=>document.querySelector('iframe').getAttribute('src').includes('report.html'));
+   await p.waitForFunction(()=>document.querySelector('iframe').getAttribute('src').includes('report-summary.html'));
    await p.$eval('iframe',e=>e.scrollIntoView({block:'center',behavior:'instant'}));
    const report=await(await p.$('iframe')).contentFrame();try{await report.waitForSelector('#screening table');}catch(e){console.error('Report diagnostic',path,width,theme,report.url(),t.errors);throw e;}assert((await report.$eval('#screening',e=>e.textContent)).includes('Seattle'));
   }

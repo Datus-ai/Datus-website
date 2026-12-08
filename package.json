@@ -98,6 +98,8 @@
     "test:seo": "node scripts/test-seo.mjs",
     "test:analytics-host": "node scripts/test-analytics-host.mjs",
     "templates:pack": "node scripts/build-report-template-pack.mjs",
-    "test:report-templates": "node scripts/test-report-templates.mjs"
+    "test:report-templates": "node scripts/test-report-templates.mjs",
+    "test:desktop-compositions": "node scripts/test-desktop-compositions.mjs",
+    "test:template-measurement": "node scripts/test-template-measurement.mjs"
   }
 }

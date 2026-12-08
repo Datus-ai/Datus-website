@@ -78,12 +78,17 @@ export function siteNav(locale: Locale): NavItem[] {
     ] },
     { label: t.integrations, children: integrationsNav(locale) },
     { label: t.pricing, href: "/pricing/" },
-    { label: t.blog, href: "/blog/", external: true },
+    {
+      label: t.resources,
+      children: [
+        { label: t.blog, href: "/blog/" },
+        { label: growth.templatesNav, href: "/templates/", description: growth.templatesDesc },
+      ],
+    },
     { label: t.support, href: "/support/" },
     {
       label: t.community,
       children: [
-        { label: growth.templatesNav, href: "/templates/", description:growth.templatesDesc },
         { label: t.github, href: GITHUB_URL, external: true },
         { label: t.slack, href: SLACK_URL, external: true },
         { label: t.docs, href: DOCS_URL, external: true },

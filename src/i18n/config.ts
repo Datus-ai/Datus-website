@@ -43,9 +43,11 @@ export const LOCALE_LABEL: Record<Locale, string> = { en: "English", zh: "中文
  * a `noindex` Chinese-only event landing page, so a mirror would be a duplicate.
  */
 export const MIRRORED_PATHS = [
+  "/templates/retail-dashboard/",
+  "/templates/retail-inventory-analysis/",
+  "/templates/running-analytics-dashboard/",
   "/solutions/embedded-analytics/",
   "/templates/",
-  "/templates/lakeshore-retail/",
 
   "/",
   "/products/cli/",
