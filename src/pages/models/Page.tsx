@@ -2,238 +2,29 @@ import { ArrowRight } from "lucide-react";
 import SiteLayout from "../../components/SiteLayout";
 import Breadcrumb from "../../components/Breadcrumb";
 import FAQ from "../../components/FAQ";
-import { GITHUB_URL, STUDIO_START_URL } from "../../config/nav";
-import { studioCtaUrl } from "../../lib/studio-cta";
-import {
-  CatalogSection,
-  CodeBlock,
-  FeatureCard,
-  SectionHead,
-  SpecCard,
-  SpecTable,
-  TagRow,
-  toneAt,
-} from "../../components/catalog";
-import { useHref, useLocale, useT } from "../../i18n/LocaleContext";
+import { useHref, useT } from "../../i18n/LocaleContext";
 import { UI } from "../../i18n/ui";
 import { modelsFaq } from "./faq";
-import { modelsPage, pipelineYaml } from "./content";
-import BusinessContext from "./BusinessContext";
-import { MODEL_CONTEXT } from "./business-context";
+import { modelsPage, PROVIDER_DOCS } from "./content";
+import { ANALYSIS_COPY } from "./analysis-copy";
+import BusinessExample from "./BusinessExample";
+import AnalysisSections from "./AnalysisSections";
+import ModelsClosing from "./ModelsClosing";
 import "./style.css";
 
-/* -------------------------------------------------------------------------- */
-/*  Page                                                                       */
-/* -------------------------------------------------------------------------- */
-
 export default function ModelsPage() {
-  const t = useT(modelsPage);
-  const context = useT(MODEL_CONTEXT);
-  const faqItems = useT(modelsFaq);
-  const locale = useLocale();
-  const ui = UI[locale];
-  const l = useHref();
-  const providers = t.providers;
-  const providerAuth = t.auth.matrix;
-  return (
-    <SiteLayout className="models-page">
-      <Breadcrumb
-        currentUrl="/models/"
-        items={[
-          { label: ui.nav.home, href: "/" },
-          { label: ui.nav.integrations, noSchema: true },
-          { label: ui.products.models },
-        ]}
-      />
-
-      {/* Hero */}
-      <section className="section" style={{ paddingTop: 72, paddingBottom: 40 }}>
-        <div className="container" style={{ maxWidth: 880 }}>
-          <span className="eyebrow">{t.hero.eyebrow}</span>
-          <h1
-            style={{
-              fontSize: "clamp(32px,4.6vw,52px)",
-              lineHeight: 1.06,
-              letterSpacing: "-0.03em",
-              fontWeight: 750,
-              margin: "20px 0 0",
-            }}
-          >
-            {t.hero.heading}
-          </h1>
-          <p className="lead" style={{ maxWidth: 680 }}>
-            {t.hero.lead}
-          </p>
-          <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 24 }}>
-            <a className="btn btn-primary" href={l("/solutions/semantic-layer/")}>
-              {context.semanticLink} <ArrowRight size={16} />
-            </a>
-            <a className="btn btn-ghost" href={l("/book-a-demo/")}>
-              {ui.common.bookDemo} <ArrowRight size={16} />
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <CatalogSection>
-        <SectionHead eyebrow={context.eyebrow} title={context.title} lead={context.lead}/>
-        <BusinessContext/>
-      </CatalogSection>
-
-      {/* PROVIDER GRID */}
-      <CatalogSection alt>
-        <SectionHead eyebrow={t.hero.eyebrow} title={context.catalogTitle} lead={context.catalogLead}/>
-        <div className="grid grid-4 models-supported-grid">
-          {providers.map((p, i) => {
-            return (
-              <SpecCard
-                key={p.key}
-                name={p.name}
-                tone={toneAt(i)}
-                href={p.key === "openai" || p.key === "claude" ? l(`/models/${p.key}/`) : undefined}
-                badge={p.key === "openai" || p.key === "claude" ? <ArrowRight size={14}/> : undefined}
-                rows={[
-                  { label: t.providerTable.notes, value: p.notes, mono: false },
-                ]}
-              />
-            );
-          })}
-        </div>
-      </CatalogSection>
-
-      {/* AUTH MATRIX */}
-      <CatalogSection alt>
-        <SectionHead eyebrow={t.auth.eyebrow} title={t.auth.title} lead={t.auth.lead} />
-        <SpecTable
-          filename="auth-matrix.yml"
-          themeAware
-          columns={t.auth.columns.map((label) => ({ label }))}
-          rows={providers.map((p) => {
-            const auth = providerAuth[p.key] ?? { auth: "—", azure: "—", selfHost: "—" };
-            return {
-              key: `auth-${p.key}`,
-              cells: [
-                <span style={{ fontSize: 14, fontWeight: 650, color: "var(--ink)" }}>{p.name}</span>,
-                <span style={{ color: "var(--ink-muted)" }}>{auth.auth}</span>,
-                <span style={{ color: "var(--ink-muted)" }}>{auth.azure}</span>,
-                <span style={{ color: "var(--ink-muted)" }}>{auth.selfHost}</span>,
-              ],
-            };
-          })}
-        />
-      </CatalogSection>
-
-      {/* PER-NODE STRATEGY */}
-      <CatalogSection>
-        <SectionHead eyebrow={t.strategy.eyebrow} title={t.strategy.title} lead={t.strategy.lead} />
-        <div className="grid grid-3">
-          {t.strategy.items.map((s, i) => (
-            <FeatureCard key={s.title} tone={toneAt(i)} title={s.title} body={s.body} />
-          ))}
-        </div>
-      </CatalogSection>
-
-      {/* EMBEDDING MODELS */}
-      <CatalogSection alt>
-        <SectionHead eyebrow={t.embeddings.eyebrow} title={t.embeddings.title} lead={t.embeddings.lead} />
-        <div className="grid grid-4">
-          {t.embeddings.items.map((ep, i) => (
-            <FeatureCard
-              key={ep.type}
-              tone={toneAt(i)}
-              title={ep.name}
-              body={
-                <span style={{ display: "block" }}>
-                  <code style={{ fontFamily: "var(--font-mono)", fontSize: 11.5, color: "var(--ink-faint)" }}>{ep.type}</code>
-                  <span style={{ display: "block", marginTop: 4, fontSize: 12.5, color: "var(--ink-muted)" }}>{ep.notes}</span>
-                </span>
-              }
-            />
-          ))}
-        </div>
-      </CatalogSection>
-
-      {/* LLM OBSERVABILITY */}
-      <CatalogSection>
-        <SectionHead
-          eyebrow={t.observability.eyebrow}
-          title={t.observability.title}
-          lead={t.observability.lead}
-        />
-        <div className="grid grid-3">
-          {t.observability.items.map((o, i) => (
-            <SpecCard
-              key={o.key}
-              name={o.name}
-              tone={toneAt(i + 2)}
-              rows={[
-                { label: t.observability.purposeLabel, value: o.purpose, mono: false },
-                { label: t.observability.envLabel, value: o.env },
-              ]}
-            />
-          ))}
-        </div>
-      </CatalogSection>
-
-      {/* PER-NODE MODEL ASSIGNMENT */}
-      <CatalogSection alt>
-        <div className="card" style={{ padding: "32px" }}>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 32, alignItems: "flex-start" }}>
-            <div style={{ flex: "1 1 320px", minWidth: 280 }}>
-              <span className="eyebrow">{t.routing.eyebrow}</span>
-              <h2 className="h2" style={{ fontSize: "clamp(24px,3vw,32px)" }}>
-                {t.routing.heading}
-              </h2>
-              <p className="lead" style={{ marginTop: 10 }}>
-                {t.routing.lead}
-              </p>
-              <div style={{ marginTop: 18 }}>
-                <TagRow tags={t.routing.tags} />
-              </div>
-            </div>
-            <div style={{ flex: "1 1 360px", minWidth: 300, width: "100%" }}>
-              <CodeBlock filename="pipeline.yml" lang="yaml" code={pipelineYaml} themeAware />
-            </div>
-          </div>
-        </div>
-      </CatalogSection>
-
-      {/* FAQ */}
-      <FAQ items={faqItems} currentUrl="/models/" lead={t.faqLead} maxWidth={1000} />
-
-      {/* Closing CTA */}
-      <section className="section" style={{ paddingTop: 0 }}>
-        <div className="container">
-          <div
-            className="card"
-            style={{
-              textAlign: "center",
-              padding: "48px 32px",
-              background:
-                "radial-gradient(700px 300px at 50% -20%, var(--brand-soft), transparent 70%), var(--panel)",
-              borderColor: "var(--line-strong)",
-            }}
-          >
-            <h2 className="h2" style={{ fontSize: "clamp(24px,3vw,34px)" }}>
-              {t.closing.heading}
-            </h2>
-            <p className="lead" style={{ marginInline: "auto", maxWidth: 620 }}>
-              {t.closing.lead}
-            </p>
-            <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap", marginTop: 26 }}>
-              <a className="btn btn-lg btn-primary" href={studioCtaUrl(STUDIO_START_URL, "models_closing", locale)}>
-                {t.closing.signupCta} <ArrowRight size={17} />
-              </a>
-              <a className="btn btn-lg btn-ghost" href={l("/databases/")}>
-                {t.closing.databasesCta} <ArrowRight size={17} />
-              </a>
-              <a className="btn btn-lg btn-ghost" href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
-                {t.closing.githubCta}
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-    </SiteLayout>
-  );
+  const t = useT(modelsPage), c = useT(ANALYSIS_COPY), ui = useT(UI), faq = useT(modelsFaq), l = useHref();
+  return <SiteLayout className="models-page model-provider-page">
+    <Breadcrumb currentUrl="/models/" items={[{ label: ui.nav.home, href: "/" }, { label: ui.nav.integrations, href: "/integrations/" }, { label: ui.products.models }]}/>
+    <section className="provider-section provider-hero"><div className="container provider-hero-grid"><div><span className="eyebrow">{t.hero.eyebrow}</span><h1>{t.hero.heading}</h1><p className="lead">{t.hero.lead}</p><div className="provider-actions">
+      <a className="btn btn-primary" href={l("/book-a-demo/")}>{ui.common.bookDemo}<ArrowRight size={15}/></a>
+      <a className="btn btn-ghost" href="#how-it-works">{c.how}</a>
+    </div></div><BusinessExample question={t.question} id="models-overview"/></div></section>
+    <AnalysisSections scenarios={t.scenarios}/>
+    <section className="provider-section" id="supported-models"><div className="container"><div className="provider-heading"><h2>{t.catalog.title}</h2><p>{t.catalog.lead}</p></div><div className="grid grid-4 models-supported-grid">
+      {t.providers.map(p=>{const content=<><h3>{p.name}</h3><p>{p.notes}</p></>;return p.key==="claude"||p.key==="openai"?<a className="model-family-card model-family-card--linked" key={p.key} href={l(`/models/${p.key}/`)}>{content}<ArrowRight size={15}/></a>:<article className="model-family-card" key={p.key}>{content}</article>;})}
+    </div><a className="provider-doc" href={PROVIDER_DOCS} target="_blank" rel="noopener noreferrer">{c.setupGuide}<ArrowRight size={14}/></a></div></section>
+    <FAQ items={faq} currentUrl="/models/" maxWidth={1000}/>
+    <ModelsClosing tag="models_closing"/>
+  </SiteLayout>;
 }

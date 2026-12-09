@@ -24,8 +24,8 @@ export const ENTITY_COPY: Record<Locale, {
    '/solutions/semantic-layer/': 'Semantic Layer for AI Agents and Analytics | Datus',
    '/apache-ossie/': 'Apache Ossie: Open Semantic Models for AI & BI | Datus',
    '/databases/snowflake/': 'Semantic Layer for Snowflake & AI Agents | Datus',
-   '/models/claude/': 'Semantic Models & Ontology for Claude | Datus',
-   '/models/openai/': 'Semantic Models & Ontology for OpenAI GPT | Datus',
+   '/models/claude/': 'Claude for Business Data Analysis | Datus',
+   '/models/openai/': 'OpenAI GPT for Business Data Analysis | Datus',
   },
  },
  zh: {
@@ -40,8 +40,8 @@ export const ENTITY_COPY: Record<Locale, {
    '/solutions/semantic-layer/': '面向团队与 AI Agent 的语义层解决方案 — Datus',
    '/apache-ossie/': 'Apache Ossie：面向 AI 与 BI 的开放语义模型 | Datus',
    '/databases/snowflake/': '面向 Snowflake 与 AI Agent 的语义层 — Datus',
-   '/models/claude/': '面向 Claude 的语义模型与 ontology — Datus',
-   '/models/openai/': '面向 OpenAI GPT 的语义模型与 ontology — Datus',
+   '/models/claude/': '用 Claude 分析业务数据 — Datus',
+   '/models/openai/': '用 OpenAI GPT 分析业务数据 — Datus',
   },
  },
 };

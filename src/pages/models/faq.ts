@@ -1,41 +1,40 @@
 import type { FaqItem } from "../../components/FAQ";
 import type { Locale } from "../../i18n/config";
-
 export const modelsFaq: Record<Locale, FaqItem[]> = {
   "en": [
     {
-      "q": "What do a semantic model and ontology each provide?",
-      "a": "The semantic model defines calculations, dimensions and relationships needed for supported queries. Ontology mappings add business concepts, relationship roles and meaning constraints. Datus helps build and review the definitions; DOSI executes compatible semantic queries."
+      "q": "What does Datus add to an LLM for data analysis?",
+      "a": "Datus connects the analysis to company-specific data context: the meaning of business metrics, the relationships between concepts, and calculations people can inspect. Your team can ask follow-ups and reuse the agreed definitions in later work."
     },
     {
-      "q": "Which models can Datus Agent use?",
-      "a": "Datus supports configured OpenAI, Anthropic Claude, Google Gemini, DeepSeek, Qwen, Kimi, MiniMax, GLM, Azure OpenAI, Codex and OpenRouter integrations. The available model IDs and authentication depend on the provider and account. The Claude and OpenAI guides on this page cover those workflows."
+      "q": "What are the semantic model and ontology for?",
+      "a": "The semantic model records how metrics are calculated. Ontology connects business concepts such as customers, orders and returns. Together they help the workflow use the business meaning your team agreed on."
     },
     {
-      "q": "Can I keep my business definitions when I change LLMs?",
-      "a": "Keep the semantic models and ontology mappings in the configured context, and make them available to the selected workflow. A shared definition can be reused, but each model may interpret a question differently. Compare the selected measure, time range, relationship path and executed query against reference results."
+      "q": "Do we need to model the whole business before starting?",
+      "a": "Start with one recurring business question and the data it needs. Datus can help draft definitions from existing knowledge, SQL and table structures. Review the model with the people who own the business meaning, then expand it as useful questions emerge."
     },
     {
-      "q": "Is a model provider the same as an Agent client?",
-      "a": "A provider supplies the LLM used by Datus Agent. Claude Code, ChatGPT and Codex can also be separate clients with their own integrations. Configure the client, model files, tools, data source and access for the workflow you use; selecting a provider alone does not establish all of those connections."
+      "q": "Can we keep using our preferred LLM?",
+      "a": "Datus Agent supports configured providers including OpenAI, Claude, Gemini and DeepSeek. Explore the model list on this page and check the documentation for your deployment. Review answers against the business definition whichever model you use."
     }
   ],
   "zh": [
     {
-      "q": "语义模型与 ontology 分别提供什么？",
-      "a": "语义模型定义受支持查询所需的计算、维度与关系。Ontology 映射补充业务概念、关系角色与含义约束。Datus 帮助团队构建和审核定义，DOSI 执行兼容的语义查询。"
+      "q": "Datus 为大模型数据分析补充了什么？",
+      "a": "Datus 将分析与企业自己的数据上下文连接起来，包括业务指标的含义、概念之间的关系，以及可以核查的计算。团队可以继续追问，并在后续工作中复用约定的定义。"
     },
     {
-      "q": "Datus Agent 可以使用哪些大模型？",
-      "a": "Datus 支持已配置的 OpenAI、Anthropic Claude、Google Gemini、DeepSeek、Qwen、Kimi、MiniMax、GLM、Azure OpenAI、Codex 和 OpenRouter 接入。具体模型 ID 与认证方式取决于模型厂商及账号。本页提供 Claude 与 OpenAI 的具体说明。"
+      "q": "语义模型和 ontology 分别有什么作用？",
+      "a": "语义模型记录指标怎样计算；ontology 连接客户、订单、退货等业务概念。两者共同帮助工作流采用团队约定的业务含义。"
     },
     {
-      "q": "切换大模型后，可以继续使用已有业务定义吗？",
-      "a": "将语义模型与 ontology 映射保存在已配置的上下文中，并提供给所选工作流。共享定义可以复用，但不同模型仍可能对问题作出不同理解。请用参考结果核对指标、时间范围、关系路径与实际执行的查询。"
+      "q": "开始前，需要先把整个业务建模吗？",
+      "a": "可以从一个反复出现的业务问题和所需数据开始。Datus 帮助团队从已有知识、SQL 与表结构中起草定义。由业务含义负责人审核后，再随着有价值的问题逐步扩展。"
     },
     {
-      "q": "模型厂商与 Agent 客户端是一回事吗？",
-      "a": "模型厂商为 Datus Agent 提供大模型。Claude Code、ChatGPT、Codex 也可以作为独立客户端，有各自的集成方式。需要为实际工作流配置客户端、模型文件、工具、数据源与访问范围，单独选择模型厂商并不会自动完成这些连接。"
+      "q": "可以继续使用团队偏好的大模型吗？",
+      "a": "Datus Agent 支持已配置的 OpenAI、Claude、Gemini、DeepSeek 等模型厂商。可查看本页支持列表，并参照实际部署的文档。无论使用哪个模型，都应按业务定义审核分析结果。"
     }
   ]
 };

@@ -175,24 +175,24 @@ export const ZH_PAGE_META: Record<string, PageMeta> = {
       "把 Datus 接入你的数据栈，从嵌入式 SQLite 到 Snowflake、StarRocks 这样的云数仓。",
   },
   "/models/claude/": {
-    title: "面向 Claude 的语义模型与 ontology — Datus",
-    description: "在 Datus Agent 中使用 Claude，复用业务指标与 ontology 映射。了解模型支持、语义定义、查询审核及配置方式。",
+    title: "用 Claude 分析业务数据 — Datus",
+    description: "使用 Claude 与 Datus 分析企业数据、继续追问并整理报告。复用团队约定的指标和业务关系，核查答案依据。",
     ogTitle: "让 Claude 用上业务定义 — Datus",
     ogDescription: "通过语义模型与 ontology，在大模型工作流中复用可以审核的业务含义。",
   },
   "/models/openai/": {
-    title: "面向 OpenAI GPT 的语义模型与 ontology — Datus",
-    description: "在 Datus Agent 中使用 OpenAI GPT，复用业务指标与 ontology 映射。了解模型支持、语义定义、查询审核及配置方式。",
+    title: "用 OpenAI GPT 分析业务数据 — Datus",
+    description: "使用 OpenAI GPT 与 Datus 分析企业数据、继续追问并整理报告。复用团队约定的指标和业务关系，核查答案依据。",
     ogTitle: "让 OpenAI GPT 用上业务定义 — Datus",
     ogDescription: "通过语义模型与 ontology，在大模型工作流中复用可以审核的业务含义。",
   },
   "/models/": {
-    title: "面向大模型的语义模型与 ontology — Datus",
+    title: "用大模型分析业务数据 — Datus",
     description:
-      "让 OpenAI GPT、Claude 等受支持的大模型用上共享语义模型与 ontology。借助 Datus 构建和审核业务定义，核查语义查询与分析依据。",
-    ogTitle: "让大模型用上语义模型与 ontology",
+      "用团队偏好的大模型分析业务数据。Datus 补充共享指标、业务关系与可以核查的依据，支持 OpenAI GPT、Claude 等模型。",
+    ogTitle: "用大模型分析自己的业务数据 — Datus",
     ogDescription:
-      "在不同大模型中复用业务定义、指标计算与关系上下文。",
+      "提问、追查变化，并用共享业务定义整理可以核查的分析。",
     twitterDescription:
       "借助 Datus，为大模型工作流提供可以审核的语义模型与 ontology。",
   },

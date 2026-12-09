@@ -109,11 +109,12 @@
   {
     "path": "/models/",
     "entry": "/src/pages/models/main.tsx",
-    "title": "LLM Integrations: Semantic Models & Ontology | Datus",
-    "description": "Bring shared semantic models and ontology to OpenAI GPT, Claude and other supported LLMs. Build business definitions with Datus and inspect semantic queries.",
+    "title": "Business Data Analysis with Your LLM | Datus",
+    "description": "Analyze company data with your preferred LLM. Datus adds shared metrics, business relationships and reviewable answers, with support for OpenAI GPT, Claude and more.",
     "image": "/og/models-1200x630.png",
-    "ogDescription": "Shared business meaning for the LLMs your team uses: semantic models, ontology and inspectable queries with Datus.",
-    "twitterDescription": "Use semantic models and ontology with supported LLMs in Datus."
+    "ogDescription": "Analyze company data with your preferred LLM. Datus adds shared metrics, business relationships and reviewable answers, with support for OpenAI GPT, Claude and more.",
+    "twitterDescription": "Analyze company data with your preferred LLM. Datus adds shared metrics, business relationships and reviewable answers, with support for OpenAI GPT, Claude and more.",
+    "imageAlt": "Business Data Analysis with Your LLM | Datus"
   },
   {
     "path": "/osi-field-mapping/",
@@ -321,19 +322,23 @@
   {
     "path": "/models/claude/",
     "entry": "/src/pages/models/claude/main.tsx",
-    "title": "Semantic Models & Ontology for Claude | Datus",
-    "description": "Use Claude with Datus Agent, shared metrics and ontology mappings. Explore Sonnet support, business definitions, semantic queries and model configuration.",
+    "title": "Claude for Business Data Analysis | Datus",
+    "description": "Use Claude with Datus to analyze business data, investigate changes and prepare reports. Reuse agreed metrics and business context, and inspect the answer.",
     "image": "/og/models-claude-1200x630.png",
-    "imageAlt": "Semantic Models & Ontology for Claude | Datus",
-    "author": false
+    "imageAlt": "Claude for Business Data Analysis | Datus",
+    "author": false,
+    "ogDescription": "Use Claude with Datus to analyze business data, investigate changes and prepare reports. Reuse agreed metrics and business context, and inspect the answer.",
+    "twitterDescription": "Use Claude with Datus to analyze business data, investigate changes and prepare reports. Reuse agreed metrics and business context, and inspect the answer."
   },
   {
     "path": "/models/openai/",
     "entry": "/src/pages/models/openai/main.tsx",
-    "title": "Semantic Models & Ontology for OpenAI GPT | Datus",
-    "description": "Use OpenAI GPT with Datus Agent, shared semantic models and ontology. Reuse business metrics, review query evidence and configure your model provider.",
+    "title": "OpenAI GPT for Business Data Analysis | Datus",
+    "description": "Analyze company data with OpenAI GPT and Datus. Ask follow-up questions, use shared metrics and business relationships, and prepare reviewable reports.",
     "image": "/og/models-openai-1200x630.png",
-    "imageAlt": "Semantic Models & Ontology for OpenAI GPT | Datus",
-    "author": false
+    "imageAlt": "OpenAI GPT for Business Data Analysis | Datus",
+    "author": false,
+    "ogDescription": "Analyze company data with OpenAI GPT and Datus. Ask follow-up questions, use shared metrics and business relationships, and prepare reviewable reports.",
+    "twitterDescription": "Analyze company data with OpenAI GPT and Datus. Ask follow-up questions, use shared metrics and business relationships, and prepare reviewable reports."
   }
 ]

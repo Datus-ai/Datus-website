@@ -1,0 +1,42 @@
+{
+  "verifiedOn": "2026-12-09",
+  "engineVersion": "0.2.2",
+  "type": "synthetic",
+  "rows": [
+    {
+      "customer_id": 1,
+      "full_name": "Maya Chen",
+      "customer_margin": 7325.24,
+      "customer_orders": 8,
+      "customer_return_rate": 0.125,
+      "premier_a": true
+    },
+    {
+      "customer_id": 2,
+      "full_name": "Daniel Brooks",
+      "customer_margin": 3308.16,
+      "customer_orders": 7,
+      "customer_return_rate": 0,
+      "premier_a": true
+    },
+    {
+      "customer_id": 5,
+      "full_name": "Sofia Rivera",
+      "customer_margin": 3188.49,
+      "customer_orders": 6,
+      "customer_return_rate": 0.16666666666666666,
+      "premier_a": true
+    }
+  ],
+  "rules": {
+    "minimumMargin": 3000,
+    "minimumOrders": 6,
+    "maximumReturnRate": 0.2
+  },
+  "snapshot": {
+    "deliveredFrom": "2025-09-20",
+    "deliveredBefore": "2026-09-20",
+    "eventsBefore": "2026-10-20"
+  },
+  "source": "https://github.com/Datus-ai/Datus-website/blob/68a1d96dd84e16411183e2b7b6c2b3be9810b19a/blog/public/examples/dosi-northstar/expected-results.json"
+}
