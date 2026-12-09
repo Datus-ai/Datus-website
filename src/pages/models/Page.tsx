@@ -61,6 +61,14 @@ export default function ModelsPage() {
           <p className="lead" style={{ maxWidth: 680 }}>
             {t.hero.lead}
           </p>
+          <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 24 }}>
+            <a className="btn btn-primary" href={l("/products/cli/")}>
+              {ui.common.exploreAgent} <ArrowRight size={16} />
+            </a>
+            <a className="btn btn-ghost" href={l("/book-a-demo/")}>
+              {ui.common.bookDemo} <ArrowRight size={16} />
+            </a>
+          </div>
         </div>
       </section>
 

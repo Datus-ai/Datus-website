@@ -175,14 +175,14 @@ export const ZH_PAGE_META: Record<string, PageMeta> = {
       "把 Datus 接入你的数据栈，从嵌入式 SQLite 到 Snowflake、StarRocks 这样的云数仓。",
   },
   "/models/": {
-    title: "支持的大模型厂商 — Datus",
+    title: "Datus Agent 大模型集成：面向数据工程工作流",
     description:
-      "Datus 支持 11+ 家大模型厂商，包括 OpenAI、Anthropic Claude、Google Gemini、DeepSeek、Qwen、Kimi、MiniMax、GLM、Azure OpenAI、OpenAI Codex 与 OpenRouter。",
-    ogTitle: "支持的大模型厂商 — Datus",
+      "为 Datus Agent 配置 OpenAI、Claude、Gemini、DeepSeek 等受支持的模型。了解厂商认证方式，以及表结构理解、SQL 生成与多步数据分析中的模型选择。",
+    ogTitle: "为 Datus Agent 选择大模型",
     ogDescription:
-      "Datus 可搭配任意主流大模型厂商。按节点分配模型，让不同工作流步骤用不同厂商，按命令切换模型，同时只维护一份 agent.yml。",
+      "将模型接入 Datus Agent 的数据工作流，查看认证方式，并为表结构理解、SQL 生成和分析步骤配置模型。",
     twitterDescription:
-      "Datus 可搭配任意主流大模型厂商。按工作流步骤混用不同厂商，全部由一份 agent.yml 管理。",
+      "为 Datus Agent 选择受支持的模型，并按数据工作流步骤配置。",
   },
   "/mcp/": {title: "Datus MCP Server：为 AI 客户端提供数据工具", description: "将 MCP 客户端连接到 Datus 的数据库与上下文工具，检查表结构、查找 Reference SQL，并在配置后查询语义指标。", ogTitle: "Datus MCP Server", ogDescription: "检查当前工具与数据范围，再验证分析结果。"},
   "/chatbot/": {

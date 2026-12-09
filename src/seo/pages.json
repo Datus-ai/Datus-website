@@ -109,11 +109,11 @@
   {
     "path": "/models/",
     "entry": "/src/pages/models/main.tsx",
-    "title": "Supported LLM Providers — Datus",
-    "description": "Datus supports 11+ LLM providers including OpenAI, Anthropic Claude, Google Gemini, DeepSeek, Qwen, Kimi, MiniMax, GLM, Azure OpenAI, OpenAI Codex, and OpenRouter.",
+    "title": "LLM Integrations for Data Engineering | Datus Agent",
+    "description": "Choose an LLM provider for Datus Agent. Connect OpenAI, Claude, Gemini, DeepSeek or an OpenAI-compatible endpoint to your data engineering workflow.",
     "image": "/og/models-1200x630.png",
-    "ogDescription": "Use any major LLM provider with Datus. Per-node model assignment lets you mix providers for different workflow steps, swap models per command, and keep one canonical agent.yml.",
-    "twitterDescription": "Use any major LLM provider with Datus. Mix providers per workflow step, all from one canonical agent.yml."
+    "ogDescription": "Configure the models behind Datus Agent: provider authentication, schema linking, SQL generation and multi-step data analysis.",
+    "twitterDescription": "Choose a supported LLM for Datus Agent and configure models for each step of your data workflow."
   },
   {
     "path": "/osi-field-mapping/",

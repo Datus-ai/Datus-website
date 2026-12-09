@@ -55,9 +55,9 @@ export const pipelineYaml = `pipeline:
 
 const EN: ModelsCopy = {
   hero: {
-    eyebrow: "Models",
-    heading: "Supported LLM Providers",
-    lead: "Six first-party LLM providers (OpenAI, Anthropic Claude, Google Gemini, DeepSeek, Qwen, Kimi) plus Azure OpenAI, Codex OAuth and OpenRouter — and any OpenAI-compatible endpoint you self-host. Mix providers per node to tune speed, cost and quality.",
+    eyebrow: "LLM integrations",
+    heading: "Choose an LLM for Datus Agent",
+    lead: "Connect OpenAI, Claude, Gemini, DeepSeek or another supported provider to Datus Agent. Use your chosen models for schema linking, SQL generation and multi-step data analysis. Configure the provider credentials and choose a model for each workflow step.",
   },
   providers: [
     { key: "openai", name: "OpenAI", type: "openai", notes: "GPT-4, GPT-5 series" },
@@ -135,8 +135,8 @@ const EN: ModelsCopy = {
   },
   faqLead: "Supported providers, per-node routing, switching models, embeddings, and tracing.",
   closing: {
-    heading: "Route the Right Model at Every Step",
-    lead: "Configure planners, coders and rerankers per provider — Anthropic, OpenAI, Gemini, or your own self-hosted endpoint, all from one YAML.",
+    heading: "Put your models to work with Datus Agent",
+    lead: "Connect your database and business context to Datus Agent, then configure models for your data workflow. Explore the supported databases or get started in Datus Studio.",
     signupCta: UI.en.common.tryStudio,
     databasesCta: "Explore databases",
     githubCta: "View on GitHub",
@@ -145,9 +145,9 @@ const EN: ModelsCopy = {
 
 const ZH: ModelsCopy = {
   hero: {
-    eyebrow: "模型",
-    heading: "支持的大模型厂商",
-    lead: "六家一方大模型厂商（OpenAI、Anthropic Claude、Google Gemini、DeepSeek、Qwen、Kimi），外加 Azure OpenAI、Codex OAuth 与 OpenRouter——以及任何你自己部署的 OpenAI 兼容端点。可以按节点混用不同厂商，在速度、成本与质量之间调优。",
+    eyebrow: "大模型集成",
+    heading: "为 Datus Agent 选择大模型",
+    lead: "将 OpenAI、Claude、Gemini、DeepSeek 等受支持的模型接入 Datus Agent，用于表结构理解、SQL 生成与多步数据分析。配置对应厂商的认证信息，再为工作流的每一步选择模型。",
   },
   providers: [
     { key: "openai", name: "OpenAI", type: "openai", notes: "GPT-4、GPT-5 系列" },
@@ -225,8 +225,8 @@ const ZH: ModelsCopy = {
   },
   faqLead: "支持的厂商、按节点路由、切换模型、Embedding 与链路追踪。",
   closing: {
-    heading: "每一步都用对模型",
-    lead: "按厂商配置 planner、coder 与 reranker——Anthropic、OpenAI、Gemini，或者你自己部署的端点，全部由一份 YAML 管理。",
+    heading: "让大模型参与 Datus Agent 的数据工作",
+    lead: "将数据库与业务上下文接入 Datus Agent，再为数据工作流配置模型。了解支持的数据库，或从 Datus Studio 开始使用。",
     signupCta: UI.zh.common.tryStudio,
     databasesCta: "了解支持的数据库",
     githubCta: "在 GitHub 上查看",
