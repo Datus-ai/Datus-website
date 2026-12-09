@@ -54,6 +54,18 @@ export const ZH_PAGE_META: Record<string, PageMeta> = {
     ogTitle: "零售客户分析与共享业务指标 — Datus",
     ogDescription: "从客户资格问题出发，核查指标定义与分析结果。",
   },
+  "/solutions/manufacturing-analytics/": {
+    title: "制造业 AI 分析：交付表现与共享业务指标 — Datus",
+    description: "用 Datus Agent 调查交付延迟。通过订单、工单和发运示例核查按时率、承诺日期与源记录，建立可复用的指标定义，再用于报告和看板。",
+    ogTitle: "制造业交付分析与共享业务定义 — Datus",
+    ogDescription: "从延迟订单出发，检查交付口径，追溯业务记录，复用已审核的分析结果。",
+  },
+  "/solutions/financial-services-analytics/": {
+    title: "金融服务 AI 支付分析：结算差额与共享指标 — Datus",
+    description: "通过 Datus Agent 调查支付与结算差额，核查退款、争议扣款、手续费与结算批次。用共享业务定义建立可审核的分析，并明确币种和截止时间。",
+    ogTitle: "金融服务支付分析与共享业务定义 — Datus",
+    ogDescription: "从商户结算差额出发，核查计算输入与结算批次，复用团队审核的指标定义。",
+  },
   "/book-a-demo/": {title: "预约 Datus 产品演示 — 与团队交流", description: "留下联系方式与业务需求，预约 Datus 产品演示。与团队交流数据分析、业务定义、部署方式及权限要求，了解适合你的使用流程。", ogTitle: "预约 Datus 产品演示", ogDescription: "与 Datus 团队聊聊业务场景和数据问题。"},
   "/solutions/ai-bi/": {
     title: "AI 商业智能与数据分析解决方案 — Datus",

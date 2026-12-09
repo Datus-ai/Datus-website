@@ -15,7 +15,7 @@ export function CustomerPlot(){
   {[0,3000,6000,9000].map(v=><g key={v}><path d={`M58 ${250-v/40}H510`} stroke="currentColor" opacity=".12"/><text x="49" y={254-v/40} textAnchor="end">{v/1000}k</text></g>)}
   <path d="M286 22V250M58 175H510" stroke="currentColor" strokeDasharray="4 5" opacity=".4"/>
   {[0,3,6,9,12].map(v=><text key={v} x={58+v*38} y="271" textAnchor="middle">{v}</text>)}
-  {customers.filter(c=>c.margin!==null).map(c=><g key={c.customer_id}><circle cx={58+c.orders*38} cy={250-(c.margin??0)/40} r={c.premier_a?9:6} className={c.premier_a?'retail-dot--yes':'retail-dot'}><title>{c.full_name}: {money(c.margin??0)}, {c.orders}</title></circle>{(c.premier_a||c.full_name==='Lucas Martin')&&<text className="retail-plot-name" x={70+c.orders*38} y={244-(c.margin??0)/40}>{c.full_name.split(' ')[0]}</text>}</g>)}
+  {customers.filter(c=>c.margin!==null).map(c=><g key={c.customer_id}><circle cx={58+c.orders*38} cy={250-(c.margin??0)/40} r={c.premier_a?9:6} className={c.premier_a?'retail-dot--yes':'retail-dot'}><title>{c.full_name}: {money(c.margin??0)}, {c.orders}</title></circle>{(c.premier_a||c.full_name==='Lucas Martin')&&<text className="retail-plot-name" x={70+c.orders*38} y={(c.customer_id===5?274:244)-(c.margin??0)/40}>{c.full_name.split(' ')[0]}</text>}</g>)}
   <text x="285" y="289" textAnchor="middle">{t.axisX}</text>
  </svg>;
 }
