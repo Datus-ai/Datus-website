@@ -32,3 +32,5 @@
 @media(prefers-reduced-motion:no-preference){.mfg-rule-results strong{transition:color .2s}.mfg-work-tabs button,.mfg-order-picks button{transition:background .15s,color .15s,border-color .15s}}
 
 .mfg-work-panel[hidden]{display:none}
+@media(min-width:1280px) and (max-height:780px){.manufacturing-page .mfg-section{padding-block:24px}}
+@media(min-width:1280px) and (max-height:780px){.manufacturing-page .mfg-section{padding-block:20px}}

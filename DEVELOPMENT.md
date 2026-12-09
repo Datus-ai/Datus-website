@@ -123,6 +123,12 @@ currency and merchant selection, cutoff comparison, keyboard tabs, metadata,
 themes and common viewports. `DATUS_PREVIEW_URL` overrides port 4173. No form is
 submitted and no real financial data is used.
 
+For the shared desktop composition rule, run
+`DATUS_PREVIEW_URL=http://127.0.0.1:4173 node scripts/test-industry-desktop-fit.mjs`.
+It checks complete sections at three PC sizes in both languages, including the
+retail question tabs, rule comparison, expanded evidence and FAQ. Small-screen
+layouts keep their normal document flow. Set `PUPPETEER_EXECUTABLE_PATH` if needed.
+
 ## Adding a Blog Post
 
 > For a full SEO post (research, house style, wiring, PR, anti-duplication
