@@ -171,6 +171,7 @@ page.
 | Blog | 博客 |
 | Retail Analytics | 零售分析 |
 | Manufacturing Analytics | 制造业分析 |
+| Financial Services | 金融服务 |
 | Community | 社区 |
 | Glossary | 术语表 |
 | FAQ | 常见问题 |

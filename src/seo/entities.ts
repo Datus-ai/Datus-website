@@ -25,6 +25,7 @@ export const ENTITY_COPY: Record<Locale, {
    '/apache-ossie/': 'Apache Ossie: Open Semantic Models for AI & BI | Datus',
    '/databases/snowflake/': 'Semantic Layer for Snowflake & AI Agents | Datus',
    '/solutions/manufacturing-analytics/': 'AI Manufacturing Analytics for Delivery Performance | Datus',
+   '/solutions/financial-services-analytics/': 'AI Payment Analytics for Financial Services | Datus',
   },
  },
  zh: {
@@ -40,6 +41,7 @@ export const ENTITY_COPY: Record<Locale, {
    '/apache-ossie/': 'Apache Ossie：面向 AI 与 BI 的开放语义模型 | Datus',
    '/databases/snowflake/': '面向 Snowflake 与 AI Agent 的语义层 — Datus',
    '/solutions/manufacturing-analytics/': '制造业 AI 分析：交付表现与共享业务指标 — Datus',
+   '/solutions/financial-services-analytics/': '金融服务 AI 支付分析：结算差额与共享指标 — Datus',
   },
  },
 };
@@ -65,7 +67,7 @@ export function pageEntityGraph(path: string, locale: Locale) {
   '@type': 'SoftwareApplication', '@id': dosiId, name: 'DOSI', url: 'https://dosi.datus.ai/',
   description: copy.dosi, applicationCategory: 'DeveloperApplication', license: 'Elastic License 2.0', publisher,
  };
- const products = path === '/' || path === '/solutions/manufacturing-analytics/' ? [agent, studio, dosi] : path === '/products/cli/' ? [agent] : path === '/products/studio/' ? [studio] : [dosi];
+ const products = path === '/' || path === '/solutions/manufacturing-analytics/' || path === '/solutions/financial-services-analytics/' ? [agent, studio, dosi] : path === '/products/cli/' ? [agent] : path === '/products/studio/' ? [studio] : [dosi];
  return {
   '@context': 'https://schema.org',
   '@graph': [

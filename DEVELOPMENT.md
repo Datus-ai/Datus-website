@@ -109,6 +109,20 @@ With a production preview running, run `npm run test:manufacturing-page`
 the bilingual interaction, keyboard controls, themes, common viewports,
 prerendered metadata, and demo navigation. It does not submit forms.
 
+## Financial-services settlement illustration
+
+The financial-services page uses fictional November 2026 merchant input totals
+and payout batches in `settlement-example.mjs`. Values are integer minor currency
+units. USD and EUR are always separate; settled amounts use the recorded
+settlement date, not the scheduled date. The cutoff comparison changes the
+recognized payouts while holding the period inputs fixed. A linked pending
+batch is evidence to review, not a guarantee of future settlement.
+Run `npm run test:settlement-example` for the business arithmetic. With a
+production preview running, `npm run test:financial-page` checks both locales,
+currency and merchant selection, cutoff comparison, keyboard tabs, metadata,
+themes and common viewports. `DATUS_PREVIEW_URL` overrides port 4173. No form is
+submitted and no real financial data is used.
+
 ## Adding a Blog Post
 
 > For a full SEO post (research, house style, wiring, PR, anti-duplication

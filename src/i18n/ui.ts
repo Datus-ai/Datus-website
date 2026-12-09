@@ -33,6 +33,8 @@ export type UiMessages = {
     retailAnalyticsDesc: string;
     manufacturingAnalytics: string;
     manufacturingAnalyticsDesc: string;
+    financialServices: string;
+    financialServicesDesc: string;
     integrations: string;
     pricing: string;
     blog: string;
@@ -206,6 +208,8 @@ export const UI: Record<Locale, UiMessages> = {
       retailAnalyticsDesc: "Review customer margin, returns and loyalty eligibility.",
       manufacturingAnalytics: "Manufacturing Analytics",
       manufacturingAnalyticsDesc: "Investigate delivery gaps with shared metrics and source records.",
+      financialServices: "Financial Services",
+      financialServicesDesc: "Explore payment metrics, settlement differences and access scope.",
       integrations: "Integrations",
       pricing: "Pricing",
       blog: "Blog",
@@ -382,6 +386,8 @@ export const UI: Record<Locale, UiMessages> = {
       retailAnalyticsDesc: "分析客户利润、退货与会员候选人群。",
       manufacturingAnalytics: "制造业分析",
       manufacturingAnalyticsDesc: "用共享指标与源记录调查交付差异。",
+      financialServices: "金融服务",
+      financialServicesDesc: "核查支付指标、结算差额与访问范围。",
       integrations: "集成",
       pricing: "定价",
       blog: "博客",

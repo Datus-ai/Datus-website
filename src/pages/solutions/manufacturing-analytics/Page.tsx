@@ -59,10 +59,9 @@ function WorkflowExamples() {
   const t = useT(MANUFACTURING_CONTENT);
   const [active, setActive] = useState(0), [selected, setSelected] = useState<ExceptionId>('M-1043');
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
-  const job = t.jobs[active];
   return <section className="mfg-section container" id="manufacturing-example" aria-labelledby="mfg-work-title">
     <div className="mfg-heading"><span className="eyebrow">{t.jobsEyebrow}</span><h2 id="mfg-work-title">{t.jobsTitle}</h2><p>{t.jobsLead}</p></div>
-    <div className="mfg-work-tabs" role="tablist" aria-label={t.tabsLabel}>{t.jobs.map((item, index) => <button type="button" key={item.title} ref={el => { buttons.current[index] = el; }} id={`mfg-work-tab-${index}`} role="tab" aria-selected={active === index} aria-controls="mfg-work-panel" tabIndex={active === index ? 0 : -1} onClick={() => setActive(index)} onKeyDown={event => {
+    <div className="mfg-work-tabs" role="tablist" aria-label={t.tabsLabel}>{t.jobs.map((item, index) => <button type="button" key={item.title} ref={el => { buttons.current[index] = el; }} id={`mfg-work-tab-${index}`} role="tab" aria-selected={active === index} aria-controls={`mfg-work-panel-${index}`} tabIndex={active === index ? 0 : -1} onClick={() => setActive(index)} onKeyDown={event => {
       let next: number | undefined;
       if (event.key === 'ArrowRight') next = (active + 1) % t.jobs.length;
       if (event.key === 'ArrowLeft') next = (active + t.jobs.length - 1) % t.jobs.length;
@@ -70,14 +69,14 @@ function WorkflowExamples() {
       if (event.key === 'End') next = t.jobs.length - 1;
       if (next !== undefined) { event.preventDefault(); setActive(next); buttons.current[next]?.focus(); }
     }}><span>0{index + 1}</span>{item.title}</button>)}</div>
-    <div className="mfg-work-panel" id="mfg-work-panel" role="tabpanel" aria-labelledby={`mfg-work-tab-${active}`}>
+    {t.jobs.map((job, index) => <div className="mfg-work-panel" id={`mfg-work-panel-${index}`} role="tabpanel" aria-labelledby={`mfg-work-tab-${index}`} hidden={active !== index} key={job.title}>
       <div className="mfg-work-copy"><span className="mfg-label">{t.ask}</span><h3>{job.question}</h3><p>{job.body}</p></div>
-      <div className="mfg-product"><ProductHeader report={active === 2} /><div className="mfg-work-body">
-        {active === 0 && <OrderEvidence selected={selected} onSelect={setSelected} />}
-        {active === 1 && <><div className="mfg-order-title"><strong>M-1043</strong><span>{t.evidence}</span><Search size={17} aria-hidden="true" /></div><div className="mfg-records">{[[Boxes, t.receipt, t.receiptId], [Factory, t.workOrder, t.workOrderId], [Truck, t.shipped, t.shipmentId]].map(([Icon, title, value], index) => { const Glyph = Icon as typeof Boxes; return <div key={index}><Glyph size={19} aria-hidden="true" /><div><span>{title as string}</span><strong>{value as string}</strong></div></div>; })}</div><div className="mfg-agent-answer"><span>{t.agent}</span><p>{job.result}</p></div></>}
-        {active === 2 && <><div className="mfg-report-head"><span>{t.reportView}</span><strong>{t.period}</strong></div><div className="mfg-report-number">{originalSnapshot.onTime}<span> / {originalSnapshot.due}</span></div><p className="mfg-report-note">{t.onTime}</p><div className="mfg-report-strip" role="img" aria-label={t.reportChartLabel}>{originalSnapshot.orders.map(order => <i key={order.id} className={deliveryStatus(order) === 'onTime' ? 'is-on-time' : ''} />)}</div><p className="mfg-report-breakdown">{t.reportBreakdown}</p><div className="mfg-agent-answer"><span>{t.definitionTag}</span><p>{t.reportNote}</p></div></>}
+      <div className="mfg-product"><ProductHeader report={index === 2} /><div className="mfg-work-body">
+        {index === 0 && <OrderEvidence selected={selected} onSelect={setSelected} />}
+        {index === 1 && <><div className="mfg-order-title"><strong>M-1043</strong><span>{t.evidence}</span><Search size={17} aria-hidden="true" /></div><div className="mfg-records">{[[Boxes, t.receipt, t.receiptId], [Factory, t.workOrder, t.workOrderId], [Truck, t.shipped, t.shipmentId]].map(([Icon, title, value], index) => { const Glyph = Icon as typeof Boxes; return <div key={index}><Glyph size={19} aria-hidden="true" /><div><span>{title as string}</span><strong>{value as string}</strong></div></div>; })}</div><div className="mfg-agent-answer"><span>{t.agent}</span><p>{job.result}</p></div></>}
+        {index === 2 && <><div className="mfg-report-head"><span>{t.reportView}</span><strong>{t.period}</strong></div><div className="mfg-report-number">{originalSnapshot.onTime}<span> / {originalSnapshot.due}</span></div><p className="mfg-report-note">{t.onTime}</p><div className="mfg-report-strip" role="img" aria-label={t.reportChartLabel}>{originalSnapshot.orders.map(order => <i key={order.id} className={deliveryStatus(order) === 'onTime' ? 'is-on-time' : ''} />)}</div><p className="mfg-report-breakdown">{t.reportBreakdown}</p><div className="mfg-agent-answer"><span>{t.definitionTag}</span><p>{t.reportNote}</p></div></>}
       </div></div>
-    </div>
+    </div>)}
   </section>;
 }
 

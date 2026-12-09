@@ -24,6 +24,8 @@ try {
     const raw = await (await fetch(base + path)).text();
     assert(raw.includes(locale === 'zh' ? '制造业分析，让交付答案有据可查。' : 'Manufacturing analytics. Answers you can inspect.'));
     assert(raw.includes('M-1043'));
+    assert(raw.includes(locale === 'zh' ? 'M-1043 周围发生了什么？' : 'What was happening around order M-1043?'));
+    assert(raw.includes(locale === 'zh' ? '按同一交付口径汇总本周表现。' : 'Summarize this week using the same delivery definition.'));
     assert(raw.includes('https://datus.ai' + path));
     assert.equal((await page.goto(base + path, { waitUntil: 'networkidle0' })).status(), 200);
     await page.waitForFunction(value => document.documentElement.dataset.theme === value, {}, theme);

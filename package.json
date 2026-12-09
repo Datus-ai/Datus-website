@@ -97,6 +97,8 @@
     "test:retail-analytics": "node scripts/test-retail-analytics.mjs",
     "test:manufacturing-example": "node --test scripts/test-manufacturing-example.mjs",
     "test:manufacturing-page": "node scripts/test-manufacturing-page.mjs",
+    "test:settlement-example": "node --test scripts/test-settlement-example.mjs",
+    "test:financial-page": "node scripts/test-financial-page.mjs",
     "test:demo-form": "node scripts/test-demo-form.mjs",
     "test:seo": "node scripts/test-seo.mjs",
     "test:analytics-host": "node scripts/test-analytics-host.mjs"

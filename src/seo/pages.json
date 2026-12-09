@@ -1,5 +1,14 @@
 [
   {
+    "path": "/solutions/financial-services-analytics/",
+    "entry": "/src/pages/solutions/financial-services-analytics/main.tsx",
+    "title": "AI Payment Analytics for Financial Services | Datus",
+    "description": "Investigate payment and settlement differences with reviewed metrics. Connect transactions, refunds, fees, and payouts, and inspect the evidence with Datus.",
+    "image": "/og/solutions-ai-bi-1200x630.png",
+    "imageAlt": "Datus AI analytics with shared business definitions",
+    "author": false
+  },
+  {
     "path": "/solutions/manufacturing-analytics/",
     "entry": "/src/pages/solutions/manufacturing-analytics/main.tsx",
     "title": "AI Manufacturing Analytics for Delivery Performance | Datus",

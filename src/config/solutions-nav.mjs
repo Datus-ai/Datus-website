@@ -16,6 +16,7 @@ export function solutionGroups(labels) {
       links: [
         { label: labels.retailAnalytics, href: "/solutions/retail-analytics/", description: labels.retailAnalyticsDesc },
         { label: labels.manufacturingAnalytics, href: "/solutions/manufacturing-analytics/", description: labels.manufacturingAnalyticsDesc },
+        { label: labels.financialServices, href: "/solutions/financial-services-analytics/", description: labels.financialServicesDesc },
       ],
     },
   ];
