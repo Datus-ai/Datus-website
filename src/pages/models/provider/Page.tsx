@@ -23,7 +23,7 @@ export default function ProviderPage({ provider }: { provider: ProviderKey }) {
       </div></div>
       <BusinessExample question={t.question} id={`provider-${provider}`}/>
     </div></section>
-    <AnalysisSections scenarios={t.scenarios} consumer={t.consumer}/>
+    <AnalysisSections scenarios={t.scenarios} consumer={t.consumer} source={t.source}/>
     <FAQ items={t.faqs} currentUrl={path} maxWidth={1000}/>
     <ModelsClosing tag={`models_${provider}_closing`}/>
   </SiteLayout>;

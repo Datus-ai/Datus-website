@@ -1,7 +1,7 @@
 import type { Locale } from "../../../i18n/config";
-import type { Scenario } from "../content";
+import type { Scenario, SourceNote } from "../content";
 export type ProviderKey = "claude" | "openai";
-export type ProviderStory = { name: string; title: string; lead: string; question: string; consumer: string; scenarios: Scenario[]; faqs: {q:string;a:string}[] };
+export type ProviderStory = { name: string; title: string; lead: string; question: string; consumer: string; source?: SourceNote; scenarios: Scenario[]; faqs: {q:string;a:string}[] };
 const en: Record<ProviderKey, ProviderStory> = {
   claude: {
     name: "Claude", title: "Use Claude to analyze your business data.",
@@ -23,6 +23,14 @@ const en: Record<ProviderKey, ProviderStory> = {
     name: "OpenAI GPT", title: "Analyze your business data with OpenAI GPT.",
     lead: "Use GPT models in Datus Agent to answer business questions, investigate changes and prepare analysis for your team. Datus adds the shared metrics and business relationships that connect the conversation to your company's data.",
     question: "Prepare a shortlist of customers who qualify for our Premier program.", consumer: "OpenAI GPT + Datus",
+    source: {
+      title: "OpenAI recommends a semantic layer for business analysis.",
+      body: "OpenAI’s Data plugin guide recommends a semantic layer with authoritative definitions and queries. Its in-house data-agent account also describes how joins, filters and missing context can lead to incorrect results.",
+      links: [
+        { label: "OpenAI Data plugin guide", href: "https://help.openai.com/en/articles/20001518-using-the-data-plugin-in-chatgpt-work-and-codex" },
+        { label: "Inside OpenAI’s in-house data agent", href: "https://openai.com/index/inside-our-in-house-data-agent/" },
+      ],
+    },
     scenarios: [
       { title: "Create a business overview", question: "Summarize customer performance using our agreed margin definition.", outcome: "Start from a consistent measure and show the customer groups that matter to the question.", href: "/solutions/semantic-layer/", link: "Explore shared definitions" },
       { title: "Investigate the next question", question: "Which regions or customer groups should we review next?", outcome: "Break the analysis down and compare the results using the same business meaning.", href: "/solutions/ai-bi/", link: "Explore AI/BI" },
@@ -57,6 +65,14 @@ const zh: typeof en = {
     name: "OpenAI GPT", title: "用 OpenAI GPT 分析业务数据。",
     lead: "在 Datus Agent 中使用 GPT 模型回答业务问题、调查变化，并为团队整理分析。Datus 补充共享指标与业务关系，让对话用上企业自己的数据与定义。",
     question: "整理符合 Premier 计划资格的客户名单。", consumer: "OpenAI GPT + Datus",
+    source: {
+      title: "OpenAI 也建议为业务分析提供语义层。",
+      body: "OpenAI 在 Data 插件指南中建议配置提供权威定义与查询的语义层。其内部数据 Agent 实践也说明，关联或筛选出错、业务上下文不足，都可能使分析结果出错。",
+      links: [
+        { label: "OpenAI Data 插件指南", href: "https://help.openai.com/en/articles/20001518-using-the-data-plugin-in-chatgpt-work-and-codex" },
+        { label: "OpenAI 数据 Agent 工程文章", href: "https://openai.com/index/inside-our-in-house-data-agent/" },
+      ],
+    },
     scenarios: [
       { title: "整理业务概况", question: "按团队约定的利润定义，总结客户表现。", outcome: "从一致的指标口径出发，展示问题所需的客户分组。", href: "/solutions/semantic-layer/", link: "了解共享定义" },
       { title: "继续调查问题", question: "接下来应该审核哪些地区或客户分组？", outcome: "进一步拆解分析，并按同样的业务含义比较结果。", href: "/solutions/ai-bi/", link: "了解 AI/BI" },

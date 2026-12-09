@@ -2,6 +2,7 @@ import type { Locale } from "../../i18n/config";
 export const PROVIDER_DOCS = "https://docs.datus.ai/dev/configuration/agent/";
 export type Provider = { key: string; name: string; type: string; notes: string };
 export type Scenario = { title: string; question: string; outcome: string; href: string; link: string };
+export type SourceNote = { title: string; body: string; links: { label: string; href: string }[] };
 export interface ModelsCopy { hero: { eyebrow: string; heading: string; lead: string }; question: string; catalog: { title: string; lead: string }; providers: Provider[]; scenarios: Scenario[]; }
 const en: ModelsCopy = {
   hero: { eyebrow: "LLMs + Datus", heading: "Analyze business data with the LLM you use.", lead: "Ask questions, explore what changed, and turn findings into something your team can use. Datus connects supported LLMs to your data, shared metric definitions and business relationships." },
