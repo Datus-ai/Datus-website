@@ -63,6 +63,8 @@ export const MIRRORED_PATHS = [
   "/databases/bigquery/",
   "/databases/duckdb/",
   "/models/",
+  "/models/claude/",
+  "/models/openai/",
   "/mcp/",
   "/chatbot/",
   "/pricing/",

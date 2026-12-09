@@ -109,11 +109,11 @@
   {
     "path": "/models/",
     "entry": "/src/pages/models/main.tsx",
-    "title": "LLM Integrations for Data Engineering | Datus Agent",
-    "description": "Choose an LLM provider for Datus Agent. Connect OpenAI, Claude, Gemini, DeepSeek or an OpenAI-compatible endpoint to your data engineering workflow.",
+    "title": "LLM Integrations: Semantic Models & Ontology | Datus",
+    "description": "Bring shared semantic models and ontology to OpenAI GPT, Claude and other supported LLMs. Build business definitions with Datus and inspect semantic queries.",
     "image": "/og/models-1200x630.png",
-    "ogDescription": "Configure the models behind Datus Agent: provider authentication, schema linking, SQL generation and multi-step data analysis.",
-    "twitterDescription": "Choose a supported LLM for Datus Agent and configure models for each step of your data workflow."
+    "ogDescription": "Shared business meaning for the LLMs your team uses: semantic models, ontology and inspectable queries with Datus.",
+    "twitterDescription": "Use semantic models and ontology with supported LLMs in Datus."
   },
   {
     "path": "/osi-field-mapping/",
@@ -317,5 +317,23 @@
     "imageAlt": "Apache Superset integration with Datus — metrics, reports and dashboards",
     "author": false,
     "favicon": "/brand-mark.svg"
+  },
+  {
+    "path": "/models/claude/",
+    "entry": "/src/pages/models/claude/main.tsx",
+    "title": "Semantic Models & Ontology for Claude | Datus",
+    "description": "Use Claude with Datus Agent, shared metrics and ontology mappings. Explore Sonnet support, business definitions, semantic queries and model configuration.",
+    "image": "/og/models-claude-1200x630.png",
+    "imageAlt": "Semantic Models & Ontology for Claude | Datus",
+    "author": false
+  },
+  {
+    "path": "/models/openai/",
+    "entry": "/src/pages/models/openai/main.tsx",
+    "title": "Semantic Models & Ontology for OpenAI GPT | Datus",
+    "description": "Use OpenAI GPT with Datus Agent, shared semantic models and ontology. Reuse business metrics, review query evidence and configure your model provider.",
+    "image": "/og/models-openai-1200x630.png",
+    "imageAlt": "Semantic Models & Ontology for OpenAI GPT | Datus",
+    "author": false
   }
 ]

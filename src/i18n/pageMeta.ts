@@ -174,15 +174,27 @@ export const ZH_PAGE_META: Record<string, PageMeta> = {
     ogDescription:
       "把 Datus 接入你的数据栈，从嵌入式 SQLite 到 Snowflake、StarRocks 这样的云数仓。",
   },
+  "/models/claude/": {
+    title: "面向 Claude 的语义模型与 ontology — Datus",
+    description: "在 Datus Agent 中使用 Claude，复用业务指标与 ontology 映射。了解模型支持、语义定义、查询审核及配置方式。",
+    ogTitle: "让 Claude 用上业务定义 — Datus",
+    ogDescription: "通过语义模型与 ontology，在大模型工作流中复用可以审核的业务含义。",
+  },
+  "/models/openai/": {
+    title: "面向 OpenAI GPT 的语义模型与 ontology — Datus",
+    description: "在 Datus Agent 中使用 OpenAI GPT，复用业务指标与 ontology 映射。了解模型支持、语义定义、查询审核及配置方式。",
+    ogTitle: "让 OpenAI GPT 用上业务定义 — Datus",
+    ogDescription: "通过语义模型与 ontology，在大模型工作流中复用可以审核的业务含义。",
+  },
   "/models/": {
-    title: "Datus Agent 大模型集成：面向数据工程工作流",
+    title: "面向大模型的语义模型与 ontology — Datus",
     description:
-      "为 Datus Agent 配置 OpenAI、Claude、Gemini、DeepSeek 等受支持的模型。了解厂商认证方式，以及表结构理解、SQL 生成与多步数据分析中的模型选择。",
-    ogTitle: "为 Datus Agent 选择大模型",
+      "让 OpenAI GPT、Claude 等受支持的大模型用上共享语义模型与 ontology。借助 Datus 构建和审核业务定义，核查语义查询与分析依据。",
+    ogTitle: "让大模型用上语义模型与 ontology",
     ogDescription:
-      "将模型接入 Datus Agent 的数据工作流，查看认证方式，并为表结构理解、SQL 生成和分析步骤配置模型。",
+      "在不同大模型中复用业务定义、指标计算与关系上下文。",
     twitterDescription:
-      "为 Datus Agent 选择受支持的模型，并按数据工作流步骤配置。",
+      "借助 Datus，为大模型工作流提供可以审核的语义模型与 ontology。",
   },
   "/mcp/": {title: "Datus MCP Server：为 AI 客户端提供数据工具", description: "将 MCP 客户端连接到 Datus 的数据库与上下文工具，检查表结构、查找 Reference SQL，并在配置后查询语义指标。", ogTitle: "Datus MCP Server", ogDescription: "检查当前工具与数据范围，再验证分析结果。"},
   "/chatbot/": {

@@ -1,10 +1,10 @@
 import type { Locale } from "../../i18n/config";
 import { UI } from "../../i18n/ui";
 
-export const PROVIDER_DOCS = "https://docs.datus.ai/models/providers/";
+export const PROVIDER_DOCS = "https://docs.datus.ai/dev/configuration/agent/";
 
 /* -------------------------------------------------------------------------- */
-/*  Content — ported from the datus-design /models template.                  */
+/*  Page copy — shared business context and supported model integrations.                  */
 /* -------------------------------------------------------------------------- */
 
 export type Provider = { key: string; name: string; type: string; notes: string };
@@ -45,32 +45,32 @@ export interface ModelsCopy {
 export const pipelineYaml = `pipeline:
   schema_linking:
     provider: openai
-    model: gpt-4o-mini
+    model: gpt-5.4-mini
   sql_generation:
     provider: claude
-    model: claude-sonnet-4
+    model: claude-sonnet-4-6
   validation:
     provider: gemini
-    model: gemini-2.5-flash`;
+    model: gemini-3.1-pro-preview`;
 
 const EN: ModelsCopy = {
   hero: {
     eyebrow: "LLM integrations",
-    heading: "Choose an LLM for Datus Agent",
-    lead: "Connect OpenAI, Claude, Gemini, DeepSeek or another supported provider to Datus Agent. Use your chosen models for schema linking, SQL generation and multi-step data analysis. Configure the provider credentials and choose a model for each workflow step.",
+    heading: "A semantic model and ontology for your LLM.",
+    lead: "Bring business definitions and relationships to OpenAI, Claude and other supported models. Use Datus to build and review the context, then let Datus Agent work with it through configured semantic tools.",
   },
   providers: [
-    { key: "openai", name: "OpenAI", type: "openai", notes: "GPT-4, GPT-5 series" },
-    { key: "claude", name: "Anthropic Claude", type: "claude", notes: "Claude 4 Sonnet / Opus" },
-    { key: "gemini", name: "Google Gemini", type: "gemini", notes: "Gemini 2.5+ Pro / Flash" },
+    { key: "openai", name: "OpenAI", type: "openai", notes: "GPT models" },
+    { key: "claude", name: "Anthropic Claude", type: "claude", notes: "Sonnet / Opus / Haiku" },
+    { key: "gemini", name: "Google Gemini", type: "gemini", notes: "Pro / Flash" },
     { key: "deepseek", name: "DeepSeek", type: "deepseek", notes: "Chat & Reasoning" },
     { key: "qwen", name: "Alibaba Qwen", type: "openai", notes: "OpenAI-compatible" },
-    { key: "kimi", name: "Moonshot Kimi", type: "openai", notes: "kimi-k2-turbo-preview" },
+    { key: "kimi", name: "Moonshot Kimi", type: "kimi", notes: "Kimi models" },
     { key: "minimax", name: "MiniMax", type: "minimax", notes: "MiniMax models" },
-    { key: "glm", name: "GLM (Zhipu)", type: "glm", notes: "GLM-4 series" },
+    { key: "glm", name: "GLM (Zhipu)", type: "glm", notes: "GLM models" },
     { key: "azure", name: "Azure OpenAI", type: "openai", notes: "Enterprise deployments" },
     { key: "codex", name: "OpenAI Codex", type: "codex", notes: "OAuth, no API key" },
-    { key: "openrouter", name: "OpenRouter", type: "openrouter", notes: "300+ models, single key" },
+    { key: "openrouter", name: "OpenRouter", type: "openrouter", notes: "Multi-model gateway" },
   ],
   providerTable: { provider: "Provider", type: "Type", notes: "Notes" },
   auth: {
@@ -89,18 +89,18 @@ const EN: ModelsCopy = {
       glm: { auth: "API Key", azure: "—", selfHost: "—" },
       azure: { auth: "Azure Key + endpoint + deployment", azure: "✔ native", selfHost: "—" },
       codex: { auth: "OAuth (local Codex credential)", azure: "—", selfHost: "—" },
-      openrouter: { auth: "API Key (single key, 300+ models)", azure: "—", selfHost: "—" },
+      openrouter: { auth: "API Key", azure: "—", selfHost: "—" },
     },
     cardLabel: "Auth",
   },
   strategy: {
     eyebrow: "Strategy",
-    title: "Per-Node strategy guide",
-    lead: "Recommended provider tier for each workflow stage. Combine with the pipeline YAML below to wire the routing.",
+    title: "Keep the meaning clear as you change models.",
+    lead: "Decide what belongs in a shared business definition and what the Agent needs to resolve for each question.",
     items: [
-      { title: "Schema Linking", body: "Fast / cheap: DeepSeek Chat, gpt-4o-mini. Runs on every turn to pick relevant tables." },
-      { title: "SQL Generation", body: "Strong: Claude Sonnet, gpt-4-turbo. Writes the SQL that downstream steps validate." },
-      { title: "Reasoning / Output", body: "Strongest: Claude Opus, gpt-4-turbo. Explains results and drives multi-step reasoning." },
+      { title: "Define the calculation", body: "Record the metric, filters and grain in the semantic model. Review the definition against a known business result." },
+      { title: "Connect the business concepts", body: "Map concepts and relationship roles to semantic models, so a customer, an order and its role have an explicit meaning." },
+      { title: "Review the answer", body: "Check the selected metric, date range, relationship path and SQL. Reusing a definition still requires reviewing the question and result." },
     ],
   },
   embeddings: {
@@ -133,10 +133,10 @@ const EN: ModelsCopy = {
     lead: "Use different providers for different workflow steps. Route schema linking to a cheaper model, SQL generation to a stronger one — all within the same pipeline.",
     tags: ["Schema linking → fast/cheap", "SQL generation → strong", "Validation → balanced"],
   },
-  faqLead: "Supported providers, per-node routing, switching models, embeddings, and tracing.",
+  faqLead: "Shared definitions, model support and the boundaries of reuse.",
   closing: {
-    heading: "Put your models to work with Datus Agent",
-    lead: "Connect your database and business context to Datus Agent, then configure models for your data workflow. Explore the supported databases or get started in Datus Studio.",
+    heading: "Bring shared business meaning to your LLM workflow.",
+    lead: "Build and review the semantic model and ontology your team needs. Use them with a supported model in Datus, and inspect the evidence behind the answer.",
     signupCta: UI.en.common.tryStudio,
     databasesCta: "Explore databases",
     githubCta: "View on GitHub",
@@ -146,21 +146,21 @@ const EN: ModelsCopy = {
 const ZH: ModelsCopy = {
   hero: {
     eyebrow: "大模型集成",
-    heading: "为 Datus Agent 选择大模型",
-    lead: "将 OpenAI、Claude、Gemini、DeepSeek 等受支持的模型接入 Datus Agent，用于表结构理解、SQL 生成与多步数据分析。配置对应厂商的认证信息，再为工作流的每一步选择模型。",
+    heading: "让你的大模型用上语义模型与 ontology。",
+    lead: "让 OpenAI、Claude 等受支持的大模型用上业务定义与关系。借助 Datus 构建和审核上下文，再由 Datus Agent 通过已配置的语义工具开展分析。",
   },
   providers: [
-    { key: "openai", name: "OpenAI", type: "openai", notes: "GPT-4、GPT-5 系列" },
-    { key: "claude", name: "Anthropic Claude", type: "claude", notes: "Claude 4 Sonnet / Opus" },
-    { key: "gemini", name: "Google Gemini", type: "gemini", notes: "Gemini 2.5+ Pro / Flash" },
+    { key: "openai", name: "OpenAI", type: "openai", notes: "GPT 系列" },
+    { key: "claude", name: "Anthropic Claude", type: "claude", notes: "Sonnet / Opus / Haiku" },
+    { key: "gemini", name: "Google Gemini", type: "gemini", notes: "Pro / Flash" },
     { key: "deepseek", name: "DeepSeek", type: "deepseek", notes: "对话与推理模型" },
     { key: "qwen", name: "阿里 Qwen", type: "openai", notes: "OpenAI 兼容" },
-    { key: "kimi", name: "月之暗面 Kimi", type: "openai", notes: "kimi-k2-turbo-preview" },
+    { key: "kimi", name: "月之暗面 Kimi", type: "kimi", notes: "Kimi 系列" },
     { key: "minimax", name: "MiniMax", type: "minimax", notes: "MiniMax 系列模型" },
-    { key: "glm", name: "智谱 GLM", type: "glm", notes: "GLM-4 系列" },
+    { key: "glm", name: "智谱 GLM", type: "glm", notes: "GLM 系列" },
     { key: "azure", name: "Azure OpenAI", type: "openai", notes: "企业部署" },
     { key: "codex", name: "OpenAI Codex", type: "codex", notes: "OAuth 认证，无需 API Key" },
-    { key: "openrouter", name: "OpenRouter", type: "openrouter", notes: "300+ 模型，一个 Key 通用" },
+    { key: "openrouter", name: "OpenRouter", type: "openrouter", notes: "多模型接入" },
   ],
   providerTable: { provider: "厂商", type: "类型", notes: "说明" },
   auth: {
@@ -179,18 +179,18 @@ const ZH: ModelsCopy = {
       glm: { auth: "API Key", azure: "—", selfHost: "—" },
       azure: { auth: "Azure Key + endpoint + deployment", azure: "✔ 原生支持", selfHost: "—" },
       codex: { auth: "OAuth（本地 Codex 凭据）", azure: "—", selfHost: "—" },
-      openrouter: { auth: "API Key（一个 Key，300+ 模型）", azure: "—", selfHost: "—" },
+      openrouter: { auth: "API Key", azure: "—", selfHost: "—" },
     },
     cardLabel: "认证",
   },
   strategy: {
     eyebrow: "策略",
-    title: "按节点选型指南",
-    lead: "各个工作流阶段推荐的模型档位。配合下面的 pipeline YAML 就能把路由接起来。",
+    title: "切换大模型时，保留明确的业务含义。",
+    lead: "明确哪些内容属于共享业务定义，哪些问题需要 Agent 在本次分析中澄清。",
     items: [
-      { title: "Schema Linking", body: "快且便宜：DeepSeek Chat、gpt-4o-mini。每一轮都会跑，用来挑出相关的表。" },
-      { title: "SQL 生成", body: "能力要强：Claude Sonnet、gpt-4-turbo。它写出的 SQL 会交给下游步骤校验。" },
-      { title: "推理 / 输出", body: "能力最强：Claude Opus、gpt-4-turbo。负责解释结果并驱动多步推理。" },
+      { title: "明确计算方式", body: "将指标、筛选条件与粒度记录在语义模型中，并用已知业务结果核对口径。" },
+      { title: "连接业务概念", body: "将概念与关系角色映射到语义模型，明确客户、订单以及所选关系的含义。" },
+      { title: "审核分析答案", body: "检查选用的指标、时间范围、关系路径与 SQL。复用定义后，仍需审核问题与结果。" },
     ],
   },
   embeddings: {
@@ -223,10 +223,10 @@ const ZH: ModelsCopy = {
     lead: "不同的工作流步骤用不同的厂商。Schema Linking 路由到便宜的模型，SQL 生成路由到更强的模型——都在同一条流水线里完成。",
     tags: ["Schema linking → 快且便宜", "SQL 生成 → 能力强", "校验 → 折中"],
   },
-  faqLead: "支持的厂商、按节点路由、切换模型、Embedding 与链路追踪。",
+  faqLead: "业务定义如何复用、支持哪些模型，以及需要核对的使用边界。",
   closing: {
-    heading: "让大模型参与 Datus Agent 的数据工作",
-    lead: "将数据库与业务上下文接入 Datus Agent，再为数据工作流配置模型。了解支持的数据库，或从 Datus Studio 开始使用。",
+    heading: "让大模型工作流复用同一套业务含义。",
+    lead: "构建并审核团队需要的语义模型与 ontology，在 Datus 中配合受支持的大模型使用，并核查答案背后的依据。",
     signupCta: UI.zh.common.tryStudio,
     databasesCta: "了解支持的数据库",
     githubCta: "在 GitHub 上查看",

@@ -18,6 +18,8 @@ import { useHref, useLocale, useT } from "../../i18n/LocaleContext";
 import { UI } from "../../i18n/ui";
 import { modelsFaq } from "./faq";
 import { modelsPage, pipelineYaml } from "./content";
+import BusinessContext from "./BusinessContext";
+import { MODEL_CONTEXT } from "./business-context";
 import "./style.css";
 
 /* -------------------------------------------------------------------------- */
@@ -26,6 +28,7 @@ import "./style.css";
 
 export default function ModelsPage() {
   const t = useT(modelsPage);
+  const context = useT(MODEL_CONTEXT);
   const faqItems = useT(modelsFaq);
   const locale = useLocale();
   const ui = UI[locale];
@@ -62,8 +65,8 @@ export default function ModelsPage() {
             {t.hero.lead}
           </p>
           <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 24 }}>
-            <a className="btn btn-primary" href={l("/products/cli/")}>
-              {ui.common.exploreAgent} <ArrowRight size={16} />
+            <a className="btn btn-primary" href={l("/solutions/semantic-layer/")}>
+              {context.semanticLink} <ArrowRight size={16} />
             </a>
             <a className="btn btn-ghost" href={l("/book-a-demo/")}>
               {ui.common.bookDemo} <ArrowRight size={16} />
@@ -72,17 +75,24 @@ export default function ModelsPage() {
         </div>
       </section>
 
+      <CatalogSection>
+        <SectionHead eyebrow={context.eyebrow} title={context.title} lead={context.lead}/>
+        <BusinessContext/>
+      </CatalogSection>
+
       {/* PROVIDER GRID */}
       <CatalogSection alt>
-        <div className="grid grid-4">
+        <SectionHead eyebrow={t.hero.eyebrow} title={context.catalogTitle} lead={context.catalogLead}/>
+        <div className="grid grid-4 models-supported-grid">
           {providers.map((p, i) => {
             return (
               <SpecCard
                 key={p.key}
                 name={p.name}
                 tone={toneAt(i)}
+                href={p.key === "openai" || p.key === "claude" ? l(`/models/${p.key}/`) : undefined}
+                badge={p.key === "openai" || p.key === "claude" ? <ArrowRight size={14}/> : undefined}
                 rows={[
-                  { label: t.providerTable.type, value: p.type },
                   { label: t.providerTable.notes, value: p.notes, mono: false },
                 ]}
               />

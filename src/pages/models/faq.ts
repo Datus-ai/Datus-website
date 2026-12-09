@@ -1,61 +1,41 @@
 import type { FaqItem } from "../../components/FAQ";
 import type { Locale } from "../../i18n/config";
 
-// Page-specific FAQ for /models/ — supported providers, per-node routing,
-// switching models, embeddings, tracing. Content adapted from the datus-design
-// models template. Owned by this URL only; see datus-faq-spec.md.
-const EN: FaqItem[] = [
-  {
-    q: "Which LLM providers does Datus support?",
-    a: "Datus supports 11+ providers out of the box: OpenAI, Anthropic Claude, Google Gemini, DeepSeek, Alibaba Qwen, Moonshot Kimi, MiniMax, GLM (Zhipu), Azure OpenAI, OpenAI Codex via OAuth, and OpenRouter for 300+ models behind a single key.",
-  },
-  {
-    q: "Can I use a different model for each step of a workflow?",
-    a: "Yes. Per-node model assignment lets you pick a different provider and model for each step — for example, a fast model for planning, a strong reasoning model for SQL generation, and a cheap model for validation.",
-  },
-  {
-    q: "How do I switch the active model from the CLI?",
-    a: "Run /model inside the Datus CLI to list configured providers and pick a new active one. The change is written back to ~/.datus/agent.yml, so the next session keeps the same default.",
-  },
-  {
-    q: "What about embeddings?",
-    a: "Datus supports OpenAI embeddings, Sentence-Transformers, and Hugging Face models (E5, BGE), so you can keep retrieval entirely local or use a hosted provider as you prefer.",
-  },
-  {
-    q: "Do I need keys from every provider?",
-    a: "No — you only configure the providers you actually use. Many teams start with a single key (OpenAI or OpenRouter) and add specialized models later for cost or latency reasons.",
-  },
-  {
-    q: "How do I trace LLM calls?",
-    a: "Datus supports LangSmith, Langfuse (with OpenTelemetry / OpenInference) and a local --save_llm_trace flag that dumps every prompt and completion to YAML for offline inspection.",
-  },
-];
-
-const ZH: FaqItem[] = [
-  {
-    q: "Datus 支持哪些大模型厂商？",
-    a: "Datus 开箱支持 11 家以上厂商：OpenAI、Anthropic Claude、Google Gemini、DeepSeek、阿里 Qwen、月之暗面 Kimi、MiniMax、智谱 GLM、Azure OpenAI、通过 OAuth 接入的 OpenAI Codex，以及一个 Key 就能用上 300+ 模型的 OpenRouter。",
-  },
-  {
-    q: "工作流的每一步能用不同的模型吗？",
-    a: "可以。按节点分配模型让你给每一步挑不同的厂商和模型——比如规划用快模型、生成 SQL 用推理强的模型、校验用便宜的模型。",
-  },
-  {
-    q: "怎么在 CLI 里切换当前模型？",
-    a: "在 Datus CLI 里执行 /model，会列出已配置的厂商供你选择新的当前模型。改动会写回 ~/.datus/agent.yml，下次会话仍沿用这个默认值。",
-  },
-  {
-    q: "Embedding 呢？",
-    a: "Datus 支持 OpenAI Embeddings、Sentence-Transformers 以及 Hugging Face 上的模型（E5、BGE），检索既可以完全本地跑，也可以按需接托管厂商。",
-  },
-  {
-    q: "每家厂商的 Key 都要配吗？",
-    a: "不用——只配你真正会用到的。很多团队一开始只用一个 Key（OpenAI 或 OpenRouter），之后再出于成本或延迟考虑补上专用模型。",
-  },
-  {
-    q: "怎么追踪大模型调用？",
-    a: "Datus 支持 LangSmith、Langfuse（配合 OpenTelemetry / OpenInference），也提供本地的 --save_llm_trace 参数，把每一次 prompt 和 completion 导出成 YAML 供离线排查。",
-  },
-];
-
-export const modelsFaq: Record<Locale, FaqItem[]> = { en: EN, zh: ZH };
+export const modelsFaq: Record<Locale, FaqItem[]> = {
+  "en": [
+    {
+      "q": "What do a semantic model and ontology each provide?",
+      "a": "The semantic model defines calculations, dimensions and relationships needed for supported queries. Ontology mappings add business concepts, relationship roles and meaning constraints. Datus helps build and review the definitions; DOSI executes compatible semantic queries."
+    },
+    {
+      "q": "Which models can Datus Agent use?",
+      "a": "Datus supports configured OpenAI, Anthropic Claude, Google Gemini, DeepSeek, Qwen, Kimi, MiniMax, GLM, Azure OpenAI, Codex and OpenRouter integrations. The available model IDs and authentication depend on the provider and account. The Claude and OpenAI guides on this page cover those workflows."
+    },
+    {
+      "q": "Can I keep my business definitions when I change LLMs?",
+      "a": "Keep the semantic models and ontology mappings in the configured context, and make them available to the selected workflow. A shared definition can be reused, but each model may interpret a question differently. Compare the selected measure, time range, relationship path and executed query against reference results."
+    },
+    {
+      "q": "Is a model provider the same as an Agent client?",
+      "a": "A provider supplies the LLM used by Datus Agent. Claude Code, ChatGPT and Codex can also be separate clients with their own integrations. Configure the client, model files, tools, data source and access for the workflow you use; selecting a provider alone does not establish all of those connections."
+    }
+  ],
+  "zh": [
+    {
+      "q": "语义模型与 ontology 分别提供什么？",
+      "a": "语义模型定义受支持查询所需的计算、维度与关系。Ontology 映射补充业务概念、关系角色与含义约束。Datus 帮助团队构建和审核定义，DOSI 执行兼容的语义查询。"
+    },
+    {
+      "q": "Datus Agent 可以使用哪些大模型？",
+      "a": "Datus 支持已配置的 OpenAI、Anthropic Claude、Google Gemini、DeepSeek、Qwen、Kimi、MiniMax、GLM、Azure OpenAI、Codex 和 OpenRouter 接入。具体模型 ID 与认证方式取决于模型厂商及账号。本页提供 Claude 与 OpenAI 的具体说明。"
+    },
+    {
+      "q": "切换大模型后，可以继续使用已有业务定义吗？",
+      "a": "将语义模型与 ontology 映射保存在已配置的上下文中，并提供给所选工作流。共享定义可以复用，但不同模型仍可能对问题作出不同理解。请用参考结果核对指标、时间范围、关系路径与实际执行的查询。"
+    },
+    {
+      "q": "模型厂商与 Agent 客户端是一回事吗？",
+      "a": "模型厂商为 Datus Agent 提供大模型。Claude Code、ChatGPT、Codex 也可以作为独立客户端，有各自的集成方式。需要为实际工作流配置客户端、模型文件、工具、数据源与访问范围，单独选择模型厂商并不会自动完成这些连接。"
+    }
+  ]
+};

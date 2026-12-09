@@ -55,3 +55,6 @@ yarn-debug.log*
 /solutions/ontology/index.html
 
 /integrations/superset/index.html
+
+/models/claude/index.html
+/models/openai/index.html
