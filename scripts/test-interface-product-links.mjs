@@ -60,11 +60,31 @@ try {
     await navigation;
     assert.equal(new URL(page.url()).pathname,product);
     assert.equal(await page.$eval('link[rel="canonical"]',e=>e.href),'https://datus.ai'+product);
+    const semanticResponse = await page.goto(base+semantic,{waitUntil:'networkidle0'});
+    assert.equal(semanticResponse.status(),200);
+    const semanticHtml = await semanticResponse.text();
+    const readingHtml = semanticHtml.match(/<section[^>]*class="[^"]*solution-reading[^"]*"[^>]*>[\s\S]*?<\/section>/)?.[0];
+    assert.ok(readingHtml?.includes('href="'+client+'"'),'Client example must appear in prerendered reading links');
+    const reading = await page.$eval('.solution-reading',(section,client)=>({
+      height:section.getBoundingClientRect().height,
+      clientLinks:[...section.querySelectorAll('a')].filter(a=>a.getAttribute('href')===client).length,
+      overflow:document.documentElement.scrollWidth>innerWidth+1,
+    }),client);
+    assert.equal(reading.clientLinks,1);
+    assert.ok(!reading.overflow);
+    if(width>=1280)assert.ok(reading.height<=height-96,'Reading section must fit a normal desktop view');
+    const example = await page.$('.solution-reading a[href="'+client+'"]');
+    await example.focus();
+    const exampleNavigation = page.waitForNavigation({waitUntil:'networkidle0'});
+    await example.press('Enter');
+    await exampleNavigation;
+    assert.equal(new URL(page.url()).pathname,client);
+    assert.equal(await page.$eval('link[rel="canonical"]',e=>e.href),'https://datus.ai'+client);
     assert.deepEqual(errors,[]);
     assert.deepEqual(ga,[]);
-    results.push({route,theme,width,height,passed:true,product,semantic,client,links:state.links});
+    results.push({route,theme,width,height,passed:true,product,semantic,client,readingSectionHeight:reading.height,links:state.links});
     await context.close();
   }
   await writeFile(out+'/results.json',JSON.stringify(results,null,2));
-  console.log('PASS '+results.length+' locale/theme/viewport cases: prerendered body links, CTA language, keyboard navigation and destination pages.');
+  console.log('PASS '+results.length+' locale/theme/viewport cases: prerendered body links, CTA language, semantic-layer examples, keyboard navigation and destination pages.');
 } finally {await browser.close();}
