@@ -35,6 +35,7 @@ Ontology expresses business concepts and relationships connected to the semantic
 - [DuckDB semantic layer](https://datus.ai/databases/duckdb/): Local semantic-model validation and execution with DuckDB.
 - [Models](https://datus.ai/models/): Model-provider configuration.
 - [Integrations](https://datus.ai/integrations/): Supported integrations and workflows.
+- [Claude Code database analytics](https://datus.ai/integrations/claude-code/): Reuse reviewed business definitions through the DOSI plugin, with a runnable synthetic Northstar example and inspectable SQL. Separate from using Claude as a model provider in Datus Agent.
 - [Apache Ossie Converter](https://datus.ai/apache-ossie-converter/): Supported import and export paths, editable examples, and conversion diagnostics. Review compatibility before execution.
 - [Cube to Apache Ossie](https://datus.ai/apache-ossie-converter/cube-to-ossie/): Import supported Cube YAML bundles with an editable three-file example.
 - [Apache Ossie to dbt](https://datus.ai/apache-ossie-converter/ossie-to-dbt/): Export a MetricFlow semantic_manifest.json; this does not generate a runnable dbt project.

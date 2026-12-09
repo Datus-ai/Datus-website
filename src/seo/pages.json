@@ -317,5 +317,14 @@
     "imageAlt": "Apache Superset integration with Datus — metrics, reports and dashboards",
     "author": false,
     "favicon": "/brand-mark.svg"
+  },
+  {
+    "path": "/integrations/claude-code/",
+    "entry": "/src/pages/integrations/claude-code/main.tsx",
+    "title": "Claude Code Database Analytics with Datus & DOSI",
+    "description": "Query your database from Claude Code with reusable business definitions. Explore the DOSI plugin, a runnable Northstar example, results and executed SQL.",
+    "image": "/og/integrations-claude-code-1200x630.png",
+    "imageAlt": "Claude Code and DOSI — reviewed business definitions, database queries and inspectable results",
+    "author": false
   }
 ]

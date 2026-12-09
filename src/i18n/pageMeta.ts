@@ -166,6 +166,12 @@ export const ZH_PAGE_META: Record<string, PageMeta> = {
     ogDescription:
       "存储、Embedding、语义层、BI Copilot、MCP、Skills 与可观测性——数据库和模型之外，Datus 还能接入这些。",
   },
+  "/integrations/claude-code/": {
+    title: "Claude Code 数据库分析：复用 Datus 与 DOSI 业务模型",
+    description: "通过 DOSI 插件在 Claude Code 中查询数据库，复用 Datus 构建和审核的指标定义。查看 Northstar 可运行示例、计算结果与实际执行的 SQL。",
+    ogTitle: "Claude Code 数据库分析 — Datus 与 DOSI",
+    ogDescription: "让 Claude Code 复用业务模型，核查定义、查询结果与 SQL。",
+  },
   "/databases/": {
     title: "支持的数据库 — Datus",
     description:

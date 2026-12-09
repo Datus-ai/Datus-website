@@ -79,7 +79,7 @@ function mapHref(path: string): string | null {
   if (p.startsWith("/cli")) return "/products/cli/";
   if (p.startsWith("/studio")) return "/products/studio/";
   if (p === "/mcp") return "/mcp/";
-  if (p === "/solutions/semantic-layer/") return p;
+  if (p === "/solutions/semantic-layer/" || p === "/integrations/claude-code/") return p;
   if (p === "/chatbot") return "/chatbot/";
   return null;
 }

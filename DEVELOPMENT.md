@@ -241,6 +241,17 @@ Run `npm run test:blog-studio-attribution` after building the blog to check
 page-specific Studio tags across generated articles, index and reference pages,
 authored tag retention, destination handling and campaign separation.
 
+## Claude Code integration example
+
+`/integrations/claude-code/` and its Chinese mirror explain using Claude Code as a
+client of DOSI. This differs from choosing a Claude model inside Datus Agent.
+The illustrated conversation uses synthetic Northstar results; the downloadable
+archive includes source tables, a model, executed SQL and a reference result.
+After `npm run build:all`, run `DATUS_PREVIEW_URL=http://127.0.0.1:4173 node
+scripts/test-claude-code-integration.mjs` against a local preview for both
+languages, desktop/mobile layouts, tabs, replay, clipboard fallback and CTA paths.
+Set `PUPPETEER_EXECUTABLE_PATH` if Chrome is installed outside Puppeteer's cache.
+
 ## Public support center
 
 `/support/` and `/zh/support/` are public marketing routes. Page copy and the
