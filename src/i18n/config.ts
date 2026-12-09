@@ -54,6 +54,8 @@ export const MIRRORED_PATHS = [
   "/book-a-demo/",
   "/solutions/ai-bi/",
   "/solutions/retail-analytics/",
+  "/solutions/manufacturing-analytics/",
+  "/solutions/financial-services-analytics/",
   "/solutions/composable-analytics/",
   "/integrations/",
   "/integrations/superset/",

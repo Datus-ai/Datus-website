@@ -2,6 +2,7 @@ import "./Footer.css";
 import { useHref, useLocale } from "../i18n/LocaleContext";
 import { UI } from "../i18n/ui";
 import { TRUST_CENTER_URL } from "../config/nav";
+import { solutionGroups } from "../config/solutions-nav.mjs";
 
 const Footer = ({ logoSrc = "/logo_dark.svg" }: { logoSrc?: string }) => {
   const year = new Date().getFullYear();
@@ -44,14 +45,14 @@ const Footer = ({ logoSrc = "/logo_dark.svg" }: { logoSrc?: string }) => {
             </ul>
           </div>
 
-          <div className="site-footer__col">
+          <div className="site-footer__col site-footer__col--solutions">
             <h3 className="site-footer__heading">{UI[locale].nav.solutions}</h3>
-            <ul>
-              <li><a href={l("/solutions/semantic-layer/")}>{UI[locale].nav.semanticLayer}</a></li>
-              <li><a href={l("/solutions/ontology/")}>{UI[locale].nav.ontology}</a></li>
-              <li><a href={l("/solutions/ai-bi/")}>{UI[locale].nav.aiBi}</a></li>
-              <li><a href={l("/solutions/composable-analytics/")}>{UI[locale].nav.composableAnalytics}</a></li>
-            </ul>
+            {solutionGroups(UI[locale].nav).map((group) => (
+              <div className="footer-solutions-group" key={group.label}>
+                <h4>{group.label}</h4>
+                <ul>{group.links.map((link) => <li key={link.href}><a href={l(link.href)}>{link.label}</a></li>)}</ul>
+              </div>
+            ))}
           </div>
 
           <div className="site-footer__col site-footer__col--integrations">

@@ -25,6 +25,12 @@ Ontology expresses business concepts and relationships connected to the semantic
 - [Apache Ossie](https://ossie.apache.org/): The open specification project.
 - [Datus documentation](https://docs.datus.ai/): Product documentation and configuration.
 
+## Industry workflows
+
+- [Retail analytics](https://datus.ai/solutions/retail-analytics/): Review customer margin, returns, and qualification rules with an illustrative retail scenario.
+- [Manufacturing analytics](https://datus.ai/solutions/manufacturing-analytics/): Investigate delivery exceptions, inspect order records, and compare promise-date definitions.
+- [Financial services payment analytics](https://datus.ai/solutions/financial-services-analytics/): Review payment inputs and settlement differences by merchant, currency, and reporting cutoff.
+
 ## Integration and modeling resources
 
 - [Apache Ossie guide](https://datus.ai/apache-ossie/): Open Semantic Interchange (OSI), model concepts, DOSI native execution, compatibility boundaries, tutorials and tools.

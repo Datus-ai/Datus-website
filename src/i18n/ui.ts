@@ -17,6 +17,8 @@ export type UiMessages = {
     support: string;
     products: string;
     solutions: string;
+    byUseCase: string;
+    byIndustry: string;
     semanticLayer: string;
     semanticLayerDesc: string;
     aiBi: string;
@@ -27,6 +29,12 @@ export type UiMessages = {
     ontologyDesc: string;
     composableAnalytics: string;
     composableAnalyticsDesc: string;
+    retailAnalytics: string;
+    retailAnalyticsDesc: string;
+    manufacturingAnalytics: string;
+    manufacturingAnalyticsDesc: string;
+    financialServices: string;
+    financialServicesDesc: string;
     integrations: string;
     pricing: string;
     blog: string;
@@ -184,6 +192,8 @@ export const UI: Record<Locale, UiMessages> = {
       support: "Support",
       products: "Products",
       solutions: "Solutions",
+      byUseCase: "By use case",
+      byIndustry: "By industry",
       semanticLayer: "Semantic Layer",
       semanticLayerDesc: "Shared business definitions for teams and AI agents.",
       aiBi: "AI/BI",
@@ -194,6 +204,12 @@ export const UI: Record<Locale, UiMessages> = {
       ontologyDesc: "Connect business concepts and relationships to data.",
       composableAnalytics: "Composable Analytics",
       composableAnalyticsDesc: "Build adaptable views from shared metric definitions.",
+      retailAnalytics: "Retail Analytics",
+      retailAnalyticsDesc: "Review customer margin, returns and loyalty eligibility.",
+      manufacturingAnalytics: "Manufacturing Analytics",
+      manufacturingAnalyticsDesc: "Investigate delivery gaps with shared metrics and source records.",
+      financialServices: "Financial Services",
+      financialServicesDesc: "Explore payment metrics, settlement differences and access scope.",
       integrations: "Integrations",
       pricing: "Pricing",
       blog: "Blog",
@@ -354,6 +370,8 @@ export const UI: Record<Locale, UiMessages> = {
       support: "支持与帮助",
       products: "产品",
       solutions: "解决方案",
+      byUseCase: "按应用场景",
+      byIndustry: "按行业",
       semanticLayer: "语义层",
       semanticLayerDesc: "让团队与 AI Agent 共享业务定义。",
       aiBi: "AI/BI",
@@ -364,6 +382,12 @@ export const UI: Record<Locale, UiMessages> = {
       ontologyDesc: "将业务概念与关系连接到数据。",
       composableAnalytics: "Composable Analytics",
       composableAnalyticsDesc: "基于共享指标定义，快速组合不同分析视图。",
+      retailAnalytics: "零售分析",
+      retailAnalyticsDesc: "分析客户利润、退货与会员候选人群。",
+      manufacturingAnalytics: "制造业分析",
+      manufacturingAnalyticsDesc: "用共享指标与源记录调查交付差异。",
+      financialServices: "金融服务",
+      financialServicesDesc: "核查支付指标、结算差额与访问范围。",
       integrations: "集成",
       pricing: "定价",
       blog: "博客",

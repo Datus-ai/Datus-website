@@ -94,6 +94,41 @@ prerendered copy, responsive layout, themes, and reference links.
 
 The semantic-layer page includes a browser-only evaluation planner (`EvaluationPlanner.tsx`). It generates a checklist, not a test result or a compatibility guarantee. Metric names stay in component state and user-requested clipboard/download output; they must never enter analytics, URLs or storage. `semantic_evaluation_copy` and `semantic_evaluation_download` record allowlisted copy/download intent only with current analytics consent on the production website. They are separate event names so basic counts do not need custom dimensions; neither is a key event. Existing demo CTA measurement remains separate. `evaluationPlan.ts` owns the localized five-check plan. Run `npm run test:semantic-evaluation` against a local production preview to check plan variants, privacy gates, copy/download, manual comparison tabs, desktop composition and bilingual links. Retain the existing blank PDF worksheets as an alternative.
 
+## Manufacturing delivery illustration
+
+The manufacturing industry page uses fictional orders in
+`src/pages/solutions/manufacturing-analytics/delivery-example.mjs`. Its snapshot
+is fixed at the end of November 29, 2026. The original promise date determines
+the due-week cohort; the comparison keeps those same ten orders while changing
+which promise date classifies an order as on time. Cancelled and future-due
+orders are excluded. This is an illustrative website workflow, not an executed
+warehouse query or customer result. Run `npm run test:manufacturing-example` to
+check the displayed counts and definition comparison.
+With a production preview running, run `npm run test:manufacturing-page`
+(`DATUS_PREVIEW_URL` can override the default `http://127.0.0.1:4173`) to check
+the bilingual interaction, keyboard controls, themes, common viewports,
+prerendered metadata, and demo navigation. It does not submit forms.
+
+## Financial-services settlement illustration
+
+The financial-services page uses fictional November 2026 merchant input totals
+and payout batches in `settlement-example.mjs`. Values are integer minor currency
+units. USD and EUR are always separate; settled amounts use the recorded
+settlement date, not the scheduled date. The cutoff comparison changes the
+recognized payouts while holding the period inputs fixed. A linked pending
+batch is evidence to review, not a guarantee of future settlement.
+Run `npm run test:settlement-example` for the business arithmetic. With a
+production preview running, `npm run test:financial-page` checks both locales,
+currency and merchant selection, cutoff comparison, keyboard tabs, metadata,
+themes and common viewports. `DATUS_PREVIEW_URL` overrides port 4173. No form is
+submitted and no real financial data is used.
+
+For the shared desktop composition rule, run
+`DATUS_PREVIEW_URL=http://127.0.0.1:4173 node scripts/test-industry-desktop-fit.mjs`.
+It checks complete sections at three PC sizes in both languages, including the
+retail question tabs, rule comparison, expanded evidence and FAQ. Small-screen
+layouts keep their normal document flow. Set `PUPPETEER_EXECUTABLE_PATH` if needed.
+
 ## Adding a Blog Post
 
 > For a full SEO post (research, house style, wiring, PR, anti-duplication
