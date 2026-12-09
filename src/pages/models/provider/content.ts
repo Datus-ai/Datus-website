@@ -24,11 +24,10 @@ const en: Record<ProviderKey, ProviderStory> = {
     lead: "Use GPT models in Datus Agent to answer business questions, investigate changes and prepare analysis for your team. Datus adds the shared metrics and business relationships that connect the conversation to your company's data.",
     question: "Prepare a shortlist of customers who qualify for our Premier program.", consumer: "OpenAI GPT + Datus",
     source: {
-      title: "OpenAI recommends a semantic layer for business analysis.",
-      body: "OpenAI’s Data plugin guide recommends a semantic layer with authoritative definitions and queries. Its in-house data-agent account also describes how joins, filters and missing context can lead to incorrect results.",
+      title: "From a business definition to a ChatGPT report.",
+      body: "See why business analysis needs shared definitions, how Datus and DOSI provide them, and how ChatGPT Data can use the results for reports and dashboards through an approved connection. This is a separate workflow from using GPT models inside Datus Agent.",
       links: [
-        { label: "OpenAI Data plugin guide", href: "https://help.openai.com/en/articles/20001518-using-the-data-plugin-in-chatgpt-work-and-codex" },
-        { label: "Inside OpenAI’s in-house data agent", href: "https://openai.com/index/inside-our-in-house-data-agent/" },
+        { label: "Read: ChatGPT Data Analysis with a Semantic Layer", href: "/blog/chatgpt-data-analysis-semantic-layer/" },
       ],
     },
     scenarios: [
@@ -66,11 +65,10 @@ const zh: typeof en = {
     lead: "在 Datus Agent 中使用 GPT 模型回答业务问题、调查变化，并为团队整理分析。Datus 补充共享指标与业务关系，让对话用上企业自己的数据与定义。",
     question: "整理符合 Premier 计划资格的客户名单。", consumer: "OpenAI GPT + Datus",
     source: {
-      title: "OpenAI 也建议为业务分析提供语义层。",
-      body: "OpenAI 在 Data 插件指南中建议配置提供权威定义与查询的语义层。其内部数据 Agent 实践也说明，关联或筛选出错、业务上下文不足，都可能使分析结果出错。",
+      title: "从业务定义到 ChatGPT 分析报告。",
+      body: "了解业务分析为什么需要共享定义，Datus 与 DOSI 如何提供这些定义，以及 ChatGPT Data 如何通过已授权的连接，使用查询结果生成报告与看板。这与在 Datus Agent 中使用 GPT 模型是两种不同的工作方式。",
       links: [
-        { label: "OpenAI Data 插件指南", href: "https://help.openai.com/en/articles/20001518-using-the-data-plugin-in-chatgpt-work-and-codex" },
-        { label: "OpenAI 数据 Agent 工程文章", href: "https://openai.com/index/inside-our-in-house-data-agent/" },
+        { label: "阅读：用语义层支持 ChatGPT 数据分析（英文）", href: "/blog/chatgpt-data-analysis-semantic-layer/" },
       ],
     },
     scenarios: [
