@@ -95,6 +95,8 @@
     "typecheck:semantic-converter": "tsc --noEmit --jsx react-jsx --module esnext --target es2022 --moduleResolution bundler --lib dom,dom.iterable,es2022 --allowSyntheticDefaultImports --skipLibCheck --types vite/client,node src/pages/tools/semantic-model-converter/main.tsx",
     "test:page-shells": "node scripts/test-page-shells.mjs",
     "test:retail-analytics": "node scripts/test-retail-analytics.mjs",
+    "test:manufacturing-example": "node --test scripts/test-manufacturing-example.mjs",
+    "test:manufacturing-page": "node scripts/test-manufacturing-page.mjs",
     "test:demo-form": "node scripts/test-demo-form.mjs",
     "test:seo": "node scripts/test-seo.mjs",
     "test:analytics-host": "node scripts/test-analytics-host.mjs"

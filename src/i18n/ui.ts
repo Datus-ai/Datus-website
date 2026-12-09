@@ -31,6 +31,8 @@ export type UiMessages = {
     composableAnalyticsDesc: string;
     retailAnalytics: string;
     retailAnalyticsDesc: string;
+    manufacturingAnalytics: string;
+    manufacturingAnalyticsDesc: string;
     integrations: string;
     pricing: string;
     blog: string;
@@ -202,6 +204,8 @@ export const UI: Record<Locale, UiMessages> = {
       composableAnalyticsDesc: "Build adaptable views from shared metric definitions.",
       retailAnalytics: "Retail Analytics",
       retailAnalyticsDesc: "Review customer margin, returns and loyalty eligibility.",
+      manufacturingAnalytics: "Manufacturing Analytics",
+      manufacturingAnalyticsDesc: "Investigate delivery gaps with shared metrics and source records.",
       integrations: "Integrations",
       pricing: "Pricing",
       blog: "Blog",
@@ -376,6 +380,8 @@ export const UI: Record<Locale, UiMessages> = {
       composableAnalyticsDesc: "基于共享指标定义，快速组合不同分析视图。",
       retailAnalytics: "零售分析",
       retailAnalyticsDesc: "分析客户利润、退货与会员候选人群。",
+      manufacturingAnalytics: "制造业分析",
+      manufacturingAnalyticsDesc: "用共享指标与源记录调查交付差异。",
       integrations: "集成",
       pricing: "定价",
       blog: "博客",

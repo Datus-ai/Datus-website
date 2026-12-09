@@ -1,5 +1,14 @@
 [
   {
+    "path": "/solutions/manufacturing-analytics/",
+    "entry": "/src/pages/solutions/manufacturing-analytics/main.tsx",
+    "title": "AI Manufacturing Analytics for Delivery Performance | Datus",
+    "description": "Investigate late orders with shared delivery metrics. Connect production and shipment records, inspect the evidence, and share reviewed results with Datus.",
+    "image": "/og/solutions-ai-bi-1200x630.png",
+    "imageAlt": "Datus AI analytics with shared business definitions",
+    "author": false
+  },
+  {
     "path": "/apache-ossie/",
     "entry": "/src/pages/apache-ossie/main.tsx",
     "title": "Apache Ossie: Open Semantic Models for AI & BI | Datus",
