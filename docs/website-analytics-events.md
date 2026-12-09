@@ -5,6 +5,27 @@ private-network, preview and other hostnames do not load this website's SDK
 or send these events. This does not configure the separate documentation,
 DOSI or Studio applications, or permanently remove historical GA records.
 
+## Landing pages and campaigns
+
+The website records one explicit initial `page_view` after GA configuration.
+`page_location` remains the origin and pathname, without query parameters or
+fragments. Only the current arrival's `utm_source`, `utm_medium`, `utm_campaign`
+and `utm_content` can become Google's `campaign_source`, `campaign_medium`,
+`campaign_name` and `campaign_content` on that initial view. This preserves
+marketing attribution while keeping the full URL out of measurement.
+
+Use campaign identifiers of at most 100 ASCII letters, digits, dots, underscores
+or hyphens, starting with a letter or digit. Duplicate fields and other values,
+including email addresses, links and free text, are ignored. A valid, unambiguous
+source is required; no default source or campaign is invented. `utm_term`, click
+identifiers, sign-in codes and unrelated URL fields are not copied. These labels
+are not separately stored or applied to later events. Back/forward-cache restores
+record their existing single view without replaying the initial campaign.
+
+The existing three consent states and production-host restriction still apply.
+This is separate from the consent-gated Studio link handoff, which retains its
+existing source, placement and storage behavior.
+
 ## Form progression
 
 All custom form events require a current usage-analytics acceptance and an
@@ -41,6 +62,10 @@ record. Do not infer registrations or activation from website link clicks.
 
 - `npm run test:analytics-host`: real browser origin/SDK/CTA/lead isolation;
   all external requests intercepted.
+- `npm run test:analytics-campaign`: initial-view attribution, query redaction,
+  consent and cached-document returns. Set `DATUS_GTAG_SDK_PATH` to a locally
+  downloaded public gtag SDK to verify its actual collection payloads; all
+  external requests remain intercepted.
 - `npm run test:cta-measurement`: consent, destinations and field redaction.
 - `npm run test:demo-form`: isolated local receiver; three forms in EN/ZH,
   acceptance/refusal, invalid inputs, errors, retries and received enquiries.
