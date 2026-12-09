@@ -246,6 +246,8 @@ fetch("https://api.github.com/repos/Datus-ai/Datus-agent").then(function(x){retu
 
 function footerHtml() {
   const year = new Date().getFullYear();
+  const solutions = solutionGroups(UI.en.nav).map(group =>
+    `<div class="footer-solutions-group"><h4>${esc(group.label)}</h4><ul>${group.links.map(link => `<li><a href="${link.href}">${esc(link.label)}</a></li>`).join("")}</ul></div>`).join("");
   return `<footer class="site-foot"><div class="global-demo-band"><div><h2>${esc(UI.en.common.demoTitle)}</h2><p>${esc(UI.en.common.demoLead)}</p></div><a class="btn btn-primary" href="/book-a-demo/">${esc(UI.en.common.bookDemo)}</a></div><div class="container site-foot__inner">
   <div class="site-foot__brand">
     <a href="/" aria-label="Datus home"><img src="/logo_light.svg" alt="Datus" style="height:24px"/></a>
@@ -258,7 +260,7 @@ function footerHtml() {
   </div>
   <nav class="site-foot__nav site-foot__nav--grouped" aria-label="Footer navigation">
     <div class="site-foot__group"><h3>Products</h3><a href="/products/studio/">Datus Studio</a><a href="/products/cli/">Datus Agent</a><a href="https://dosi.datus.ai/" target="_blank" rel="noopener noreferrer">DOSI</a><a href="/products/vscode/">VS Code Extension</a><a href="/products/enterprise/">Enterprise</a></div>
-    <div class="site-foot__group"><h3>Solutions</h3><a href="/solutions/semantic-layer/">Semantic Layer</a><a href="/solutions/ontology/">Ontology for AI Agents</a><a href="/solutions/ai-bi/">AI/BI</a><a href="/solutions/composable-analytics/">Composable Analytics</a><a href="/solutions/retail-analytics/">${esc(UI.en.nav.retailAnalytics)}</a></div>
+    <div class="site-foot__group site-foot__group--solutions"><h3>${esc(UI.en.nav.solutions)}</h3>${solutions}</div>
     <div class="site-foot__group site-foot__group--integrations"><h3>Integrations</h3><a href="/databases/snowflake/">Snowflake</a><a href="/databases/databricks/">Databricks</a><a href="/databases/bigquery/">BigQuery</a><a href="/databases/duckdb/">DuckDB</a><a href="/integrations/superset/">Apache Superset</a><a href="/databases/">All Databases</a><a href="/integrations/">All Integrations</a></div>
     <div class="site-foot__group"><h3>Resources</h3><a href="/pricing/">Pricing</a><a href="/blog/">Blog</a><a href="/glossary/">Glossary</a><a href="/apache-ossie/">Apache Ossie Guide</a><a href="/apache-ossie-converter/">Semantic Model Converter</a><a href="/faq/">FAQ</a><a href="/support/">Support</a><a href="https://docs.datus.ai/" target="_blank" rel="noopener noreferrer">Docs</a></div>
     <div class="site-foot__group"><h3>Company</h3><a href="/book-a-demo/">${esc(UI.en.common.bookDemo)}</a><a href="mailto:contact@datus.ai">Contact</a><a href="/security/">Security &amp; Privacy</a><a href="${GITHUB_URL}" target="_blank" rel="noopener noreferrer">GitHub</a><a href="/policies/cookies/">Cookie Policy</a><button type="button" data-cookie-settings>Cookie Settings</button></div>
