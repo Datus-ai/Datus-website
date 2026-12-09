@@ -8,7 +8,6 @@ import {
   CatalogSection,
   CodeBlock,
   FeatureCard,
-  InlineCode,
   SectionHead,
   SpecCard,
   SpecTable,
@@ -19,6 +18,7 @@ import { useHref, useLocale, useT } from "../../i18n/LocaleContext";
 import { UI } from "../../i18n/ui";
 import { modelsFaq } from "./faq";
 import { modelsPage, pipelineYaml } from "./content";
+import "./style.css";
 
 /* -------------------------------------------------------------------------- */
 /*  Page                                                                       */
@@ -33,7 +33,7 @@ export default function ModelsPage() {
   const providers = t.providers;
   const providerAuth = t.auth.matrix;
   return (
-    <SiteLayout>
+    <SiteLayout className="models-page">
       <Breadcrumb
         currentUrl="/models/"
         items={[
@@ -76,7 +76,6 @@ export default function ModelsPage() {
       <CatalogSection alt>
         <div className="grid grid-4">
           {providers.map((p, i) => {
-            const auth = providerAuth[p.key];
             return (
               <SpecCard
                 key={p.key}
@@ -85,7 +84,6 @@ export default function ModelsPage() {
                 rows={[
                   { label: t.providerTable.type, value: p.type },
                   { label: t.providerTable.notes, value: p.notes, mono: false },
-                  ...(auth ? [{ label: t.auth.cardLabel, value: auth.auth, mono: false }] : []),
                 ]}
               />
             );
@@ -93,31 +91,12 @@ export default function ModelsPage() {
         </div>
       </CatalogSection>
 
-      {/* TABLE VIEW */}
-      <CatalogSection>
-        <SpecTable
-          filename="agent.yml"
-          columns={[
-            { label: t.providerTable.provider },
-            { label: t.providerTable.type },
-            { label: t.providerTable.notes },
-          ]}
-          rows={providers.map((p) => ({
-            key: p.key,
-            cells: [
-              <span style={{ fontSize: 14, fontWeight: 650, color: "var(--ink)" }}>{p.name}</span>,
-              <InlineCode>{p.type}</InlineCode>,
-              <span style={{ color: "var(--ink-muted)" }}>{p.notes}</span>,
-            ],
-          }))}
-        />
-      </CatalogSection>
-
       {/* AUTH MATRIX */}
       <CatalogSection alt>
         <SectionHead eyebrow={t.auth.eyebrow} title={t.auth.title} lead={t.auth.lead} />
         <SpecTable
           filename="auth-matrix.yml"
+          themeAware
           columns={t.auth.columns.map((label) => ({ label }))}
           rows={providers.map((p) => {
             const auth = providerAuth[p.key] ?? { auth: "—", azure: "—", selfHost: "—" };
@@ -203,14 +182,14 @@ export default function ModelsPage() {
               </div>
             </div>
             <div style={{ flex: "1 1 360px", minWidth: 300, width: "100%" }}>
-              <CodeBlock filename="pipeline.yml" lang="yaml" code={pipelineYaml} />
+              <CodeBlock filename="pipeline.yml" lang="yaml" code={pipelineYaml} themeAware />
             </div>
           </div>
         </div>
       </CatalogSection>
 
       {/* FAQ */}
-      <FAQ items={faqItems} currentUrl="/models/" lead={t.faqLead} />
+      <FAQ items={faqItems} currentUrl="/models/" lead={t.faqLead} maxWidth={1000} />
 
       {/* Closing CTA */}
       <section className="section" style={{ paddingTop: 0 }}>

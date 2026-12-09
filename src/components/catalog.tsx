@@ -137,7 +137,7 @@ export function SpecCard({
         ))}
       </div>
   </>;
-  const style = { display: "flex", flexDirection: "column" as const, padding: 22 };
+  const style = { display: "flex", flexDirection: "column" as const, padding: "var(--catalog-card-padding, 22px)" };
   return href
     ? <a className="card spec-card-link" href={href} style={style}>{content}</a>
     : <div className="card" style={style}>{content}</div>;
@@ -181,7 +181,7 @@ export function CatalogSection({ alt, children }: { alt?: boolean; children: Rea
     <section
       className="section"
       style={{
-        paddingBlock: "clamp(48px,6vw,84px)",
+        paddingBlock: "var(--catalog-section-padding, clamp(48px,6vw,84px))",
         ...(alt ? { background: panelBg, borderBlock: sectionBorder } : {}),
       }}
     >
@@ -218,7 +218,7 @@ export function SpecTable({
                 <th
                   key={c.label}
                   style={{
-                    padding: "14px 20px",
+                    padding: "var(--catalog-cell-padding, 14px 20px)",
                     fontFamily: "var(--font-mono)",
                     fontSize: 10.5,
                     letterSpacing: "0.12em",
@@ -236,7 +236,7 @@ export function SpecTable({
             {rows.map((r, ri) => (
               <tr key={r.key} style={{ borderBottom: ri < rows.length - 1 ? sectionBorder : undefined }}>
                 {r.cells.map((cell, ci) => (
-                  <td key={ci} style={{ padding: "14px 20px", fontSize: 13, color: "var(--ink-dim)" }}>
+                  <td key={ci} style={{ padding: "var(--catalog-cell-padding, 14px 20px)", fontSize: 13, color: "var(--ink-dim)" }}>
                     {cell}
                   </td>
                 ))}
