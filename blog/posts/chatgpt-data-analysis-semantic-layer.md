@@ -5,7 +5,7 @@ author: "Evan Paul"
 date: 2026-12-09
 lastmod: 2026-12-09
 heroImage: /images/chatgpt-data-analysis-semantic-layer/cover.webp
-heroImageAlt: "A shared metric definition connecting a business analysis report and an analytics dashboard."
+heroImageAlt: "Illustrative ChatGPT analysis conversation grounded in shared metric definitions served by DOSI."
 heroLayout: stacked
 head:
   - - meta
@@ -46,7 +46,7 @@ OpenAI's Data plugin guide recommends a semantic layer alongside a warehouse con
 
 The useful workflow connects those decisions to an analysis people can inspect. Your team defines and reviews the business model. A semantic runtime executes supported requests against the configured data. ChatGPT works with the returned results to explain a finding, explore a follow-up, or build a report. Changing the presentation should not silently change the definition behind a number.
 
-## 1. Why a database connection needs business definitions
+## Why a database connection needs business definitions
 
 **ChatGPT data analysis with a semantic layer** means giving the assistant an agreed vocabulary of metrics, dimensions, and relationships, with a supported way to query them. The connection supplies access to data; the [semantic layer](/blog/what-is-semantic-layer/) supplies the business meaning a query should preserve. Together, they let an analyst ask a new question without starting each conversation by reconstructing the company's definitions from table names.
 
@@ -56,7 +56,7 @@ Take customer margin. A source might contain order value, refunded value, produc
 
 The same issue appears when the assistant explains the result. “High value” might refer to revenue, contribution margin, future potential, or an existing membership tier. A model can calculate one of those concepts correctly while answering a different question from the one the business intended. Shared definitions narrow that ambiguity; clarifying the user's purpose and checking the selected definition remain part of the analysis.
 
-## 2. Separate business modeling, query execution, and presentation
+## Separate business modeling, query execution, and presentation
 
 The architecture has three responsibilities: establish meaning, calculate from that meaning, and communicate the result. Keeping those responsibilities visible helps a team change its preferred assistant or report format without rebuilding the metric for each interface. It also makes a disagreement easier to investigate: the problem may be in the business definition, the query scope, or the interpretation rather than in the chart itself.
 
@@ -73,7 +73,7 @@ Datus can help a team turn business knowledge and source structure into a semant
 
 An ontology adds named business concepts and relationship paths when the question needs them. For example, a customer places orders, an order contains lines, and return events affect the customer's margin. Those relationships help the assistant identify the business objects involved in a request. The calculations still need executable definitions; a relationship graph alone does not decide whether a particular refund belongs in this reporting period.
 
-## 3. Build and review the model with Datus
+## Build and review the model with Datus
 
 Start with one recurring business question and the evidence needed to answer it. Give the modeling workflow relevant business documents, source schemas, and existing SQL or transformation logic. These inputs often reveal different parts of the same definition: a business document names the policy, while a production query shows the exclusions and time boundaries the current report actually applies.
 
@@ -85,7 +85,7 @@ Those details explain what a reusable model delivers. A request for “Premier c
 
 Keep the reviewed model in version control and compare its outputs with a trusted reference. The public <a href="https://github.com/Datus-ai/Datus-website/tree/ec48ce6c39d066612d96ea290e435584fe05798d/blog/public/examples/dosi-northstar" rel="nofollow noopener">Northstar example</a> contains the synthetic source tables, model, ontology overlay, independent reference SQL, and recorded results. Its customer selection is executed by DOSI; its cohort rollup uses explicit DuckDB SQL around that selection. That distinction matters when reproducing the example: a reference calculation should not be mistaken for a different native query surface.
 
-## 4. Make the reviewed model available to ChatGPT
+## Make the reviewed model available to ChatGPT
 
 ChatGPT needs a connection to the semantic tools, with the appropriate workspace and source access. A model file on a laptop is not automatically available to a hosted conversation. DOSI documents both local stdio and Streamable HTTP interfaces in its <a href="https://dosi.datus.ai/agents/mcp-server/" rel="nofollow noopener">MCP server guide</a>. The transport and deployment must match the client that will consume the model.
 
@@ -116,7 +116,7 @@ The Northstar reference produces this Premier A shortlist. These are fictional s
 
 A useful follow-up asks why a particular customer was excluded. In the same sample, Lucas Martin has $5,415.29 in margin and nine qualifying orders, but a 33.33% order return rate. The answer should identify that failed condition and its supporting values. It should not infer the causes of Lucas's returns or recommend changing the policy without additional evidence.
 
-## 5. Create reports and dashboards from the same results
+## Create reports and dashboards from the same results
 
 Ask the Data plugin to package the checked results for the audience that needs them. OpenAI documents interactive dashboards, reports, and follow-up refinement in the <a href="https://help.openai.com/en/articles/20001518-using-the-data-plugin-in-chatgpt-work-and-codex" rel="nofollow noopener">Data guide</a>. The layout can change while the selected definition remains fixed: the executive report may lead with a shortlist, while a dashboard makes the supporting customer values easier to explore.
 
@@ -141,7 +141,7 @@ Presentation still requires analytical judgment. For a cohort return rate, use t
 
 Report style is also a reusable choice. A finance review can use a dense table with reconciliation notes; an operational dashboard can emphasize comparisons and exceptions; a management report can use a shorter narrative and fewer charts. A team can standardize a template without copying the underlying metric calculation into that template. The presentation describes and displays the result supplied by the semantic layer.
 
-## 6. Keep access, freshness, and review attached to the output
+## Keep access, freshness, and review attached to the output
 
 Query access and report sharing are different decisions. A person authorized to query a source may create an output containing data that should not go to a wider audience. OpenAI's publishing guidance notes that a site can contain copied analysis data. Review the recipients and included fields when distributing a report; a static export does not automatically re-run the original warehouse permission check for each reader.
 
@@ -151,9 +151,13 @@ Freshness deserves the same attention. Record which definition and reporting win
 
 Review should cover the request as well as the number. The assistant may choose the wrong period, omit a segment, or draw a stronger conclusion than the evidence supports. Reconcile a familiar question against a known report, then test a follow-up that changes the scope. This gives the team a practical way to check that shared definitions survive both the initial answer and the next turn of the conversation.
 
-## 7. Reuse the model across interfaces
+<div id="7.-reuse-the-model-across-interfaces"></div>
+
+## Reuse the model across interfaces
 
 A semantic model becomes more useful when more than one interface can consume its definitions. One team member can explore a question in ChatGPT, another can work in Datus Studio, and an engineer can use a compatible coding agent. Each client still needs its own supported connection and permissions. Consistency comes from selecting the same reviewed definitions and scope, not from the clients sharing a brand or a conversational style.
+
+<picture><source media="(max-width: 600px)" srcset="/images/chatgpt-data-analysis-semantic-layer/cross-interface-reuse-mobile.svg"><img src="/images/chatgpt-data-analysis-semantic-layer/cross-interface-reuse.svg" alt="ChatGPT Data, Datus Studio, and coding agents consume one reviewed business model through DOSI, with a supported connection and access checks for each client." loading="lazy"></picture>
 
 Datus fits on both sides of that workflow: it helps teams develop and review the business model, and DOSI provides semantic execution for supported consumers. Apache Ossie supplies the open model specification; DOSI is source-available under Elastic License 2.0, while Datus Agent is Apache-2.0 open source. Compatibility and extension support should be checked for the interfaces a team actually uses; sharing a model does not establish arbitrary cross-warehouse federation.
 

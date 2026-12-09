@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="650" viewBox="0 0 1120 650" role="img" aria-labelledby="title desc">
+<title id="title">One model across different interfaces</title><desc id="desc">ChatGPT Data, Datus Studio, and coding agents including Codex and Claude consume shared metrics, business relationships and reporting scope through DOSI. The clients are parallel consumers. Each requires its own supported connection and access checks.</desc>
+<defs><marker id="a" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0 0 8 4 0 8" fill="none" stroke="#8B78BC" stroke-width="1.5"/></marker></defs>
+<rect width="1120" height="650" rx="26" fill="#F8F7F2"/>
+<g font-family="Inter,Arial,sans-serif" fill="#20251F">
+<text x="40" y="57" font-size="31" font-weight="650">One business model, wherever you work.</text>
+<text x="40" y="94" font-size="22" fill="#66665E">Choose the experience. Reuse the definitions.</text>
+<rect x="40" y="133" width="320" height="208" rx="17" fill="#fff" stroke="#C1ACEB" stroke-width="2"/>
+<path d="M65 158h32v23H78l-8 7v-7h-5z" fill="none" stroke="#7953C0" stroke-width="2"/>
+<text x="64" y="225" font-size="29" font-weight="650">ChatGPT Data</text>
+<text x="64" y="266" font-size="22" fill="#656366">Explore a question</text><text x="64" y="300" font-size="22" fill="#656366">Create a report or dashboard</text>
+<rect x="400" y="133" width="320" height="208" rx="17" fill="#fff" stroke="#DFDDD4"/>
+<rect x="425" y="158" width="32" height="24" rx="3" fill="none" stroke="#7953C0" stroke-width="2"/><path d="M425 165h32m-22 0v17" stroke="#7953C0" stroke-width="2"/>
+<text x="424" y="225" font-size="29" font-weight="650">Datus Studio</text>
+<text x="424" y="266" font-size="22" fill="#656366">Ask business questions</text><text x="424" y="300" font-size="22" fill="#656366">Review the analysis</text>
+<rect x="760" y="133" width="320" height="208" rx="17" fill="#fff" stroke="#DFDDD4"/>
+<path d="m794 158-9 12 9 12m17-24 9 12-9 12m-10-26-4 29" fill="none" stroke="#7953C0" stroke-width="2"/>
+<text x="784" y="225" font-size="29" font-weight="650">Codex / Claude</text>
+<text x="784" y="266" font-size="22" fill="#656366">Reuse business definitions</text><text x="784" y="300" font-size="22" fill="#656366">Build analytical apps</text>
+<path d="M560 437v-57H200v-24" fill="none" stroke="#8B78BC" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M560 437v-81" fill="none" stroke="#8B78BC" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M560 437v-57h360v-24" fill="none" stroke="#8B78BC" stroke-width="2.5" marker-end="url(#a)"/>
+<circle cx="560" cy="380" r="5" fill="#8B78BC"/>
+<rect x="40" y="451" width="1040" height="126" rx="17" fill="#262A24"/>
+<text x="65" y="498" font-size="30" font-weight="650" fill="#fff">Shared business definitions</text>
+<text x="65" y="544" font-size="24" fill="#D9D3E3">Metrics · business relationships · reporting scope</text>
+<rect x="813" y="480" width="242" height="67" rx="13" fill="#B9A3EE"/>
+<text x="934" y="508" text-anchor="middle" font-size="22" font-weight="700">DOSI</text><text x="934" y="534" text-anchor="middle" font-size="18">Semantic execution</text>
+<text x="40" y="620" font-size="22" fill="#67665F">Each client needs a supported connection and its own access checks.</text>
+</g></svg>
