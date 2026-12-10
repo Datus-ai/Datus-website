@@ -22,6 +22,7 @@ import DatabasesPage from "./pages/databases/Page";
 import SnowflakePage from "./pages/databases/snowflake/Page";
 import { DatabricksPage, BigQueryPage, DuckDBPage } from "./pages/databases/engine-pages/Page";
 import ModelsPage from "./pages/models/Page";
+import ProviderPage from "./pages/models/provider/Page";
 import McpPage from "./pages/mcp/Page";
 import ChatbotPage from "./pages/chatbot/Page";
 import PricingPage from "./pages/pricing/Page";
@@ -75,6 +76,8 @@ const PAGES: { path: string; page: () => JSX.Element }[] = [
   { path: "/databases/bigquery/", page: () => <BigQueryPage /> },
   { path: "/databases/duckdb/", page: () => <DuckDBPage /> },
   { path: "/models/", page: () => <ModelsPage /> },
+  { path: "/models/claude/", page: () => <ProviderPage provider="claude" /> },
+  { path: "/models/openai/", page: () => <ProviderPage provider="openai" /> },
   { path: "/mcp/", page: () => <McpPage /> },
   { path: "/chatbot/", page: () => <ChatbotPage /> },
   { path: "/pricing/", page: () => <PricingPage /> },

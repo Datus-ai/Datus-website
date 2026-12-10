@@ -192,15 +192,27 @@ export const ZH_PAGE_META: Record<string, PageMeta> = {
     ogDescription:
       "把 Datus 接入你的数据栈，从嵌入式 SQLite 到 Snowflake、StarRocks 这样的云数仓。",
   },
+  "/models/claude/": {
+    title: "用 Claude 分析业务数据 — Datus",
+    description: "使用 Claude 与 Datus 分析企业数据、继续追问并整理报告。复用团队约定的指标和业务关系，核查答案依据。",
+    ogTitle: "让 Claude 用上业务定义 — Datus",
+    ogDescription: "通过语义模型与 ontology，在大模型工作流中复用可以审核的业务含义。",
+  },
+  "/models/openai/": {
+    title: "用 OpenAI GPT 分析业务数据 — Datus",
+    description: "使用 OpenAI GPT 与 Datus 分析企业数据、继续追问并整理报告。复用团队约定的指标和业务关系，核查答案依据。",
+    ogTitle: "让 OpenAI GPT 用上业务定义 — Datus",
+    ogDescription: "通过语义模型与 ontology，在大模型工作流中复用可以审核的业务含义。",
+  },
   "/models/": {
-    title: "支持的大模型厂商 — Datus",
+    title: "用大模型分析业务数据 — Datus",
     description:
-      "Datus 支持 11+ 家大模型厂商，包括 OpenAI、Anthropic Claude、Google Gemini、DeepSeek、Qwen、Kimi、MiniMax、GLM、Azure OpenAI、OpenAI Codex 与 OpenRouter。",
-    ogTitle: "支持的大模型厂商 — Datus",
+      "用团队偏好的大模型分析业务数据。Datus 补充共享指标、业务关系与可以核查的依据，支持 OpenAI GPT、Claude 等模型。",
+    ogTitle: "用大模型分析自己的业务数据 — Datus",
     ogDescription:
-      "Datus 可搭配任意主流大模型厂商。按节点分配模型，让不同工作流步骤用不同厂商，按命令切换模型，同时只维护一份 agent.yml。",
+      "提问、追查变化，并用共享业务定义整理可以核查的分析。",
     twitterDescription:
-      "Datus 可搭配任意主流大模型厂商。按工作流步骤混用不同厂商，全部由一份 agent.yml 管理。",
+      "借助 Datus，为大模型工作流提供可以审核的语义模型与 ontology。",
   },
   "/mcp/": {title: "Datus MCP Server：为 AI 客户端提供数据工具", description: "将 MCP 客户端连接到 Datus 的数据库与上下文工具，检查表结构、查找 Reference SQL，并在配置后查询语义指标。", ogTitle: "Datus MCP Server", ogDescription: "检查当前工具与数据范围，再验证分析结果。"},
   "/chatbot/": {

@@ -246,3 +246,15 @@
 /blog/,en,header,Get Started Free,blog_index_header,https://studio.datus.ai/?utm_source=datus.ai&utm_content=blog_index_header
 /integrations/claude-code/,en,body,Get Started Free,claude_code_closing,https://studio.datus.ai/?utm_source=datus.ai&utm_content=claude_code_closing
 /zh/integrations/claude-code/,zh,body,免费开始使用,zh_claude_code_closing,https://studio.datus.ai/?utm_source=datus.ai&utm_content=zh_claude_code_closing
+/models/claude/,en,body,Get Started Free,models_claude_closing,https://studio.datus.ai/?utm_source=datus.ai&utm_content=models_claude_closing
+/zh/models/claude/,zh,body,免费开始使用,zh_models_claude_closing,https://studio.datus.ai/?utm_source=datus.ai&utm_content=zh_models_claude_closing
+/models/openai/,en,body,Get Started Free,models_openai_closing,https://studio.datus.ai/?utm_source=datus.ai&utm_content=models_openai_closing
+/zh/models/openai/,zh,body,免费开始使用,zh_models_openai_closing,https://studio.datus.ai/?utm_source=datus.ai&utm_content=zh_models_openai_closing
+/models/claude/,en,header,Get Started Free,models_claude_header,https://studio.datus.ai/?utm_source=datus.ai&utm_content=models_claude_header
+/models/claude/,en,mobile_menu,Get Started Free,models_claude_mobile_menu,https://studio.datus.ai/?utm_source=datus.ai&utm_content=models_claude_mobile_menu
+/zh/models/claude/,zh,header,免费开始使用,zh_models_claude_header,https://studio.datus.ai/?utm_source=datus.ai&utm_content=zh_models_claude_header
+/zh/models/claude/,zh,mobile_menu,免费开始使用,zh_models_claude_mobile_menu,https://studio.datus.ai/?utm_source=datus.ai&utm_content=zh_models_claude_mobile_menu
+/models/openai/,en,header,Get Started Free,models_openai_header,https://studio.datus.ai/?utm_source=datus.ai&utm_content=models_openai_header
+/models/openai/,en,mobile_menu,Get Started Free,models_openai_mobile_menu,https://studio.datus.ai/?utm_source=datus.ai&utm_content=models_openai_mobile_menu
+/zh/models/openai/,zh,header,免费开始使用,zh_models_openai_header,https://studio.datus.ai/?utm_source=datus.ai&utm_content=zh_models_openai_header
+/zh/models/openai/,zh,mobile_menu,免费开始使用,zh_models_openai_mobile_menu,https://studio.datus.ai/?utm_source=datus.ai&utm_content=zh_models_openai_mobile_menu

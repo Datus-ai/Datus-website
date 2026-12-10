@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="810" viewBox="0 0 1120 810" role="img" aria-labelledby="title desc">
+<title id="title">Shared definitions, flexible analysis</title><desc id="desc">Business documents, existing SQL and schemas inform a model drafted with Datus Agent and reviewed by people. DOSI uses the reviewed model to query a configured warehouse. With an authorized MCP connection, ChatGPT Data consumes those results to make a report or dashboard. These outputs are parallel uses of the same definitions.</desc>
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto-start-reverse"><path d="M0 0 8 4 0 8" fill="none" stroke="#8273B5" stroke-width="1.6"/></marker></defs>
+<rect width="1120" height="810" rx="26" fill="#F8F7F2"/>
+<g font-family="Inter,Arial,sans-serif" fill="#20251F">
+<text x="38" y="49" font-size="18" font-weight="700" fill="#6B57A4" letter-spacing="2">01 · ESTABLISH BUSINESS MEANING</text>
+<rect x="38" y="78" width="284" height="174" rx="16" fill="#fff" stroke="#DFDDD4"/>
+<text x="60" y="118" font-size="26" font-weight="650">Existing knowledge</text><text x="60" y="158" font-size="22" fill="#5E635E">Documents · SQL</text><text x="60" y="191" font-size="22" fill="#5E635E">Schemas · business rules</text><path d="M60 215h230" stroke="#E6E3D9"/>
+<path d="M334 165h46" stroke="#8273B5" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="395" y="78" width="298" height="174" rx="16" fill="#EFEAFD" stroke="#C7B9F1"/>
+<text x="418" y="118" font-size="27" font-weight="650">Datus Agent</text><text x="418" y="158" font-size="22" fill="#514864">Draft the business model</text><rect x="418" y="182" width="250" height="43" rx="21" fill="#fff"/><text x="543" y="210" text-anchor="middle" font-size="21" fill="#55408A">People review and approve</text>
+<path d="M705 165h46" stroke="#8273B5" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="766" y="78" width="316" height="174" rx="16" fill="#20251F"/>
+<text x="789" y="118" font-size="24" font-weight="650" fill="#fff">Shared semantic model</text><text x="789" y="158" font-size="20" fill="#E4DCF4">Metrics · scope · relationships</text><text x="789" y="199" font-size="21" fill="#BBA8F5">Reviewed and versioned</text>
+<path d="M38 293h1044" stroke="#DCD8CD"/>
+<text x="38" y="341" font-size="18" font-weight="700" fill="#6B57A4" letter-spacing="2">02 · QUERY ONCE, PRESENT IN DIFFERENT WAYS</text>
+<rect x="38" y="386" width="322" height="183" rx="16" fill="#EFEAFD" stroke="#C7B9F1"/>
+<text x="62" y="428" font-size="29" font-weight="650">DOSI</text><text x="62" y="469" font-size="22" fill="#514864">Use the reviewed model</text><text x="62" y="504" font-size="22" fill="#514864">Compile and run queries</text><text x="62" y="542" font-size="20" fill="#6B57A4">Definitions · SQL · results</text>
+<path d="M376 464h75" stroke="#8273B5" stroke-width="2.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<text x="414" y="399" text-anchor="middle" font-size="18" fill="#655A78">Authorized</text><text x="414" y="424" text-anchor="middle" font-size="18" fill="#655A78">connection</text>
+<rect x="470" y="386" width="272" height="183" rx="16" fill="#fff" stroke="#DFDDD4"/>
+<text x="494" y="428" font-size="29" font-weight="650">ChatGPT Data</text><text x="494" y="469" font-size="22" fill="#5E635E">Ask and explore</text><text x="494" y="504" font-size="22" fill="#5E635E">Explain the evidence</text><text x="494" y="542" font-size="20" fill="#6B57A4">Review before sharing</text>
+<path d="M754 477h35M789 477V419h40M789 477v64h40" fill="none" stroke="#8273B5" stroke-width="2.5"/><path d="M815 419h14" stroke="#8273B5" stroke-width="2.5" marker-end="url(#arrow)"/><path d="M815 541h14" stroke="#8273B5" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="845" y="378" width="237" height="88" rx="14" fill="#fff" stroke="#DFDDD4"/><path d="M864 399h25v37h-25zm5 9h15m-15 8h15m-15 8h10" fill="none" stroke="#7152C5" stroke-width="2"/><text x="907" y="431" font-size="25" font-weight="600">Report</text>
+<rect x="845" y="497" width="237" height="88" rx="14" fill="#fff" stroke="#DFDDD4"/><path d="M864 557v-22h6v22zm11 0v-33h6v33zm11 0v-15h6v15z" fill="#9374DB"/><text x="907" y="549" font-size="25" font-weight="600">Dashboard</text>
+<path d="M199 584v45" stroke="#8273B5" stroke-width="2.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<rect x="38" y="645" width="322" height="101" rx="16" fill="#fff" stroke="#DFDDD4"/><text x="62" y="684" font-size="25" font-weight="650">Configured warehouse</text><text x="62" y="718" font-size="21" fill="#5E635E">Source access and permissions</text>
+<text x="470" y="665" font-size="22" font-weight="600">One model. Multiple consumers.</text><text x="470" y="702" font-size="21" fill="#5E635E">Each client needs a supported connection.</text><text x="470" y="734" font-size="21" fill="#5E635E">Query access and output sharing are separate.</text>
+</g></svg>
