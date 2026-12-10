@@ -118,6 +118,13 @@ Data Contract, Medallion Architecture, Change Data Capture.
 
 ## New posts (written by this agent)
 
+### chatgpt-data-analysis-semantic-layer
+- Title: ChatGPT Data Analysis with a Semantic Layer
+- Category: Semantic Layer
+- Article: /blog/chatgpt-data-analysis-semantic-layer/
+- PR: https://github.com/Datus-ai/Datus-website/pull/197 — awaiting review; not published.
+- Date: 2026-12-09.
+
 ### open-semantic-layer-apache-doris-data-agents
 - Title: An Open Semantic Layer for Data Agents on Apache Doris
 - Category: Semantic Layer
