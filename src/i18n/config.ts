@@ -59,6 +59,7 @@ export const MIRRORED_PATHS = [
   "/solutions/composable-analytics/",
   "/integrations/",
   "/integrations/superset/",
+  "/integrations/claude-code/",
   "/databases/",
   "/databases/snowflake/",
   "/databases/databricks/",

@@ -43,6 +43,7 @@ Ontology expresses business concepts and relationships connected to the semantic
 - [Claude](https://datus.ai/models/claude/): Business analysis with Claude, shared definitions, follow-up questions and reviewable results.
 - [OpenAI GPT](https://datus.ai/models/openai/): Business analysis and reporting with OpenAI GPT and Datus shared business context.
 - [Integrations](https://datus.ai/integrations/): Supported integrations and workflows.
+- [Claude Code database analytics](https://datus.ai/integrations/claude-code/): Reuse reviewed business definitions through the DOSI plugin, with a runnable synthetic Northstar example and inspectable SQL. Separate from using Claude as a model provider in Datus Agent.
 - [Apache Ossie Converter](https://datus.ai/apache-ossie-converter/): Supported import and export paths, editable examples, and conversion diagnostics. Review compatibility before execution.
 - [Cube to Apache Ossie](https://datus.ai/apache-ossie-converter/cube-to-ossie/): Import supported Cube YAML bundles with an editable three-file example.
 - [Apache Ossie to dbt](https://datus.ai/apache-ossie-converter/ossie-to-dbt/): Export a MetricFlow semantic_manifest.json; this does not generate a runnable dbt project.

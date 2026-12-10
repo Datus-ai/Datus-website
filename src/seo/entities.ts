@@ -24,6 +24,7 @@ export const ENTITY_COPY: Record<Locale, {
    '/solutions/semantic-layer/': 'Semantic Layer for AI Agents and Analytics | Datus',
    '/apache-ossie/': 'Apache Ossie: Open Semantic Models for AI & BI | Datus',
    '/databases/snowflake/': 'Semantic Layer for Snowflake & AI Agents | Datus',
+   '/integrations/claude-code/': 'Claude Code Database Analytics with Datus & DOSI',
    '/models/claude/': 'Claude for Business Data Analysis | Datus',
    '/models/openai/': 'OpenAI GPT for Business Data Analysis | Datus',
    '/solutions/manufacturing-analytics/': 'AI Manufacturing Analytics for Delivery Performance | Datus',
@@ -42,6 +43,7 @@ export const ENTITY_COPY: Record<Locale, {
    '/solutions/semantic-layer/': '面向团队与 AI Agent 的语义层解决方案 — Datus',
    '/apache-ossie/': 'Apache Ossie：面向 AI 与 BI 的开放语义模型 | Datus',
    '/databases/snowflake/': '面向 Snowflake 与 AI Agent 的语义层 — Datus',
+   '/integrations/claude-code/': 'Claude Code 数据库分析：复用 Datus 与 DOSI 业务模型',
    '/models/claude/': '用 Claude 分析业务数据 — Datus',
    '/models/openai/': '用 OpenAI GPT 分析业务数据 — Datus',
    '/solutions/manufacturing-analytics/': '制造业 AI 分析：交付表现与共享业务指标 — Datus',
@@ -71,7 +73,7 @@ export function pageEntityGraph(path: string, locale: Locale) {
   '@type': 'SoftwareApplication', '@id': dosiId, name: 'DOSI', url: 'https://dosi.datus.ai/',
   description: copy.dosi, applicationCategory: 'DeveloperApplication', license: 'Elastic License 2.0', publisher,
  };
- const products = path === '/' || path === '/solutions/manufacturing-analytics/' || path === '/solutions/financial-services-analytics/' ? [agent, studio, dosi] : path === '/products/cli/' ? [agent] : path === '/products/studio/' ? [studio] : path.startsWith('/models/') ? [agent, dosi] : [dosi];
+ const products = path === '/' || path === '/solutions/manufacturing-analytics/' || path === '/solutions/financial-services-analytics/' ? [agent, studio, dosi] : path === '/products/cli/' ? [agent] : path === '/products/studio/' ? [studio] : (path.startsWith('/models/') || path === '/integrations/claude-code/') ? [agent, dosi] : [dosi];
  return {
   '@context': 'https://schema.org',
   '@graph': [

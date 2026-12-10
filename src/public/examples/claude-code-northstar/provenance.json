@@ -1,0 +1,21 @@
+{
+  "engineVersion": "0.2.2",
+  "verifiedOn": "2026-12-09",
+  "dataset": "Northstar synthetic retail snapshot",
+  "source": "Datus-website blog/public/examples/dosi-northstar",
+  "sourceCommit": "68a1d96dd84e16411183e2b7b6c2b3be9810b19a",
+  "modelSha256": "46dc34afc8a4bc085733158188fde625b2e7c06154fe80511a7641b3b987bae9",
+  "checks": [
+    "3 selected customer IDs match independent reference",
+    "Margins match to the cent",
+    "Order counts and return rates match independent reference",
+    "Original model validates without warnings"
+  ],
+  "notVerified": [
+    "Claude conversation or autonomous client behavior",
+    "Cloud execution, performance, or permission inheritance"
+  ],
+  "nativeSelection": "customers dataset; premier_a = true; no hand-written business SQL",
+  "sourceModelSha256": "73313d1f172f60dcad5c4bd339de9a8046e7ef64ca352d5194f7a3bed1d8ca33",
+  "modelNormalization": "DOSI 0.2.2 flattened the legacy single-model wrapper. Parsed business definitions are unchanged."
+}

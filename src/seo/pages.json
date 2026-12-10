@@ -358,5 +358,14 @@
     "author": false,
     "ogDescription": "Analyze company data with OpenAI GPT and Datus. Ask follow-up questions, use shared metrics and business relationships, and prepare reviewable reports.",
     "twitterDescription": "Analyze company data with OpenAI GPT and Datus. Ask follow-up questions, use shared metrics and business relationships, and prepare reviewable reports."
+  },
+  {
+    "path": "/integrations/claude-code/",
+    "entry": "/src/pages/integrations/claude-code/main.tsx",
+    "title": "Claude Code Database Analytics with Datus & DOSI",
+    "description": "Query your database from Claude Code with reusable business definitions. Explore the DOSI plugin, a runnable Northstar example, results and executed SQL.",
+    "image": "/og/integrations-claude-code-1200x630.png",
+    "imageAlt": "Claude Code and DOSI — reviewed business definitions, database queries and inspectable results",
+    "author": false
   }
 ]
