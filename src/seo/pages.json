@@ -127,11 +127,12 @@
   {
     "path": "/models/",
     "entry": "/src/pages/models/main.tsx",
-    "title": "Supported LLM Providers — Datus",
-    "description": "Datus supports 11+ LLM providers including OpenAI, Anthropic Claude, Google Gemini, DeepSeek, Qwen, Kimi, MiniMax, GLM, Azure OpenAI, OpenAI Codex, and OpenRouter.",
+    "title": "Business Data Analysis with Your LLM | Datus",
+    "description": "Analyze company data with your preferred LLM. Datus adds shared metrics, business relationships and reviewable answers, with support for OpenAI GPT, Claude and more.",
     "image": "/og/models-1200x630.png",
-    "ogDescription": "Use any major LLM provider with Datus. Per-node model assignment lets you mix providers for different workflow steps, swap models per command, and keep one canonical agent.yml.",
-    "twitterDescription": "Use any major LLM provider with Datus. Mix providers per workflow step, all from one canonical agent.yml."
+    "ogDescription": "Analyze company data with your preferred LLM. Datus adds shared metrics, business relationships and reviewable answers, with support for OpenAI GPT, Claude and more.",
+    "twitterDescription": "Analyze company data with your preferred LLM. Datus adds shared metrics, business relationships and reviewable answers, with support for OpenAI GPT, Claude and more.",
+    "imageAlt": "Business Data Analysis with Your LLM | Datus"
   },
   {
     "path": "/osi-field-mapping/",
@@ -335,5 +336,27 @@
     "imageAlt": "Apache Superset integration with Datus — metrics, reports and dashboards",
     "author": false,
     "favicon": "/brand-mark.svg"
+  },
+  {
+    "path": "/models/claude/",
+    "entry": "/src/pages/models/claude/main.tsx",
+    "title": "Claude for Business Data Analysis | Datus",
+    "description": "Use Claude with Datus to analyze business data, investigate changes and prepare reports. Reuse agreed metrics and business context, and inspect the answer.",
+    "image": "/og/models-claude-1200x630.png",
+    "imageAlt": "Claude for Business Data Analysis | Datus",
+    "author": false,
+    "ogDescription": "Use Claude with Datus to analyze business data, investigate changes and prepare reports. Reuse agreed metrics and business context, and inspect the answer.",
+    "twitterDescription": "Use Claude with Datus to analyze business data, investigate changes and prepare reports. Reuse agreed metrics and business context, and inspect the answer."
+  },
+  {
+    "path": "/models/openai/",
+    "entry": "/src/pages/models/openai/main.tsx",
+    "title": "OpenAI GPT for Business Data Analysis | Datus",
+    "description": "Analyze company data with OpenAI GPT and Datus. Ask follow-up questions, use shared metrics and business relationships, and prepare reviewable reports.",
+    "image": "/og/models-openai-1200x630.png",
+    "imageAlt": "OpenAI GPT for Business Data Analysis | Datus",
+    "author": false,
+    "ogDescription": "Analyze company data with OpenAI GPT and Datus. Ask follow-up questions, use shared metrics and business relationships, and prepare reviewable reports.",
+    "twitterDescription": "Analyze company data with OpenAI GPT and Datus. Ask follow-up questions, use shared metrics and business relationships, and prepare reviewable reports."
   }
 ]

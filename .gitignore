@@ -57,3 +57,6 @@ yarn-debug.log*
 /solutions/financial-services-analytics/index.html
 
 /integrations/superset/index.html
+
+/models/claude/index.html
+/models/openai/index.html
