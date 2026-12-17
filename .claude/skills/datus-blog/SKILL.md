@@ -302,6 +302,8 @@ git push        # updates the SAME PR from Step 6 — never open a new one
 ### Step 8 — Report to the operator (中文)
 Send: chosen direction + rationale (type, Gate A, score), the sources you
 researched, the audit score and grade, the local review URL, and the PR link.
+For new posts, include the [Day 5 and Day 14 Search Console checklist](../../../docs/seo/blog-post-launch-checklist.md)
+in the handoff. Count from the live publication date, even if the PR merged earlier.
 
 ---
 
