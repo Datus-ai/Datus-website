@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import SiteLayout from '../../../components/SiteLayout';
+import LakeshoreDemo from '../../../modules/lakeshore-demo/LakeshoreDemo';
 import Breadcrumb from '../../../components/Breadcrumb';
 import GuideCallout from '../../../modules/whitepaper/GuideCallout';
 import FAQ from '../../../components/FAQ';
@@ -50,6 +51,7 @@ export default function SemanticLayerSolution() {
    <SemanticReuse/>
   </section>
   <div className="container" style={{paddingBlock:24}}><a className="solution-link" href={l("/apache-ossie/")}>{t.ossieGuide}</a></div>
+  <LakeshoreDemo video="walkthrough" />
   <SelectionGuide/>
   <GuideCallout topic="architecture" />
   <FAQ items={x.faqs} heading={x.faqTitle} currentUrl="/solutions/semantic-layer/"/>
