@@ -3,7 +3,7 @@ title: "Semantic Layer Requirements: A Real Running Data Example"
 description: "Semantic layer requirements explained through a real running-data project: metric definitions, architecture, SQL checks, and a practical validation checklist."
 author: "Joanna He"
 date: "2026-11-24"
-lastmod: "2026-11-24"
+lastmod: "2026-12-17"
 heroImage: "/images/semantic-layer-requirements/cover-generated.jpg"
 heroImageAlt: "A runner on a lavender track connects wearable observations to a semantic model and checked analytics"
 head:
@@ -159,13 +159,20 @@ These are query requirements as much as interpretation requirements. Date bounda
 
 ## Make sure the agent, dashboard, and report use the definition
 
-A saved model becomes useful when something actually queries it.
+The slides for my Datus talk on building a semantic layer follow a question from the runner to the warehouse. **What was my pace for the week?** The same calculation needs to survive a change of interface.
 
-The semantic layer architecture separates three jobs: the warehouse stores observations, the model defines calculations, and DOSI turns metric requests into database queries.
+| Step | What happens in the running example |
+| --- | --- |
+| Ask the agent | Select `measured_pace_s_per_km`, the athlete and the reporting week. |
+| Compile with DOSI | Read the metric and its source mapping from the Apache Ossie model. Generate SQL for the selected database with the relevant filters. |
+| Run in the warehouse | Aggregate matching time and distance from eligible observations, then divide the totals to calculate seconds per kilometer. |
+| Check the output | Compare the agent's answer with the weekly dashboard and the HTML report using the same records and dates. |
+
+On the two illustrative runs above, all three views should show **5:48/km**. If one shows **5:30/km**, check whether it averaged the two individual paces. You can reproduce the difference with the [standalone SQL example](/images/semantic-layer-requirements/pace-check.sql).
 
 <figure><a href="/images/semantic-layer-requirements/running-semantic-architecture.svg" target="_blank" rel="noopener"><img src="/images/semantic-layer-requirements/running-semantic-architecture.svg" alt="Running-data architecture: watch records enter a warehouse, reviewed definitions inform DOSI, and agents or reports request results" loading="lazy" decoding="async"></a><figcaption>Conceptual architecture of this project. Knowledge informs definitions; it does not replace recorded measurements. Each consumer still needs its actual query path checked.</figcaption></figure>
 
-Running knowledge informs model construction and interpretation. Datus Studio provides the workspace for building and inspecting the model and working with the agent. DOSI provides the semantic query path between model definitions and executable database queries.
+[Preview the AI Runner Tracker dashboard](/templates/running-analytics-dashboard/) to see how the project displays training history. The preview is a saved snapshot. The repository also includes a separate test case with fictional runners. To reproduce the 5:48/km result, use the two runs in the SQL example above.
 
 My personal warehouse used StarRocks; the project materials also include a local DuckDB version. The measured-pace excerpt above comes from the local DuckDB model. Those are separate execution contexts, so their results should only be compared after aligning data and query conditions.
 

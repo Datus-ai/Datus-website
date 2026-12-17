@@ -1,9 +1,9 @@
 ---
-title: "AI Data Exploration: Investigate Changes with Shared Metrics"
-description: "See AI data exploration in a retail example: clarify the question, inspect shared metrics, compare periods, drill into records, and check evidence with Datus."
+title: "AI Data Exploration: Why Did Customer Value Drop?"
+description: "Follow a retail team as it uses AI to investigate a drop in margin per customer, compare two months, check refund timing and trace the change to orders."
 author: "Evan Paul"
 date: "2026-11-30"
-lastmod: "2026-11-30"
+lastmod: "2026-12-17"
 heroImage: "/images/ai-data-exploration/cover-editorial.jpg"
 heroImageAlt: "Follow the Evidence: a highlighted chart point connects to a segment matrix and detail records"
 head:
@@ -15,21 +15,23 @@ head:
       href: https://datus.ai/blog/ai-data-exploration/
 ---
 
-# AI Data Exploration: Investigate Changes with Shared Metrics
+# AI Data Exploration: Why Did Customer Value Drop?
 
 ## TL;DR
 
-AI data exploration is an iterative investigation: clarify a business question, query relevant data, compare explanations and inspect the evidence. Datus Agent can use shared semantic definitions through DOSI so follow-up questions reuse modeled calculations, while people check the scope and decide what the findings justify.
+**Customer value fell. Did shoppers buy less, or did more refunds land this month?** AI data exploration starts by turning a broad question into a series of checks. In this retail example, the team defines customer value as margin per purchasing customer, compares two complete months and inspects the orders behind the biggest change.
 
-## A falling metric is the start of a question
+## Start with a question the team can check
 
-“Customer value is down. What happened?” A chart can show a decline without telling an analyst whether it reflects fewer purchases, larger refunds, a different customer population or incomplete data. The next useful step depends on what the first result reveals. An agent needs to adapt the investigation while keeping the calculation and the evidence inspectable.
+Try this prompt with a dataset that has a reviewed margin definition and a way to identify eligible customers.
 
-**AI data exploration uses an agent to help choose and execute analytical follow-ups, rather than stopping at a single natural-language query.** It can include discovering the relevant metric, asking for clarification, comparing groups and checking underlying records. The aim is to narrow uncertainty. A fluent explanation without supporting results does not complete the task.
+> Compare margin per purchasing customer for the last two complete months. Show total margin, eligible customer count and the ratio for each month. Keep the eligibility rules fixed. Break down the largest change by region and show which refund records I should check. Flag any missing data before drawing a conclusion.
 
-This article follows Northstar Living, a fictional retailer, through a proposed customer-value investigation. Conversation excerpts and interface diagrams are illustrative, not captured product output. There are no invented performance measurements or claimed findings from a live deployment. The example shows how an investigation should work when the relevant definitions, dimensions and data are available.
+If the average fell while total margin grew, look at the customer count first. A larger denominator can explain the arithmetic. To understand what changed for shoppers, the team still needs to inspect the order mix, costs and timing of refunds.
 
-<figure><video controls playsinline preload="none" poster="/product/ai-bi-hero/datus-dosi-flash-poster.jpg" style="width:100%;height:auto;aspect-ratio:16/9;border-radius:8px"><source src="/product/ai-bi-hero/datus-dosi-flash-web.mp4" type="video/mp4">Your browser cannot play this video.</video><figcaption>The existing Datus + DOSI product film shows model-driven analysis and presentation workflows. Northstar scenes use demonstration data; this is not a recording of the investigation below.</figcaption></figure>
+This walkthrough follows Northstar Living, a fictional retailer. Its conversation and diagrams illustrate an investigation. The video shows a separate Datus and DOSI demonstration.
+
+<figure><video controls playsinline preload="none" poster="/product/ai-bi-hero/datus-dosi-flash-poster.jpg" style="width:100%;height:auto;aspect-ratio:16/9;border-radius:8px"><source src="/product/ai-bi-hero/datus-dosi-flash-web.mp4" type="video/mp4">Your browser cannot play this video.</video><figcaption>Datus and DOSI use shared metric definitions to move from a question to a report in this product demo.</figcaption></figure>
 
 ## Clarify what customer value means before querying it
 

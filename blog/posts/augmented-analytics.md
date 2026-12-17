@@ -1,9 +1,9 @@
 ---
-title: "What Is Augmented Analytics? A Practical Business Example"
-description: "Learn what augmented analytics is, how it works, and where it helps. Follow a retail example linking AI-assisted analysis to shared metrics and human review."
+title: "What Is Augmented Analytics? 3 Examples and Tools"
+description: "Explore augmented analytics with examples in retail, logistics and finance. See what AI can flag, what people verify and how to evaluate a tool on your data."
 author: "Evan Paul"
 date: "2026-12-01"
-lastmod: "2026-12-01"
+lastmod: "2026-12-17"
 heroImage: "/images/augmented-analytics/cover-sales-review.jpg"
 heroImageAlt: "Why did sales fall? An illustrative net-sales review compares sales and refunds across two weeks, keeping metric, period and store scope visible"
 head:
@@ -18,17 +18,23 @@ head:
       href: https://datus.ai/blog/augmented-analytics/
 ---
 
-# What Is Augmented Analytics? A Practical Business Example
+# What Is Augmented Analytics? 3 Examples and Tools
 
 ## TL;DR
 
-Augmented analytics uses AI to help people prepare, explore and explain data. Its value comes from reducing the work needed to reach a checked answer, with business definitions, supporting evidence and human judgment kept visible.
+**Augmented analytics uses AI and machine learning to help people prepare data, spot changes and investigate possible explanations.** A store manager can compare sales with refunds, a logistics lead can trace late deliveries to shipments, and a finance analyst can match payouts to disputed payments.
 
-## What is augmented analytics?
+## Three examples of augmented analytics
 
-**Augmented analytics is the use of AI, machine learning and natural-language capabilities to assist people throughout data analysis.** It can help prepare data, identify patterns, suggest follow-up questions and explain results. People still define the business question, check the evidence and decide what action the findings support.
+In each of these illustrative cases, the first question sounds straightforward. The check in the last column can change what the team concludes.
 
-A regional manager sees falling sales and asks what changed. Getting a chart is one task. Working out whether the decline reflects fewer purchases, more refunds or incomplete data is another. Augmented analytics can help with both, provided the system can connect its answer to the definitions and records behind the number. The useful output is an explanation someone can inspect and use.
+| Business question | What the tool can help investigate | What a person should verify |
+| --- | --- | --- |
+| Retail · Why did net sales fall? | Separate purchases from refunds and compare stores. | Did a batch of older refunds post this week? |
+| Logistics · Which deliveries were late? | Compare delivery timestamps with promised dates by carrier. | Did the system keep the original promise or overwrite it when the order changed? |
+| Finance · Why is a payout smaller than expected? | Match the settlement batch to payments, fees and disputes. | Did a disputed payment and its reversal fall in different settlement periods? |
+
+Take the delivery question. A carrier might look perfectly punctual if every delay moves the promised date forward. Ask the tool to show the original and revised dates for a few orders before comparing carriers.
 
 This category extends beyond a chat box. <a href="https://www.ibm.com/think/topics/augmented-analytics" rel="nofollow noopener">IBM's definition</a> includes assistance with data preparation, model selection, insight generation and visualization. The same idea can appear in an existing BI platform, a notebook or an agent workflow. A product can offer some of these capabilities without automating every part of analysis.
 
@@ -111,7 +117,17 @@ A single product can combine these approaches. Existing dashboards may already p
 
 For the related concepts, see [generative AI for data analytics](/blog/generative-ai-data-analytics/) and [agentic analytics](/blog/what-is-agentic-analytics/). This article focuses on assistance across the analytical process, rather than ranking platforms or promising that an agent can own every decision.
 
-## What practitioners want from augmented analytics tools
+## How to compare augmented analytics tools
+
+Bring one case from the table above to a demo. Give every tool the same starting data and ask for three things.
+
+1. **Show the change.** Ask for the two periods, the relevant records and the calculation behind the alert.
+2. **Change one assumption.** Switch from revised delivery dates to original promises. Check that the carrier and time filters stay in place.
+3. **Hand the result to a colleague.** Can they trace one late delivery back to the order and reproduce the comparison?
+
+For a trial that includes both analysts and business managers, use these [five tests for AI data analysis tools](/blog/ai-data-analysis-tools/).
+
+### What teams need to verify
 
 Practitioner discussions make the review burden concrete. In an <a href="https://www.reddit.com/r/analytics/comments/1tfhb2r/validating_the_analysis_work_of_ai/" rel="nofollow noopener">r/analytics discussion about validating AI analysis</a>, u/Ok_Procedure199 described a manager generating an HTML analysis of customer-order returns and sharing it with product stakeholders. The analyst's question was how to verify it without doing the entire analysis again. That is one person's account, but it exposes a useful acceptance test: can another person check how the answer was obtained?
 
@@ -168,5 +184,5 @@ No. Generative AI is one enabling technology, used to create queries, narratives
 ## Related articles
 
 - [What Is a Semantic Layer?](/blog/what-is-semantic-layer/)
-- [AI Data Exploration: Investigate Changes with Shared Metrics](/blog/ai-data-exploration/)
+- [AI Data Exploration: Why Did Customer Value Drop?](/blog/ai-data-exploration/)
 - [Generative AI for Data Analytics: A Verified Workflow](/blog/generative-ai-data-analytics/)

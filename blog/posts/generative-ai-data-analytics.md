@@ -3,7 +3,7 @@ title: "Generative AI for Data Analytics: A Verified Workflow"
 description: "Learn how generative AI for data analytics connects business questions to shared metrics, verified calculations and reports, with a practical retail example."
 author: "Evan Paul"
 date: "2026-12-01"
-lastmod: "2026-12-01"
+lastmod: "2026-12-17"
 heroImage: "/images/generative-ai-data-analytics/cover-editorial.jpg"
 heroImageAlt: "Ask, Calculate, Verify: an illustrative comparison of gross sales increasing 4.17 percent and net sales decreasing 4.55 percent"
 head:
@@ -157,6 +157,10 @@ Explore the [Datus AI/BI solution](/solutions/ai-bi/) with one reviewed business
 
 It is the use of models that generate language or code to assist analytical work, including question clarification, query preparation, interpretation and report creation. Reliable numerical answers still depend on appropriate execution tools, definitions and source data. A generated explanation should be checked against the results it describes.
 
+### Can generative AI summarize analytics results?
+
+Yes. Give it the calculated figures, their definitions and the comparison period. In the [illustrative weekly sales data](/examples/generative-ai-data-analytics/weekly-sales.json), gross sales rose $500 while refunds rose $1,000. Net sales fell $500, from $11,000 to $10,500, a 4.55% decline. A useful summary explains that arithmetic and leaves the reason for the extra refunds open until someone checks the underlying records.
+
 ### How is generative AI different from predictive analytics?
 
 Generative AI produces content such as text, code or a presentation. Predictive analytics estimates an unknown or future quantity using a model that needs evaluation. They can work together: a generative assistant can help prepare a forecasting task or explain a forecast, while the predictive method supplies the estimate and its assessed limitations.
@@ -175,8 +179,8 @@ Only if its implementation includes an appropriate refresh or live-query mechani
 
 ## Related articles
 
-- [AI Data Exploration: Investigate Changes with Shared Metrics](/blog/ai-data-exploration/)
+- [AI Data Exploration: Why Did Customer Value Drop?](/blog/ai-data-exploration/)
 - [HTML Dashboards: Who Owns the Data and Permissions?](/blog/html-dashboard-data-permissions/)
 - [How Should AI Agents Validate Business Rules Before Reusing Them?](/blog/validate-business-rules-ai-agents/)
 
-For how AI assistance extends beyond generation to preparation, exploration and review, read [What Is Augmented Analytics? A Practical Business Example](/blog/augmented-analytics/).
+For how AI assistance extends beyond generation to preparation, exploration and review, read [What Is Augmented Analytics? 3 Examples and Tools](/blog/augmented-analytics/).

@@ -198,6 +198,6 @@ No. It is a static HTML output containing the values generated from the fixture.
 
 ## Related articles
 
-- [AI Data Exploration: Investigate Changes with Shared Metrics](/blog/ai-data-exploration/)
+- [AI Data Exploration: Why Did Customer Value Drop?](/blog/ai-data-exploration/)
 - [From Existing SQL to Reusable Business Metrics](/blog/sql-to-business-metrics/)
 - [HTML Dashboards: Who Owns the Data and Permissions?](/blog/html-dashboard-data-permissions/)
