@@ -6,6 +6,7 @@ import { useLeadFormTracking } from "../hooks/useLeadFormTracking";
 import { useLocale } from "../i18n/LocaleContext";
 import { UI } from "../i18n/ui";
 import { trackLeadRequest } from "../lib/demo-tracking";
+import { LeadContactFields, readLeadContact } from "./LeadContactFields";
 import DataStackPicker from "./DataStackPicker";
 import "./lead-form-surface.css";
 
@@ -45,6 +46,7 @@ export default function EnterpriseForm() {
       name: form.name.trim(),
       email: form.email.trim(),
       company: form.company.trim(),
+      ...readLeadContact(e.currentTarget),
       data_stack: stacks.join(", "),
       problem: form.problem.trim(),
       source: "datus.ai — Enterprise page form",
@@ -88,6 +90,7 @@ export default function EnterpriseForm() {
           value={form.email} onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))} />
       </div>
 
+      <LeadContactFields prefix="ent" />
       <DataStackPicker value={stacks} onChange={value => { tracking.start(); setStacks(value); }} disabled={status === "submitting"} />
 
       <div>

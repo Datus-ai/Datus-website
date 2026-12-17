@@ -51,8 +51,19 @@ try {
    assert.equal(posts.length,0,'Choosing a stack must not submit');
    assert.equal(await page.$eval('button[data-stack="Snowflake"]',e=>e.getAttribute('aria-pressed')),String(consent));
   }
-  const submit = 'form button[type=submit]';
+  const submit = `form:has(#${fixture.prefix}-email) button[type=submit]`;
   const name = `#${fixture.prefix}-name`, email = `#${fixture.prefix}-email`, company = `#${fixture.prefix}-company`;
+  const phone = '#' + fixture.prefix + '-phone', wechat = '#' + fixture.prefix + '-wechat';
+  const phoneValue = consent ? '+86 138 0000 1234' : '0571-55551234';
+  const wechatValue = 'demo_contact_id';
+  if (locale === 'zh') {
+   assert.equal(await page.$eval(phone, e => e.required && e.type === 'tel' && e.autocomplete === 'tel'), true);
+   assert.equal(await page.$eval(wechat, e => e.required), false);
+   assert.equal(await page.$eval(phone,e=>e.validity.valueMissing),true);
+   await page.type(phone,phoneValue);
+  } else {
+   assert.equal(await page.$('input[name="phone"],input[name="wechat"]'), null);
+  }
   await page.click(submit); assert.equal(posts.length,0);
   await page.type(name,'   '); await page.type(company,'Example Company'); await page.type(email,'reviewer@example.com');
   await page.click(submit); assert.equal(posts.length,0,'Whitespace-only name must not submit');
@@ -60,6 +71,20 @@ try {
   await page.$eval(email,e=>e.select()); await page.type(email,'invalid');
   await page.click(submit); assert.equal(posts.length,0);
   await page.$eval(email,e=>e.select()); await page.type(email,'reviewer@example.com');
+  if (locale === 'zh') {
+   for (const invalid of ['', '   ', 'invalid', '123']) {
+    await page.$eval(phone,e=>e.select());
+    await page.keyboard.press('Backspace');
+    if (invalid) await page.type(phone,invalid);
+    assert.equal(await page.$eval(phone,e=>e.checkValidity()),false);
+    await page.click(submit);
+    assert.equal(posts.length,0,'An invalid phone must not submit');
+   }
+   await page.$eval(phone,e=>e.select());
+   await page.type(phone,phoneValue);
+   assert.equal(await page.$eval(phone,e=>e.checkValidity()),true);
+   if (consent) await page.type(wechat,'  '+wechatValue+'  ');
+  }
   await page.type(`#${fixture.prefix}-${fixture.message}`,'A sample business question');
   await page.click(submit); await page.waitForSelector('[role=alert]');
   assert.equal(posts.length,1);
@@ -74,7 +99,14 @@ try {
   assert.equal(posts.length,2); assert.equal(posts[1].email,'reviewer@example.com');
   if (hasStacks) assert.equal(posts[1].data_stack,expectedStack);
   if (fixture.prefix==='demo') {assert.equal(posts[1].page,path); assert.equal(posts[1].locale,locale);}
+  for (const payload of posts) {
+   if (locale === 'zh') assert.equal(payload.phone,phoneValue);
+   else assert(!('phone' in payload));
+   if (locale === 'zh' && consent) assert.equal(payload.wechat,wechatValue);
+   else assert(!('wechat' in payload),'Omit WeChat on English forms and when optional input is empty');
+  }
   const allEvents=await page.evaluate(()=>window.testEvents);
+  assert(![phoneValue,wechatValue].some(value=>JSON.stringify(allEvents).includes(value)), 'Contact details must stay out of analytics');
   assert.equal(allEvents.filter(x=>x[1]==='lead_form_start').length,consent?1:0);
   assert.equal(allEvents.filter(x=>x[1]==='lead_form_submit').length,consent?2:0);
   assert.equal(allEvents.filter(x=>x[1]==='lead_form_error').length,consent?1:0);

@@ -6,6 +6,7 @@ import { useLocale } from "../i18n/LocaleContext";
 import { UI } from "../i18n/ui";
 import { trackLeadRequest } from "../lib/demo-tracking";
 import { useLeadFormTracking } from "../hooks/useLeadFormTracking";
+import { LeadContactFields, readLeadContact } from "./LeadContactFields";
 import "./lead-form-surface.css";
 
 type Status = "idle" | "submitting" | "success" | "error";
@@ -109,6 +110,7 @@ export function EnterpriseInquiryDialog({
       name: form.name.trim(),
       email: form.email.trim(),
       company: form.company.trim(),
+      ...readLeadContact(e.currentTarget),
       role: form.role.trim(),
       message: form.message.trim(),
       source,
@@ -395,6 +397,8 @@ export function EnterpriseInquiryDialog({
                     />
                   </div>
                 </div>
+
+                <LeadContactFields prefix="enterprise" />
 
                 <div>
                   <label htmlFor="enterprise-message" style={labelStyle}>

@@ -126,6 +126,12 @@ export type UiMessages = {
     fullName: string;
     company: string;
     workEmail: string;
+    additionalContact?: {
+      phone: string;
+      phoneHint: string;
+      wechat: string;
+      notice: string;
+    };
     dataStack: string;
     optional: string;
     problem: string;
@@ -518,6 +524,12 @@ export const UI: Record<Locale, UiMessages> = {
       fullName: "姓名 *",
       company: "公司 *",
       workEmail: "工作邮箱 *",
+      additionalContact: {
+        phone: "电话号码",
+        phoneHint: "请至少输入 6 位数字，可包含国际区号、空格、括号和连字符。",
+        wechat: "微信号",
+        notice: "我们通过 Formspree 接收你的联系方式，用于跟进本次咨询。",
+      },
       dataStack: "团队目前使用哪些数据平台？",
       optional: "（选填）",
       problem: "你想解决什么问题？（选填）",
