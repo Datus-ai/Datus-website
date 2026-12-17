@@ -1,5 +1,7 @@
 # Datus.ai SEO 专用检查清单（已执行版）
 
+> 新文章上线后，请按[第 5 天和第 14 天的 Search Console 检查清单](./docs/seo/blog-post-launch-checklist.md)复盘。下方保留旧版站点的检查记录。
+
 更新日期：2026-02-26
 范围：主站 React + Blog(VitePress)
 

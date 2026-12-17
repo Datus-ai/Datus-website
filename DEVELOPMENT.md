@@ -162,6 +162,9 @@ Content here...
 4. **Preview**: visit `/blog/` on the dev server (`npm run dev`, 5173) or the
    preview server (`npm run preview`, 4173).
 
+5. **After publication**, follow the [Day 5 and Day 14 Search Console checklist](./docs/seo/blog-post-launch-checklist.md)
+   to find relevant queries with few clicks and check how they perform after edits.
+
 ## Key Commands
 
 - `npm run dev` - Development mode
