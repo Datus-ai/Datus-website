@@ -1056,6 +1056,7 @@ land on the new article by design.
 - Branch: blog/semantic-layer-requirements
 - Status: operator approved submission for PR review; not merged or published.
 - Date: 2026-11-24
+- Refreshed 2026-12-17: Added the pace query walkthrough, manual check and running dashboard preview.
 
 - Operator review update: non-photo running/model cover; standalone two-sentence TL;DR and separate introduction; portrait article layout for the talk-derived ontology.
 
@@ -1124,6 +1125,7 @@ land on the new article by design.
 - Visuals: native vector investigative cover and responsive hypothesis/evidence diagram. Category Agentic Analytics. Reciprocal from retail ontology example.
 - Links: semantic-model-examples, data-ontology-example, validate-business-rules-ai-agents, row-level-security-ai-analytics, solutions/ai-bi; Studio CTA. Glossary unchanged.
 - Branch blog/ai-data-exploration. PR https://github.com/Datus-ai/Datus-website/pull/158. Status open; not merged. Date 2026-11-30.
+- Refreshed 2026-12-17: Opened with the customer value investigation and a reusable prompt for a two-month check.
 
 - Operator visual revision: replace the SVG cover with a built-in image-model editorial illustration following Datus VI (purple/ivory/charcoal, semantic lens and evidence paths). Web JPEG saved at blog/public/images/ai-data-exploration/cover-generated.jpg. Local review only.
 
@@ -1165,6 +1167,7 @@ land on the new article by design.
 - Internal links: ai-data-exploration, html-dashboard-data-permissions, validate-business-rules-ai-agents, solutions/ai-bi. Reciprocal from ai-data-exploration. Glossary updated: no. Category: Agentic Analytics.
 - Audit: checker14 pass,1 known download-path warning,0fail; full build/SEO pass(78marketing/129articles). Download verified in preview; responsive visual checks recorded locally.
 - Branch: codex/blog-generative-ai-data-analytics. PR: https://github.com/Datus-ai/Datus-website/pull/161. Status: open; not merged. Date: 2026-12-01.
+- Refreshed 2026-12-17: Added a worked summary of gross sales, refunds and net sales to the FAQ.
 
 
 
@@ -1181,6 +1184,7 @@ land on the new article by design.
 - Category: Agentic Analytics. Date: 2026-12-01.
 - Validation: production build, SEO and desktop/tablet/mobile checks passed.
 - PR: https://github.com/Datus-ai/Datus-website/pull/163. Status: open; not merged.
+- Refreshed 2026-12-17: Added three industry examples and a practical tool evaluation exercise.
 
 ### sql-python-ai-analysis-workflow
 - Title: SQL and Python for AI Data Analysis: A Practical Workflow
@@ -1197,6 +1201,7 @@ land on the new article by design.
 - Category: Agentic Analytics. Date: 2026-12-02.
 - Validation: production build and SEO checks passed.
 - PR: https://github.com/Datus-ai/Datus-website/pull/165. Status: open; not merged.
+- Refreshed 2026-12-17: Moved five role-based checks ahead of the product comparison and clarified how to run the pilot.
 
 
 ### build-ai-context-layer
