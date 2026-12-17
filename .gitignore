@@ -61,3 +61,10 @@ yarn-debug.log*
 
 /models/claude/index.html
 /models/openai/index.html
+
+# Generated embedded analytics and template entries.
+/solutions/embedded-analytics/index.html
+/templates/index.html
+/templates/retail-dashboard/index.html
+/templates/retail-inventory-analysis/index.html
+/templates/running-analytics-dashboard/index.html

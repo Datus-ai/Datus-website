@@ -1,5 +1,5 @@
 /** Shared Solutions groups for the React and static-blog navigation. */
-export function solutionGroups(labels) {
+export function solutionGroups(labels, growth) {
   return [
     {
       label: labels.byUseCase,
@@ -9,6 +9,7 @@ export function solutionGroups(labels) {
         { label: labels.aiBi, href: "/solutions/ai-bi/", description: labels.aiBiDesc },
         { label: labels.aiChatbot, href: "/chatbot/", description: labels.aiChatbotDesc },
         { label: labels.composableAnalytics, href: "/solutions/composable-analytics/", description: labels.composableAnalyticsDesc },
+        { label: growth.embeddedNav, href: "/solutions/embedded-analytics/", description: growth.embeddedDesc },
       ],
     },
     {
