@@ -16,7 +16,7 @@ export const cookiePolicy: Record<Locale, ICookiePolicy> = {
   en: {
     title: "Cookie & Local Storage Policy",
     lead: "What Datus stores in your browser, why we use it, and how you can choose.",
-    updated: "Last updated: December 14, 2026",
+    updated: "Last updated: December 17, 2026",
     scope:
       "Applies to datus.ai and Datus Studio. Analytics choices are managed separately on each site and browser. On the website, the choice also controls temporary campaign-source storage. The Studio product-event collection described below applies only to Datus Studio, not the website.",
     sections: [
@@ -65,7 +65,7 @@ export const cookiePolicy: Record<Locale, ICookiePolicy> = {
       {
         title: "Third Parties and Private Deployments",
         paragraphs: [
-          "Our newsletter forms send your email and signup details directly to Buttondown when submitted. They do not load Buttondown scripts when displayed or add browser storage. With analytics consent, the website measures submission attempts without including the email address. Buttondown manages email confirmation. Google Analytics is provided by Google. Google sign-in and enterprise SSO also involve identity providers when those functions are used, and the providers apply their own policies. Private deployments have different configurations: public Google Analytics is disabled, and operators should provide notices appropriate to their deployment.",
+          "The newsletter form submits directly to Buttondown. Datus forwards whitepaper requests to Buttondown. Neither form loads Buttondown scripts when displayed or adds browser storage. With analytics consent, the website measures submission attempts without including the email address. Buttondown manages email confirmation. Google Analytics is provided by Google. Google sign-in and enterprise SSO also involve identity providers when those functions are used, and the providers apply their own policies. Private deployments have different configurations: public Google Analytics is disabled, and operators should provide notices appropriate to their deployment.",
         ],
       },
       {
@@ -131,7 +131,7 @@ export const cookiePolicy: Record<Locale, ICookiePolicy> = {
   zh: {
     title: "Cookie 与本地存储政策",
     lead: "了解 Datus 在浏览器中保存什么、为什么保存，以及你如何作出选择。",
-    updated: "更新于 2026 年 12 月 14 日",
+    updated: "更新于 2026 年 12 月 17 日",
     scope:
       "适用于 datus.ai 与 Datus Studio。两个站点、不同浏览器分别管理使用分析选择；官网的选择还控制推广来源参数的临时保存。下文的 Studio 功能使用事件仅适用于 Datus Studio，官网没有这套自建埋点。",
     sections: [
@@ -180,7 +180,7 @@ export const cookiePolicy: Record<Locale, ICookiePolicy> = {
       {
         title: "第三方服务与私有部署",
         paragraphs: [
-          "邮件订阅表单仅在提交时将邮箱与订阅信息发送给 Buttondown。展示表单不会加载 Buttondown 脚本，也不新增浏览器存储。在你同意使用分析后，官网会统计提交动作，但不会在分析事件中包含邮箱。邮箱确认由 Buttondown 管理。Google Analytics 由 Google 提供。使用 Google 登录或企业 SSO 时，也会涉及身份提供方，其站点适用自身政策。私有部署配置不同：公共 Google Analytics 默认不启用，部署方应提供与实际配置一致的说明。",
+          "提交订阅表单时，你的信息会直接发送给 Buttondown。申请白皮书时，Datus 会将申请信息转交给 Buttondown。展示表单不会加载 Buttondown 脚本，也不新增浏览器存储。在你同意使用分析后，官网会统计提交动作，但不会在分析事件中包含邮箱。邮箱确认由 Buttondown 管理。Google Analytics 由 Google 提供。使用 Google 登录或企业 SSO 时，也会涉及身份提供方，其站点适用自身政策。私有部署配置不同：公共 Google Analytics 默认不启用，部署方应提供与实际配置一致的说明。",
         ],
       },
       {

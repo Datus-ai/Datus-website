@@ -1,5 +1,22 @@
 [
   {
+    "path": "/resources/semantic-layer-whitepaper/check-email/",
+    "entry": "/src/pages/resources/whitepaper/receipt-main.tsx",
+    "title": "Check Your Inbox for the Semantic Layer Guide | Datus",
+    "description": "Confirm your email address and look for a separate email with the download link for the Datus semantic layer guide.",
+    "image": "/og/solutions-semantic-layer-1200x630.png",
+    "robots": "noindex, follow",
+    "author": false
+  },
+  {
+    "path": "/resources/semantic-layer-whitepaper/",
+    "entry": "/src/pages/resources/whitepaper/main.tsx",
+    "title": "A Buyer’s Guide to Semantic Layers for AI Agents | Datus",
+    "description": "Get the free 16-page Datus guide. Compare four semantic layer architectures, verify AI answers with a retail example and plan a 90-day pilot.",
+    "image": "/og/solutions-semantic-layer-1200x630.png",
+    "author": false
+  },
+  {
     "path": "/solutions/financial-services-analytics/",
     "entry": "/src/pages/solutions/financial-services-analytics/main.tsx",
     "title": "AI Payment Analytics for Financial Services | Datus",

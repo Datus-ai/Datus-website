@@ -12,6 +12,9 @@ import type { Locale } from "./config";
 export type UiMessages = {
   newsletter: Record<'name' | 'lead' | 'email' | 'subscribe' | 'consent' | 'privacyBefore' | 'privacy' | 'privacyAfter' | 'menuLabel' | 'compactNotice', string>;
   policyUpdated: string;
+  whitepaper: string;
+  guide: Record<'title' | 'label' | 'downloads' | 'cta' | 'blogDesc' | 'examplesDesc' |
+    'architecture' | 'trust' | 'migration' | 'pilot', string>;
   theme: { toDark: string; toLight: string };
   install: { terminal: string; quickInstall: string; copy: string; copied: string; failed: string; example: string };
   nav: {
@@ -191,6 +194,19 @@ export const UI: Record<Locale, UiMessages> = {
   en: {
     newsletter: {"name": "DatusAI Newsletter", "lead": "Context-layer insights, events and Datus product updates.", "email": "Email address", "subscribe": "Subscribe", "consent": "By subscribing, you agree to receive the DatusAI Newsletter. Unsubscribe at any time.", "privacyBefore": "We use Buttondown to manage subscriptions. See our ", "privacy": "Privacy Statement", "privacyAfter": ".", "menuLabel": "Newsletter", "compactNotice": "Updates via Buttondown. Unsubscribe anytime. "},
     policyUpdated: "Last updated",
+    whitepaper: "Semantic Layer Whitepaper",
+    guide: {
+      title: "A buyer’s guide to semantic layers for AI agents",
+      label: "Whitepaper",
+      downloads: "Downloadable resources",
+      cta: "Get the whitepaper",
+      blogDesc: "Perspectives and practical guides on AI and data.",
+      examplesDesc: "Run retail and fitness examples locally with DOSI.",
+      architecture: "Compare four architectures and decide when your warehouse or BI tools can handle the job.",
+      trust: "See how a retail team checks an agent’s replenishment advice against the metrics in its BI reports.",
+      migration: "Identify which existing models and reports to keep, what to migrate first and how to check the results.",
+      pilot: "Plan a 90-day pilot with a decision tree, a retail example and checks for answer quality.",
+    },
     theme: { toDark: "Switch to dark mode", toLight: "Switch to light mode" },
     install: { terminal: "Terminal", quickInstall: "Quick install", copy: "Copy install command", copied: "Copied", failed: "Could not copy — select the command", example: "Example session" },
     nav: {
@@ -373,6 +389,19 @@ export const UI: Record<Locale, UiMessages> = {
   zh: {
     newsletter: {"name": "DatusAI Newsletter", "lead": "获取业务上下文的行业洞察、活动资讯与 Datus 产品更新。", "email": "邮箱地址", "subscribe": "订阅邮件", "consent": "订阅后将收到 DatusAI Newsletter，可随时通过邮件中的链接退订。", "privacyBefore": "我们使用 Buttondown 管理订阅。详情见", "privacy": "隐私声明", "privacyAfter": "。", "menuLabel": "邮件订阅", "compactNotice": "由 Buttondown 管理，可随时退订。"},
     policyUpdated: "最后更新",
+    whitepaper: "语义层白皮书",
+    guide: {
+      title: "面向 Agent 的语义层选型指南",
+      label: "白皮书",
+      downloads: "可下载资源",
+      cta: "获取白皮书",
+      blogDesc: "阅读 AI 与数据领域的行业洞察和实践指南。",
+      examplesDesc: "用 DOSI 在本地运行零售和跑步分析示例。",
+      architecture: "对比四种架构，判断现有数仓和 BI 能否满足需求，何时需要独立语义层。",
+      trust: "通过零售补货案例，了解团队如何对照 BI 报表里的指标，核验 Agent 给出的建议。",
+      migration: "判断哪些模型和报表可以保留、哪些值得优先迁移，以及如何核对迁移前后的结果。",
+      pilot: "借助选型决策树和零售案例规划 90 天试点，明确如何验收 Agent 的分析结果。",
+    },
     theme: { toDark: "切换到深色模式", toLight: "切换到浅色模式" },
     install: { terminal: "终端", quickInstall: "快速安装", copy: "复制安装命令", copied: "已复制", failed: "复制失败，请选择命令复制", example: "示例会话" },
     nav: {

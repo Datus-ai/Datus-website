@@ -120,6 +120,7 @@ export function buildPagesSitemap(i18n, lastmod) {
   const { MIRRORED_PATHS, ENGLISH_ONLY_PATHS, LOCALES, absoluteUrl, alternateLinks } = i18n;
   const entries = [];
   for (const path of MIRRORED_PATHS) {
+    if (path === "/resources/semantic-layer-whitepaper/check-email/") continue; // Private workflow instructions are noindex.
     const links = Object.entries(alternateLinks(path))
       .map(([code, url]) => `    <xhtml:link rel="alternate" hreflang="${code}" href="${url}" />`)
       .join("\n");

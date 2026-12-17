@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ArrowUpRight, ArrowRight, MousePointer2, Network, Braces, Route, CheckCircle2 } from 'lucide-react';
 import SiteLayout from '../../../components/SiteLayout';
 import Breadcrumb from '../../../components/Breadcrumb';
+import GuideCallout from '../../../modules/whitepaper/GuideCallout';
 import FAQ from '../../../components/FAQ';
 import { useT,useHref,useLocale } from '../../../i18n/LocaleContext';
 import { UI } from '../../../i18n/ui';
@@ -32,6 +33,7 @@ export default function OntologyPage(){
  <section className="container onto-section" id="use-context"><span className="eyebrow">{t.access.eyebrow}</span><h2>{t.access.title}</h2><div className="onto-access">{t.access.cards.map((c,i)=><article key={c.title}><AccessIllustration kind={i}/><h3>{c.title}</h3><p>{c.body}</p><a className="onto-link" href={c.href}>{c.label}<ArrowUpRight size={16}/></a></article>)}</div></section>
  <section className="onto-band"><div className="container onto-section"><span className="eyebrow">{t.differences.eyebrow}</span><h2>{t.differences.title}</h2><p className="onto-lead">{t.differences.lead}</p><div className="onto-table" role="region" aria-label={t.differences.title} tabIndex={0}><table><thead><tr>{t.differences.columns.map(c=><th scope="col" key={c}>{c}</th>)}</tr></thead><tbody>{t.differences.rows.map(([label,...values])=><tr key={label}><th scope="row">{label}</th>{values.map(v=><td key={v}>{v}</td>)}</tr>)}</tbody></table></div><p className="onto-note">{t.differences.note}</p></div></section>
  <section className="onto-band"><div className="container onto-section onto-closing"><h2>{t.closing.title}</h2><p className="onto-lead">{t.closing.body}</p><div className="onto-actions"><a className="btn btn-primary btn-lg" href={studioCtaUrl(STUDIO_START_URL,'ontology_closing',locale)}>{t.primary}<ArrowUpRight size={17}/></a><a className="onto-link" href={guide}>{t.closing.docs}<ArrowUpRight size={16}/></a></div></div></section>
+ <GuideCallout topic="trust" />
  <FAQ items={t.faqs} heading={t.faqTitle} currentUrl="/solutions/ontology/"/>
  <section className="container onto-related"><h2>{t.relatedTitle}</h2><div>{t.related.map(r=><a className="onto-link" key={r.href} href={l(r.href)}>{r.title}<ArrowUpRight size={15}/></a>)}</div></section>
  </SiteLayout>;

@@ -36,6 +36,18 @@ export const ZH_PAGE_META: Record<string, PageMeta> = {
 "/solutions/embedded-analytics/": {"title": "嵌入式分析：把共享指标带入业务应用 | Datus", "description": "在业务应用中嵌入已审阅的看板与报告。体验 Lakeshore 参考应用，了解 Datus 的共享定义、访问方式与结果刷新。", "ogTitle": "嵌入式分析：把共享指标带入业务应用 | Datus", "ogDescription": "在业务应用中嵌入已审阅的看板与报告。体验 Lakeshore 参考应用，了解 Datus 的共享定义、访问方式与结果刷新。"},
 "/templates/": {"title": "可运行的 HTML 报告与 Dashboard 模板 | Datus", "description": "用 DOSI 与 DuckDB 在本地运行零售和跑步分析示例，复制 Agent 提示词与 CLI 命令，在 GitHub 查看完整项目。", "ogTitle": "可运行的 HTML 报告与 Dashboard 模板 | Datus", "ogDescription": "用 DOSI 与 DuckDB 在本地运行零售和跑步分析示例，复制 Agent 提示词与 CLI 命令，在 GitHub 查看完整项目。"},
 
+  "/resources/semantic-layer-whitepaper/check-email/": {
+    title: "请查收邮件｜Datus 语义层选型指南",
+    description: "请按邮件中的提示验证邮箱，再查收含有 Datus 语义层选型指南下载链接的邮件。",
+    ogTitle: "请查收邮件｜Datus 语义层选型指南",
+    ogDescription: "验证邮箱后，请在收件箱中查收白皮书下载链接。",
+  },
+  "/resources/semantic-layer-whitepaper/": {
+    title: "面向 Agent 的语义层选型指南｜Datus 白皮书",
+    description: "免费获取 16 页中文白皮书。对比四种语义层架构，通过零售补货案例了解如何验证 Agent 的分析结果、评估数据边界并规划 90 天试点。",
+    ogTitle: "面向 Agent 的语义层选型指南｜Datus 白皮书",
+    ogDescription: "从架构选型到验证分析结果，了解企业如何让 AI Agent 和 BI 统一指标口径。",
+  },
   "/apache-ossie/": {
     title: "Apache Ossie：面向 AI 与 BI 的开放语义模型 | Datus",
     description: "了解 Apache Ossie（原名 OSI）的项目历史、社区治理、YAML 与 JSON 模型、跨工具转换路径，以及 DOSI 原生执行。",

@@ -1,9 +1,10 @@
 import { ArrowUpRight } from "lucide-react";
-import { useHref, useT } from "../i18n/LocaleContext";
+import { useHref, useLocale, useT } from "../i18n/LocaleContext";
 import { RESOURCES } from "../content/resources";
 
 export default function HomeResources() {
   const t = useT(RESOURCES);
+  const locale = useLocale();
   const l = useHref();
   return <section id="resources" className="nordic-section nordic-wrap nordic-resources" aria-labelledby="resources-heading">
     <div className="nordic-resources__head">
@@ -14,7 +15,10 @@ export default function HomeResources() {
       {t.items.map(item => <article className={`nordic-resource nordic-resource--${item.variant}`} key={item.href}>
         <a className="nordic-resource__link" href={l(item.href)}>
           <div className="nordic-resource__image" aria-hidden="true">
-            <img src={item.image} alt="" loading="lazy" width="640" height="426"/>
+            {item.variant === 'guide' ? <>
+              <img className="spotlight-page" src={`/whitepaper/opening-${locale}.png`} alt="" loading="lazy" width="653" height="924"/>
+              <img className="spotlight-cover" src={item.image} alt="" loading="lazy" width="653" height="924"/>
+            </> : <img src={item.image} alt="" loading="lazy" width="640" height="426"/>}
             {item.variant === 'release' && <span className="nordic-resource__version">0.4.2<span>Datus agent</span></span>}
           </div>
           <div className="nordic-resource__body">

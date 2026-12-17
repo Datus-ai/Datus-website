@@ -1,5 +1,6 @@
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import Breadcrumb from '../../../components/Breadcrumb';
+import GuideCallout from '../../../modules/whitepaper/GuideCallout';
 import FAQ from '../../../components/FAQ';
 import { HomeArchitectureDiagram } from '../../../components/HomeNarrative';
 import SiteLayout from '../../../components/SiteLayout';
@@ -43,6 +44,7 @@ export default function AiBiSolution() {
 
     <StackFit/>
 
+    <GuideCallout topic="trust" />
     <FAQ items={t.faqs} heading={t.faqTitle} currentUrl="/solutions/ai-bi/"/>
     <section className="container ai-bi-reading" aria-labelledby="ai-bi-reading-title"><h2 id="ai-bi-reading-title">{t.reading}</h2><div>{t.resources.map(item=><a key={item.href} href={l(item.href)}>{item.title}<ArrowUpRight size={15}/></a>)}</div></section>
     <section id="how-it-works" className="ai-bi-band ai-bi-flow" aria-labelledby="ai-bi-flow-title"><div className="container ai-bi-section">

@@ -1,3 +1,4 @@
+import { whitepaperPreview } from './scripts/lib/whitepaper-preview.mjs';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react-swc';
 import path from 'path';
@@ -138,7 +139,7 @@ export default defineConfig(() => ({
     pageShells({ root: __dirname, pages: PAGE_ENTRIES, redirects: PAGE_REDIRECTS, site: SITE }),
     react(),
     { name: 'site-theme', transformIndexHtml: withSiteTheme },
-    cleanUrls(), zhDevRoutes(), serveBuiltBlog(), serveBlogPublic(),
+    whitepaperPreview(), cleanUrls(), zhDevRoutes(), serveBuiltBlog(), serveBlogPublic(),
   ],
   base: '/',
   publicDir: 'src/public', 

@@ -738,6 +738,7 @@ body {
 @media (max-width: 1320px) {
   /* static blog nav: burger toggles `.open` (React nav uses its own menu) */
   .site-nav.open .site-nav__links {
+    margin-left: 0;
     display: flex;
     flex-direction: column;
     align-items: stretch;
@@ -938,4 +939,102 @@ body {
 }
 @media (max-width: 560px) {
   .osi-field-products { grid-template-columns: 1fr; }
+}
+
+/* Resources and guide previews are shared with the static blog. */
+.nav-dd__menu--resources {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.42fr);
+  align-items: center;
+  width: 570px;
+  max-width: calc(100vw - 48px);
+  padding: 12px;
+  gap: 12px;
+  left: -132px;
+}
+.nav-dd__menu--resources::before {
+  content: "";
+  position: absolute;
+  inset: -11px 0 auto;
+  height: 11px;
+}
+.nav-dd__menu--resources .nav-dd__item-desc { display: block; margin-top: 5px; }
+.field-guide-wrap.container { padding-block: clamp(18px, 3vw, 40px); }
+.post-main .field-guide-wrap { margin: 38px 0; }
+.prose a.field-guide { color: var(--ink); text-decoration: none; }
+a.field-guide {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: "book info" "book action";
+  gap: 12px 20px;
+  align-items: center;
+  padding: 18px;
+  color: var(--ink);
+  text-align: left;
+  text-decoration: none;
+  white-space: normal;
+  border-radius: var(--r);
+  background: radial-gradient(ellipse at left bottom, color-mix(in srgb, var(--brand-bright) 11%, transparent), transparent 67%), var(--brand-soft);
+}
+a.field-guide:focus-visible { outline: 2px solid var(--brand-bright); outline-offset: 3px; }
+.field-guide__book {
+  grid-area: book;
+  display: block;
+  width: 80px;
+  aspect-ratio: 653 / 924;
+  transform: rotate(-5deg);
+  box-shadow: 1px 1px 0 #ebe9e7, 3px 2px 0 #bbb8c4, 3px 8px 12px #140c3533;
+}
+.field-guide .field-guide__book img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+}
+/* Don't fetch the full cover for a menu the reader hasn't opened. */
+.site-nav:not(.open) .nav-dd:not(:hover):not(:focus-within) .field-guide--menu .field-guide__book img { display: none; }
+.field-guide__copy { grid-area: info; align-self: end; display: grid; gap: 7px; }
+.field-guide__label { font-size: 10px; text-transform: uppercase; letter-spacing: .1em; font-weight: 650; color: var(--brand-bright); line-height: 1.4; }
+.field-guide__title { font-size: 17px; line-height: 1.25; font-weight: 580; letter-spacing: -.02em; text-wrap: balance; }
+.field-guide__action {
+  grid-area: action;
+  align-self: start;
+  color: var(--brand-bright);
+  font-size: 13px;
+  font-weight: 550;
+  line-height: 1.4;
+}
+.field-guide:is(:hover,:focus-visible) .field-guide__action { text-decoration: underline; text-underline-offset: 4px; }
+.field-guide--mobile { margin-top: 10px; }
+.field-guide--inline .field-guide__summary { font-size: 15px; line-height: 1.55; color: var(--ink-dim); }
+.field-guide--inline .field-guide__label { font-size: 11px; }
+.field-guide--inline .field-guide__title { font-size: clamp(21px, 2.1vw, 30px); line-height: 1.2; font-weight: 540; }
+a.field-guide--inline { padding: 28px 36px; column-gap: 32px; }
+.field-guide--inline .field-guide__book { width: 108px; }
+.field-guide--inline .field-guide__action { font-size: 15px; }
+@media (min-width: 960px) {
+  .field-guide-wrap.container .field-guide--inline { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "book info action"; padding: 30px 4%; }
+  .field-guide-wrap.container .field-guide--inline .field-guide__copy { align-self: center; max-width: 660px; gap: 10px; }
+  .field-guide-wrap.container .field-guide--inline .field-guide__action {
+    align-self: center;
+    padding: 14px 20px;
+    color: white;
+    background: var(--brand);
+    border-radius: var(--r);
+  }
+  .post-main .field-guide--inline .field-guide__title { font-size: 24px; }
+}
+@media (max-width: 1320px) {
+  .site-nav.open .nav-dd__menu--resources { display: block; width: auto; max-width: none; }
+  .site-nav.open .nav-dd__menu--resources::before { content: none; }
+}
+@media (max-width: 620px) {
+  a.field-guide { padding: 18px; gap: 10px 17px; }
+  .field-guide__book, .field-guide--inline .field-guide__book { width: clamp(60px, 19vw, 86px); }
+  .field-guide--inline .field-guide__title { font-size: 19px; }
+  .field-guide--inline .field-guide__summary { font-size: 14px; }
+  .field-guide__label { letter-spacing: .06em; }
+  .field-guide--inline .field-guide__action { font-size: 14px; }
 }
