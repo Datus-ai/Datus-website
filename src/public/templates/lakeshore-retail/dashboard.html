@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Board Operating Pulse · Lakeshore Retail</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="theme.css"><script src="theme.js"></script></head>
+<body>
+<nav><div class="brand"><span class="brand-mark" aria-hidden="true"></span>Lakeshore / DOSI demo</div><div class="navlinks"><a class="active" href="dashboard.html">Dashboard</a><a href="report.html">Investigation report</a><a href="model.yaml">Semantic model</a></div></nav>
+<main class="shell">
+  <header class="hero"><div><div class="eyebrow">Board view · fictional retail sample</div><h1>Board Operating Pulse</h1><p class="lead">One set of governed sales definitions, then the operational signals worth investigating. Every figure below comes from a DOSI metric or detail query.</p></div><div class="stamp" id="stamp">Loading DOSI snapshot</div></header>
+  <div class="flow" aria-label="Data flow"><span>StarRocks sample</span><em>→</em><span>DOSI semantic model + ontology</span><em>→</em><span>Agent-ready query results</span><em>→</em><span>This dashboard</span></div>
+  <div id="dashboard" aria-live="polite"></div>
+  <footer>Static, reproducible demonstration · Sample amounts use an unspecified currency · <a href="README.md">Walkthrough prompts</a> · <a href="data.json">DOSI query snapshot</a></footer>
+</main>
+<script src="data.js"></script>
+<script>
+(() => {
+  const data = window.LAKESHORE_DEMO_DATA;
+  const root = document.getElementById('dashboard');
+  if (!data) { root.innerHTML = '<p class="error">The DOSI snapshot is missing. Run build_demo_outputs.py first.</p>'; return; }
+  const result = key => data.results[key];
+  const rows = key => result(key).rows;
+  const one = key => rows(key)[0];
+  const esc = value => String(value ?? '—').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const num = value => Number(value ?? 0).toLocaleString('en-US', {maximumFractionDigits:0});
+  const money = value => Number(value ?? 0).toLocaleString('en-US', {minimumFractionDigits:2,maximumFractionDigits:2});
+  const pct = value => (100*Number(value ?? 0)).toFixed(2)+'%';
+  const total = one('sales_totals'), inv = one('inventory_totals'), tele = one('telemetry_totals');
+  const regions = [...rows('sales_by_region')].sort((a,b)=>b.net_sales-a.net_sales);
+  const categories = [...rows('sales_by_category')].sort((a,b)=>b.net_sales-a.net_sales);
+  const stores = [...rows('sales_by_store')].sort((a,b)=>b.net_sales-a.net_sales);
+  const inventory = rows('inventory_by_store');
+  const telemetry = rows('telemetry_by_store');
+  const shipment = rows('shipments_by_destination');
+  const lowStock = rows('low_stock_rows');
+  const late = rows('late_shipment_destinations');
+  const sourceKeys = ['sales_totals','sales_by_region','sales_by_category','sales_by_store','inventory_totals','inventory_by_store','shipments_by_destination','telemetry_totals','telemetry_by_store','low_stock_rows','late_shipment_destinations','high_temperature_rows'];
+  const provenance = sourceKeys.map(key => `<details><summary>${esc(key.replaceAll('_',' '))} · ${rows(key).length} row(s)</summary><p class="small quiet">DOSI ${esc(result(key).request[0])}: ${esc(result(key).request.slice(1).join(' '))}</p><pre>${esc(result(key).sql)}</pre></details>`).join('');
+  const bar = (label,value,max,note) => `<div class="bar-row" title="${esc(label)} · ${esc(money(value))}${note?' · '+esc(note):''}"><div>${esc(label)}</div><div class="track"><div class="fill" style="width:${Math.max(2,100*value/max)}%"></div></div><div class="value">${money(value)}</div></div>`;
+  root.innerHTML = `
+    <section class="grid kpis" aria-label="Sales KPIs">
+      <div class="card kpi accent"><div class="label">Net sales</div><div class="number">${money(total.net_sales)}</div><div class="note">DOSI metric · sale-line population</div></div>
+      <div class="card kpi"><div class="label">Gross margin</div><div class="number">${pct(total.gross_margin_ratio)}</div><div class="note">${money(total.gross_margin_amount)} gross margin amount</div></div>
+      <div class="card kpi"><div class="label">Sale lines</div><div class="number">${num(total.sale_line_count)}</div><div class="note">${num(total.units_sold)} units sold</div></div>
+      <div class="card kpi"><div class="label">Discounts</div><div class="number">${money(total.total_discount)}</div><div class="note">Recorded on the same sale lines</div></div>
+    </section>
+    <div class="notice">Interpret the sales cards as totals for the sample's sale-line population. Inventory is one snapshot at <b>2026-08-28 18:50 UTC</b>; telemetry counts are five-minute readings. These grains must not be treated as a shared trend or combined into a single fact total.</div>
+    <section class="grid two section">
+      <div class="card"><div class="section-head"><div><h2>Where sales concentrate</h2><p>Net sales by region · same metric definition</p></div><span class="pill">Sales</span></div><div class="bars">${regions.map(r=>bar(r.region,r.net_sales,regions[0].net_sales,'margin '+pct(r.gross_margin_ratio))).join('')}</div><p class="footnote">Hover a bar to see its regional margin. West has the largest sales total; this view does not explain why.</p></div>
+      <div class="card"><div class="section-head"><div><h2>Category mix</h2><p>Compare volume with margin</p></div><span class="pill">Merchandise</span></div><div class="table-wrap"><table><thead><tr><th>Category</th><th class="num">Net sales</th><th class="num">Units</th><th class="num">Margin</th></tr></thead><tbody>${categories.map(r=>`<tr title="Recorded discount: ${money(r.total_discount)}"><td>${esc(r.category)}</td><td class="num">${money(r.net_sales)}</td><td class="num">${num(r.units_sold)}</td><td class="num">${pct(r.gross_margin_ratio)}</td></tr>`).join('')}</tbody></table></div><p class="footnote">Frozen leads sales; Household has the lowest category margin. Hover a row for its discount total.</p></div>
+    </section>
+    <section class="section"><div class="section-head"><div><h2>From the board number to store operations</h2><p>Select a store to inspect sales and three separate operational evidence streams.</p></div><span class="pill teal">One snapshot + readings</span></div><div class="store-buttons" id="store-buttons"></div><div id="store-panel"></div></section>
+    <section class="grid signals section" aria-label="Operational signals">
+      <div class="card signal orange"><span class="eyebrow">Inventory · snapshot</span><div><b>${num(inv.below_safety_stock_positions)}</b> positions</div><p>${num(inv.inventory_shortfall_units)} units to their safety-stock level. The subtype returns the exact store–product rows.</p></div>
+      <div class="card signal teal"><span class="eyebrow">Shelf availability</span><div><b>${pct(inv.on_shelf_availability_ratio)}</b></div><p>Available shelf units ÷ shelf capacity units in the single inventory snapshot.</p></div>
+      <div class="card signal"><span class="eyebrow">Cold-chain readings</span><div><b>${num(tele.above_safe_temp_readings)}</b> / ${num(tele.telemetry_reading_count)}</div><p>Individual readings above their unit's safe maximum; this is not an incident or spoilage count.</p></div>
+    </section>
+    <section class="card section"><div class="section-head"><div><h2>Trace every card to DOSI</h2><p>Expand a query to inspect the generated SQL and the requested metric or concept.</p></div><a href="ontology.yaml">View concept inheritance →</a></div>${provenance}</section>
+    <section class="section"><a class="cta" href="report.html">Open the Seattle investigation report →</a></section>`;
+  document.getElementById('stamp').textContent = 'DOSI snapshot · '+new Date(data.generated_at_utc).toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric',timeZone:'UTC'});
+  let selected = 'Seattle Market';
+  function drawStore() {
+    document.getElementById('store-buttons').innerHTML = stores.map(r=>`<button class="chip ${r.name===selected?'selected':''}" data-store="${esc(r.name)}" type="button">${esc(r.name.replace(' Market',''))}</button>`).join('');
+    const s = stores.find(r=>r.name===selected), i=inventory.find(r=>r.name===selected), t=telemetry.find(r=>r.name===selected), sh=shipment.find(r=>r.name===selected);
+    const low=lowStock.filter(r=>r.inventory_to_stores__name===selected);
+    const l=late.filter(r=>r.shipments_to_destinations__name===selected);
+    document.getElementById('store-panel').innerHTML = `<div class="grid two"><div class="card"><div class="section-head"><h3>${esc(selected)}</h3><span class="pill">Store view</span></div><div class="table-wrap"><table><tbody><tr><td>Net sales</td><td class="num">${money(s.net_sales)}</td></tr><tr><td>Gross margin</td><td class="num">${pct(s.gross_margin_ratio)}</td></tr><tr><td>On-shelf availability</td><td class="num">${pct(i.on_shelf_availability_ratio)}</td></tr><tr><td>Below safety stock</td><td class="num">${num(i.below_safety_stock_positions)} positions · ${num(i.inventory_shortfall_units)} units</td></tr><tr><td>Above-safe readings</td><td class="num">${num(t.above_safe_temp_readings)} of ${num(t.telemetry_reading_count)}</td></tr><tr><td>Inbound shipment records</td><td class="num">${num(sh.shipment_count)}</td></tr></tbody></table></div></div><div class="card"><h3>Records to inspect</h3>${low.length?low.map(r=>`<p><b>${esc(r.inventory_to_products__product_name)}</b> · ${num(r.on_hand_quantity)} on hand vs ${num(r.safety_stock_quantity)} safety stock at ${esc(r.snapshot_date_time)} UTC.</p>`).join(''):'<p class="quiet">No position below safety stock in this snapshot.</p>'}${l.length?l.map(r=>`<p class="quiet">Late shipment ${esc(r.shipment_id)} for ${esc(r.shipments_to_products__product_name)}: scheduled ${esc(r.scheduled_arrival)} UTC, estimated ${esc(r.estimated_arrival)} UTC.</p>`).join(''):''}<p class="footnote">A shared store or product is an investigation path, not proof of causation.</p>${selected==='Seattle Market'?'<a href="report.html">Read the Seattle report →</a>':''}</div></div>`;
+    document.querySelectorAll('[data-store]').forEach(b=>b.addEventListener('click',()=>{selected=b.dataset.store;drawStore()}));
+  }
+  window.addEventListener('message', event => {
+    if (event.source !== window.parent || window.parent === window) return;
+    if (document.referrer && event.origin !== 'null' && event.origin !== new URL(document.referrer).origin) return;
+    if (event.data?.type !== 'lakeshore.store' || typeof event.data.store !== 'string') return;
+    if (!stores.some(row => row.name === event.data.store)) return;
+    selected = event.data.store; drawStore();
+  });
+  drawStore();
+})();
+</script>
+</body></html>

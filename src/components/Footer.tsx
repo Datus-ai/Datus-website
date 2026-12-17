@@ -1,7 +1,7 @@
 import "./Footer.css";
 import NewsletterFooter from "../modules/newsletter/NewsletterFooter";
 import { useHref, useLocale } from "../i18n/LocaleContext";
-import { UI } from "../i18n/ui";
+import { UI, GROWTH_UI } from "../i18n/ui";
 import { TRUST_CENTER_URL } from "../config/nav";
 import { solutionGroups } from "../config/solutions-nav.mjs";
 
@@ -49,7 +49,7 @@ const Footer = ({ logoSrc = "/logo_dark.svg" }: { logoSrc?: string }) => {
 
           <div className="site-footer__col site-footer__col--solutions">
             <h3 className="site-footer__heading">{UI[locale].nav.solutions}</h3>
-            {solutionGroups(UI[locale].nav).map((group) => (
+            {solutionGroups(UI[locale].nav, GROWTH_UI[locale]).map((group) => (
               <div className="footer-solutions-group" key={group.label}>
                 <h4>{group.label}</h4>
                 <ul>{group.links.map((link) => <li key={link.href}><a href={l(link.href)}>{link.label}</a></li>)}</ul>
@@ -76,6 +76,7 @@ const Footer = ({ logoSrc = "/logo_dark.svg" }: { logoSrc?: string }) => {
               <li><a href={l("/pricing/")}>{t.pricing}</a></li>
               {/* The blog is English-only — no /zh mirror, so the href is left bare. */}
               <li><a href="/blog/">{t.blog}</a></li>
+              <li><a href={l("/templates/")}>{GROWTH_UI[locale].templatesNav}</a></li>
               <li><a href={l("/newsletter/")}>{UI[locale].newsletter.menuLabel}</a></li>
               <li><a href={l("/glossary/")}>{t.glossary}</a></li>
               <li><a href={l("/apache-ossie/")}>{t.apacheOssieGuide}</a></li>

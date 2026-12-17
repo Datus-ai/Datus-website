@@ -1,6 +1,6 @@
 import { GITHUB_URL } from "../hooks/useGitHubStars";
 import type { Locale } from "../i18n/config";
-import { UI } from "../i18n/ui";
+import { UI, GROWTH_UI } from "../i18n/ui";
 import { solutionGroups } from "./solutions-nav.mjs";
 
 export { GITHUB_URL };
@@ -66,13 +66,20 @@ export function integrationsNav(locale: Locale): NavLink[] {
 }
 
 export function siteNav(locale: Locale): NavItem[] {
+  const growth = GROWTH_UI[locale];
   const t = UI[locale].nav;
   return [
     { label: t.products, children: productsNav(locale) },
-    { label: t.solutions, groups: solutionGroups(t) },
+    { label: t.solutions, groups: solutionGroups(t, growth) },
     { label: t.integrations, children: integrationsNav(locale) },
     { label: t.pricing, href: "/pricing/" },
-    { label: t.blog, href: "/blog/", external: true },
+    {
+      label: t.resources,
+      children: [
+        { label: t.blog, href: "/blog/" },
+        { label: growth.templatesNav, href: "/templates/", description: growth.templatesDesc },
+      ],
+    },
     { label: t.support, href: "/support/" },
     {
       label: t.community,
