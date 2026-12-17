@@ -55,6 +55,8 @@ export const MIRRORED_PATHS = [
   "/products/studio/",
   "/products/enterprise/",
   "/newsletter/",
+  "/newsletter/submitted/",
+  "/newsletter/confirmed/",
   "/resources/semantic-layer-whitepaper/check-email/",
   "/resources/semantic-layer-whitepaper/",
   "/solutions/semantic-layer/",

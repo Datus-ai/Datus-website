@@ -386,6 +386,24 @@
     "author": false
   },
   {
+    "path": "/newsletter/submitted/",
+    "entry": "/src/pages/newsletter/receipt-main.tsx",
+    "title": "Check Your Inbox | Datus",
+    "description": "Look for the confirmation email from Datus and follow the link to verify your email address.",
+    "image": "/og/solutions-semantic-layer-1200x630.png",
+    "robots": "noindex, follow",
+    "author": false
+  },
+  {
+    "path": "/newsletter/confirmed/",
+    "entry": "/src/pages/newsletter/receipt-main.tsx",
+    "title": "After Email Confirmation | Datus",
+    "description": "Find out what to expect after confirming your email with Datus.",
+    "image": "/og/solutions-semantic-layer-1200x630.png",
+    "robots": "noindex, follow",
+    "author": false
+  },
+  {
     "path": "/newsletter/",
     "entry": "/src/pages/newsletter/main.tsx",
     "title": "DatusAI Newsletter: Context Layers & AI Analytics",
