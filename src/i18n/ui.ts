@@ -10,6 +10,8 @@ import type { Locale } from "./config";
  * Product names, CLI commands and package names stay in English.
  */
 export type UiMessages = {
+  newsletter: Record<'name' | 'lead' | 'email' | 'subscribe' | 'consent' | 'privacyBefore' | 'privacy' | 'privacyAfter' | 'menuLabel' | 'compactNotice', string>;
+  policyUpdated: string;
   theme: { toDark: string; toLight: string };
   install: { terminal: string; quickInstall: string; copy: string; copied: string; failed: string; example: string };
   nav: {
@@ -187,6 +189,8 @@ export type UiMessages = {
 
 export const UI: Record<Locale, UiMessages> = {
   en: {
+    newsletter: {"name": "DatusAI Newsletter", "lead": "Context-layer insights, events and Datus product updates.", "email": "Email address", "subscribe": "Subscribe", "consent": "By subscribing, you agree to receive the DatusAI Newsletter. Unsubscribe at any time.", "privacyBefore": "We use Buttondown to manage subscriptions. See our ", "privacy": "Privacy Statement", "privacyAfter": ".", "menuLabel": "Newsletter", "compactNotice": "Updates via Buttondown. Unsubscribe anytime. "},
+    policyUpdated: "Last updated",
     theme: { toDark: "Switch to dark mode", toLight: "Switch to light mode" },
     install: { terminal: "Terminal", quickInstall: "Quick install", copy: "Copy install command", copied: "Copied", failed: "Could not copy — select the command", example: "Example session" },
     nav: {
@@ -367,6 +371,8 @@ export const UI: Record<Locale, UiMessages> = {
     },
   },
   zh: {
+    newsletter: {"name": "DatusAI Newsletter", "lead": "获取业务上下文的行业洞察、活动资讯与 Datus 产品更新。", "email": "邮箱地址", "subscribe": "订阅邮件", "consent": "订阅后将收到 DatusAI Newsletter，可随时通过邮件中的链接退订。", "privacyBefore": "我们使用 Buttondown 管理订阅。详情见", "privacy": "隐私声明", "privacyAfter": "。", "menuLabel": "邮件订阅", "compactNotice": "由 Buttondown 管理，可随时退订。"},
+    policyUpdated: "最后更新",
     theme: { toDark: "切换到深色模式", toLight: "切换到浅色模式" },
     install: { terminal: "终端", quickInstall: "快速安装", copy: "复制安装命令", copied: "已复制", failed: "复制失败，请选择命令复制", example: "示例会话" },
     nav: {

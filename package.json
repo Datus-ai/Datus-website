@@ -105,6 +105,7 @@
     "templates:pack": "node scripts/build-report-template-pack.mjs",
     "test:report-templates": "node scripts/test-report-templates.mjs",
     "test:desktop-compositions": "node scripts/test-desktop-compositions.mjs",
-    "test:template-measurement": "node scripts/test-template-measurement.mjs"
+    "test:template-measurement": "node scripts/test-template-measurement.mjs",
+    "test:newsletter": "node scripts/test-newsletter.mjs"
   }
 }

@@ -367,5 +367,13 @@
     "image": "/og/integrations-claude-code-1200x630.png",
     "imageAlt": "Claude Code and DOSI — reviewed business definitions, database queries and inspectable results",
     "author": false
+  },
+  {
+    "path": "/newsletter/",
+    "entry": "/src/pages/newsletter/main.tsx",
+    "title": "DatusAI Newsletter: Context Layers & AI Analytics",
+    "description": "Subscribe for industry insights on context layers, semantic models and ontology, upcoming events and Datus product updates. Unsubscribe at any time.",
+    "image": "/og/solutions-semantic-layer-1200x630.png",
+    "author": false
   }
 ]

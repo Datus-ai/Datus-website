@@ -1,3 +1,4 @@
+import { newsletterFooterHtml } from "../src/modules/newsletter/form.mjs";
 import { UI, GROWTH_UI } from "../src/i18n/ui.ts";
 import { solutionGroups } from "../src/config/solutions-nav.mjs";
 // Static blog generator — replaces VitePress.
@@ -245,6 +246,8 @@ try{var r=JSON.parse(localStorage.getItem(K));if(r&&typeof r.count==="number"){s
 fetch("https://api.github.com/repos/Datus-ai/Datus-agent").then(function(x){return x.ok?x.json():null}).then(function(d){if(!d||typeof d.stargazers_count!=="number")return;s(d.stargazers_count);try{localStorage.setItem(K,JSON.stringify({count:d.stargazers_count,ts:Date.now()}))}catch(e){}}).catch(function(){});})();</script>`;
 }
 
+cpSync(resolve(ROOT, "src/modules/newsletter/style.css"), resolve(ROOT, "dist/newsletter.css"));
+
 function footerHtml() {
   const year = new Date().getFullYear();
   const solutions = solutionGroups(UI.en.nav, GROWTH_UI.en).map(group =>
@@ -258,12 +261,13 @@ function footerHtml() {
       <a href="https://x.com/Datus_AI" target="_blank" rel="noopener noreferrer" aria-label="X" title="X">${SVG.x}</a>
       <a href="https://www.youtube.com/@Datus-AI" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube">${SVG.youtube}</a>
     </div>
+    ${newsletterFooterHtml()}
   </div>
   <nav class="site-foot__nav site-foot__nav--grouped" aria-label="Footer navigation">
     <div class="site-foot__group"><h3>Products</h3><a href="/products/studio/">Datus Studio</a><a href="/products/cli/">Datus Agent</a><a href="https://dosi.datus.ai/" target="_blank" rel="noopener noreferrer">DOSI</a><a href="/products/vscode/">VS Code Extension</a><a href="/products/enterprise/">Enterprise</a></div>
     <div class="site-foot__group site-foot__group--solutions"><h3>${esc(UI.en.nav.solutions)}</h3>${solutions}</div>
     <div class="site-foot__group site-foot__group--integrations"><h3>Integrations</h3><a href="/databases/snowflake/">Snowflake</a><a href="/databases/databricks/">Databricks</a><a href="/databases/bigquery/">BigQuery</a><a href="/databases/duckdb/">DuckDB</a><a href="/integrations/superset/">Apache Superset</a><a href="/databases/">All Databases</a><a href="/integrations/">All Integrations</a></div>
-    <div class="site-foot__group"><h3>Resources</h3><a href="/pricing/">Pricing</a><a href="/blog/">Blog</a><a href="/templates/">${esc(GROWTH_UI.en.templatesNav)}</a><a href="/glossary/">Glossary</a><a href="/apache-ossie/">Apache Ossie Guide</a><a href="/apache-ossie-converter/">Semantic Model Converter</a><a href="/faq/">FAQ</a><a href="/support/">Support</a><a href="https://docs.datus.ai/" target="_blank" rel="noopener noreferrer">Docs</a></div>
+    <div class="site-foot__group"><h3>Resources</h3><a href="/pricing/">Pricing</a><a href="/blog/">Blog</a><a href="/templates/">${esc(GROWTH_UI.en.templatesNav)}</a><a href="/newsletter/">Newsletter</a><a href="/glossary/">Glossary</a><a href="/apache-ossie/">Apache Ossie Guide</a><a href="/apache-ossie-converter/">Semantic Model Converter</a><a href="/faq/">FAQ</a><a href="/support/">Support</a><a href="https://docs.datus.ai/" target="_blank" rel="noopener noreferrer">Docs</a></div>
     <div class="site-foot__group"><h3>Company</h3><a href="/book-a-demo/">${esc(UI.en.common.bookDemo)}</a><a href="mailto:contact@datus.ai">Contact</a><a href="/security/">Security &amp; Privacy</a><a href="${GITHUB_URL}" target="_blank" rel="noopener noreferrer">GitHub</a><a href="/policies/cookies/">Cookie Policy</a><button type="button" data-cookie-settings>Cookie Settings</button></div>
   </nav>
   <span class="site-foot__copyright">© ${year} DatusAI, Inc.</span>
@@ -271,7 +275,7 @@ function footerHtml() {
 }
 
 function gaHtml() {
-  return '<link rel="stylesheet" href="/cookie-consent.css" />'
+  return '<link rel="stylesheet" href="/cookie-consent.css" /><link rel="stylesheet" href="/newsletter.css" /><script type="module" src="/assets/newsletter-forms.js"></script>'
     + '<script type="module" src="/assets/cookie-consent.js"></script>';
 }
 

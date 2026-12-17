@@ -68,3 +68,7 @@ yarn-debug.log*
 /templates/retail-dashboard/index.html
 /templates/retail-inventory-analysis/index.html
 /templates/running-analytics-dashboard/index.html
+
+# Generated newsletter entry and local review captures
+/newsletter/index.html
+/output/newsletter-review/

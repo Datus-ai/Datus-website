@@ -1,4 +1,5 @@
 import "./Footer.css";
+import NewsletterFooter from "../modules/newsletter/NewsletterFooter";
 import { useHref, useLocale } from "../i18n/LocaleContext";
 import { UI, GROWTH_UI } from "../i18n/ui";
 import { TRUST_CENTER_URL } from "../config/nav";
@@ -31,6 +32,7 @@ const Footer = ({ logoSrc = "/logo_dark.svg" }: { logoSrc?: string }) => {
               <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path fillRule="evenodd" d="M21.58 6.21a2.75 2.75 0 0 0-1.94-1.94C17.92 3.8 12 3.8 12 3.8s-5.92 0-7.64.47A2.75 2.75 0 0 0 2.42 6.2C1.96 7.93 1.96 12 1.96 12s0 4.07.46 5.79a2.75 2.75 0 0 0 1.94 1.94c1.72.47 7.64.47 7.64.47s5.92 0 7.64-.47a2.75 2.75 0 0 0 1.94-1.94c.46-1.72.46-5.79.46-5.79s0-4.07-.46-5.79ZM10 15.4V8.6l5.9 3.4-5.9 3.4Z"/></svg>
             </a>
           </div>
+          <NewsletterFooter />
         </div>
 
         <nav className="site-footer__cols" aria-label={t.navigation}>
@@ -75,6 +77,7 @@ const Footer = ({ logoSrc = "/logo_dark.svg" }: { logoSrc?: string }) => {
               {/* The blog is English-only — no /zh mirror, so the href is left bare. */}
               <li><a href="/blog/">{t.blog}</a></li>
               <li><a href={l("/templates/")}>{GROWTH_UI[locale].templatesNav}</a></li>
+              <li><a href={l("/newsletter/")}>{UI[locale].newsletter.menuLabel}</a></li>
               <li><a href={l("/glossary/")}>{t.glossary}</a></li>
               <li><a href={l("/apache-ossie/")}>{t.apacheOssieGuide}</a></li>
               <li><a href={l("/apache-ossie-converter/")}>{t.semanticConverter}</a></li>
