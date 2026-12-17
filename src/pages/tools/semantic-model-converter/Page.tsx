@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import SiteLayout from '../../../components/SiteLayout';
 import Breadcrumb from '../../../components/Breadcrumb';
+import GuideCallout from '../../../modules/whitepaper/GuideCallout';
 import FAQ from '../../../components/FAQ';
 import { LocaleProvider, useCurrentPath, useHref, useLocale, useT } from '../../../i18n/LocaleContext';
 import { UI } from '../../../i18n/ui';
@@ -182,6 +183,7 @@ function ConverterPageContent() {
         </div>
       </section>
       </>}
+      {!flow && <GuideCallout topic="migration" />}
       <FAQ items={faq} currentUrl={route} />
       <script
         type="application/ld+json"

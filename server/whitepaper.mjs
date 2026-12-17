@@ -21,7 +21,7 @@ function subscriber(data) {
   return {
     email_address: email, type: 'unactivated', tags: [resource + '-' + locale],
     metadata: {
-      name, company, locale, privacy_consent: 'agreed', notice_version: '2026-12-15',
+      name, company, locale, privacy_consent: 'agreed', notice_version: '2026-12-17',
       requested_resource: resource, request_type: 'whitepaper', signup_source: 'datus_website',
       placement: 'whitepaper_page', resource_language: lang,
       source_page: (locale === 'zh' ? '/zh' : '') + route,

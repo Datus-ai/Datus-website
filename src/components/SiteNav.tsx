@@ -11,6 +11,7 @@ import { formatStarCount, useGitHubStars } from "../hooks/useGitHubStars";
 import { useCurrentPath, useHref, useLocale } from "../i18n/LocaleContext";
 import { studioCtaUrl, studioNavTag } from "../lib/studio-cta";
 import { UI } from "../i18n/ui";
+import { GUIDE_PATH, GuideCard } from "../modules/whitepaper/guide.mjs";
 import LanguageSwitcher from "./LanguageSwitcher";
 
 function extAttrs(external?: boolean) {
@@ -46,6 +47,7 @@ function MobileLinks({ links }: { links: NavLink[] }) {
 function NavEntry({ item }: { item: NavItem }) {
   const [open, setOpen] = useState(false);
   const l = useHref();
+  const locale = useLocale();
   if (!item.children && !item.groups) {
     return (
       <a className="nav-link" href={item.href ? l(item.href) : undefined} {...extAttrs(item.external)}>
@@ -67,13 +69,16 @@ function NavEntry({ item }: { item: NavItem }) {
         {item.label}
         <ChevronDown size={15} />
       </button>
-      <div className={`nav-dd__menu${item.groups ? " nav-dd__menu--grouped" : ""}`} role="menu">
+      <div className={`nav-dd__menu${item.groups ? " nav-dd__menu--grouped" : item.featuredGuide ? " nav-dd__menu--resources" : ""}`} role="menu">
         {item.groups ? item.groups.map((group) => (
           <div key={group.label} className="nav-dd__group" role="group" aria-label={group.label}>
             <div className="nav-dd__group-label">{group.label}</div>
             <DropdownLinks links={group.links} />
           </div>
-        )) : <DropdownLinks links={item.children ?? []} />}
+        )) : item.featuredGuide ? <>
+          <div><DropdownLinks links={item.children ?? []} /></div>
+          <GuideCard locale={locale} href={l(GUIDE_PATH)} placement="menu" />
+        </> : <DropdownLinks links={item.children ?? []} />}
       </div>
     </div>
   );
@@ -183,6 +188,7 @@ function MobileMenu({ onClose }: { onClose: () => void }) {
                   <MobileLinks links={group.links} />
                 </div>
               )) : <MobileLinks links={item.children ?? []} />}
+              {item.featuredGuide && <GuideCard locale={locale} href={l(GUIDE_PATH)} placement="mobile" />}
             </div>
           ) : (
             <a

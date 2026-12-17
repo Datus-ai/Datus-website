@@ -475,3 +475,19 @@
 .nordic-byos > span { white-space: nowrap; }
 .nordic-byos .nordic-byo-option { display: inline-flex; align-items: center; gap: 5px; }
 .nordic-byo-option > svg { flex-shrink: 0; color: var(--term-green, #358563); }
+
+/* Spotlight uses the actual cover and first page of the local edition. */
+.nordic-resource--guide .nordic-resource__image {
+  background: radial-gradient(ellipse at 25% 100%, #a89cf34a, transparent 77%), var(--brand-soft);
+}
+.nordic-resource--guide .nordic-resource__image img {
+  position: absolute;
+  object-fit: contain;
+  width: auto;
+  height: 80%;
+  top: 10%;
+  left: 50%;
+  box-shadow: 1px 1px 0 #ddd9e7, 2px 2px 0 #a8a4b3, 5px 10px 18px #1d153433;
+}
+.nordic-resource--guide .spotlight-cover { transform: translateX(-79%) rotate(-7deg); }
+.nordic-resource--guide .spotlight-page { transform: translateX(-21%) rotate(8deg); }

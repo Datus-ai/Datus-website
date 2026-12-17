@@ -91,7 +91,7 @@ export default function RequestForm() {
     <input type="hidden" name="metadata__source_page" value={l(page)} />
     <input type="hidden" name="metadata__resource_language" value={languages[locale]} />
     <input type="hidden" name="metadata__locale" value={locale} />
-    <input type="hidden" name="metadata__notice_version" value="2026-12-15" />
+    <input type="hidden" name="metadata__notice_version" value="2026-12-17" />
     <div className="guide-fields">
       <label>
         {t.name}<span className="guide-required" aria-hidden="true"> *</span>

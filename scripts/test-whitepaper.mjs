@@ -13,7 +13,7 @@ assert.deepEqual(await mode.json(), {live: localLive});
 const output = 'output/review';
 await mkdir(output, {recursive:true});
 const browser = await puppeteer.launch({
-  headless: true, executablePath: process.env.PUPPETEER_EXECUTABLE_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+  headless: true, executablePath: process.env.PUPPETEER_EXECUTABLE_PATH || puppeteer.executablePath(),
 });
 try {
   for (const locale of ['zh','en']) {

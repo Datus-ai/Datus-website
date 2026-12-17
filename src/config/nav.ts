@@ -1,6 +1,7 @@
 import { GITHUB_URL } from "../hooks/useGitHubStars";
 import type { Locale } from "../i18n/config";
 import { UI, GROWTH_UI } from "../i18n/ui";
+import { resourceLinks } from "../modules/whitepaper/guide.mjs";
 import { solutionGroups } from "./solutions-nav.mjs";
 
 export { GITHUB_URL };
@@ -35,6 +36,7 @@ export interface NavItem {
   href?: string;
   external?: boolean;
   children?: NavLink[];
+  featuredGuide?: boolean;
   groups?: { label: string; links: NavLink[] }[];
 }
 
@@ -75,10 +77,8 @@ export function siteNav(locale: Locale): NavItem[] {
     { label: t.pricing, href: "/pricing/" },
     {
       label: t.resources,
-      children: [
-        { label: t.blog, href: "/blog/" },
-        { label: growth.templatesNav, href: "/templates/", description: growth.templatesDesc },
-      ],
+      children: resourceLinks(locale),
+      featuredGuide: true,
     },
     { label: t.support, href: "/support/" },
     {

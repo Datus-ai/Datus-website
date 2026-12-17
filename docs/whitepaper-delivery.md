@@ -26,7 +26,7 @@ First check the subscriber's confirmation event, edition tag and language. Then 
 
 ## Local review
 
-Run `npm run build:all`, then `npm run preview -- --host 127.0.0.1 --port 4291 --strictPort`. The default preview only shows the receipt and rejects POSTs. Run `node scripts/test-whitepaper.mjs` from a second terminal.
+Run `npm run build:all`, then `npm run preview -- --host 127.0.0.1 --port 4291 --strictPort`. The default preview only shows the receipt and rejects POSTs. Run `node scripts/test-whitepaper.mjs` and `node scripts/test-guide-links.mjs` from a second terminal. The latter checks the Resources menu, the homepage spotlight and contextual guide links on desktop and mobile.
 
 For live manual tests, start with `DATUS_WHITEPAPER_LIVE=1 npm run preview -- --host 127.0.0.1 --port 4291 --strictPort`. Only loopback requests can use this mode. The local server reads the Datus key from the user's Buttondown configuration at request time. Manual submissions can create contacts and send email. Local testing skips the analytics event. Restart without the flag to restore the simulation.
 

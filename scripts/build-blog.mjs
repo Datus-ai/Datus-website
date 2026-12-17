@@ -1,3 +1,6 @@
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { GUIDE_PATH, GuideCard, resourceLinks } from '../src/modules/whitepaper/guide.mjs';
 import { newsletterFooterHtml } from "../src/modules/newsletter/form.mjs";
 import { UI, GROWTH_UI } from "../src/i18n/ui.ts";
 import { solutionGroups } from "../src/config/solutions-nav.mjs";
@@ -207,6 +210,10 @@ const SVG = {
   check: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
 };
 
+function guideMarkup(placement, topic) {
+  return renderToStaticMarkup(createElement(GuideCard, { locale: "en", href: GUIDE_PATH, placement, topic }));
+}
+
 function navHtml() {
   const products = PRODUCTS_NAV.map((p) =>
     `<a class="nav-dd__item" href="${p.href}"><span class="nav-dd__item-title">${esc(p.label)}</span><span class="nav-dd__item-desc">${esc(p.desc)}</span></a>`).join("");
@@ -223,8 +230,12 @@ function navHtml() {
     <div class="nav-dd"><button class="nav-link" type="button" aria-haspopup="menu">${esc(UI.en.nav.solutions)} ${SVG.chevron}</button><div class="nav-dd__menu nav-dd__menu--grouped" role="menu">${solutions}</div></div>
     <a class="nav-link" href="/integrations/">Integrations</a>
     <a class="nav-link" href="/pricing/">Pricing</a>
-    <div class="nav-dd"><button class="nav-link" type="button">${esc(UI.en.nav.resources)} ${SVG.chevron}</button>
-      <div class="nav-dd__menu"><a class="nav-dd__item" href="/blog/"><span class="nav-dd__item-title">${esc(UI.en.nav.blog)}</span></a><a class="nav-dd__item" href="/templates/"><span class="nav-dd__item-title">${esc(GROWTH_UI.en.templatesNav)}</span><span class="nav-dd__item-desc">${esc(GROWTH_UI.en.templatesDesc)}</span></a></div></div>
+    <div class="nav-dd"><button class="nav-link" type="button" aria-haspopup="menu">${esc(UI.en.nav.resources)} ${SVG.chevron}</button>
+      <div class="nav-dd__menu nav-dd__menu--resources" role="menu">
+        <div>${resourceLinks("en").map(link => `<a class="nav-dd__item" role="menuitem" href="${link.href}"><span class="nav-dd__item-title">${esc(link.label)}</span><span class="nav-dd__item-desc">${esc(link.description)}</span></a>`).join("")}</div>
+        ${guideMarkup("menu")}
+      </div>
+    </div>
     <a class="nav-link" href="/support/">Support</a>
     <div class="nav-dd"><button class="nav-link" type="button">Community ${SVG.chevron}</button>
       <div class="nav-dd__menu">${community}</div></div>
@@ -518,6 +529,31 @@ function articleBody({ crumbs, hero = "", inner, html, canonical }) {
 }
 
 /* ------------------------------- pages ------------------------------- */
+// Offer the guide after the article's main argument. Keep it out of the
+// original post, FAQ structured data, table of contents and reading time.
+const guideTopics = new Map([
+  ["what-is-semantic-layer", "architecture"],
+  ["semantic-layer-tools-list-osi", "architecture"],
+  ["semantic-layer-requirements", "pilot"],
+  ["cube-semantic-layer-alternatives", "migration"],
+  ["dbt-semantic-layer-metricflow", "migration"],
+  ["semantic-layer-vs-ontology", "architecture"],
+  ["semantic-layer-based-ontology", "trust"],
+  ["ontology-for-ai-agents-five-approaches", "trust"],
+  ["data-context-layer-evaluation", "pilot"],
+  ["operationalize-semantic-model-ontology", "pilot"],
+  ["datus-dosi-executable-business-context", "trust"],
+  ["ai-native-semantic-layer", "architecture"],
+]);
+
+function articleProse(slug, html) {
+  const topic = guideTopics.get(slug);
+  if (!topic) return html;
+  const card = `<aside class="field-guide-wrap">${guideMarkup("inline", topic)}</aside>`;
+  const faq = html.indexOf('<h2 id="frequently-asked-questions"');
+  return faq === -1 ? html + card : html.slice(0, faq) + card + html.slice(faq);
+}
+
 function postPage(post) {
   const canonical = `${SITE}/blog/${post.slug}/`;
   const jsonLd = {
@@ -557,7 +593,7 @@ function postPage(post) {
     eyebrow: categoryFor(post.slug), byline, title: post.title, lead: post.description,
     image: cover.image, imageAlt: cover.alt, layout: post.heroLayout,
   });
-  const inner = `<div class="prose">${wrapTldr(cover.html)}</div>
+  const inner = `<div class="prose">${articleProse(post.slug, wrapTldr(cover.html))}</div>
     <div class="post-cta">
       <a class="btn btn-primary btn-lg" href="${STUDIO_URL}">Get Started Free</a>
       <a class="btn btn-ghost btn-lg" href="/book-a-demo/">${esc(UI.en.common.bookDemo)}</a>

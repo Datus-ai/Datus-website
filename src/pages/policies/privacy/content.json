@@ -112,7 +112,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Whitepaper and newsletter forms submit directly to Buttondown when you request a guide or subscription. Displaying the form does not load a Buttondown script. Buttondown may receive connection information, such as an IP address, browser information and referrer, when handling the submission. With analytics consent on the public website, we measure form submission attempts using the language, resource, form placement and canonical source page. We do not include your email address or other form text in Google Analytics events. A form submission is not a confirmed subscription; Buttondown manages email confirmation. This integration does not add browser storage or enable email open or click tracking."
+          "text": "The newsletter form sends your subscription directly to Buttondown. For a whitepaper, Datus receives your request, checks the required fields and forwards your details to Buttondown. Displaying either form does not load a Buttondown script. When you connect directly to Buttondown, it may receive connection information such as your IP address, browser information and referrer. With analytics consent on the public website, we measure form submission attempts using the language, resource, form placement and canonical source page. We do not include your email address or other form text in Google Analytics events. A form submission is not a confirmed subscription; Buttondown manages email confirmation. This integration does not add browser storage or enable email open or click tracking."
         }
       ]
     },
@@ -310,5 +310,5 @@
       ]
     }
   ],
-  "updatedDate": "December 15, 2026"
+  "updatedDate": "December 17, 2026"
 }
