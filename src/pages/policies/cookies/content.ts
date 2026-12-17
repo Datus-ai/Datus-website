@@ -65,7 +65,7 @@ export const cookiePolicy: Record<Locale, ICookiePolicy> = {
       {
         title: "Third Parties and Private Deployments",
         paragraphs: [
-          "The newsletter form submits directly to Buttondown. Datus forwards whitepaper requests to Buttondown. Neither form loads Buttondown scripts when displayed or adds browser storage. With analytics consent, the website measures submission attempts without including the email address. Buttondown manages email confirmation. Google Analytics is provided by Google. Google sign-in and enterprise SSO also involve identity providers when those functions are used, and the providers apply their own policies. Private deployments have different configurations: public Google Analytics is disabled, and operators should provide notices appropriate to their deployment.",
+          "The newsletter and whitepaper forms submit directly to Buttondown. Displaying the forms does not load Buttondown scripts. When you submit a form, the site may remember which instructions to show in the same tab. With analytics consent, the website measures submission attempts without including the email address. Buttondown manages email confirmation. Google Analytics is provided by Google. Google sign-in and enterprise SSO also involve identity providers when those functions are used, and the providers apply their own policies. Private deployments have different configurations: public Google Analytics is disabled, and operators should provide notices appropriate to their deployment.",
         ],
       },
       {
@@ -112,6 +112,11 @@ export const cookiePolicy: Record<Locale, ICookiePolicy> = {
         "datus_tracking_pending_events:* · Datus",
         "Studio-only first-party product events buffered locally for delivery and retry, regardless of the Google Analytics choice.",
         "Until successful delivery, queue eviction, or browser storage is cleared",
+      ],
+      [
+        "datus_email_return · Datus",
+        "The website may save the form type, page language and submission time in sessionStorage to show the right email instructions. No contact details are stored in this entry.",
+        "Used for 30 minutes. Cleared on confirmation in the same tab, on a later submission or when the tab session ends.",
       ],
       [
         "datus_website_campaign · Datus",
@@ -180,7 +185,7 @@ export const cookiePolicy: Record<Locale, ICookiePolicy> = {
       {
         title: "第三方服务与私有部署",
         paragraphs: [
-          "提交订阅表单时，你的信息会直接发送给 Buttondown。申请白皮书时，Datus 会将申请信息转交给 Buttondown。展示表单不会加载 Buttondown 脚本，也不新增浏览器存储。在你同意使用分析后，官网会统计提交动作，但不会在分析事件中包含邮箱。邮箱确认由 Buttondown 管理。Google Analytics 由 Google 提供。使用 Google 登录或企业 SSO 时，也会涉及身份提供方，其站点适用自身政策。私有部署配置不同：公共 Google Analytics 默认不启用，部署方应提供与实际配置一致的说明。",
+          "订阅和白皮书申请表单均直接提交给 Buttondown。展示表单时不会加载 Buttondown 脚本。提交表单后，官网可能会在当前标签页临时记录应显示哪种收信提示。在你同意使用分析后，官网会统计提交动作，但不会在分析事件中包含邮箱。邮箱确认由 Buttondown 管理。Google Analytics 由 Google 提供。使用 Google 登录或企业 SSO 时，也会涉及身份提供方，其站点适用自身政策。私有部署配置不同：公共 Google Analytics 默认不启用，部署方应提供与实际配置一致的说明。",
         ],
       },
       {
@@ -227,6 +232,11 @@ export const cookiePolicy: Record<Locale, ICookiePolicy> = {
         "datus_tracking_pending_events:* · Datus",
         "仅用于 Studio 的自建功能使用事件，在本地等待发送或重试，不受 Google Analytics 选择影响。",
         "至成功发送、队列淘汰或清除浏览器存储",
+      ],
+      [
+        "datus_email_return · Datus",
+        "官网可能在当前标签页的 sessionStorage 中保存表单类型、页面语言和提交时间，用于展示对应的收信提示。此记录不含联系方式。",
+        "仅在 30 分钟内使用。在同一标签页完成验证、再次提交表单或标签页会话结束时清除。",
       ],
       [
         "datus_website_campaign · Datus",

@@ -1,3 +1,4 @@
+import { rememberReceipt } from './receipt';
 import { readCookieChoice } from '../../cookie-consent/choice';
 import { isWebsiteAnalyticsHost } from '../../lib/analytics-host';
 import { BUTTONDOWN_FORM_ACTION } from '../../config/buttondown.mjs';
@@ -52,6 +53,7 @@ export function bindNewsletterForms(root: ParentNode = document): void {
       if (source) source.value = newsletterSourcePage();
       const locale = form.dataset.locale === 'zh' ? 'zh' : 'en';
       const placement = form.dataset.placement === 'newsletter_page' ? 'newsletter_page' : 'footer';
+      rememberReceipt('newsletter', locale);
       trackNewsletterSubmit(locale, placement);
       // Keep the native POST: Buttondown owns validation, CAPTCHA and confirmation.
     });
