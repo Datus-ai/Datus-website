@@ -48,6 +48,7 @@ export const MIRRORED_PATHS = [
   "/products/vscode/",
   "/products/studio/",
   "/products/enterprise/",
+  "/newsletter/",
   "/solutions/semantic-layer/",
   "/solutions/ontology/",
   "/apache-ossie/",

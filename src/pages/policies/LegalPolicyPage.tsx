@@ -12,6 +12,7 @@ export type LegalBlock =
 export type LegalDocument = {
   title: string;
   effectiveDate: string;
+  updatedDate?: string;
   sections: { id: string; title: string; blocks: LegalBlock[] }[];
 };
 
@@ -54,6 +55,7 @@ export default function LegalPolicyPage({
           <p className="legal-policy__eyebrow">DatusAI, Inc. / Policies</p>
           <h1>{document.title}</h1>
           <p className="legal-policy__date">{dateLabel}: {document.effectiveDate}</p>
+          {document.updatedDate && <p className="legal-policy__date">{UI[locale].policyUpdated}: {document.updatedDate}</p>}
         </header>
         <div className="legal-policy__grid">
           <nav className="legal-policy__toc" aria-label="Table of contents">

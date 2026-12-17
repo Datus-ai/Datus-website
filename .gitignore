@@ -61,3 +61,7 @@ yarn-debug.log*
 
 /models/claude/index.html
 /models/openai/index.html
+
+# Generated newsletter entry and local review captures
+/newsletter/index.html
+/output/newsletter-review/

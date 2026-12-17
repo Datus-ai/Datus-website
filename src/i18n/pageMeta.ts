@@ -24,6 +24,12 @@ export type PageMeta = {
 };
 
 export const ZH_PAGE_META: Record<string, PageMeta> = {
+  "/newsletter/": {
+    title: "DatusAI Newsletter：业务上下文洞察与产品更新 | Datus",
+    description: "订阅 DatusAI Newsletter，获取上下文层、语义模型与本体的行业洞察、活动资讯和 Datus 产品更新，可随时退订。",
+    ogTitle: "订阅 DatusAI Newsletter",
+    ogDescription: "了解业务上下文的行业观点与实践，获取活动资讯和 Datus 产品更新。",
+  },
   "/apache-ossie/": {
     title: "Apache Ossie：面向 AI 与 BI 的开放语义模型 | Datus",
     description: "了解 Apache Ossie（原名 OSI）的项目历史、社区治理、YAML 与 JSON 模型、跨工具转换路径，以及 DOSI 原生执行。",

@@ -101,6 +101,7 @@
     "test:financial-page": "node scripts/test-financial-page.mjs",
     "test:demo-form": "node scripts/test-demo-form.mjs",
     "test:seo": "node scripts/test-seo.mjs",
-    "test:analytics-host": "node scripts/test-analytics-host.mjs"
+    "test:analytics-host": "node scripts/test-analytics-host.mjs",
+    "test:newsletter": "node scripts/test-newsletter.mjs"
   }
 }
