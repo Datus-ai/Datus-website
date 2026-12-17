@@ -23,6 +23,9 @@ yarn-debug.log*
 # Local Netlify folder
 
 # Generated Vite HTML entries (scripts/templates/page.html + src/seo/pages.ts).
+/resources/semantic-layer-whitepaper/check-email/index.html
+/resources/semantic-layer-whitepaper/index.html
+/output/review/
 /apache-ossie/index.html
 /chatbot/index.html
 /databases/index.html

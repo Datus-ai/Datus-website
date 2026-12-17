@@ -48,7 +48,7 @@
         },
         {
           "type": "paragraph",
-          "text": "When you subscribe to the DatusAI Newsletter, we collect your email address and send it directly to Buttondown, together with the website signup source, source-page category or canonical path, form placement, page language, newsletter language preference inferred from the signup page, and version of the displayed subscription notice. We use these details to manage your request, email confirmation, preferences and subscription. Our newsletter includes industry insights, events and Datus product updates. You can unsubscribe using the link in each newsletter or contact us at contact@datus.ai. Subscribing to the newsletter is separate from creating a Datus product account."
+          "text": "When you request a whitepaper or subscribe to the DatusAI Newsletter, we send your email address, requested resource or subscription, language, website source, form placement, notice version and any newsletter opt-in to Buttondown. For whitepaper requests, we also send your name, company and agreement to this Privacy Statement to Buttondown to record your request. We use these details to verify your address, deliver the requested resource and manage your preferences. Requesting a whitepaper alone does not sign you up for marketing emails. Our newsletter includes industry insights, events and Datus product updates. You can unsubscribe using the link in each newsletter or contact us at contact@datus.ai. Subscribing to the newsletter is separate from creating a Datus product account."
         },
         {
           "type": "paragraph",
@@ -112,7 +112,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Newsletter forms submit to Buttondown only when you choose to subscribe. Displaying the form does not load a Buttondown script. Buttondown may receive connection information, such as an IP address, browser information and referrer, when handling the submission. With analytics consent on the public website, we measure newsletter form submission attempts using the language, form placement and canonical source page. We do not include your email address or other form text in Google Analytics events. A form submission is not a confirmed subscription; Buttondown manages email confirmation. The newsletter integration does not add browser storage or enable email open or click tracking."
+          "text": "Whitepaper and newsletter forms submit directly to Buttondown when you request a guide or subscription. Displaying the form does not load a Buttondown script. Buttondown may receive connection information, such as an IP address, browser information and referrer, when handling the submission. With analytics consent on the public website, we measure form submission attempts using the language, resource, form placement and canonical source page. We do not include your email address or other form text in Google Analytics events. A form submission is not a confirmed subscription; Buttondown manages email confirmation. This integration does not add browser storage or enable email open or click tracking."
         }
       ]
     },
@@ -156,7 +156,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Buttondown, LLC processes newsletter email addresses, signup context, confirmation and subscription status so we can deliver and manage the newsletter you request. Email delivery and technical records are handled under the applicable service and data processing arrangements. See https://buttondown.com/legal/privacy and https://buttondown.com/legal/data-processing-agreement. Our website integration does not change Buttondown email open or click tracking settings. Where separately enabled, those features may process email open and click information."
+          "text": "Buttondown, LLC processes email addresses, request details (including name, company and privacy agreement for whitepapers), confirmation and subscription status so we can deliver whitepapers and manage newsletter subscriptions. Email delivery and technical records are handled under the applicable service and data processing arrangements. See https://buttondown.com/legal/privacy and https://buttondown.com/legal/data-processing-agreement. Our website integration does not change Buttondown email open or click tracking settings. Where separately enabled, those features may process email open and click information."
         },
         {
           "type": "paragraph",
@@ -182,7 +182,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "DatusAI operates the SaaS infrastructure described below in the United States. We use AWS in the eastern United States to host the SaaS infrastructure supporting our services. Engineering and customer-support personnel access relevant information from the United States only where necessary for support, troubleshooting or security. The locations of independent processing by third-party model providers are determined by their applicable terms and customer arrangements. That independent processing is separate from DatusAI’s processing covered by this Privacy Statement; Customer Business Data processing is addressed in P6 and the applicable customer contract and DPA. Newsletter information is processed by Buttondown, a U.S.-based provider, under its applicable service and data processing arrangements. Provider processing locations are governed by those arrangements; this statement does not promise that every independent provider processes information exclusively in the United States. Where an international transfer requires safeguards, we apply the safeguards required by applicable law."
+          "text": "DatusAI operates the SaaS infrastructure described below in the United States. We use AWS in the eastern United States to host the SaaS infrastructure supporting our services. Engineering and customer-support personnel access relevant information from the United States only where necessary for support, troubleshooting or security. The locations of independent processing by third-party model providers are determined by their applicable terms and customer arrangements. That independent processing is separate from DatusAI’s processing covered by this Privacy Statement; Customer Business Data processing is addressed in P6 and the applicable customer contract and DPA. Whitepaper request and newsletter information is processed by Buttondown, a U.S.-based provider, under its applicable service and data processing arrangements. Provider processing locations are governed by those arrangements; this statement does not promise that every independent provider processes information exclusively in the United States. Where an international transfer requires safeguards, we apply the safeguards required by applicable law."
         },
         {
           "type": "paragraph",
@@ -269,7 +269,7 @@
         },
         {
           "type": "paragraph",
-          "text": "We retain newsletter contact and subscription records for as long as needed to manage the subscription and necessary consent evidence. Following an unsubscribe or deletion request, we remove information that is no longer needed, subject to applicable legal requirements and the minimal suppression record needed to honor an opt-out. Service-provider copies are handled under the applicable data processing and retention arrangements."
+          "text": "We retain whitepaper request and newsletter records only as long as needed to deliver the resource, manage subscriptions and retain necessary consent evidence. Following an unsubscribe or deletion request, we remove information that is no longer needed, subject to applicable legal requirements and the minimal suppression record needed to honor an opt-out. Service-provider copies are handled under the applicable data processing and retention arrangements."
         }
       ]
     },
@@ -310,5 +310,5 @@
       ]
     }
   ],
-  "updatedDate": "December 14, 2026"
+  "updatedDate": "December 15, 2026"
 }

@@ -1,4 +1,6 @@
 import { EmbeddedPage, TemplatesPage, TemplateDetailPage } from './pages/growth/Pages';
+import WhitepaperReceipt from "./pages/resources/whitepaper/Receipt";
+import SemanticLayerWhitepaper from "./pages/resources/whitepaper/Page";
 import BookDemo from "./pages/book-a-demo/Page";
 import RetailAnalytics from "./pages/solutions/retail-analytics/Page";
 import ManufacturingAnalytics from "./pages/solutions/manufacturing-analytics/Page";
@@ -68,6 +70,8 @@ const PAGES: { path: string; page: () => JSX.Element }[] = [
   { path: "/solutions/retail-analytics/", page: () => <RetailAnalytics /> },
   { path: "/solutions/manufacturing-analytics/", page: () => <ManufacturingAnalytics /> },
   { path: "/solutions/financial-services-analytics/", page: () => <FinancialServicesAnalytics /> },
+  { path: "/resources/semantic-layer-whitepaper/check-email/", page: () => <WhitepaperReceipt /> },
+  { path: "/resources/semantic-layer-whitepaper/", page: () => <SemanticLayerWhitepaper /> },
   { path: "/book-a-demo/", page: () => <BookDemo /> },
   { path: "/solutions/ai-bi/", page: () => <AiBiSolution /> },
   { path: "/solutions/ontology/", page: () => <OntologyPage /> },

@@ -78,6 +78,7 @@ const Footer = ({ logoSrc = "/logo_dark.svg" }: { logoSrc?: string }) => {
               <li><a href="/blog/">{t.blog}</a></li>
               <li><a href={l("/templates/")}>{GROWTH_UI[locale].templatesNav}</a></li>
               <li><a href={l("/newsletter/")}>{UI[locale].newsletter.menuLabel}</a></li>
+              <li><a href={l("/resources/semantic-layer-whitepaper/")}>{UI[locale].whitepaper}</a></li>
               <li><a href={l("/glossary/")}>{t.glossary}</a></li>
               <li><a href={l("/apache-ossie/")}>{t.apacheOssieGuide}</a></li>
               <li><a href={l("/apache-ossie-converter/")}>{t.semanticConverter}</a></li>

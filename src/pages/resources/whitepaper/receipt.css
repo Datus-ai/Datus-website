@@ -1,0 +1,36 @@
+.guide-page .guide-receipt{
+  display:grid;grid-template-columns:minmax(0,1.24fr) minmax(0,1fr);grid-template-areas:"copy art";
+  gap:6%;align-items:center;padding-block:clamp(42px,8vh,100px);min-height:min(75vh,800px);
+}
+.guide-receipt-copy{grid-area:copy}
+.guide-receipt-icon{color:var(--brand-bright);display:block;margin-bottom:16px}
+.guide-page .guide-receipt h1{
+  margin:0 0 clamp(26px,4vh,42px);font-size:clamp(38px,4.2vw,62px);
+  line-height:1.08;letter-spacing:-.05em!important;font-weight:550!important;color:var(--ink)
+}
+.guide-receipt ol{padding:0;list-style:none;margin:0;counter-reset:inbox}
+.guide-receipt li{position:relative;padding-left:50px;counter-increment:inbox}
+.guide-receipt li+li{margin-top:24px}
+.guide-receipt li::before{
+  content:counter(inbox);position:absolute;top:-2px;left:0;width:33px;height:33px;
+  display:grid;place-items:center;font-size:15px;font-weight:600;border-radius:50%;
+  background:color-mix(in srgb,var(--brand-bright) 11%, transparent);color:var(--brand-bright)
+}
+.guide-receipt li:first-child::after{
+  content:"";position:absolute;left:16px;top:38px;bottom:-14px;border-left:1px solid var(--line-strong)
+}
+.guide-page .guide-receipt h2{margin:0 0 6px;line-height:1.35;font-size:21px;font-weight:590!important;letter-spacing:-.02em!important}
+.guide-receipt p{font-size:16px;line-height:1.6;color:var(--ink-dim);margin:0;text-wrap:pretty}
+.guide-receipt-help{margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
+.guide-receipt-help p{font-size:14px}
+.guide-receipt-help strong{color:var(--ink)}
+.guide-receipt-help a{display:inline-flex;align-items:center;gap:7px;color:var(--brand-bright);font-size:14px;font-weight:550;margin-top:12px}
+.guide-receipt-help a:hover{text-decoration:underline;text-underline-offset:3px}
+.guide-receipt-cover{width:min(68%,35vh,300px);height:auto;transform:perspective(1400px) rotateY(-14deg) rotateZ(5deg);border-radius:3px 6px 6px 3px;box-shadow:3px 6px 8px #18142c30,14px 25px 36px -10px #271d4c50}
+@media(max-width:760px){
+  .guide-page .guide-receipt{display:block;min-height:0;padding-block:44px}
+  .guide-receipt .guide-art{display:none}
+  .guide-receipt li{padding-left:43px}
+  .guide-page .guide-receipt h2{font-size:19px}
+  .guide-receipt p{font-size:15px}
+}
