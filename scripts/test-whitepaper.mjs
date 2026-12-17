@@ -192,14 +192,14 @@ try {
         assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth));
         await page.screenshot({path:output+'/receipt-mobile-'+locale+'.png'});
       }
+      const headerLanguage = '.site-nav__inner [data-lang-href]:not([aria-current])';
       async function checkPage(route) {
         await page.waitForFunction(url => location.href === url && document.getElementById('email-receipt-title'), {timeout:6500}, site + route);
         await page.evaluate(async () => { await document.fonts.ready; });
         assert(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth));
-        const switchLink = '.email-receipt [data-lang-href]:not([aria-current])';
+        assert.equal(await page.$('.email-receipt [data-lang-href], .email-receipt .nav-lang-dd'),null);
         const alternate = route.startsWith('/zh/') ? route.slice(3) : '/zh' + route;
-        assert.equal(await page.$eval(switchLink, el=>el.href), site + alternate);
-        assert(await page.$eval(switchLink, el=>el.getBoundingClientRect().height > 0));
+        assert.equal(await page.$eval(headerLanguage, el=>el.href), site + alternate);
         assert(!/demo@example|Alex Chen|Example Co|confirmation_url|\.pdf\b/i.test(await page.content()));
       }
       if (optIn) {
@@ -211,7 +211,9 @@ try {
         await page.goto(site + confirmed + marker);
         await checkPage(confirmed);
         assert.match(await page.$eval('.email-receipt', el=>el.textContent),/whitepaper/);
-        await navigate(() => page.click('.email-receipt [data-lang-href]:not([aria-current])'));
+        await page.click('.site-nav__inner button.nav-lang');
+        await page.waitForSelector(headerLanguage,{visible:true});
+        await navigate(() => page.click(headerLanguage));
         await checkPage('/zh' + confirmed);
         // A provider challenge must remain visible until the provider responds.
         challenge = true;
