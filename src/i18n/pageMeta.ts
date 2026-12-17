@@ -24,6 +24,18 @@ export type PageMeta = {
 };
 
 export const ZH_PAGE_META: Record<string, PageMeta> = {
+  "/newsletter/submitted/": {
+    title: "请查收确认邮件 | Datus",
+    description: "请打开 Datus 发来的确认邮件，通过邮件中的链接验证邮箱。",
+    ogTitle: "请查收确认邮件 | Datus",
+    ogDescription: "请通过邮件中的链接验证邮箱。",
+  },
+  "/newsletter/confirmed/": {
+    title: "邮箱验证后的下一步 | Datus",
+    description: "了解验证邮箱后如何查收白皮书或 DatusAI Newsletter。",
+    ogTitle: "邮箱验证后的下一步 | Datus",
+    ogDescription: "了解验证邮箱后如何查收白皮书或 DatusAI Newsletter。",
+  },
   "/newsletter/": {
     title: "DatusAI Newsletter：业务上下文洞察与产品更新 | Datus",
     description: "订阅 DatusAI Newsletter，获取上下文层、语义模型与本体的行业洞察、活动资讯和 Datus 产品更新，可随时退订。",

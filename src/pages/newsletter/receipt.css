@@ -1,0 +1,43 @@
+.site-root.email-receipt-page > main::before,
+.site-root.email-receipt-page > main::after { display: none; }
+.email-receipt .nav-lang-dd--mobile {
+  display: flex;
+  width: min(100%, 250px);
+  margin: 26px auto 0;
+}
+.email-receipt .nav-lang__label { display: none; }
+.email-receipt {
+  max-width: 740px;
+  margin-inline: auto;
+  padding: clamp(56px, 8vh, 100px) 24px;
+  text-align: center;
+  color: var(--ink);
+}
+.email-receipt__icon {
+  display: block;
+  margin: 0 auto 24px;
+  color: var(--brand-bright);
+}
+.email-receipt h1 {
+  margin: 0 0 24px;
+  font-size: clamp(36px, 4vw, 56px);
+  line-height: 1.1;
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+.email-receipt p {
+  max-width: 54ch;
+  margin: 12px auto;
+  font-size: clamp(16px, 1.35vw, 18px);
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+.email-receipt__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 22px;
+  color: var(--brand-bright);
+  font-weight: 600;
+}
+.email-receipt__link:hover { text-decoration: underline; text-underline-offset: 4px; }
