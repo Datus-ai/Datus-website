@@ -60,6 +60,18 @@ export const ZH_PAGE_META: Record<string, PageMeta> = {
     ogTitle: "零售客户分析与共享业务指标 — Datus",
     ogDescription: "从客户资格问题出发，核查指标定义与分析结果。",
   },
+  "/solutions/manufacturing-analytics/": {
+    title: "制造业 AI 分析：交付表现与共享业务指标 — Datus",
+    description: "用 Datus Agent 调查交付延迟。通过订单、工单和发运示例核查按时率、承诺日期与源记录，建立可复用的指标定义，再用于报告和看板。",
+    ogTitle: "制造业交付分析与共享业务定义 — Datus",
+    ogDescription: "从延迟订单出发，检查交付口径，追溯业务记录，复用已审核的分析结果。",
+  },
+  "/solutions/financial-services-analytics/": {
+    title: "金融服务 AI 支付分析：结算差额与共享指标 — Datus",
+    description: "通过 Datus Agent 调查支付与结算差额，核查退款、争议扣款、手续费与结算批次。用共享业务定义建立可审核的分析，并明确币种和截止时间。",
+    ogTitle: "金融服务支付分析与共享业务定义 — Datus",
+    ogDescription: "从商户结算差额出发，核查计算输入与结算批次，复用团队审核的指标定义。",
+  },
   "/book-a-demo/": {title: "预约 Datus 产品演示 — 与团队交流", description: "留下联系方式与业务需求，预约 Datus 产品演示。与团队交流数据分析、业务定义、部署方式及权限要求，了解适合你的使用流程。", ogTitle: "预约 Datus 产品演示", ogDescription: "与 Datus 团队聊聊业务场景和数据问题。"},
   "/solutions/ai-bi/": {
     title: "AI 商业智能与数据分析解决方案 — Datus",
@@ -172,6 +184,12 @@ export const ZH_PAGE_META: Record<string, PageMeta> = {
     ogDescription:
       "存储、Embedding、语义层、BI Copilot、MCP、Skills 与可观测性——数据库和模型之外，Datus 还能接入这些。",
   },
+  "/integrations/claude-code/": {
+    title: "Claude Code 数据库分析：复用 Datus 与 DOSI 业务模型",
+    description: "通过 DOSI 插件在 Claude Code 中查询数据库，复用 Datus 构建和审核的指标定义。查看 Northstar 可运行示例、计算结果与实际执行的 SQL。",
+    ogTitle: "Claude Code 数据库分析 — Datus 与 DOSI",
+    ogDescription: "让 Claude Code 复用业务模型，核查定义、查询结果与 SQL。",
+  },
   "/databases/": {
     title: "支持的数据库 — Datus",
     description:
@@ -180,15 +198,27 @@ export const ZH_PAGE_META: Record<string, PageMeta> = {
     ogDescription:
       "把 Datus 接入你的数据栈，从嵌入式 SQLite 到 Snowflake、StarRocks 这样的云数仓。",
   },
+  "/models/claude/": {
+    title: "用 Claude 分析业务数据 — Datus",
+    description: "使用 Claude 与 Datus 分析企业数据、继续追问并整理报告。复用团队约定的指标和业务关系，核查答案依据。",
+    ogTitle: "让 Claude 用上业务定义 — Datus",
+    ogDescription: "通过语义模型与 ontology，在大模型工作流中复用可以审核的业务含义。",
+  },
+  "/models/openai/": {
+    title: "用 OpenAI GPT 分析业务数据 — Datus",
+    description: "使用 OpenAI GPT 与 Datus 分析企业数据、继续追问并整理报告。复用团队约定的指标和业务关系，核查答案依据。",
+    ogTitle: "让 OpenAI GPT 用上业务定义 — Datus",
+    ogDescription: "通过语义模型与 ontology，在大模型工作流中复用可以审核的业务含义。",
+  },
   "/models/": {
-    title: "支持的大模型厂商 — Datus",
+    title: "用大模型分析业务数据 — Datus",
     description:
-      "Datus 支持 11+ 家大模型厂商，包括 OpenAI、Anthropic Claude、Google Gemini、DeepSeek、Qwen、Kimi、MiniMax、GLM、Azure OpenAI、OpenAI Codex 与 OpenRouter。",
-    ogTitle: "支持的大模型厂商 — Datus",
+      "用团队偏好的大模型分析业务数据。Datus 补充共享指标、业务关系与可以核查的依据，支持 OpenAI GPT、Claude 等模型。",
+    ogTitle: "用大模型分析自己的业务数据 — Datus",
     ogDescription:
-      "Datus 可搭配任意主流大模型厂商。按节点分配模型，让不同工作流步骤用不同厂商，按命令切换模型，同时只维护一份 agent.yml。",
+      "提问、追查变化，并用共享业务定义整理可以核查的分析。",
     twitterDescription:
-      "Datus 可搭配任意主流大模型厂商。按工作流步骤混用不同厂商，全部由一份 agent.yml 管理。",
+      "借助 Datus，为大模型工作流提供可以审核的语义模型与 ontology。",
   },
   "/mcp/": {title: "Datus MCP Server：为 AI 客户端提供数据工具", description: "将 MCP 客户端连接到 Datus 的数据库与上下文工具，检查表结构、查找 Reference SQL，并在配置后查询语义指标。", ogTitle: "Datus MCP Server", ogDescription: "检查当前工具与数据范围，再验证分析结果。"},
   "/chatbot/": {

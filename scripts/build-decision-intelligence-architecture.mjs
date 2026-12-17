@@ -1,0 +1,18 @@
+import { writeFileSync } from 'node:fs';
+const out='blog/public/images/decision-intelligence/';
+const colors={ink:'#171a17',muted:'#52574f',purple:'#402df3',line:'#d6d3df',paper:'#f7f7f2',tint:'#eeebfb'};
+const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;');
+const text=(x,y,s,size=20,color=colors.ink,weight=400)=>`<text x="${x}" y="${y}" fill="${color}" font-size="${size}" font-weight="${weight}">${esc(s)}</text>`;
+const box=(x,y,w,h,fill='#fff')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="13" fill="${fill}" stroke="${colors.line}"/>`;
+const path=d=>`<path d="${d}" fill="none" stroke="${colors.purple}" stroke-width="2" marker-end="url(#arrow)"/>`;
+const start=(w,h)=>`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="Separate evidence, policy and action in a Northstar decision workflow"><defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="none" stroke="${colors.purple}" stroke-width="1.4"/></marker></defs><rect width="100%" height="100%" rx="12" fill="${colors.paper}"/><g font-family="Inter,system-ui,Arial,sans-serif">`;
+const cards=[{title:'Shared definitions',label:'EVIDENCE',lines:['Contribution margin','Delivered orders','Order return rate']},{title:'Agent',label:'REQUEST',lines:['Prepare scoped request','Explain returned result','Request clarification']},{title:'Policy service',label:'DECISION',lines:['Reviewed rule version','Conditions + reasons','Incomplete-data handling']},{title:'Action workflow',label:'AUTHORIZATION',lines:['Owner approval','Permissioned application API','Execution status']}];
+let svg=start(1120,600)+text(28,45,'Separate evidence, policy and action',30,colors.ink,600)+text(28,77,'Northstar reference design: each layer has a different responsibility.',19,colors.muted);
+for(let i=0;i<cards.length;i++){const x=28+i*272,c=cards[i];svg+=box(x,112,248,240,i===0?colors.tint:'#fff')+text(x+18,145,c.label,13,colors.purple,600)+text(x+18,184,c.title,23,colors.ink,600);c.lines.forEach((s,j)=>svg+=text(x+18,229+j*33,s,i===3?16:17,colors.muted));if(i<3)svg+=path(`M${x+248} 225h20`);}
+svg+=path('M968 354v37')+box(28,403,1064,115)+text(48,438,'Decision record and outcome review',23,colors.ink,600)+text(48,477,'Inputs  ·  policy version  ·  chosen action  ·  approval  ·  observed outcome',19,colors.muted);
+svg+=`<path d="M572 403v-24h124v-19" stroke="${colors.purple}" stroke-width="2" stroke-dasharray="5 5" fill="none" marker-end="url(#arrow)"/>`+text(40,383,'Test and approve changes before rollout',16,colors.purple)+text(28,563,'Integration design: the analytical example does not execute membership changes.',17,colors.muted)+'</g></svg>';
+writeFileSync(out+'platform-architecture.svg',svg+'\n');
+let mobile=start(520,1140)+text(26,39,'Evidence, policy and action',26,colors.ink,600)+text(26,70,'Northstar reference design',18,colors.muted);
+for(let i=0;i<cards.length;i++){const y=96+i*220,c=cards[i];mobile+=box(28,y,464,190,i===0?colors.tint:'#fff')+text(48,y+28,c.label,13,colors.purple,600)+text(48,y+64,c.title,24,colors.ink,600);c.lines.forEach((s,j)=>mobile+=text(48,y+100+j*29,s,20,colors.muted));mobile+=path(`M260 ${y+192}v20`);}
+mobile+=box(28,986,464,114)+text(48,1020,'Decision record + outcome review',23,colors.ink,600)+text(48,1053,'Inputs, policy, action and result',19,colors.muted)+text(48,1080,'Review changes before rollout',18,colors.purple)+text(28,1128,'Illustrative integration; no membership write-back.',16,colors.muted)+'</g></svg>';
+writeFileSync(out+'platform-architecture-mobile.svg',mobile+'\n');

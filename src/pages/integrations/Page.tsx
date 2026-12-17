@@ -211,15 +211,19 @@ export default function IntegrationsPage() {
             }
           />
         </div>
+        <div style={{display:"flex",flexWrap:"wrap",alignItems:"center",gap:"12px 24px",marginTop:22}}>
         <a
           className="link-arrow"
           href={DOCS_URL}
           target="_blank"
           rel="noopener noreferrer"
-          style={{ marginTop: 22 }}
         >
           <ExternalLink size={15} /> {t.mcp.docsLink} <ArrowRight size={14} />
         </a>
+        <a className="link-arrow" href={l("/integrations/claude-code/")}>
+          {ui.common.claudeGuide} <ArrowRight size={14} />
+        </a>
+        </div>
       </CatalogSection>
 
       {/* SECTION 6 — SKILLS */}

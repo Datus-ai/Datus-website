@@ -1,6 +1,7 @@
 import { GITHUB_URL } from "../hooks/useGitHubStars";
 import type { Locale } from "../i18n/config";
 import { UI, GROWTH_UI } from "../i18n/ui";
+import { solutionGroups } from "./solutions-nav.mjs";
 
 export { GITHUB_URL };
 
@@ -34,6 +35,7 @@ export interface NavItem {
   href?: string;
   external?: boolean;
   children?: NavLink[];
+  groups?: { label: string; links: NavLink[] }[];
 }
 
 // Hrefs are written in their English (unprefixed) form throughout. The nav
@@ -68,14 +70,7 @@ export function siteNav(locale: Locale): NavItem[] {
   const t = UI[locale].nav;
   return [
     { label: t.products, children: productsNav(locale) },
-    { label: t.solutions, children: [
-      {label:growth.embeddedNav, href:"/solutions/embedded-analytics/",description:growth.embeddedDesc},
-      { label: t.semanticLayer, href: "/solutions/semantic-layer/", description: t.semanticLayerDesc },
-      { label: t.ontology, href: "/solutions/ontology/", description: t.ontologyDesc },
-      { label: t.aiBi, href: "/solutions/ai-bi/", description: t.aiBiDesc },
-      { label: t.aiChatbot, href: "/chatbot/", description: t.aiChatbotDesc },
-      { label: t.composableAnalytics, href: "/solutions/composable-analytics/", description: t.composableAnalyticsDesc },
-    ] },
+    { label: t.solutions, groups: solutionGroups(t, growth) },
     { label: t.integrations, children: integrationsNav(locale) },
     { label: t.pricing, href: "/pricing/" },
     {

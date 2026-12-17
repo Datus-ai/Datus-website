@@ -13,7 +13,7 @@ import {
 import { GITHUB_URL } from "../config/nav";
 import { useHref, useLocale } from "../i18n/LocaleContext";
 import { UI } from "../i18n/ui";
-import type { Locale } from "../i18n/config";
+import { isMirrored, type Locale } from "../i18n/config";
 
 /* -------------------------------------------------------------------------- */
 /*  Types — mirror the datus-design `interfaces` payload (the SEO source).     */
@@ -75,11 +75,11 @@ function Marked({
  * open-source pages that don't exist yet) render as plain text — no 404s.
  */
 function mapHref(path: string): string | null {
+  if (isMirrored(path)) return path;
   const p = path.split("#")[0];
   if (p.startsWith("/cli")) return "/products/cli/";
   if (p.startsWith("/studio")) return "/products/studio/";
   if (p === "/mcp") return "/mcp/";
-  if (p === "/solutions/semantic-layer/") return p;
   if (p === "/chatbot") return "/chatbot/";
   return null;
 }
@@ -360,6 +360,7 @@ function InterfaceMatrix({ current, title, description }: { current: string | nu
 
 export default function InterfaceView({ data }: { data: InterfaceData }) {
   const ui = UI[useLocale()];
+  const l = useHref();
   const currentUrl = `/${data.slug}/`;
   const faqItems: FaqItem[] = data.faqs.map((f) => ({ q: f.question, a: f.answer }));
   const heroActions = data.hero.actions ?? [];
@@ -398,7 +399,7 @@ export default function InterfaceView({ data }: { data: InterfaceData }) {
                   <a
                     key={a.href + a.label}
                     className={`btn btn-lg ${i === 0 ? "btn-primary" : "btn-ghost"}`}
-                    href={a.href}
+                    href={l(a.href)}
                     target={a.external ? "_blank" : undefined}
                     rel={a.external ? "noopener noreferrer" : undefined}
                   >
@@ -449,7 +450,7 @@ export default function InterfaceView({ data }: { data: InterfaceData }) {
                     <a
                       key={b.href + b.label}
                       className="btn btn-lg btn-primary"
-                      href={b.href}
+                      href={l(b.href)}
                       target={b.external ? "_blank" : undefined}
                       rel={b.external ? "noopener noreferrer" : undefined}
                     >

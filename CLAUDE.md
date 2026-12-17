@@ -40,6 +40,7 @@ generator and the sitemap.
 | Layer | Location |
 |---|---|
 | Shared UI copy (nav, footer, buttons, form labels, shared components) | `src/i18n/ui.ts` |
+| Solutions navigation groups | `src/config/solutions-nav.mjs`; shared by React and the static blog, with labels from `ui.ts` |
 | Page body copy | that page's `content.ts` / `faq.ts`, exported as `Record<Locale, …>` |
 | `<head>` metadata | English in `src/seo/pages.json` (converter copy via `src/seo/pages.ts`); Chinese in `src/i18n/pageMeta.ts` |
 | Glossary entries | English in `src/glossary/glossaryData.ts`; Chinese overlay keyed by slug in `src/glossary/glossaryData.zh.ts` |
@@ -160,12 +161,17 @@ page.
 | Get started — free | 免费开始使用 |
 | Home | 首页 |
 | Products | 产品 |
+| By use case | 按应用场景 |
+| By industry | 按行业 |
 | Pricing | 定价 |
 | Integrations | 集成 |
 | Databases | 数据库 |
 | Models | 模型 |
 | Documentation / Docs | 文档 |
 | Blog | 博客 |
+| Retail Analytics | 零售分析 |
+| Manufacturing Analytics | 制造业分析 |
+| Financial Services | 金融服务 |
 | Community | 社区 |
 | Glossary | 术语表 |
 | FAQ | 常见问题 |

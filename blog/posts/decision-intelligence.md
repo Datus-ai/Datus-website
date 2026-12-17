@@ -3,13 +3,13 @@ title: "What Is Decision Intelligence? BI, Ontology and AI Agents"
 description: "Learn what decision intelligence is, how it differs from BI, and how semantic models, ontology and AI agents support a practical decision intelligence platform."
 author: "Evan Paul"
 date: "2026-11-30"
-lastmod: "2026-12-01"
+lastmod: "2026-12-08"
 heroImage: "/images/decision-intelligence/cover-editorial.jpg"
 heroImageAlt: "From Insight to Decision: evidence branches to parallel Review, Hold and Investigate options"
 head:
   - - meta
     - name: keywords
-      content: "decision intelligence, what is decision intelligence, decision intelligence examples, decision intelligence framework, decision intelligence platform, decision intelligence architecture, decision intelligence vs business intelligence, ontology, semantic models"
+      content: "decision intelligence, what is decision intelligence, decision intelligence examples, decision intelligence framework, decision intelligence platform, decision intelligence architecture, decision intelligence vs business intelligence, AI decisioning, decision services, ontology, semantic models"
   - - link
     - rel: canonical
       href: https://datus.ai/blog/decision-intelligence/
@@ -19,13 +19,15 @@ head:
 
 ## TL;DR
 
-Decision intelligence connects business choices to evidence, rules, actions and outcome review. BI supplies the facts; semantic models and ontology clarify their meaning; AI agents help evaluate options within an explicitly authorized workflow.
+Decision intelligence connects a business choice to evidence, policy and outcome review. Semantic models and ontology establish business meaning; agents assemble context. When a choice becomes automated, tested decision logic and explicit action permissions belong in the design.
 
 ## What is decision intelligence?
 
 **Decision intelligence (DI) is a discipline for designing and improving business decisions by connecting objectives, evidence, models, available actions and feedback.** It combines business expertise with analytics and, where useful, AI. Its central unit is a decision with an owner and measurable outcomes: which customers to invite, which inventory to replenish, or which account needs investigation.
 
-A decision intelligence platform brings supporting capabilities into a working system. It may combine shared definitions, business rules, predictive models, optimization, agent tools and operational integrations. Some implementations prepare evidence for people; others execute narrowly scoped decisions automatically. Neither generative AI nor full automation is required to practice DI.
+A decision intelligence platform brings supporting capabilities into a working system. An **AI decisioning platform** focuses more specifically on turning repeatable operational choices into maintained, executable logic. DI is the broader discipline; a decision service is one way to put it into production. A team can practice DI through human review before it automates any action.
+
+Forrester’s <a href="https://www.forrester.com/report/the-ai-decisioning-platforms-landscape-q4-2026/RES200000279" rel="nofollow noopener">The AI Decisioning Platforms Landscape, Q4 2026</a>, published December 4, highlights business ownership of decision logic, controls for agent-driven decisions and evaluation against outcomes. For a data team, the architectural question is concrete: where do shared facts end, where does policy execute, and who authorizes the resulting action?
 
 For example, Northstar Living, a fictional retailer, wants to review customers for Premier membership. A margin report helps, but the manager also needs eligibility conditions, existing membership records and authority to approve an invitation. DI organizes these inputs around that choice. The goal is a decision someone can justify and evaluate afterward.
 
@@ -108,7 +110,9 @@ An ontology can represent constraints and, when explicitly modeled, causal hypot
 
 An agent can clarify the request, discover relevant definitions, call approved tools, compare scoped results and summarize the alternatives. It can present the evidence through chat, an HTML report, a dashboard or an application. These are different consumption formats for the same definitions; they do not need to form a sequential workflow.
 
-The agent's execution authority is a separate design choice. An analytical agent may only prepare a review packet, while an operational agent may have explicitly approved write tools. A tool connection does not by itself guarantee policy compliance or complete auditability. Teams must define identity, permissions, confirmation and error handling for each action.
+An agent can assist on both sides of a policy: help an expert draft and test it, then call the reviewed version during an investigation. These are different permissions. At Northstar, the assistant may propose a higher margin threshold, but the membership reviewer decides whether that change should take effect. Publishing the approved rule must remain separate from generating a plausible suggestion.
+
+At runtime, the agent can submit scoped facts to a decision service and explain the returned reason. Connecting that service through an API or MCP makes it callable; the service and surrounding workflow still need to check identity, rule version and action authority. A result such as “eligible for review” gives the agent evidence to present. An invitation or benefits change requires a separately authorized operation.
 
 <figure><picture><source media="(max-width: 600px)" srcset="/images/decision-intelligence/decision-layers-mobile.svg"><img src="/images/decision-intelligence/decision-layers.svg" alt="A semantic model supplies metrics, ontology distinguishes customer qualification from membership, and an agent prepares evidence for a human decision" loading="lazy" decoding="async"></picture></figure>
 
@@ -130,15 +134,26 @@ Northstar can also inspect an alternative. Rule B raises the margin threshold to
 
 <figure><picture><source media="(max-width: 600px)" srcset="/images/decision-intelligence/policy-review-mobile.svg"><img src="/images/decision-intelligence/policy-review.svg" alt="Rule A qualifies Maya, Daniel and Sofia; proposed rule B qualifies Maya only; recorded memberships remain under their original rule" loading="lazy" decoding="async"></picture></figure>
 
-The manager now has a concrete choice to review, but still needs to consider budget, existing commitments and the intended policy scope. A stricter rule creates a smaller eligible population; it does not prove a better commercial outcome. Keeping that boundary visible is part of a useful decision intelligence system.
+The manager now has a concrete choice to review, but still needs to consider budget, existing commitments and the intended policy scope. A stricter rule creates a smaller eligible population; it does not prove a better commercial outcome. Before adopting rule B, the team should compare both versions against the same customer evidence, review everyone whose classification changes, and keep a way to restore the previous policy.
+
+The next test is whether the decision behaves properly at its boundaries. These are proposed acceptance cases for Northstar, separate from the fixture results above:
+
+| Test case | Expected behavior before release |
+| --- | --- |
+| Exactly $3,000 margin, ten delivered orders and two returned orders | Pass rule A: the margin and 20% return-rate boundaries are inclusive |
+| $2,999.99 margin, with those same order counts | Fail the margin condition and return that reason |
+| Refund evidence is missing for the required period | Flag incomplete evidence for review; do not silently treat missing refunds as zero |
+| A customer qualifies but already holds Premier membership | Show the existing membership and avoid proposing a duplicate enrollment |
+
+These tests cover different responsibilities: metric calculations, policy evaluation, data completeness and operational state. Passing a SQL query checks only part of the process. The business owner should agree on the expected behavior before the team turns a review aid into an automated service.
 
 ## Typical decision intelligence platform architecture and solutions
 
 A decision intelligence platform usually combines data access, business context, decision logic, workflow and outcome monitoring. It can sit alongside existing warehouses, BI and operational applications. The exact design depends on whether the task needs an explanation for a person, a recommendation or an executable decision service.
 
-The following architecture is a reference pattern, not a universal standard or a claim that one product supplies every layer. Security, versioning and observability span the whole system. Batch data can be sufficient for a weekly membership review; streaming is appropriate only when the decision requires fresher state.
+A useful design separates the evidence request, the policy decision and the action. The agent coordinates the request; a shared model supplies consistent measures; reviewed policy determines the permitted result; the receiving application applies the required authorization. Those roles can live in one product or several services. Batch data can be sufficient for a weekly membership review; streaming is appropriate only when the decision requires fresher state.
 
-<figure><picture><source media="(max-width: 600px)" srcset="/images/decision-intelligence/platform-architecture-mobile.svg"><img src="/images/decision-intelligence/platform-architecture.svg" alt="Data sources feed shared metrics and ontology, which support decision logic and agents; authorized workflows connect decisions to operational applications and outcome records" loading="lazy" decoding="async"></picture></figure>
+<figure><picture><source media="(max-width: 600px)" srcset="/images/decision-intelligence/platform-architecture-mobile.svg"><img src="/images/decision-intelligence/platform-architecture.svg" alt="Shared definitions provide evidence to an agent; a separately reviewed policy service returns a decision; an authorized workflow handles actions and records the outcome" loading="lazy" decoding="async"></picture></figure>
 
 | Capability | Typical implementation | Question to settle before deployment |
 | --- | --- | --- |
@@ -151,7 +166,9 @@ The following architecture is a reference pattern, not a universal standard or a
 
 ### Rules and decision services
 
-A rules-based solution suits explicit conditions such as eligibility or approval thresholds. Business owners specify the policy, engineers test its execution, and applications call the resulting service. The <a href="https://www.omg.org/dmn/" rel="nofollow noopener">OMG Decision Model and Notation (DMN)</a> standard provides a way to describe decisions and rules, including decision tables. DMN is one implementation option, not a requirement for DI or a claim about DOSI's model format.
+A rules-based solution suits explicit conditions such as eligibility or approval thresholds. Business owners specify the policy, engineers test its execution, and applications call the resulting service. A policy update should have a reviewed version, an effective period, regression cases and a deployment or rollback path. The <a href="https://www.omg.org/dmn/" rel="nofollow noopener">OMG Decision Model and Notation (DMN)</a> standard is one way to express decision logic, including decision tables; it is separate from Apache Ossie’s semantic modeling role.
+
+Dedicated decisioning products address this operational layer. For example, <a href="https://www.ibm.com/products/decision-intelligence" rel="nofollow noopener">IBM Decision Intelligence</a> describes policy-assisted authoring, testing and deployment of decision flows. A team evaluating such a runtime should test its own approval, explanation and change-management requirements. A semantic query engine supplies a different part of that architecture: consistent evidence for the decision.
 
 ### Predictive and optimization solutions
 
@@ -170,21 +187,24 @@ A credible DI implementation needs more than a compelling recommendation. Buyers
 | Business meaning | Resolve conflicting definitions, retain the owner and identify the effective version |
 | Evidence quality | Show the period, grain, freshness and source behind a recommendation |
 | Access and authority | Apply the requesting user's data scope and separate read access from action permission |
-| Evaluation | Test boundary cases and compare the process with the existing human or rules-based baseline |
+| Policy release | Run threshold and missing-data tests; compare a proposed policy against the current version on the same inputs |
+| Outcome evaluation | Measure review effort, errors and later business results against an agreed baseline |
 | Operational safety | Show what happens when approval expires, an API fails or the same action is requested twice |
-| Feedback | Record the choice and outcome, then propose a reviewed change rather than silently changing policy |
+| Feedback | Connect the policy version and chosen action to later outcomes; show who can approve the next change |
 
 Access remains essential when results leave chat and become reports. A regional manager may legitimately see fewer customer records than headquarters, even when both use the same metric definition. Our [row-level security guide](/blog/row-level-security-ai-analytics/) explains that distinction. Validation also needs ownership: the [business-rule validation guide](/blog/validate-business-rules-ai-agents/) covers how candidate knowledge becomes suitable for reuse.
 
-Start with one recurring decision whose inputs and current process can be checked. Establish a baseline for review effort, errors or outcomes, then evaluate the proposed workflow against it. Broader automation should follow demonstrated reliability and explicit authorization. A small, inspectable process is easier to improve than an ambitious system with unclear authority.
+Choose the first use case by the decision you can inspect. A weekly membership review needs explainable eligibility and existing-customer context. A replenishment decision adds stock freshness, lead times and capacity constraints. An automated offer adds consent, budget and response measurement. These examples create different evaluation requirements, even if each product is marketed as decision intelligence.
+
+For Northstar, count how often reviewers need to correct an eligibility result and how long a review takes. Evaluate commercial outcomes separately: repeat purchasing after an invitation is not proof that the invitation caused it. Decide how those outcomes will be compared before using them to revise policy. Better feedback starts with a reliable decision record and an agreed evaluation method.
 
 ## Where Datus fits in a decision intelligence architecture
 
-Datus supplies the business-context and analytical foundation for agent-assisted decisions. Datus Agent helps teams turn supported source knowledge into models that people review; DOSI executes supported requests over shared semantic definitions and ontology mappings. Agents can then use those definitions to prepare evidence through chat, reports, dashboards or applications. This places Datus between existing data sources and the decision experience, while the organization retains ownership of policy and action authority.
+Datus provides trusted enterprise data context for AI agents. It helps teams turn business knowledge from documents, SQL and data structures into semantic models and ontology that people review. DOSI executes supported analytical requests over those shared definitions. Agents can reuse the resulting context through chat, reports, dashboards or applications, while the organization retains ownership of policy and action authority.
 
 <figure><picture><source media="(max-width: 600px)" srcset="/images/decision-intelligence/datus-fit-mobile.svg"><img src="/images/decision-intelligence/datus-fit.svg" alt="Existing data and expert knowledge support a reviewed Datus and DOSI context layer; agents consume it through multiple interfaces, while approvals and operational actions remain separately authorized" loading="lazy" decoding="async"></picture></figure>
 
-Northstar demonstrates this foundation: DOSI produces the sample classifications and mapped record queries, while an agent can explain how those facts relate to a membership review. The <a href="https://docs.datus.ai/dev/subagent/ontology_analyst/">OntologyAnalyst documentation</a> describes concept-oriented analysis, and the <a href="https://dosi.datus.ai/reference/ontology/">DOSI ontology reference</a> documents supported mappings and currently marks that interface experimental. Confirm the deployed version and supported constructs before designing around them. The example does not demonstrate automatic membership approval, causal optimization or a complete operational decision platform.
+Northstar demonstrates this foundation: DOSI produces the sample classifications and mapped record queries, while an agent explains their relevance to a membership review. The <a href="https://docs.datus.ai/dev/subagent/ontology_analyst/">OntologyAnalyst documentation</a> describes concept-oriented analysis, and the <a href="https://dosi.datus.ai/reference/ontology/">DOSI ontology reference</a> documents the supported mappings as experimental. Teams can pass this evidence to a manager or a separately implemented decision service. Policy releases, approvals and operational changes need their own tested integration; this example stops at analytical review.
 
 For teams seeking reusable business meaning across supported warehouses and agent interfaces, start with the [Datus ontology solution](/solutions/ontology/) or explore it in <a href="https://studio.datus.ai/">Datus Studio</a>. Existing decision services can remain responsible for formal approvals and operational changes. Datus Agent is open source under Apache 2.0; DOSI is source-available under Elastic License 2.0, and Studio is commercial. Apache Ossie provides the open modeling standard; portability depends on the constructs supported by each consumer.
 
@@ -199,6 +219,10 @@ Begin with one recurring decision, shared definitions and an accountable reviewe
 ### What is a decision intelligence platform?
 
 A decision intelligence platform combines capabilities for assembling evidence, applying decision logic, supporting or executing choices, and reviewing outcomes. Implementations may include rules, predictive models, optimization, agents and operational integrations. The scope varies: some support human decisions, while others automate bounded tasks under explicit policies.
+
+### How is AI decisioning different from decision intelligence?
+
+Decision intelligence is the broader discipline of designing choices, evidence and feedback. AI decisioning emphasizes the maintained software that evaluates repeatable choices within an application, workflow or agent. A useful evaluation checks how a policy is tested, released, called and changed, alongside how its inputs are calculated.
 
 ### What is the difference between business intelligence and decision intelligence?
 

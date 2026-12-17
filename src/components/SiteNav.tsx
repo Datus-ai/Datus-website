@@ -5,6 +5,7 @@ import {
   STUDIO_START_URL,
   siteNav,
   type NavItem,
+  type NavLink,
 } from "../config/nav";
 import { formatStarCount, useGitHubStars } from "../hooks/useGitHubStars";
 import { useCurrentPath, useHref, useLocale } from "../i18n/LocaleContext";
@@ -18,10 +19,34 @@ function extAttrs(external?: boolean) {
     : {};
 }
 
+function DropdownLinks({ links }: { links: NavLink[] }) {
+  const l = useHref();
+  return <>{links.map((child) => {
+    const content = <>
+      <span className="nav-dd__item-title">{child.label}</span>
+      {child.description && <span className="nav-dd__item-desc">{child.description}</span>}
+    </>;
+    return child.href ? (
+      <a key={child.label} className="nav-dd__item" href={child.external ? child.href : l(child.href)} {...extAttrs(child.external)} role="menuitem">{content}</a>
+    ) : (
+      <span key={child.label} className="nav-dd__item nav-dd__item--pending" aria-disabled="true">{content}</span>
+    );
+  })}</>;
+}
+
+function MobileLinks({ links }: { links: NavLink[] }) {
+  const l = useHref();
+  return <>{links.map((child) => child.href ? (
+    <a key={child.label} href={child.external ? child.href : l(child.href)} {...extAttrs(child.external)} style={{ display: "block", padding: "10px 0", fontSize: 16, color: "var(--ink-dim)" }}>{child.label}</a>
+  ) : (
+    <span key={child.label} aria-disabled="true" style={{ display: "block", padding: "10px 0", fontSize: 16, color: "var(--ink-muted)" }}>{child.label} · {child.description}</span>
+  ))}</>;
+}
+
 function NavEntry({ item }: { item: NavItem }) {
   const [open, setOpen] = useState(false);
   const l = useHref();
-  if (!item.children) {
+  if (!item.children && !item.groups) {
     return (
       <a className="nav-link" href={item.href ? l(item.href) : undefined} {...extAttrs(item.external)}>
         {item.label}
@@ -42,20 +67,13 @@ function NavEntry({ item }: { item: NavItem }) {
         {item.label}
         <ChevronDown size={15} />
       </button>
-      <div className="nav-dd__menu" role="menu">
-        {item.children.map((child) => {
-          const content = <>
-            <span className="nav-dd__item-title">{child.label}</span>
-            {child.description && <span className="nav-dd__item-desc">{child.description}</span>}
-          </>;
-          return child.href ? (
-            <a key={child.label} className="nav-dd__item" href={child.external ? child.href : l(child.href)} {...extAttrs(child.external)} role="menuitem">
-              {content}
-            </a>
-          ) : (
-            <span key={child.label} className="nav-dd__item nav-dd__item--pending" aria-disabled="true">{content}</span>
-          );
-        })}
+      <div className={`nav-dd__menu${item.groups ? " nav-dd__menu--grouped" : ""}`} role="menu">
+        {item.groups ? item.groups.map((group) => (
+          <div key={group.label} className="nav-dd__group" role="group" aria-label={group.label}>
+            <div className="nav-dd__group-label">{group.label}</div>
+            <DropdownLinks links={group.links} />
+          </div>
+        )) : <DropdownLinks links={item.children ?? []} />}
       </div>
     </div>
   );
@@ -145,7 +163,7 @@ function MobileMenu({ onClose }: { onClose: () => void }) {
       <div style={{ display: "grid", gap: 6 }}>
         <a className="btn btn-primary btn-lg mobile-demo-btn" href={l("/book-a-demo/")}>{UI[locale].common.bookDemo}</a>
         {siteNav(locale).map((item) =>
-          item.children ? (
+          item.children || item.groups ? (
             <div key={item.label} style={{ padding: "10px 0" }}>
               <div
                 style={{
@@ -159,15 +177,12 @@ function MobileMenu({ onClose }: { onClose: () => void }) {
               >
                 {item.label}
               </div>
-              {item.children.map((c) => c.href ? (
-                <a key={c.label} href={c.external ? c.href : l(c.href)} {...extAttrs(c.external)} style={{ display: "block", padding: "10px 0", fontSize: 16, color: "var(--ink-dim)" }}>
-                  {c.label}
-                </a>
-              ) : (
-                <span key={c.label} aria-disabled="true" style={{ display: "block", padding: "10px 0", fontSize: 16, color: "var(--ink-muted)" }}>
-                  {c.label} · {c.description}
-                </span>
-              ))}
+              {item.groups ? item.groups.map((group) => (
+                <div className="mobile-nav__group" key={group.label}>
+                  <div className="nav-dd__group-label">{group.label}</div>
+                  <MobileLinks links={group.links} />
+                </div>
+              )) : <MobileLinks links={item.children ?? []} />}
             </div>
           ) : (
             <a

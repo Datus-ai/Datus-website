@@ -28,7 +28,7 @@ export const MCP_DATA:Record<Locale,InterfaceData>={
    ]},
    {kind:'use_cases',title:'Keep database tools and semantic definitions distinct',description:'Datus MCP exposes the data-engineering Agent’s configured capabilities. DOSI also has its own MCP interface for semantic models; these are related integration choices, not interchangeable server commands.',columns:2,items:[
     {id:'database-context',title:'Investigate a data question',description:'Use the Datus MCP connection to inspect a table and retrieve reference SQL. Check the scope and source of the returned evidence. [[/products/cli/|Datus Agent]] provides the underlying data-engineering workflow.'},
-    {id:'semantic-context',title:'Reuse a defined business measure',description:'Check which semantic tools the active server exposes, or use the documented DOSI MCP interface for its model. A [[/solutions/semantic-layer/|shared semantic definition]] helps make the calculation reusable; it does not guarantee that every client selects the right measure or time range.'},
+    {id:'semantic-context',title:'Reuse a defined business measure',description:'Check which semantic tools the active server exposes, or use the documented DOSI MCP interface for its model. A [[/solutions/semantic-layer/|shared semantic definition]] helps make the calculation reusable; it does not guarantee that every client selects the right measure or time range. For a concrete client workflow, see [[/integrations/claude-code/|Claude Code database analytics with DOSI]].'},
    ]},
   ],
   faqs:[
@@ -63,7 +63,7 @@ export const MCP_DATA:Record<Locale,InterfaceData>={
    ]},
    {kind:'use_cases',title:'区分数据库工具与语义定义',description:'Datus MCP 暴露数据工程 Agent 中已配置的能力。DOSI 也有面向语义模型的独立 MCP 接口，两者相关，但不能混用服务启动命令。',columns:2,items:[
     {id:'database-context',title:'调查数据问题',description:'通过 Datus MCP 连接检查表结构、检索 Reference SQL，并核查返回依据的范围与来源。[[/products/cli/|Datus Agent]] 提供底层的数据工程工作流。'},
-    {id:'semantic-context',title:'复用已有业务指标',description:'先确认当前服务暴露了哪些语义工具，或按照文档使用 DOSI MCP 接口。[[/solutions/semantic-layer/|共享语义定义]]让计算可以复用，但不能保证每个客户端都选对指标与时间范围。'},
+    {id:'semantic-context',title:'复用已有业务指标',description:'先确认当前服务暴露了哪些语义工具，或按照文档使用 DOSI MCP 接口。[[/solutions/semantic-layer/|共享语义定义]]让计算可以复用，但不能保证每个客户端都选对指标与时间范围。接入示例见 [[/integrations/claude-code/|Claude Code 与 DOSI 数据库分析]]。'},
    ]},
   ],
   faqs:[

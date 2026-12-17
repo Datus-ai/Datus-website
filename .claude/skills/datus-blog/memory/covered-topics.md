@@ -118,6 +118,13 @@ Data Contract, Medallion Architecture, Change Data Capture.
 
 ## New posts (written by this agent)
 
+### chatgpt-data-analysis-semantic-layer
+- Title: ChatGPT Data Analysis with a Semantic Layer
+- Category: Semantic Layer
+- Article: /blog/chatgpt-data-analysis-semantic-layer/
+- PR: https://github.com/Datus-ai/Datus-website/pull/197 — awaiting review; not published.
+- Date: 2026-12-09.
+
 ### open-semantic-layer-apache-doris-data-agents
 - Title: An Open Semantic Layer for Data Agents on Apache Doris
 - Category: Semantic Layer
@@ -357,7 +364,7 @@ Data Contract, Medallion Architecture, Change Data Capture.
 - Date: 2026-08-21
 
 ### what-is-claude-data-plugin
-- Title: What Is the Claude Data Plugin? SQL, Charts & Warehouse MCP
+- Title: What Is the Claude Data Plugin? Setup and Data Access
 - Target keyword: Claude Data plugin (Anthropic Data plugin, Claude Code data, Cowork, warehouse MCP, Claude SQL charts, Claude vs Genie vs Cortex Analyst)
 - Angle: Anthropic's Data plugin across Cowork and Claude Code for SQL/charts/dashboards over warehouse MCP; how it differs from Genie and Cortex Analyst (general agent + MCP vs platform-native)
 - Source direction: operator draft 45-what-is-claude-data-plugin.md
@@ -367,6 +374,8 @@ Data Contract, Medallion Architecture, Change Data Capture.
 - Category: "Data Engineering Agent"
 - PR: https://github.com/Datus-ai/Datus-website/pull/71   Status: open
 - Date: 2026-08-22
+
+- Refreshed 2026-12-06: updated installation, available skills, connection prerequisites, data-path diagrams, review boundaries and shared-metric usage.
 
 ### introducing-datus-knowledge
 - Title: Introducing Datus Knowledge: The Memory Layer for Data Engineering Agents
@@ -880,8 +889,10 @@ land on the new article by design.
 - Internal links added: what-is-semantic-layer, what-is-conversational-bi, what-is-headless-bi, enterprise-data-engineering-agent, security.
 - Glossary updated: no — no dedicated glossary term.
 - Category: Agentic Analytics
-- PR: https://github.com/Datus-ai/Datus-website/pull/136   Status: open
+- PR: https://github.com/Datus-ai/Datus-website/pull/136   Status: merged
 - Date: 2026-11-09
+
+- Refreshed: 2026-12-06 — updated Studio SQL Policy coverage, shared SQL/metric row rules, column masking, publication policy modes, and live-versus-snapshot sharing. Replaced the implementation diagram with desktop and mobile versions; original URL, title, author, and publication date retained.
 
 ### validate-business-rules-ai-agents
 - Title: How Should AI Agents Validate Business Rules Before Reusing Them?
@@ -1141,6 +1152,8 @@ land on the new article by design.
 - Internal links added: data-ontology-example, row-level-security-ai-analytics, validate-business-rules-ai-agents, solutions/ontology; reciprocal link from retail example. Glossary updated: no. Category: Agentic Analytics.
 - Branch: blog/decision-intelligence. PR: https://github.com/Datus-ai/Datus-website/pull/160. Status: open; not merged. Date: 2026-12-01.
 
+
+- Refresh prepared 2026-12-08: clarify AI decisioning and DI, separate analytical evidence from policy services and authorized actions, add Northstar acceptance cases and update the responsive architecture diagram. Preserve URL, publication date, title and cover. PR: https://github.com/Datus-ai/Datus-website/pull/191. Status: draft; not merged.
 
 ## Generative AI for Data Analytics: A Verified Workflow
 - Slug: generative-ai-data-analytics. Primary keyword: generative ai for data analytics. Supporting: generative ai for analytics, how to use generative ai in data analytics, generative analytics.

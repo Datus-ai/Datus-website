@@ -1,6 +1,8 @@
 import { EmbeddedPage, TemplatesPage, TemplateDetailPage } from './pages/growth/Pages';
 import BookDemo from "./pages/book-a-demo/Page";
 import RetailAnalytics from "./pages/solutions/retail-analytics/Page";
+import ManufacturingAnalytics from "./pages/solutions/manufacturing-analytics/Page";
+import FinancialServicesAnalytics from "./pages/solutions/financial-services-analytics/Page";
 import { renderToString } from "react-dom/server";
 import { createCache, extractStyle, StyleProvider } from "@ant-design/cssinjs";
 import App from "./App";
@@ -16,10 +18,12 @@ import StudioPage from "./pages/products/studio/Page";
 import EnterprisePage from "./pages/products/enterprise/Page";
 import IntegrationsPage from "./pages/integrations/Page";
 import SupersetPage from "./pages/integrations/superset/Page";
+import ClaudeCodePage from "./pages/integrations/claude-code/Page";
 import DatabasesPage from "./pages/databases/Page";
 import SnowflakePage from "./pages/databases/snowflake/Page";
 import { DatabricksPage, BigQueryPage, DuckDBPage } from "./pages/databases/engine-pages/Page";
 import ModelsPage from "./pages/models/Page";
+import ProviderPage from "./pages/models/provider/Page";
 import McpPage from "./pages/mcp/Page";
 import ChatbotPage from "./pages/chatbot/Page";
 import PricingPage from "./pages/pricing/Page";
@@ -59,6 +63,8 @@ const PAGES: { path: string; page: () => JSX.Element }[] = [
   { path: "/apache-ossie/", page: () => <ApacheOssiePage /> },
   { path: "/solutions/semantic-layer/", page: () => <SemanticLayerSolution /> },
   { path: "/solutions/retail-analytics/", page: () => <RetailAnalytics /> },
+  { path: "/solutions/manufacturing-analytics/", page: () => <ManufacturingAnalytics /> },
+  { path: "/solutions/financial-services-analytics/", page: () => <FinancialServicesAnalytics /> },
   { path: "/book-a-demo/", page: () => <BookDemo /> },
   { path: "/solutions/ai-bi/", page: () => <AiBiSolution /> },
   { path: "/solutions/ontology/", page: () => <OntologyPage /> },
@@ -70,12 +76,15 @@ const PAGES: { path: string; page: () => JSX.Element }[] = [
   { path: "/products/enterprise/", page: () => <EnterprisePage /> },
   { path: "/integrations/", page: () => <IntegrationsPage /> },
   { path: "/integrations/superset/", page: () => <SupersetPage /> },
+  { path: "/integrations/claude-code/", page: () => <ClaudeCodePage /> },
   { path: "/databases/", page: () => <DatabasesPage /> },
   { path: "/databases/snowflake/", page: () => <SnowflakePage /> },
   { path: "/databases/databricks/", page: () => <DatabricksPage /> },
   { path: "/databases/bigquery/", page: () => <BigQueryPage /> },
   { path: "/databases/duckdb/", page: () => <DuckDBPage /> },
   { path: "/models/", page: () => <ModelsPage /> },
+  { path: "/models/claude/", page: () => <ProviderPage provider="claude" /> },
+  { path: "/models/openai/", page: () => <ProviderPage provider="openai" /> },
   { path: "/mcp/", page: () => <McpPage /> },
   { path: "/chatbot/", page: () => <ChatbotPage /> },
   { path: "/pricing/", page: () => <PricingPage /> },
