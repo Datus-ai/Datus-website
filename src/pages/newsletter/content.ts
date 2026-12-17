@@ -49,7 +49,7 @@ export const EMAIL_RECEIPTS: Record<Locale, Record<'submitted' | 'confirmed', Re
       title: 'Check your inbox',
       body: 'Open the confirmation email from Datus and click the link to verify your email address.',
       note: 'If you don’t see it within a few minutes, check your spam and promotions folders.',
-      action: 'Explore the Datus blog',
+      action: 'How to get your whitepaper',
     },
     confirmed: {
       title: 'Thanks for confirming your email',
@@ -63,10 +63,10 @@ export const EMAIL_RECEIPTS: Record<Locale, Record<'submitted' | 'confirmed', Re
       title: '请查收确认邮件',
       body: '请打开 Datus 发来的确认邮件，点击邮件中的链接验证邮箱。',
       note: '如果几分钟后仍未收到，请检查垃圾邮件和推广邮件文件夹。',
-      action: '阅读 Datus 博客',
+      action: '查看白皮书领取步骤',
     },
     confirmed: {
-      title: '感谢你验证邮箱',
+      title: '邮箱验证完成',
       body: '如果你申请了白皮书，请留意另一封邮件，邮件中附有 PDF 下载链接。',
       note: '如果你订阅了 DatusAI Newsletter，我们会将下一期内容发送到你的邮箱。',
       action: '阅读 Datus 博客',

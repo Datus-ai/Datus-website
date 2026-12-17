@@ -32,7 +32,7 @@
   line-height: 1.65;
   text-wrap: pretty;
 }
-.email-receipt__blog {
+.email-receipt__link {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -40,4 +40,4 @@
   color: var(--brand-bright);
   font-weight: 600;
 }
-.email-receipt__blog:hover { text-decoration: underline; text-underline-offset: 4px; }
+.email-receipt__link:hover { text-decoration: underline; text-underline-offset: 4px; }

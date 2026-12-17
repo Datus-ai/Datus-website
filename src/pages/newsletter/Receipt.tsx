@@ -10,6 +10,7 @@ export default function NewsletterReceipt() {
   const Icon = confirmed ? CircleCheck : MailOpen;
   const copy = useT(EMAIL_RECEIPTS)[confirmed ? 'confirmed' : 'submitted'];
   const l = useHref();
+  const next = confirmed ? '/blog/' : '/resources/semantic-layer-whitepaper/check-email/';
   return <SiteLayout className="email-receipt-page">
     <section className="email-receipt" aria-labelledby="email-receipt-title">
       <Icon className="email-receipt__icon" size={44} strokeWidth={1.5} aria-hidden="true" />
@@ -17,7 +18,7 @@ export default function NewsletterReceipt() {
       <p>{copy.body}</p>
       <p>{copy.note}</p>
       <LanguageSwitcher className="nav-lang nav-lang--mobile" />
-      <a className="email-receipt__blog" href={l('/blog/')}>{copy.action}<ArrowRight size={17} aria-hidden="true" /></a>
+      <a className="email-receipt__link" href={l(next)}>{copy.action}<ArrowRight size={17} aria-hidden="true" /></a>
     </section>
   </SiteLayout>;
 }
