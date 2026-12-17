@@ -3,6 +3,7 @@ import { localeFromPathname, localizePath } from "../i18n/config";
 import { clearStoredWebsiteCampaign } from "../lib/studio-campaign";
 import { setupCtaMeasurement } from "../lib/cta-measurement";
 import { isWebsiteAnalyticsHost } from "../lib/analytics-host";
+import { analyticsCampaign } from "../lib/analytics-campaign";
 import {
   COOKIE_CHOICE_KEY as KEY,
   COOKIE_CHOICE_VERSION as VERSION,
@@ -85,12 +86,18 @@ function synchronizeAnalytics(restored = false) {
     cookie_expires: 15_552_000,
     allow_google_signals: false,
     allow_ad_personalization_signals: false,
-    ...(restored ? { send_page_view: false, navigation_type: "back_forward_cache" } : {}),
+    send_page_view: false,
+    ...(restored ? { navigation_type: "back_forward_cache" } : {}),
     page_location: location.origin + location.pathname,
     page_referrer: !restored && document.referrer
       ? new URL(document.referrer).origin + new URL(document.referrer).pathname
       : "",
   });
+  if (!restored) {
+    // Attribute the arrival without exposing the full query string. Event scope
+    // also avoids replaying the original campaign when this document is restored.
+    win.gtag("event", "page_view", analyticsCampaign(location.search));
+  }
   const script = document.createElement("script");
   script.id = SCRIPT_ID;
   script.async = true;

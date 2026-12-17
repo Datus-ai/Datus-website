@@ -35,7 +35,7 @@ try {
   const calls=await page.evaluate(()=>window.calls);const events=calls.filter(x=>x[0]==='event');
   assert.equal(ga.length,allowed?1:0,origin+' GA loader');
   assert.equal(calls.filter(x=>x[0]==='config').length,allowed?1:0,origin+' page config');
-  assert.deepEqual(events.map(x=>x[1]),allowed?['lead_form_start','lead_form_submit','lead_form_error','generate_lead','website_cta_click']:[],origin+' events');
+  assert.deepEqual(events.map(x=>x[1]),allowed?['page_view','lead_form_start','lead_form_submit','lead_form_error','generate_lead','website_cta_click']:[],origin+' events');
   assert(!JSON.stringify(calls).includes('private@example.com'));
   assert(await page.$('.cookie-ui__banner'),origin+' consent UI remains present');
   if(allowed){
