@@ -54,6 +54,7 @@ import { LOCALES, isMirrored, localizePath, type Locale } from "./i18n/config";
  * unprefixed output path; Chinese lands under `dist/zh/…`, matching the URL
  * contract in src/i18n/config.ts.
  */
+import NewsletterReceipt from "./pages/newsletter/Receipt";
 import NewsletterPage from "./pages/newsletter/Page";
 
 const PAGES: { path: string; page: () => JSX.Element }[] = [
@@ -65,6 +66,8 @@ const PAGES: { path: string; page: () => JSX.Element }[] = [
 
   { path: "/", page: () => <App /> },
   { path: "/newsletter/", page: () => <NewsletterPage /> },
+  { path: "/newsletter/submitted/", page: () => <NewsletterReceipt /> },
+  { path: "/newsletter/confirmed/", page: () => <NewsletterReceipt /> },
   { path: "/apache-ossie/", page: () => <ApacheOssiePage /> },
   { path: "/solutions/semantic-layer/", page: () => <SemanticLayerSolution /> },
   { path: "/solutions/retail-analytics/", page: () => <RetailAnalytics /> },

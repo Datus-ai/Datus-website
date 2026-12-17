@@ -3,6 +3,8 @@ import { ArrowRight, Building2, Mail, UserRound } from "lucide-react";
 import { useHref, useLocale, useT } from "../../../i18n/LocaleContext";
 import { isWebsiteAnalyticsHost } from "../../../lib/analytics-host";
 import { readCookieChoice } from "../../../cookie-consent/choice";
+import { BUTTONDOWN_FORM_ACTION } from "../../../config/buttondown.mjs";
+import { rememberReceipt } from "../../../modules/newsletter/receipt";
 import { GUIDE } from "./content";
 
 const resource = "semantic-layer-whitepaper";
@@ -14,57 +16,21 @@ export default function RequestForm() {
   const l = useHref();
   const locale = useLocale();
   const [subscribed, setSubscribed] = useState(false);
-  const [sending, setSending] = useState(false);
-  const [error, setError] = useState("");
-  const [mode, setMode] = useState<"loading" | "live" | "local-live" | "preview" | "offline">("loading");
-  useEffect(() => {
-    const local = ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
-    if (!local) {
-      setMode(isWebsiteAnalyticsHost() ? "live" : "offline");
-      return;
-    }
-    let active = true;
-    fetch("/__guide-preview/mode", { cache: "no-store" })
-      .then(response => response.ok ? response.json() : null)
-      .then(config => {
-        if (active) setMode(config?.live === true ? "local-live" : "preview");
-      })
-      .catch(() => { if (active) setMode("preview"); });
-    return () => { active = false; };
-  }, []);
+  const [live, setLive] = useState<boolean | null>(null);
+  useEffect(() => { setLive(isWebsiteAnalyticsHost()); }, []);
 
-  async function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (sending || mode === "loading" || mode === "offline") return;
+  function submit(event: FormEvent<HTMLFormElement>) {
     const form = event.currentTarget;
     for (const input of form.querySelectorAll<HTMLInputElement>('input[type="text"]')) {
       input.value = input.value.trim();
     }
-    if (!form.reportValidity()) return;
-    const receipt = l(page + "check-email/");
-    if (mode === "preview") {
-      window.location.assign(receipt);
+    if (!live || form.action !== BUTTONDOWN_FORM_ACTION || !form.reportValidity()) {
+      event.preventDefault();
       return;
     }
-    setError("");
-    setSending(true);
-    if (mode === "live") trackAttempt();
-    try {
-      const response = await fetch("/api/whitepaper/", {
-        method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(Object.fromEntries(new FormData(form))),
-        mode: "same-origin", redirect: "error", credentials: "omit",
-        signal: AbortSignal.timeout(20000),
-      });
-      if (response.status === 202 && (await response.json()).code === "check_inbox") {
-        window.location.assign(receipt);
-        return;
-      }
-      setError(response.status === 429 ? t.wait : t.failed);
-    } catch {
-      setError(t.failed);
-    }
-    setSending(false);
+    rememberReceipt("whitepaper", locale);
+    trackAttempt();
+    // Leave navigation, validation challenges and confirmation to Buttondown.
   }
 
   function trackAttempt() {
@@ -81,7 +47,7 @@ export default function RequestForm() {
     } catch { /* Measurement must never block a request. */ }
   }
 
-  return <form className="guide-form" method="post" action="/api/whitepaper/" onSubmit={submit} aria-busy={sending}>
+  return <form className="guide-form" method="post" action={BUTTONDOWN_FORM_ACTION} onSubmit={submit}>
     <input type="hidden" name="embed" value="1" />
     <input type="hidden" name="tag" value={resource + "-" + locale} />
     <input type="hidden" name="metadata__requested_resource" value={resource} />
@@ -129,10 +95,9 @@ export default function RequestForm() {
     </label>
     {subscribed && <input type="hidden" name="metadata__lang" value={languages[locale]} />}
     <div className="guide-submit">
-      <button type="submit" disabled={sending || mode === "offline" || mode === "loading"}>{sending ? t.sending : t.send}<ArrowRight size={18} aria-hidden="true" /></button>
+      <button type="submit" disabled={!live}>{t.send}<ArrowRight size={18} aria-hidden="true" /></button>
       <p id="guide-instructions">{t.instructions}</p>
     </div>
-    {error && <p role="alert" className="guide-error">{error}</p>}
-    {mode === "offline" && <small>{t.disabled}</small>}
+    {live === false && <small>{t.disabled}</small>}
   </form>;
 }

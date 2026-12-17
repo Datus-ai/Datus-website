@@ -74,4 +74,6 @@ yarn-debug.log*
 
 # Generated newsletter entry and local review captures
 /newsletter/index.html
+/newsletter/submitted/index.html
+/newsletter/confirmed/index.html
 /output/newsletter-review/

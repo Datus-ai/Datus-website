@@ -49,7 +49,6 @@ html:lang(zh) .guide-lead{line-height:1.72;max-width:30em}
 .guide-submit button:disabled{opacity:.65;cursor:not-allowed}
 .guide-submit p,.guide-form small{font-size:13px;color:var(--ink-dim);margin:0;line-height:1.5;text-wrap:pretty}
 .guide-form small{display:block;margin-top:8px}
-.guide-form .guide-error{margin:14px 0 0;color:var(--ink);font-size:14px;line-height:1.5;border-left:3px solid #e46e43;padding-left:12px}
 .guide-art{position:relative;grid-area:art;align-self:center;display:grid;justify-items:center;isolation:isolate;gap:34px;padding-block:14px 0}
 .guide-rings{
   position:absolute;z-index:-1;inset:-6% -26% -2%;pointer-events:none;

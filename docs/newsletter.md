@@ -9,8 +9,8 @@ endpoint is configured in `src/config/buttondown.mjs`; no API key is needed.
 2. The browser posts a normal HTML form to Buttondown. The website does not use
    `fetch`, proxy the email or infer success from a browser event.
 3. Buttondown handles its response, validation, possible CAPTCHA and double
-   opt-in confirmation. Keep its default response pages unless a replacement
-   has been deployed and verified.
+   opt-in confirmation. Configure the [shared return pages](whitepaper-delivery.md#shared-return-pages)
+   only after deployment and verification.
 4. Buttondown is authoritative for pending, confirmed and unsubscribed status.
 
 The same form renderer serves React marketing pages and the static English
@@ -50,8 +50,10 @@ no existing contact profiles are changed by the website code.
 `newsletter_form_submit` measures a valid native submit attempt. It is **not** a
 confirmed subscriber, a `sign_up` or a `generate_lead` event. It runs only on
 `datus.ai` and `www.datus.ai` after analytics consent and carries no email.
-The integration adds no browser storage and does not change email open/click
-tracking settings in Buttondown.
+For 30 minutes a tab can use a form type, locale and timestamp in
+sessionStorage to display the appropriate return instructions. English
+newsletter signup clears any previous hint and uses the default route.
+No contact details are saved there. Email tracking settings stay unchanged.
 
 Related disclosures are in Privacy P3/P5/P7/P8/P11 and the Cookie Policy's
 third-party-services section. Preserve the existing notice and effective-date
