@@ -1,11 +1,5 @@
 .site-root.email-receipt-page > main::before,
 .site-root.email-receipt-page > main::after { display: none; }
-.email-receipt .nav-lang-dd--mobile {
-  display: flex;
-  width: min(100%, 250px);
-  margin: 26px auto 0;
-}
-.email-receipt .nav-lang__label { display: none; }
 .email-receipt {
   max-width: 740px;
   margin-inline: auto;

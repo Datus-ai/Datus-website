@@ -1,5 +1,4 @@
 import { ArrowRight, CircleCheck, MailOpen } from 'lucide-react';
-import LanguageSwitcher from '../../components/LanguageSwitcher';
 import SiteLayout from '../../components/SiteLayout';
 import { useCurrentPath, useHref, useT } from '../../i18n/LocaleContext';
 import { EMAIL_RECEIPTS } from './content';
@@ -17,7 +16,6 @@ export default function NewsletterReceipt() {
       <h1 id="email-receipt-title">{copy.title}</h1>
       <p>{copy.body}</p>
       <p>{copy.note}</p>
-      <LanguageSwitcher className="nav-lang nav-lang--mobile" />
       <a className="email-receipt__link" href={l(next)}>{copy.action}<ArrowRight size={17} aria-hidden="true" /></a>
     </section>
   </SiteLayout>;
