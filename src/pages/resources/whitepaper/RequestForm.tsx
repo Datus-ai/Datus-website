@@ -16,8 +16,13 @@ export default function RequestForm() {
   const l = useHref();
   const locale = useLocale();
   const [subscribed, setSubscribed] = useState(false);
-  const [live, setLive] = useState<boolean | null>(null);
-  useEffect(() => { setLive(isWebsiteAnalyticsHost()); }, []);
+  const [mode, setMode] = useState<"website" | "local" | "disabled" | null>(null);
+  useEffect(() => {
+    const local = import.meta.env.VITE_WHITEPAPER_LIVE === "1" &&
+      ["127.0.0.1", "localhost", "[::1]"].includes(window.location.hostname);
+    setMode(isWebsiteAnalyticsHost() ? "website" : local ? "local" : "disabled");
+  }, []);
+  const live = mode === "website" || mode === "local";
 
   function submit(event: FormEvent<HTMLFormElement>) {
     const form = event.currentTarget;
@@ -28,8 +33,10 @@ export default function RequestForm() {
       event.preventDefault();
       return;
     }
-    rememberReceipt("whitepaper", locale);
-    trackAttempt();
+    if (mode === "website") {
+      rememberReceipt("whitepaper", locale);
+      trackAttempt();
+    }
     // Leave navigation, validation challenges and confirmation to Buttondown.
   }
 
@@ -98,6 +105,7 @@ export default function RequestForm() {
       <button type="submit" disabled={!live}>{t.send}<ArrowRight size={18} aria-hidden="true" /></button>
       <p id="guide-instructions">{t.instructions}</p>
     </div>
-    {live === false && <small>{t.disabled}</small>}
+    {mode === "disabled" && <small>{t.disabled}</small>}
+    {mode === "local" && <small>{t.localDelivery}</small>}
   </form>;
 }

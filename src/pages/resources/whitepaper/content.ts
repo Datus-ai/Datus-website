@@ -31,6 +31,7 @@ type Guide = {
   privacyLink: string;
   privacyAfter: string;
   disabled: string;
+  localDelivery: string;
 };
 
 export const GUIDE: Record<Locale, Guide> = {
@@ -64,6 +65,7 @@ export const GUIDE: Record<Locale, Guide> = {
     privacyBefore: "I have read and agree to the ",
     privacyLink: "Privacy Statement",
     privacyAfter: ".",
+    localDelivery: "Live test. Use an inbox you control. This form sends a real request.",
     disabled: "Email delivery is disabled on this preview.",
   },
   zh: {
@@ -96,6 +98,7 @@ export const GUIDE: Record<Locale, Guide> = {
     privacyBefore: "我已阅读并同意",
     privacyLink: "《隐私声明》",
     privacyAfter: "。",
+    localDelivery: "本地测试已开启真实提交，请使用自己的邮箱。",
     disabled: "当前预览环境未开放邮件发送。",
   },
 };

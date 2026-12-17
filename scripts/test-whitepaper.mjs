@@ -6,6 +6,8 @@ import { BUTTONDOWN_FORM_ACTION } from '../src/config/buttondown.mjs';
 
 const base = process.env.DATUS_PREVIEW_URL || 'http://127.0.0.1:4291';
 assert.match(base, /^http:\/\/127\.0\.0\.1:\d+$/);
+const localDelivery = process.env.VITE_WHITEPAPER_LIVE === '1';
+const previewSite = 'https://preview.datus.ai';
 const site = 'https://datus.ai';
 const submitted = '/newsletter/submitted/';
 const confirmed = '/newsletter/confirmed/';
@@ -42,7 +44,7 @@ try {
     assert(!/guide-format|guide-contents|guide-preview-note|模拟收件箱/.test(html));
     for (const optIn of [false,true]) {
       const page = await browser.newPage();
-      let challenge = false;
+      let challenge = false, localPost;
       const logs = [], requests = [], otherPosts = [];
       await page.setRequestInterception(true);
       page.on('request', async r => {
@@ -52,12 +54,16 @@ try {
             otherPosts.push(url.origin);
             return r.abort();
           }
+          if (page.url().startsWith(base + '/')) {
+            localPost = new URLSearchParams(r.postData());
+            return r.respond({status:204});
+          }
           requests.push(new URLSearchParams(r.postData()));
           if (challenge) return r.respond({status:200,contentType:'text/html',body:'<p>Provider challenge</p>'});
           return r.respond({status:303,headers:{location:site + submitted + marker}});
         }
         if (url.origin === base) return r.continue();
-        if (url.origin === site) {
+        if (url.origin === site || url.origin === previewSite) {
           const file = url.pathname.endsWith('/') ? url.pathname + 'index.html' : url.pathname;
           const type = {html:'text/html',js:'text/javascript',css:'text/css',svg:'image/svg+xml',png:'image/png',woff2:'font/woff2'}[file.split('.').pop()];
           const body = await readFile('dist' + file).catch(()=>null);
@@ -73,8 +79,32 @@ try {
       await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value:'reduce' }]);
       await page.setViewport({width:1366,height:768});
       if (!optIn) {
-        await page.goto(base + path, {waitUntil:'networkidle0'});
+        await page.goto(previewSite + path, {waitUntil:'networkidle0'});
         assert(await page.$('.guide-form button:disabled'));
+        await page.goto(base + path, {waitUntil:'networkidle0'});
+        assert.equal(await page.$eval('.guide-form button', el=>!el.disabled), localDelivery);
+        if (localDelivery) {
+          assert.match(await page.$eval('.guide-form small', el=>el.textContent), /真实提交|Live test/);
+          await page.evaluate(() => {
+            const consent = JSON.parse(localStorage.getItem('datus_website_cookie_consent'));
+            localStorage.setItem('datus_website_cookie_consent', JSON.stringify({...consent, analytics:true}));
+            window.events = [];
+            window.gtag = (...args) => window.events.push(args);
+            document.querySelector('#guide-name').value = 'Alex';
+            document.querySelector('#guide-company').value = 'Example';
+            document.querySelector('#guide-email').value = 'demo@example.invalid';
+            document.querySelector('#guide-privacy').checked = true;
+          });
+          await Promise.all([
+            page.waitForResponse(r => r.url() === BUTTONDOWN_FORM_ACTION && r.status() === 204, {timeout:5000}),
+            page.click('.guide-form button'),
+          ]);
+          assert.equal(localPost.get('tag'),'semantic-layer-whitepaper-' + locale);
+          assert.equal(localPost.get('metadata__resource_language'),lang);
+          assert.equal(localPost.get('metadata__website_newsletter_opt_in'),null);
+          assert.equal(await page.evaluate(k => sessionStorage.getItem(k),key),null);
+          assert.deepEqual(await page.evaluate(() => window.events),[]);
+        }
       }
       await page.goto(site + path + '?utm_source=example',{waitUntil:'networkidle0'});
       await page.waitForSelector('.guide-form button:enabled',{timeout:3500});

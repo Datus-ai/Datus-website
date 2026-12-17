@@ -35,10 +35,14 @@ First check the subscriber's confirmation event, edition tag and language. Then 
 
 ## Local review
 
-Run `npm run build:all`, then `npm run preview -- --host 127.0.0.1 --port 4291 --strictPort`. Whitepaper delivery is disabled on preview hosts. Run the following checks in a second terminal.
+Run `npm run build:all`, then `npm run preview -- --host 127.0.0.1 --port 4291 --strictPort`. Whitepaper delivery is disabled by default on preview hosts. Run the following checks in a second terminal.
 
 - `node scripts/test-whitepaper.mjs` intercepts all submissions, exercises both language editions and checks receipts, consent, repeat visits, challenges and language switching.
 - `node scripts/test-guide-links.mjs` checks the Resources menu, homepage spotlight and contextual guide links on desktop and mobile.
 - `DATUS_PREVIEW_URL=http://127.0.0.1:4291 npm run test:newsletter` checks newsletter forms, consent and source attribution.
 
-The checks create no contacts and send no emails.
+The checks intercept form submissions and send no emails.
+
+### Optional local delivery test
+
+To test a real request from your own inbox, build with `VITE_WHITEPAPER_LIVE=1 npm run build:all` and serve that build on loopback only. The form displays a live-test notice. Run the checks with the same flag. Local submissions bypass website analytics and post directly to the public Buttondown form. Any return page follows the newsletter’s current settings. The local tab cannot pass its language to a different origin. Use a fresh, authorized email address to test confirmation. Rebuild without the flag to turn the option off.
