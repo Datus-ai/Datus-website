@@ -14,7 +14,11 @@ function BookPreview() {
   const reader = useRef<HTMLDialogElement>(null);
   const [page, setPage] = useState(1);
   const cover = "/whitepaper/cover-" + locale + ".png";
-  const opening = "/whitepaper/opening-" + locale + ".png";
+  const pageCount = t.sampleAlt.length;
+
+  function turnPage(delta: number) {
+    setPage(current => Math.max(1, Math.min(pageCount, current + delta)));
+  }
 
   function open() {
     setPage(1);
@@ -32,16 +36,18 @@ function BookPreview() {
     <dialog ref={reader} aria-label={t.sample} className="guide-reader"
       onClick={e => { if (e.target === e.currentTarget) reader.current?.close(); }}
       onKeyDown={e => {
-        if (e.key === "ArrowLeft") setPage(1);
-        if (e.key === "ArrowRight") setPage(2);
+        if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+        e.preventDefault();
+        turnPage(e.key === "ArrowLeft" ? -1 : 1);
       }}>
       <div className="guide-reader-controls">
-        <button type="button" aria-label={t.sampleBack} disabled={page === 1} onClick={() => setPage(1)}><ArrowLeft size={18} /></button>
-        <span aria-live="polite">{page} / 2</span>
-        <button type="button" aria-label={t.sampleNext} disabled={page === 2} onClick={() => setPage(2)}><ArrowRight size={18} /></button>
+        <button type="button" aria-label={t.sampleBack} disabled={page === 1} onClick={() => turnPage(-1)}><ArrowLeft size={18} /></button>
+        <span aria-live="polite">{page} / {pageCount}</span>
+        <button type="button" aria-label={t.sampleNext} disabled={page === pageCount} onClick={() => turnPage(1)}><ArrowRight size={18} /></button>
         <button type="button" aria-label={t.sampleClose} onClick={() => reader.current?.close()}><X size={18} /></button>
       </div>
-      <img src={page === 1 ? cover : opening} alt={page === 1 ? t.cover : t.sampleAlt} width="653" height="924" />
+      <img key={page} src={`/whitepaper/preview-${page}-${locale}.png`} alt={t.sampleAlt[page - 1]}
+        width="1306" height="1848" loading="lazy" />
     </dialog>
   </div>;
 }
