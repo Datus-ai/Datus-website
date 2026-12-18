@@ -232,6 +232,7 @@ Data Contract, Medallion Architecture, Change Data Capture.
 
 ### osi-vs-dbt-metricflow
 - Title: OSI vs dbt MetricFlow: Key Differences & Why It Matters for AI Agents
+- Refreshed 2026-12-18: Link the dbt manifest step to the practical walkthrough and show how to check the converted metric at the same grain.
 - Target keyword: OSI vs dbt MetricFlow (OSI vs MetricFlow, Apache Ossie, dbt MetricFlow, MetricFlow to OSI converter, semantic layer standard)
 - Angle: definition (interchange format) vs execution (metric runtime); 6-dimension key-differences table; author→convert→interchange→consume converter flow; when-to-use-which/both decision; AI-agent angle (OSI prevents mis-recognition, MetricFlow prevents mis-execution); 5 misconceptions. Distinct from existing osi-vs-metricflow (concept-level standard-vs-engine) — now reciprocally cross-linked + differentiated to avoid split ranking
 - Source direction: operator draft 34-osi-vs-dbt-metricflow.md
@@ -881,6 +882,7 @@ land on the new article by design.
 
 ### row-level-security-ai-analytics
 - Title: Row-Level Security for AI Analytics: A Practical Guide
+- Refreshed 2026-12-18. Compared per-user policy enforcement and added a two-account test.
 - Target keyword: row-level security for AI analytics
 - Angle: a reviewed metric can serve several roles, but each read must use the authenticated caller's row scope before aggregation; Studio SQL and DOSI metric paths require separate checks.
 - Source direction: operator-specified security topic and retailer example.
@@ -941,6 +943,7 @@ land on the new article by design.
 
 ### snowflake-business-ontology-vs-databricks-genie-ontology
 - Title: Snowflake Business Ontology vs. Databricks Genie Ontology
+- Refreshed 2026-12-18: Clarify the Genie Ontology name change and compare the data model and context used for net sales. Update release notes, FAQ, and diagram labels.
 - Target: Snowflake Business Ontology; Databricks Genie Ontology. Exact query demand unconfirmed; timely product evaluation.
 - Angle: Nov3/Nov11 announcements through authority, calculation, permissions, external access and portable artifacts; compare handoffs rather than generic ontology definitions.
 - Type: Comparison, concise buyer overview (operator readability preference); Gate A KEEP, different from five-approach landscape and warehouse integration pages.
@@ -968,6 +971,7 @@ land on the new article by design.
 
 ### html-dashboard-data-permissions
 - Title: HTML Dashboards: Who Owns the Data and Permissions?
+- Refreshed 2026-12-18: Show what changes when the same sales dashboard is delivered as a file or served to a signed-in viewer. Preserve the existing permissions example.
 - Target keyword: HTML dashboard; AI dashboard security; dashboard permissions. Exact keyword demand not newly measured.
 - Angle: IT centrally governs supported live SQL/metric reads while business users generate HTML interfaces; separate authenticated iframe/viewer policy from static snapshot distribution.
 - Source direction: operator-provided Reddit discussions and explicit request to inspect built-in Datus row/column policies.

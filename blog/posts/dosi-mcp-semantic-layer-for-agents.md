@@ -1,9 +1,9 @@
 ---
 title: "Dosi MCP Semantic Layer for Agents — No SQL Guessing"
-description: "How agents query governed OSI metrics via Dosi MCP: structured error codes, Claude Code and Codex patterns, and why semantic MCP beats raw SQL."
+description: "Connect Claude Code or Codex to a local DOSI MCP server. Discover modeled metrics, preview warehouse SQL and check permissions before running a query."
 author: "Evan Paul"
 date: 2026-08-24
-lastmod: 2026-10-30
+lastmod: 2026-12-18
 head:
   - - meta
     - name: keywords
@@ -13,7 +13,7 @@ head:
       content: "Dosi MCP Semantic Layer for Agents — No SQL Guessing"
   - - meta
     - property: og:description
-      content: "How agents query governed OSI metrics via Dosi MCP: structured error codes, Claude Code and Codex patterns, and why semantic MCP beats raw SQL."
+      content: "Connect Claude Code or Codex to a local DOSI MCP server. Discover modeled metrics, preview warehouse SQL and check permissions before running a query."
   - - meta
     - property: og:type
       content: article
@@ -33,17 +33,15 @@ head:
 
 # Dosi MCP Semantic Layer for Agents — No SQL Guessing
 
-> **Apache Ossie (aka OSI).** **Open Semantic Interchange (OSI)** was renamed **Apache Ossie** when it entered the [Apache Incubator](https://incubator.apache.org/clutch/ossie.html) in July 2026 — the open standard, community, and mission are unchanged. Dosi is one native execution engine that implements it; see [Open Semantic Interchange, now Apache Ossie](/apache-ossie/) for the standard itself. This article uses **Apache Ossie / OSI** interchangeably.
+> **Updated December 18, 2026.** The August 2026 article described the Datus Studio integration. The setup below also covers a local MCP server. [Apache Ossie](/apache-ossie/) is the current name of the Open Semantic Interchange (OSI) specification.
 
 An analyst asks Claude Code for "net revenue by region last month." The agent writes SQL, runs it, and returns a number that looks right — until finance notices the filter on cancelled orders never made it into the query. This article explains how a **Dosi MCP semantic layer** routes agent questions through certified OSI metrics instead of improvised SQL, and why **structured errors** matter more than another text-to-SQL shortcut.
 
 ## TL;DR
 
-- **Dosi MCP** exposes an OSI-native semantic layer to LLM agents: list metrics, compile SQL for a named metric and grain, and return results — without the agent inventing formulas from raw column names.
-- Agents that connect only to a database MCP server guess SQL; agents that connect to Dosi ask for **governed metric names** and receive dialect-correct compilation or **structured error codes** they can use to self-correct.
-- Integration is standard [Model Context Protocol](/blog/mcp-data-engineering/) wiring: register Dosi as an MCP server in Claude Code, Claude Desktop, OpenAI Codex-style environments, or a custom agent host — same tools, same governed definitions.
-- Dosi is a **Datus Studio component**, not open source; it compiles [Apache Ossie (OSI)](/apache-ossie/) YAML to 15+ warehouse dialects. See [Introducing Dosi](/blog/introducing-dosi/) for the product overview and <a href="https://dosi.datus.ai/" rel="nofollow noopener">dosi.datus.ai</a> for MCP setup guides.
-- The durable pattern: **semantic layer as MCP server, coding agent as MCP client** — the general-purpose agent handles code and conversation; Dosi handles metric algebra, fan-out protection, and warehouse-specific SQL.
+- **DOSI is a semantic execution engine from Datus.** Run its [MCP server locally](https://dosi.datus.ai/agents/mcp-server/) to give a compatible agent access to modeled metrics.
+- Use [MCP](/blog/mcp-data-engineering/) to discover a metric, inspect its definition and check available dimensions. Previewing SQL and running a query require different tools.
+- Datus Studio is another way to work with shared definitions. Check which warehouse identity executes each request.
 
 ## 1. Why agents need a semantic MCP — not another text-to-SQL path
 
@@ -55,19 +53,19 @@ MCP does not fix that by itself. MCP is a transport layer — tool discovery, ty
 
 That shift aligns with how production teams already think about BI. Analysts do not re-derive `monthly_recurring_revenue` from base tables in every Looker explore; they pick the certified field. Agents should behave the same way when the organization has invested in a [semantic layer](/blog/what-is-semantic-layer/). The open question in 2026 is not whether agents will call tools via MCP — that pattern is already table stakes — but whether those tools enforce governed definitions or merely execute whatever string the model typed.
 
-Dosi enters at that boundary. It is an OSI-native compile and serve engine: OSI YAML in, warehouse SQL out, exposed through CLI, REST with Apache Arrow, Python, and a **native MCP server** documented on <a href="https://dosi.datus.ai/" rel="nofollow noopener">dosi.datus.ai</a>. For agent architects, the relevant claim is narrow and testable — agents call Dosi tools by metric name; Dosi compiles or returns structured errors; the agent does not author the metric formula unless your workflow explicitly allows draft metrics outside the governed catalog.
+DOSI reads a compatible Apache Ossie model and compiles supported metric requests into SQL. A local MCP server and a Studio workflow can both use reviewed definitions. The model, tools and database credentials you configure determine what each client can do.
 
 ## 2. What Dosi exposes through MCP
 
 Understanding the MCP surface starts with separating **authoring** from **consumption**. OSI YAML — the Apache Ossie interchange format — describes datasets, relationships, dimensions, and metrics in a vendor-neutral document. Authoring may happen in dbt MetricFlow, a converter pipeline, or an agent-assisted generation loop; that is upstream of Dosi. Dosi's runtime job is to treat an OSI model as the contract and answer compile-and-query requests against it.
 
-Through MCP, an agent typically interacts with a small, stable tool set rather than an open-ended SQL prompt. The exact tool names evolve with releases; the <a href="https://dosi.datus.ai/" rel="nofollow noopener">Dosi documentation</a> and agent integration guides are canonical. Conceptually, the operations fall into four buckets that mirror how analysts already work in a governed BI environment.
+See the [DOSI MCP reference](https://dosi.datus.ai/mcp/#which-tools-are-listed) for the tools available in each server mode.
 
-**Discovery** — Which metrics exist in the connected model? What dimensions can slice them? What time grains are valid? Discovery tools let an agent map a natural-language question to candidate metric names before it commits to a query. That step alone eliminates a common failure mode where the model constructs `SUM(order_total)` because it never learned that `revenue` is the certified aggregate with the correct filters baked in.
+**Discovery.** Start with `list_metrics`, inspect the candidate with `describe_metric`, then use `list_dimensions` to check whether the model supports the requested breakdown.
 
-**Compilation** — Given a metric name, dimension selections, filters, and time range, produce dialect-specific SQL. Dosi handles warehouse differences — date truncation, calendar semantics, dialect-specific join syntax — inside the compiler. The agent passes structured parameters; it does not rewrite `DATE_TRUNC` for Snowflake versus BigQuery.
+**SQL preview.** To inspect the generated SQL without executing it, enable `compile_sql`. A server started with `--disable-execute` exposes the compile tools and omits execution tools.
 
-**Execution or plan return** — Depending on configuration, the MCP path may execute against a connected database and return rows, or return the SQL plan for an downstream runner. The separation matters for security reviews: some teams allow compile-only MCP tools in developer agents while routing execution through audited services.
+**Execution.** On an execution-enabled server, `run_query` uses the configured connection and returns rows. Request `include_sql: true` to inspect the SQL that ran. Check the effective warehouse identity and any row policies before sharing access.
 
 **Validation and introspection** — Inspect whether a metric request is well-formed before burning warehouse credits. This is where Dosi's metric algebra — additive versus semi-additive behavior, fan-out protection, ratio metrics — becomes visible to the agent as machine-readable feedback rather than wrong numbers.
 
@@ -97,7 +95,7 @@ MCP integration patterns are converging across agent hosts even when product mar
 
 Registration is conceptually simple: add a server entry to the host's MCP configuration with the command or URL Dosi documents for your platform, ensure the OSI model and warehouse credentials are reachable from that process, and restart the agent host so tools appear in the manifest. No custom prompt engineering is required for tool discovery; MCP handles naming and schemas. Teams already using Claude Code for dbt or Airflow edits can add Dosi without replacing their editor workflow.
 
-**Pattern B — Datus Agent with the `datus-semantic-dosi` adapter.** Datus-agent remains open source; Dosi does not. Inside Datus Studio, the <a href="https://docs.datus.ai/dev/adapters/semantic_adapters/" rel="nofollow noopener">semantic adapters guide</a> documents a **`datus-semantic-dosi`** path that executes OSI metrics through Dosi without requiring MetricFlow in the execution chain. Retrieval — schema, reference SQL, subject context — still flows through Datus Knowledge; compilation and governed execution flow through Dosi when the handoff format is OSI. MCP here is both outward-facing (other agents can call Dosi) and inward-facing (Datus uses the same engine the Studio component ships).
+**Pattern B — Datus Agent and Datus Studio.** Datus Agent can help draft and review a model. A team can work with shared definitions in Studio or connect a compatible client to a local DOSI server. Check the [semantic adapter documentation](https://docs.datus.ai/dev/adapters/semantic_adapters/) for the configuration your version supports.
 
 **Pattern C — Complementary two-agent split.** A [data engineering agent](/blog/what-is-data-engineering-agent/) maintains and evolves OSI definitions, validates new metrics, and publishes certified objects. A general-purpose coding agent consumes those definitions via Dosi MCP when implementing features, writing tests, or answering stakeholder questions in the IDE. Neither agent duplicates the other's strength; MCP is the bridge described in [MCP and data engineering](/blog/mcp-data-engineering/) as "agent as server / agent as client." Dosi is a specialized server for metric governance, not a replacement for repository context or orchestration MCP tools.
 
@@ -131,7 +129,7 @@ OSI portability matters at the handoff. The same OSI file compiled for Snowflake
 
 The practical stack rule from the MCP article still applies: **MCP for the long tail, native or domain-specific servers for the core path.** Semantic questions that hit certified KPIs should hit Dosi (or an equivalent governed layer), not a generic SQL tool. Exploratory questions on new datasets may still use database MCP or a SQL-generating [data engineering agent](/blog/what-is-data-engineering-agent/) until definitions graduate into OSI.
 
-Dosi is not a catalog and not a memory layer — those roles remain distinct in [Introducing Dosi](/blog/introducing-dosi/) and in Datus Knowledge for the agent stack. It is also not open source as of August 2026; treat it as a Studio-backed runtime you deploy alongside docs and licensing, not as an Apache-licensed sibling of Datus-agent. Competing approaches remain valid: warehouse-native semantic views with platform copilots, Cube's API-first semantic layer with agentic analytics, MetricFlow-backed stacks where dbt owns authoring. Dosi's wedge is **OSI-native compilation and agent-facing MCP with structured errors** — valuable when interchange is already the organizational goal.
+Datus Knowledge helps retrieve context. [DOSI](/blog/introducing-dosi/) uses the model your team selected to compile the metric request. Teams already serving metrics through Cube, MetricFlow or a warehouse semantic view can keep that path and test a separate runtime when they need to reuse a compatible Apache Ossie model.
 
 For teams evaluating fit, three prerequisites are honest: agreed metric definitions, an OSI (or exportable-to-OSI) model, and an agent host that supports MCP. Without the first, any server — Dosi included — compiles disagreement efficiently. Without the third, you can still use CLI and REST, but you lose the self-correcting agent loop this article focuses on.
 
@@ -139,7 +137,7 @@ For teams evaluating fit, three prerequisites are honest: agreed metric definiti
 
 Agents do not need another path to guess SQL; they need a governed path to **request metrics by name** and recover intelligently when parameters are wrong. Dosi's MCP server supplies that path for OSI-defined semantics: discovery and compile tools, multi-dialect SQL generation, and structured error codes that keep the agent inside the certified catalog instead of inventing formulas from column names.
 
-Wire it into Claude Code, Codex-style hosts, or Datus Agent via the documented MCP and `datus-semantic-dosi` adapter paths. Keep database MCP for exploration and orchestration MCP for pipelines; default KPI questions to the semantic server. Read [Introducing Dosi](/blog/introducing-dosi/) for product scope, [what a data agent is](/blog/what-is-data-agent/) for category context, and <a href="https://dosi.datus.ai/" rel="nofollow noopener">dosi.datus.ai</a> for integration steps — this article is the architecture narrative, not a substitute for the moving target of host-specific config files.
+[Set up a local DOSI MCP server](https://dosi.datus.ai/agents/mcp-server/) and connect a compatible client. Start with one reviewed metric, compare its SQL with your reference report, and test the warehouse role before opening up more queries.
 
 ## Frequently asked questions
 
@@ -151,13 +149,13 @@ Database MCP servers expose execution against raw schema. The agent must infer b
 
 As documented on <a href="https://dosi.datus.ai/" rel="nofollow noopener">dosi.datus.ai</a>, Dosi returns **stable error codes** alongside human-readable messages — including hints when a dimension or grain is invalid, when a metric name is ambiguous, or when a filter combination cannot compile. The intent is to let an agent adjust parameters and retry without abandoning governed metrics for ad-hoc SQL. Exact code catalogs evolve by release; treat product docs as canonical.
 
-### Can I use Dosi MCP with Claude Code and OpenAI Codex?
+### Can I use DOSI with my own MCP client?
 
-Yes, at the pattern level: both support MCP clients that discover tools from configured servers. Dosi publishes agent integration guides on <a href="https://dosi.datus.ai/" rel="nofollow noopener">dosi.datus.ai</a> for Claude Code and Codex-style setups. Config file format, transport, and sandbox networking differ by host — follow the guide for your environment rather than assuming identical steps.
+Yes. Run a DOSI MCP server locally, load a reviewed model and configure a compatible client. Choose which tools it can call and which account will run queries. See the setup guides for [Claude Code](https://dosi.datus.ai/agents/claude-code/) and [Codex](https://dosi.datus.ai/agents/codex/).
 
-### Is Dosi MCP open source like Datus-agent?
+### How are Datus Agent, DOSI and Apache Ossie licensed?
 
-No. Dosi is a **Datus Studio component** with product documentation at dosi.datus.ai; it is not Apache-licensed as of August 2026. Datus-agent remains open source and can integrate with Dosi through the documented semantic adapter, but the Dosi engine itself is a commercial runtime layer.
+[Datus Agent](https://github.com/Datus-ai/Datus-agent) is open source under Apache 2.0. The [DOSI engine](https://dosi.datus.ai/install/) is source-available under Elastic License 2.0. [Apache Ossie](https://ossie.apache.org/) is the open interchange specification. Its license does not determine the license of an engine that implements it.
 
 ### Does Dosi MCP replace Datus Knowledge or text-to-SQL in Datus Agent?
 
@@ -169,7 +167,7 @@ MetricFlow and Cube remain strong authoring and serving stacks in many estates. 
 
 ## Related articles
 
-- [Introducing Dosi](/blog/introducing-dosi/) — the engine behind the MCP surface.
+- [DOSI MCP server setup](https://dosi.datus.ai/agents/mcp-server/) — configure a local server and control access to execution.
 - [MCP and data engineering](/blog/mcp-data-engineering/) — agent-as-client and agent-as-server patterns.
 - [What is a data agent?](/blog/what-is-data-agent/) — the category context for these agents.
 - [Dosi vs MetricFlow](/blog/dosi-vs-metricflow/) — runtime choice for OSI metrics.
