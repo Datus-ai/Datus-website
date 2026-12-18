@@ -3,7 +3,7 @@ title: "Ontology for AI Agents: Five Approaches to Business Context"
 description: "Compare five approaches to ontology for AI agents, with a business example, semantic layer distinctions, and guidance on choosing and reusing domain models."
 author: "Joanna He"
 date: 2026-10-15
-lastmod: 2026-11-20
+lastmod: 2026-12-18
 tags: insight
 head:
   - - meta
@@ -38,6 +38,20 @@ head:
 
 An ontology gives AI agents explicit business entities, relationships, and rules; a semantic layer defines calculations. Compare five approaches by the question your agent gets wrong, then connect the model to data your team can verify.
 
+## What is ontology for AI agents?
+
+**An ontology for AI agents is a machine-readable model of business entities, their properties, relationships, and constraints.** It gives an agent a vocabulary for interpreting a request and finding relevant data. A semantic layer complements it by defining calculations, so the agent can connect *who or what* to *how much*.
+
+Imagine a procurement agent receives this request: “Show addressable spend for Acme this quarter, and identify contracts that need review.” The raw data is scattered across a purchase-order table, a supplier master, contract files, and a reporting model. The supplier master contains both `Acme Corp` and `Acme Corporation Ltd.`; the contracts use a third legal name. The purchase-order table includes taxes and cancelled orders, while the spend dashboard excludes both.
+
+The agent has at least three separate tasks. It must identify **the supplier** despite several names. It must calculate **addressable spend** using the agreed filters and time window. And it must decide **which contracts this user may inspect** before it makes a recommendation. Good SQL generation solves only part of this problem. The differences between the five approaches become clearer when you ask where each one places these decisions.
+
+In this example, procurement has verified that both names refer to the same supplier. The agent can follow that mapping to the purchase orders, then apply the spend definition. If the mapping is missing, it should ask which entity the buyer means before combining the records.
+
+The interesting disagreement is not whether meaning matters. It is **where that meaning should live**. The five approaches below are a map of that design choice, adapted from my earlier Medium essay. They are categories of architecture, not a ranking of products.
+
+![A warehouse and an AI agent connect through shared business meaning, represented by a small network of metrics, entities, and relationships.](/images/ontology-for-ai-agents-five-approaches/cover-business-meaning.svg)
+
 ## The money has arrived. The vocabulary hasn’t.
 
 Scroll LinkedIn for twenty minutes and you’ll hit a strange contradiction.
@@ -49,14 +63,6 @@ On the other side, practitioners still have to explain which kind of “meaning�
 The money has arrived. The vocabulary hasn’t.
 
 That gap is the tell. Organizations are investing in semantic skills while they are still deciding where business meaning should live. For years, data teams asked whether an agent could *find* the right data. Now they also need to ask whether the agent knows what it found. A table named `suppliers` does not explain whether “Acme Corp” and “Acme Corporation Ltd.” are one supplier. A column named `revenue` does not say whether refunds count. An agent can produce valid SQL and still answer the wrong business question.
-
-## What is ontology for AI agents?
-
-**An ontology for AI agents is a machine-readable model of business entities, their properties, relationships, and constraints.** It gives an agent a vocabulary for interpreting a request and finding relevant data. A semantic layer complements it by defining calculations, so the agent can connect *who or what* to *how much*.
-
-The interesting disagreement is not whether meaning matters. It is **where that meaning should live**. The five approaches below are a map of that design choice, adapted from my earlier Medium essay. They are categories of architecture, not a ranking of products.
-
-![A warehouse and an AI agent connect through shared business meaning, represented by a small network of metrics, entities, and relationships.](/images/ontology-for-ai-agents-five-approaches/cover-business-meaning.svg)
 
 ## Ontology, semantic layer, and knowledge graph: four related jobs
 
@@ -133,9 +139,7 @@ The question here extends beyond “can the agent explain this entity?” to “
 
 ## One question, five different places to resolve it
 
-Imagine a procurement agent receives this request: “Show addressable spend for Acme this quarter, and identify contracts that need review.” The raw data is scattered across a purchase-order table, a supplier master, contract files, and a reporting model. The supplier master contains both `Acme Corp` and `Acme Corporation Ltd.`; the contracts use a third legal name. The purchase-order table includes taxes and cancelled orders, while the spend dashboard excludes both.
-
-The agent has at least three separate tasks. It must identify **the supplier** despite several names. It must calculate **addressable spend** using the agreed filters and time window. And it must decide **which contracts this user may inspect** before it makes a recommendation. Good SQL generation solves only part of this problem. The differences between the five approaches become clearer when you ask where each one places these decisions.
+Back to Acme. Where would you correct the supplier mapping if the agent missed a contract? The answer depends on which system owns that relationship.
 
 ### How an ontology-driven agent uses the model
 
@@ -235,7 +239,7 @@ Yes, as a starting vocabulary. For example, the <a href="https://edmcouncil.org/
 
 Test a small set of questions with known answers. Include a metric with filters, an ambiguous entity name, a relationship that can multiply rows, and a permission boundary. Record which definitions the agent used and who maintains them. If the agent will take actions, add a test for authorization and an audit trail. These tests show which layer needs work before broad rollout.
 
-For a current platform decision, see our [Snowflake Business Ontology and Databricks Genie Ontology evaluation](/blog/snowflake-business-ontology-vs-databricks-genie-ontology/), including November release status and the distinction between approved meaning and executable metrics.
+For a current platform decision, see our [Snowflake Business Ontology and Databricks Genie Ontology evaluation](/blog/snowflake-business-ontology-vs-databricks-genie-ontology/), including how a business definition connects to the metric that implements it.
 
 ## Related articles
 
