@@ -17,8 +17,10 @@ is an SEO asset serving that goal.
 **Working repo:** `Datus-ai/Datus-website`, base branch `main` — the repo that
 contains this skill. Run every shell command from the **repo root**.
 
-**Language:** talk to the operator in **中文**; write the post and all repo
-artifacts (frontmatter, commits, PR) in **English**, matching the site.
+**Language:** talk to the operator in **中文**. Finalize the English post first.
+Translate the final article into `blog/posts/zh/<slug>.md` in the same PR.
+Keep the evidence, structure, links and images aligned. Preview both locales
+using DEVELOPMENT.md. Keep commits and PR text in English.
 
 ---
 
