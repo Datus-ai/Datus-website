@@ -38,19 +38,15 @@ head:
 
 ## TL;DR
 
-An ontology tells an AI agent how business objects relate. A semantic layer tells it how to calculate a metric. To choose among the five approaches, start with a question your agent gets wrong. Trace the error to a missing relationship, a calculation, or a rule about what the agent can do.
+Teams can share business meaning through open standards, platform-native models, metrics as code, knowledge graphs, or operational object models. To choose where to start, trace an agent’s wrong answer to a missing relationship, a calculation, or a rule about what the agent can do.
 
 ## What is ontology for AI agents?
 
-**An ontology for AI agents defines business concepts and the relationships between them.** It helps an agent recognize what the data can tell it and what’s still missing.
+**An ontology for AI agents is a shared model of business concepts and their relationships.** It defines what each term means and how an agent can connect records across systems.
 
-In the [Lakeshore Retail demo](/solutions/ontology/#lakeshore-demo), one of Seattle Market’s two freezers runs warm. The manager asks, **“Was our ice cream in that freezer?”**
+## Why do AI agents need an ontology?
 
-![The alert and the ice cream both lead to Seattle Market. A dashed line marks the missing link between the ice cream and the freezer.](/images/ontology-for-ai-agents-five-approaches/lakeshore-storage.svg)
-
-The inventory record tells the agent which store **stocks** the ice cream. It doesn’t say which freezer **holds** it. An ontology makes that distinction explicit, so the agent knows to ask for the missing storage record.
-
-Where should a team define those relationships? I’ll compare five approaches, adapted from my earlier Medium essay.
+Two agents can read the same data and give different answers if they interpret a business term differently. **A shared ontology gives them a common definition** and helps them recognize when a relationship they need is missing from the data.
 
 ## The money has arrived. The vocabulary hasn’t.
 
@@ -66,7 +62,13 @@ Organizations are hiring for a skill they’re still defining. When a team says 
 
 ## Ontology, semantic layer, and knowledge graph: four related jobs
 
-The words in this space often overlap. I find it helpful to separate the job each one does:
+In the [Lakeshore Retail demo](/solutions/ontology/#lakeshore-demo), one of Seattle Market’s two freezers runs warm. The manager asks, **“Was our ice cream in that freezer?”**
+
+![The alert and the ice cream both lead to Seattle Market. A dashed line marks the missing link between the ice cream and the freezer.](/images/ontology-for-ai-agents-five-approaches/lakeshore-storage.svg)
+
+The inventory record tells the agent which store **stocks** the ice cream. It doesn’t say which freezer **holds** it. The ontology distinguishes those relationships. To answer the manager, the agent still needs a record of where the ice cream was stored.
+
+Here’s how I separate the four jobs in that question.
 
 | Layer | Primary question | Example |
 | --- | --- | --- |
@@ -92,6 +94,8 @@ I read these as four different questions, not four answers to one product compar
 ![Quote card: The interesting disagreement is not whether meaning matters. It is where that meaning should live.](/images/ontology-for-ai-agents-five-approaches/quote-where-meaning-lives.svg)
 
 ## Five approaches to business meaning
+
+In my earlier Medium essay, I asked where teams should define business meaning. These five approaches give different answers to that question.
 
 ![Five flat cards show where business meaning can live for AI agents: open standard, platform-native model, metrics as code, knowledge graph, and operational object model.](/images/ontology-for-ai-agents-five-approaches/approaches-to-context.svg)
 
