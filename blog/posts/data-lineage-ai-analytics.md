@@ -1,9 +1,9 @@
 ---
 title: "Data Lineage for AI Analytics: From Answers to Sources"
-description: "Trace AI analytics answers back to metric definitions, source fields, and query context. See how Datus makes semantic model lineage available for review."
+description: "See what AI can trace automatically, where customer data lineage can break and how to check a report number against its sources, metric definition and SQL."
 author: "Evan Paul"
 date: 2026-11-10
-lastmod: 2026-11-10
+lastmod: 2026-12-18
 heroImage: "/images/data-lineage-ai-analytics/cover.svg"
 heroImageAlt: "A highlighted path connects source orders through a completed-revenue definition to an AI answer of 330, while a cancelled-order branch stays outside the calculation."
 heroLayout: stacked
@@ -16,7 +16,7 @@ head:
       content: "Data Lineage for AI Analytics: From Answers to Sources"
   - - meta
     - property: og:description
-      content: "Trace AI analytics answers back to metric definitions, source fields, and query context. See how Datus makes semantic model lineage available for review."
+      content: "See what AI can trace automatically, where customer data lineage can break and how to check a report number against its sources, metric definition and SQL."
   - - meta
     - property: og:type
       content: article
@@ -47,6 +47,14 @@ An analyst asks an AI agent, “How much completed revenue did we make?” The a
 **Data lineage describes how data moves through sources and transformations to an output.** In AI analytics, that output might be a number in a conversation, a chart, or a generated report. The useful question is concrete: can a reviewer follow this particular answer back to its calculation and source? A graph becomes valuable when it helps the reviewer answer that question.
 
 The same revenue figure could come from an approved metric, an agent-written query, or a stale report copied into the conversation. Those routes require different evidence. Knowing which table exists is a starting point; knowing which definition and query produced the answer is what makes the result reviewable.
+
+## Can AI map customer data lineage automatically?
+
+**Only where the systems leave a trace.** A pipeline can record which tables it read and wrote. SQL can show how it joined a customer ID to an order. If someone later adjusts a chart in a spreadsheet, the warehouse history alone can’t explain the final number.
+
+<a href="https://docs.cloud.google.com/knowledge-catalog/docs/about-data-lineage" rel="nofollow noopener">Google Cloud’s lineage documentation</a> distinguishes automatic capture in supported services from lineage that teams supply for custom sources. An agent can suggest a link between two similar fields. Before relying on it, ask to see the transformation or run that connects them.
+
+For a marketing report, pick one number, such as revenue from returning customers. Ask the assistant to show the customer matching rule, the orders it included and the filters on the report. Then change the date range. A useful answer shows which records changed and why, and flags any step it can’t trace.
 
 ## Three kinds of evidence behind an AI answer
 

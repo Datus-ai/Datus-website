@@ -1,9 +1,9 @@
 ---
-title: "Agentic Analytics Platforms Compared: What to Evaluate"
-description: "Compare agentic analytics platforms on shared definitions, access control, analysis outputs, and deployment. Use a practical evaluation before choosing a tool."
+title: "5 Agentic Analytics Platforms Compared by Use Case"
+description: "Compare five agentic analytics platforms by workflow. Test how Cube, Hex, Sigma, ThoughtSpot and Datus handle metric definitions, permissions and reports."
 author: "Evan Paul"
 date: 2026-11-20
-lastmod: 2026-11-20
+lastmod: 2026-12-18
 heroImage: /images/agentic-analytics-platforms/cover.png
 heroImageAlt: "Different analytics interfaces connect through shared business definitions, an access checkpoint, and query evidence before producing a dashboard."
 head:
@@ -12,10 +12,10 @@ head:
       content: "agentic analytics platforms, agentic analytics tools, agentic analytics software, agentic analytics platform comparison, governed AI analytics"
   - - meta
     - property: og:title
-      content: "Agentic Analytics Platforms Compared: What to Evaluate"
+      content: "5 Agentic Analytics Platforms Compared by Use Case"
   - - meta
     - property: og:description
-      content: "Compare agentic analytics platforms on shared definitions, access control, analysis outputs, and deployment. Use a practical evaluation before choosing a tool."
+      content: "Compare five agentic analytics platforms by workflow. Test how Cube, Hex, Sigma, ThoughtSpot and Datus handle metric definitions, permissions and reports."
   - - meta
     - property: og:type
       content: article
@@ -33,11 +33,11 @@ head:
       href: https://datus.ai/blog/agentic-analytics-platforms/
 ---
 
-# Agentic Analytics Platforms Compared: What to Evaluate
+# 5 Agentic Analytics Platforms Compared by Use Case
 
 ## TL;DR
 
-Compare agentic analytics platforms by the definitions they use, the permissions they enforce, and the evidence that survives when an answer becomes a report. Test the same business question across users and outputs before choosing a tool. A fluent conversation is the beginning of the evaluation.
+The best agentic analytics platform for your team depends on who needs to work with the answer next. Compare the tools on one sales question, then ask a manager to open the result, an analyst to inspect it and an engineer to change the metric.
 
 ## What is an agentic analytics platform?
 
@@ -45,9 +45,19 @@ Compare agentic analytics platforms by the definitions they use, the permissions
 
 A business user asks, “Why did net sales fall last week?” The first answer looks useful: a chart, a regional breakdown, and a short explanation. Then finance asks whether refunds are included. A regional manager opens the shared link and asks why another region is visible. The analyst who built the original calculation wants to see which definition the agent used.
 
-These follow-up questions reveal more than the first chart. They connect the conversational experience to the responsibilities your team already carries: metric ownership, query access, source quality, and reporting. A platform can make exploration easier while still requiring work in each of those areas. The purchasing decision should expose that work before a successful demo turns into an operating commitment.
+Those follow-ups are a useful way to narrow the field. Start with the handoff that causes your team the most trouble.
 
-This guide compares Datus, Cube, Hex, Sigma, and ThoughtSpot through those responsibilities. It focuses on business-data analysis over connected sources, rather than general-purpose agent builders or event-tracking products. For more on the category, see [what agentic analytics means](/blog/what-is-agentic-analytics/). This guide explains the platform architecture, the market, the implementation work, and what to evaluate before choosing software.
+## Which agentic analytics platform fits your team?
+
+| Where to start | What to try during the demo |
+| --- | --- |
+| **Hex** for analyst review | Open the steps behind a sales chart and revise the refund filter. |
+| **Sigma** for workbook analysis | Change a workbook filter and inspect which rows the user can see. |
+| **ThoughtSpot** for conversational BI | Ask a follow-up and check which metric and filters carry over. |
+| **Cube** for shared metrics across apps | Compare net sales in an app and an agent for the same user. |
+| **Datus and DOSI** for reusable business definitions | Review the refund rule, then trace the resulting metric to its SQL. |
+
+The [platform profiles](#notable-platforms-in-the-market) below link to each product’s documentation. If you’re still exploring the category, start with [what agentic analytics means](/blog/what-is-agentic-analytics/).
 
 ## Core Architecture & Components
 
@@ -75,16 +85,6 @@ The distinction matters when a team adds a new interface. A metric can retain it
 
 
 ## Notable Platforms in the Market
-
-The table identifies five platforms with different starting points: a semantic service, an analytical workspace, a workbook environment, modeled conversational BI, and Agent-assisted data work. It does not rank response accuracy. The comparison reflects public product pages and documentation reviewed in November 2026; no cross-vendor benchmark was run. The same evaluation may produce different results under different plans, configurations, and source permissions.
-
-| Platform | Documented starting point | Connection to business meaning | Main evaluation question |
-| --- | --- | --- | --- |
-| Cube | Semantic layer with agent and application interfaces | Metrics, dimensions, joins, and access rules | Does the required definition remain consistent across your actual consumers? |
-| Hex | Conversational exploration connected to an analytical workspace | Semantic models, endorsed data, and workspace guidance | Can an analyst inspect and maintain the analysis a business user starts? |
-| Sigma | Warehouse-connected workbooks and AI tools | Reusable data models and their permissions | Does the generated work fit your team's workbook and release process? |
-| ThoughtSpot | Conversational analysis over enabled models | Semantic models with model-level AI enablement | Do access and interpretation remain correct across the models users can query? |
-| Datus + DOSI | Agent-assisted data work and reusable semantic definitions | Reviewed models over supported sources | Can your team build, review, and reuse the context across agent workflows? |
 
 The meaningful comparison is between complete workflows. A conversational interface, a semantic engine, and a published reporting application are different components even when one platform packages them together. Ask which components are included in the proposed deployment. Then connect each promised result to the person responsible for keeping it working.
 

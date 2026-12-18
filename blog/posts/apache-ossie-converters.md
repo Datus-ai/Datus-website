@@ -1,9 +1,9 @@
 ---
 title: "Apache Ossie Converters: YAML to dbt, Cube and More"
-description: "Use Apache Ossie converters to export semantic model YAML to dbt, Cube, Snowflake and more. Try examples, inspect output files, and check conversion limits."
+description: "Read an Apache Ossie YAML example, export the model to Cube or a dbt MetricFlow manifest, and check the source mapping before you import the converted files."
 author: "Evan Paul"
 date: 2026-10-15
-lastmod: 2026-10-30
+lastmod: 2026-12-18
 head:
   - - meta
     - name: keywords
@@ -13,7 +13,7 @@ head:
       content: "Apache Ossie Converters: YAML to dbt, Cube and More"
   - - meta
     - property: og:description
-      content: "Use Apache Ossie converters to export semantic model YAML to dbt, Cube, Snowflake and more. Try examples, inspect output files, and check conversion limits."
+      content: "Read an Apache Ossie YAML example, export the model to Cube or a dbt MetricFlow manifest, and check the source mapping before you import the converted files."
   - - meta
     - property: og:type
       content: article
@@ -44,7 +44,11 @@ For the standard, compatible execution, and other adoption paths, see the [Apach
 
 **Apache Ossie** is the open specification formerly known as Open Semantic Interchange, or OSI, for exchanging semantic metadata across analytics, AI, and BI systems. Our [Apache Ossie guide](/apache-ossie/) explains the standard; this guide follows the practical export path from YAML to the files another platform consumes.
 
-The useful starting question is what you want to hand to the destination: a manifest, a model document, or a directory of related definitions. That choice determines the converter, its options, and the checks you should run afterward. The walkthrough below uses real Apache fixtures and the browser workbench, with the expected artifacts recorded as of October 15, 2026.
+## What does Ossie YAML look like?
+
+**Ossie YAML describes a semantic model in a text file.** In the [sales example below](#1.-identify-the-source-model-and-conversion-direction), look for three clues. The model is called `sales`, the logical dataset is `orders`, and its physical source is `analytics.public.orders`. A converter translates those definitions into the format another tool expects.
+
+If you need a file for Cube, inspect the exported YAML. For the dbt MetricFlow target in this walkthrough, look for `semantic_manifest.json`. Before importing either one, check that the orders dataset still points to the intended table.
 
 Already have a Cube, Omni, dbt or Power BI definition? Follow the companion [guide to importing semantic models into Ossie](/blog/convert-semantic-models-to-ossie/) for complete source bundles, prefilled examples and import diagnostics.
 

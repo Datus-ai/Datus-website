@@ -1,9 +1,9 @@
 ---
 title: "Data Context Layer: Five Checks Before You Buy"
-description: "Evaluate a data context layer with five practical checks for definitions, calculations, access, changes and portability, using a reproducible customer example."
+description: "Ask five questions before buying a data context layer. See why two teams count three or four active customers and use the same six records to test a vendor."
 author: "Evan Paul"
 date: 2026-11-16
-lastmod: 2026-11-16
+lastmod: 2026-12-18
 heroImage: /images/data-context-layer-evaluation/cover.png
 heroImageAlt: "The same six customers produce two different active-customer groups: three purchasing customers and four engaged customers."
 heroLayout: stacked
@@ -16,7 +16,7 @@ head:
       content: "Data Context Layer: Five Checks Before You Buy"
   - - meta
     - property: og:description
-      content: "Evaluate a data context layer with five practical checks for definitions, calculations, access, changes and portability, using a reproducible customer example."
+      content: "Ask five questions before buying a data context layer. See why two teams count three or four active customers and use the same six records to test a vendor."
   - - meta
     - property: og:type
       content: article
@@ -44,19 +44,21 @@ Evaluate a data context layer by following one business question through five ch
 
 **A data context layer makes business definitions, relationships and supporting knowledge available to the systems using your data.** When evaluating one for analytics, ask the supplier to show how that knowledge affects a real calculation and how your team will maintain it. The deliverable should remain inspectable after the demo ends.
 
-Consider a familiar question: “How many active customers did we have last month?” Marketing may mean people who logged in. Sales may mean people who bought something. Both definitions can be useful. A convincing answer needs to identify which one applies, show how it was calculated, and respect the questioner's access. A confident sentence or attractive graph cannot establish those things on its own.
+**What does data context change?** In the six-customer example below, Sales counts three active customers and Marketing counts four. Sales counts customers who completed a purchase in October. Marketing counts customers who started a session. The same customer can qualify for both groups, either one, or neither.
 
 Semantic engineer Jessica Talisman makes the inspectability question central in <a href="https://jessicatalisman.substack.com/p/context-layers-from-first-principles" rel="nofollow noopener">Context Layers From First Principles</a>. She asks readers to look at declared concepts, relationships, provenance, constraints and exportability. Her article also assesses a particular commercial platform; we use its architectural question here, rather than treating that assessment as an independent benchmark.
 
-The following evaluation applies that question to one small customer dataset. It is a proposed buyer's exercise, not a claim that every product must implement the same architecture. Bring the business owner, an analyst and someone responsible for access controls. Their questions expose different parts of the system, and the evidence should be understandable to all three.
+## What should you ask a data context layer vendor?
 
-| Check | Ask the supplier to demonstrate | Keep after the session |
+Give every vendor the same six customer histories and ask, “How many active customers did we have in October?” If the vendor shows a single total, ask which definition it used and who approved that choice. Then try these five questions.
+
+| Check | Ask the vendor | Keep after the session |
 | --- | --- | --- |
-| Meaning | Separate two legitimate definitions of active customer | Definition, scope, source and accountable owner |
-| Calculation | Reconcile a result to the customers who qualify | Model, query and expected membership |
-| Access | Repeat the request through the intended user identities and interfaces | Allowed and denied cases for each actual query path |
-| Change | Modify one rule while holding source data constant | Reviewed difference, changed membership and consumer checks |
-| Portability | Reproduce a supported calculation outside the authoring interface | Files, runtime requirements and an observed result |
+| Meaning | How does the agent choose between a purchase and a session? | Definition, scope, source and accountable owner |
+| Calculation | Which customers made up each total, and why? | Model, query and expected membership |
+| Access | What changes when a regional manager asks the same question? | Allowed and denied cases for each actual query path |
+| Change | If we add a minimum order value, who drops out? | Reviewed difference, changed membership and consumer checks |
+| Portability | Can we repeat the calculation in another tool? | Files, runtime requirements and an observed result |
 
 ## Start with a question whose answer you can check
 
