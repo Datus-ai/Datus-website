@@ -1019,3 +1019,8 @@ export const GROWTH_UI = {
     "viewDemo": "体验参考应用"
   }
 };
+
+export const LAKESHORE_VIDEO_UI = {
+  en: { label: 'Lakeshore Retail · Sample data', language: 'English demo', watch: 'Watch on YouTube' },
+  zh: { label: 'Lakeshore Retail · 模拟数据', language: '英文演示', watch: '在 YouTube 观看' },
+};
