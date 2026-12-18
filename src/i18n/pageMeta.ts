@@ -253,9 +253,9 @@ export const ZH_PAGE_META: Record<string, PageMeta> = {
   "/mcp/": {title: "Datus MCP Server：为 AI 客户端提供数据工具", description: "将 MCP 客户端连接到 Datus 的数据库与上下文工具，检查表结构、查找 Reference SQL，并在配置后查询语义指标。", ogTitle: "Datus MCP Server", ogDescription: "检查当前工具与数据范围，再验证分析结果。"},
   "/chatbot/": {
     title: "AI 数据分析聊天助手 | Datus",
-    description: "用 Datus Agent 围绕业务数据提问和追问。查看 Northstar 对话案例，核查 SQL 与指标定义，并从 Datus Studio 开始使用。",
+    description: "用 Datus Agent 分析业务数据。体验零售会员筛选案例，追问客户落选的原因，比较按订单和按件数计算的退货率，下载示例 SQL 核查结果。",
     ogTitle: "AI 数据分析聊天助手 | Datus",
-    ogDescription: "在同一段对话中提出业务问题、追问结果并核查依据。了解 Datus 数据分析聊天助手。",
+    ogDescription: "试着追问一位客户为什么落选，看看指标定义如何影响结果，下载示例 SQL 核查答案。",
   },
   "/pricing/": {
     title: "定价 — Datus 对个人免费，对企业按需定制",

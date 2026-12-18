@@ -2,7 +2,6 @@ import type { Locale } from '../../i18n/config';
 
 type ChatbotContent = {
  eyebrow:string; title:string; lead:string; note:string;
- demoTitle:string; demoLead:string;
  jobsTitle:string; jobsLead:string; jobs:Array<{title:string;question:string;body:string;href:string;link:string}>;
  flowTitle:string; flowLead:string; flow:Array<{title:string;body:string}>;
  compareTitle:string; compareLead:string; compareHeaders:string[]; compareRows:string[][];
@@ -11,18 +10,16 @@ type ChatbotContent = {
 };
 export const CHATBOT_CONTENT:Record<Locale,ChatbotContent> = {
  en:{
-  eyebrow:'Datus Web Chatbot',
-  title:'An AI chatbot for data analytics, grounded in your business.',
-  lead:'Ask questions about your connected data, follow up on the result, and inspect how the answer was produced. Datus Agent brings business context into the conversation; DOSI supplies reusable metric definitions where configured.',
-  note:'Use Datus Studio in your browser. Connect a supported source and configure its context before asking about your own data.',
-  demoTitle:'A business question, a follow-up, and the evidence.',
-  demoLead:'Northstar, our fictional retail example, defines Premier customers using margin, delivered orders and return rate. The conversation explains who qualifies—and why a high-spending customer can still be excluded.',
+  eyebrow:'AI chatbot for data analysis',
+  title:'Chat with your data. Check the answer.',
+  lead:'Ask Datus Agent a business question, follow up on an unexpected result and inspect the SQL. See how a retailer’s customer list changes when you count returns by order or by item.',
+  note:'The example uses fictional retail data. Connect a supported data source in Datus Studio to ask your own questions.',
   jobsTitle:'What can you ask a data analytics chatbot?',
-  jobsLead:'Begin with the business question. Keep the definition, data scope and calculation open to review.',
+  jobsLead:'Northstar’s retail team needs a list of Premier customers for a campaign. Before sharing it, the team checks who made the list and why.',
   jobs:[
-   {title:'Understand a metric',question:'“Who qualifies as a Premier customer?”',body:'Use the configured business rule instead of treating a familiar word like “Premier” as a complete specification. Check the period, filters and metric definition.',href:'/solutions/semantic-layer/',link:'Explore shared metric definitions'},
-   {title:'Investigate an exception',question:'“Why is Lucas excluded despite his high margin?”',body:'Follow the first result with a narrower question. In this example, Lucas has a 33.3% return rate against a 20% limit. Check source rows before turning an explanation into a business action.',href:'/solutions/retail-analytics/',link:'See the retail example'},
-   {title:'Turn checked results into an output',question:'“Create a report for the commercial team.”',body:'Use the appropriate Datus workflow to turn analysis into an HTML report or dashboard. Review the result and configure access before distributing it.',href:'/solutions/ai-bi/',link:'See reports and dashboards'},
+   {title:'Check the definition',question:'“What counts as a return?”',body:'Northstar counts a delivered order once if any of its items came back. A team can define that metric in DOSI and reuse it for the next campaign.',href:'/solutions/semantic-layer/',link:'Explore shared metrics'},
+   {title:'Investigate an exception',question:'“Why did Lucas miss the cut?”',body:'Three of his nine orders had returns. Counting four returned items out of 35 would put him below the limit, but that changes the rule.',href:'/solutions/retail-analytics/',link:'See the retail example'},
+   {title:'Share the result',question:'“Can I see this in a report?”',body:'Use the checked list in a report or dashboard. Include the return rule and the reporting period so the next reader can verify the result.',href:'/solutions/ai-bi/',link:'See reports and dashboards'},
   ],
   flowTitle:'How chatbot data analysis works in Datus',
   flowLead:'The chat window is the entry point. The work behind it depends on the source, context and tools you configure.',
@@ -50,26 +47,24 @@ export const CHATBOT_CONTENT:Record<Locale,ChatbotContent> = {
   closingTitle:'Bring your next business question to Datus.',
   closingBody:'Explore Studio for your team’s data, or contact us about deployment, permissions and a demo for your use case.',
   faqs:[
-   {q:'What is an AI chatbot for data analytics?',a:'It is a conversational interface for asking questions about data, requesting analysis and following up on results. In Datus, the Agent uses configured data sources and business context. DOSI can supply reviewed semantic definitions for supported metric queries.'},
+   {q:'What is an AI chatbot for data analysis?',a:'It is a conversational interface for asking questions about data, requesting analysis and following up on results. In Datus, the Agent uses configured data sources and business context. DOSI can supply reviewed semantic definitions for supported metric queries.'},
    {q:'Which data can Datus analyze?',a:'Datus works with supported database adapters, including Snowflake, Databricks, BigQuery and DuckDB. Configure the connection, permissions and relevant context first. Check the Databases page for the supported sources.'},
-   {q:'Can I inspect SQL and metric definitions?',a:'SQL and tool results are available in the relevant query workflows. Where a question uses a DOSI metric, inspect its semantic definition as well. Verify the selected metric, filters, time period and returned evidence rather than relying on the prose answer alone.'},
+   {q:'Can I inspect SQL and metric definitions?',a:'Yes. Choose “View SQL” in this sample to download a query that runs in DuckDB with the included data. In Datus Studio, available SQL and tool results depend on the workflow. For a DOSI metric, check its definition, filters and time period against the business question.'},
    {q:'Does the chatbot guarantee correct answers or enforce all access controls?',a:'No. Business context helps ground the analysis, but the Agent can still misunderstand a request or choose an unsuitable tool. Configure database and application access controls, test the intended workflow and review important results before use.'},
    {q:'Is Datus Studio the same as the open-source Datus Agent?',a:'Datus Agent is Apache-2.0 open source. Datus Studio is the hosted product, and DOSI uses Elastic License 2.0. Check the current pricing and deployment options for your team.'},
   ],
  },
  zh:{
-  eyebrow:'Datus Web Chatbot',
-  title:'用懂业务的 AI 聊天助手，分析你的数据。',
-  lead:'围绕已连接的数据提问、追问，并核查答案的依据。Datus Agent 把业务上下文带入对话；配置 DOSI 后，可复用已审核的指标定义。',
-  note:'在浏览器中使用 Datus Studio。分析自己的数据前，先连接受支持的数据源并配置相关上下文。',
-  demoTitle:'从业务问题到追问，再到核查依据。',
-  demoLead:'虚构零售案例 Northstar 根据利润、已交付订单数与退货率定义 Premier 客户。这段对话解释谁符合条件，以及为什么高消费客户也可能未入选。',
+  eyebrow:'AI 数据分析聊天助手',
+  title:'用对话分析数据，核查每个答案的依据',
+  lead:'向 Datus Agent 提问，遇到意外结果可以继续追问、查看 SQL。用这个零售示例试一试，按订单或按件数算退货率，会员名单会有什么不同？',
+  note:'示例使用虚构的零售数据。要分析自己的数据，可在 Datus Studio 中连接受支持的数据源。',
   jobsTitle:'数据分析聊天助手可以回答什么问题？',
-  jobsLead:'从业务问题出发，同时保留核查定义、数据范围与计算过程的空间。',
+  jobsLead:'零售商 Northstar 准备为 Premier 会员推出一次活动。发出邀请前，团队需要核对名单，弄清楚入选和落选的原因。',
   jobs:[
-   {title:'理解一个指标',question:'“哪些客户属于 Premier？”',body:'使用已配置的业务规则，不把“Premier”这个称呼本身当作完整定义。核对时间范围、筛选条件与指标口径。',href:'/solutions/semantic-layer/',link:'了解共享指标定义'},
-   {title:'调查一个例外',question:'“Lucas 的利润很高，为什么没有入选？”',body:'根据首次回答继续缩小问题范围。在这个案例中，Lucas 的退货率为 33.3%，超过 20% 的上限。采取业务行动前，先核对源数据记录。',href:'/solutions/retail-analytics/',link:'查看零售案例'},
-   {title:'把核查后的结果整理成交付物',question:'“给商业团队生成一份报告。”',body:'通过相应的 Datus 工作流，把分析整理成 HTML 报告或看板。分发前审核结果，并配置访问权限。',href:'/solutions/ai-bi/',link:'查看报告与看板'},
+   {title:'核对指标定义',question:'“退货次数是怎么算的？”',body:'Northstar 按订单统计。一笔已交付订单中只要有商品退回，就计为一笔退货订单。团队可以用 DOSI 定义这个指标，下次活动继续沿用。',href:'/solutions/semantic-layer/',link:'了解共享指标定义'},
+   {title:'追问例外情况',question:'“Lucas 为什么没入选？”',body:'Lucas 的 9 笔订单中有 3 笔发生退货。如果按 35 件商品中退回 4 件计算，退货率就低于上限，但这样会改变会员筛选规则。',href:'/solutions/retail-analytics/',link:'查看零售案例'},
+   {title:'分享分析结果',question:'“能把这份名单做成报表吗？”',body:'用核对后的名单制作报表或看板，注明退货率的计算规则和统计周期，方便其他同事复核。',href:'/solutions/ai-bi/',link:'查看报表和看板'},
   ],
   flowTitle:'Datus 如何完成对话式数据分析？',
   flowLead:'聊天窗口是入口，背后的分析取决于你配置的数据源、上下文与工具。',
@@ -99,7 +94,7 @@ export const CHATBOT_CONTENT:Record<Locale,ChatbotContent> = {
   faqs:[
    {q:'什么是用于数据分析的 AI 聊天助手？',a:'它是一种对话式入口，用来查询数据、发起分析并围绕结果追问。在 Datus 中，Agent 使用已配置的数据源与业务上下文。配置 DOSI 后，受支持的指标查询可使用已审核的语义定义。'},
    {q:'Datus 能分析哪些数据？',a:'Datus 通过受支持的数据库适配器连接 Snowflake、Databricks、BigQuery、DuckDB 等数据源。先配置连接、权限与相关上下文。具体支持范围请查看数据库页面。'},
-   {q:'可以核查 SQL 和指标定义吗？',a:'在相应的查询工作流中，可查看 SQL 与工具结果。使用 DOSI 指标时，也应检查语义定义。核对所选指标、筛选条件、时间范围与返回依据，不只阅读文字结论。'},
+   {q:'可以核查 SQL 和指标定义吗？',a:'可以。在本页选择“查看 SQL”，即可下载包含示例数据的查询，在 DuckDB 中复核结果。Datus Studio 中可查看的 SQL 和工具结果取决于工作流程。使用 DOSI 指标时，还要核对定义、筛选条件和统计周期是否符合业务问题。'},
    {q:'聊天助手能保证答案正确，或自动落实所有权限吗？',a:'不能。业务上下文帮助 Agent 理解问题，但它仍可能误解请求或选择不合适的工具。需要配置数据库与应用访问控制，测试实际工作流，并在使用重要结果前核查。'},
    {q:'Datus Studio 与开源的 Datus Agent 是同一个产品吗？',a:'Datus Agent 采用 Apache-2.0 开源许可。Datus Studio 是托管产品，DOSI 采用 Elastic License 2.0。请结合当前定价与部署选项，为团队选择使用方式。'},
   ],

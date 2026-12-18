@@ -49,10 +49,10 @@
   {
     "path": "/chatbot/",
     "entry": "/src/pages/chatbot/main.tsx",
-    "title": "AI Chatbot for Data Analytics | Datus",
-    "description": "Ask questions about your business data with Datus Agent. Explore a Northstar chat example, inspect SQL and metric definitions, and get started in Studio.",
+    "title": "AI Chatbot for Data Analysis – Chat with Your Data | Datus",
+    "description": "Try a retail example with Datus Agent. Ask who qualifies for a campaign, compare two return rates and download the SQL to check the answer.",
     "image": "/og/chatbot-1200x630.png",
-    "ogDescription": "Business questions, follow-up analysis and evidence in one conversation. Explore the Datus chatbot for data analytics."
+    "ogDescription": "See how a business definition changes an answer. Try follow-up questions and check the sample data and SQL."
   },
   {
     "path": "/databases/",
