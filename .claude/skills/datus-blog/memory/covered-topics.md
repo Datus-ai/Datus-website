@@ -880,6 +880,7 @@ land on the new article by design.
 
 ### row-level-security-ai-analytics
 - Title: Row-Level Security for AI Analytics: A Practical Guide
+- Refreshed 2026-12-18. Compared per-user policy enforcement and added a two-account test.
 - Target keyword: row-level security for AI analytics
 - Angle: a reviewed metric can serve several roles, but each read must use the authenticated caller's row scope before aggregation; Studio SQL and DOSI metric paths require separate checks.
 - Source direction: operator-specified security topic and retailer example.

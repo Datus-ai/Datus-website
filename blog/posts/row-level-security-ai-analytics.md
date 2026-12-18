@@ -1,9 +1,9 @@
 ---
 title: "Row-Level Security for AI Analytics: A Practical Guide"
-description: "Row-level security for AI analytics keeps each answer within the caller's data scope. Learn where to enforce policies and test agents, dashboards, and reports."
+description: "Compare row-level security in AI analytics tools including Power BI, Databricks Genie and Datus Studio. Test two users across queries, dashboards and exports."
 author: "Evan Paul"
 date: 2026-11-09
-lastmod: 2026-12-06
+lastmod: 2026-12-18
 heroImage: "/images/row-level-security-ai-analytics/cover.svg"
 heroImageAlt: "Three enterprise roles ask the same analytics question but see only the stores their access permits."
 head:
@@ -15,7 +15,7 @@ head:
       content: "Row-Level Security for AI Analytics: A Practical Guide"
   - - meta
     - property: og:description
-      content: "Row-level security for AI analytics keeps each answer within the caller's data scope. Learn where to enforce policies and test agents, dashboards, and reports."
+      content: "Compare row-level security in AI analytics tools including Power BI, Databricks Genie and Datus Studio. Test two users across queries, dashboards and exports."
   - - meta
     - property: og:type
       content: article
@@ -45,7 +45,17 @@ Ask an analytics agent, “What was repeat purchase rate last month?” A region
 
 **Row-level security for AI analytics** means applying a caller's authorized row scope to every data read made on that caller's behalf. The agent may choose a metric, write SQL, or plan follow-up questions. A trusted query layer or the data source must still decide which rows it can receive. The control belongs in execution, not in the agent's prose.
 
-This guide shows how to separate metric meaning from data permission, where RLS can run, and what to test before giving an agent access to real data.
+## Which AI analytics tools enforce row-level security for each user?
+
+**Power BI Copilot, Databricks Genie and Datus Studio can apply different row filters to people asking the same question.** The key detail is which identity the policy evaluates. Check the specific query path and the roles you plan to give your users.
+
+| Tool and query path | Where the rule runs | What to verify |
+| --- | --- | --- |
+| <a href="https://learn.microsoft.com/en-us/fabric/iq/connectors/copilot-power-bi-fabric" rel="nofollow noopener">Microsoft Copilot in Power BI and Fabric (preview)</a> | The signed-in user’s Power BI semantic model permissions apply. | Test with a Viewer assigned to an RLS role. <a href="https://learn.microsoft.com/en-us/fabric/security/service-admin-row-level-security" rel="nofollow noopener">Workspace Admins, Members and Contributors</a> bypass model RLS. |
+| <a href="https://docs.databricks.com/aws/en/genie-agents/set-up" rel="nofollow noopener">Databricks Genie Agent</a> | Unity Catalog evaluates configured table row filters for the person asking. | Give both testers the required table access, then check that the row filter returns different records for each. |
+| [Datus Studio](https://studio.datus.ai/docs?doc=security/sql-policy) | SQL Policy uses server-resolved caller attributes for supported SQL and DOSI metric reads. | Compare a direct query and a metric request under each account. Check the published dashboard’s policy separately. |
+
+**Try this before choosing a tool.** Give one test account access to store S101 and another to S102. Add a recognizable test order to each store. Ask both accounts for all orders, then request the other store’s order by ID. Check the returned IDs even if the totals look right. Repeat the test in the dashboard and inspect each export. A downloaded file retains the rows it contained when someone created it.
 
 ## One metric, three permitted views
 
