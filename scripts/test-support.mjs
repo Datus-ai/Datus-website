@@ -307,14 +307,14 @@ try {
   );
   const blog = readFileSync("dist/blog/index.html", "utf8");
   assert.ok(blog.includes('href="/support/"'));
-  assert.ok(!blog.includes('hreflang="zh-Hans"'));
+  assert.ok(blog.includes('hreflang="zh-Hans" href="https://datus.ai/zh/blog/"'));
   assert.ok(!sitemap.includes("/zh/blog/"));
   assert.match(readFileSync("dist/en/support/index.html", "utf8"), /noindex/);
   const redirect = await fetch(`${base}/zh/support`, { redirect: "manual" });
   assert.equal(redirect.status, 301);
   assert.equal(redirect.headers.get("location"), "/zh/support/");
   console.log(
-    `PASS sitemap, blog navigation, English-only blog, /en redirect, clean URL; screenshots: ${shots}`,
+    `PASS sitemap, blog navigation, separate blog sitemap, /en redirect, clean URL; screenshots: ${shots}`,
   );
 } finally {
   await browser.close();

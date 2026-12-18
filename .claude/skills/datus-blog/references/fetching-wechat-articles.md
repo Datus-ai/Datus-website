@@ -175,5 +175,5 @@ The test: **would this sentence still make sense to a reader who has never seen
 the WeChat account, arriving from Google eighteen months from now?** If not,
 rewrite it or cut it. Only the substance of the argument survives.
 
-The `/blog` tree is **English-only** (CLAUDE.md §1.1) — a WeChat port never gets
-a `/zh` mirror and never a `zh-Hans` alternate.
+For a bilingual article, translate the finalized English text into Chinese.
+Follow the same attribution and permissions rules in both editions.

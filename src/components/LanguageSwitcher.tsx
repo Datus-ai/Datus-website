@@ -15,7 +15,7 @@ import { LOCATION_CHANGE_EVENT } from "../lib/location-change";
  * without JS. Any `?query` on the current URL is carried over (spec §6.3) — the
  * target path never changes, only the prefix.
  *
- * On a page with no Chinese mirror (the blog) the links point at each locale's
+ * On a page with no Chinese mirror the links point at each locale's
  * homepage rather than fabricating a `/zh/blog/...` URL.
  *
  * In the mobile burger menu (`--mobile`) the options render inline as a row

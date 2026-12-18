@@ -272,3 +272,35 @@
 /zh/integrations/dbt/,zh,header,免费开始使用,zh_integrations_dbt_header,https://studio.datus.ai/?utm_source=datus.ai&utm_content=zh_integrations_dbt_header
 /zh/integrations/dbt/,zh,mobile_menu,免费开始使用,zh_integrations_dbt_mobile_menu,https://studio.datus.ai/?utm_source=datus.ai&utm_content=zh_integrations_dbt_mobile_menu
 /zh/integrations/dbt/,zh,body,免费开始使用,zh_dbt_closing,https://studio.datus.ai/?utm_source=datus.ai&utm_content=zh_dbt_closing
+/zh/blog/,zh,header,免费开始使用,zh_blog_index_header,https://studio.datus.ai/?utm_source=datus.ai&utm_content=zh_blog_index_header
+/zh/blog/chatgpt-data-analysis-semantic-layer/,zh,header,免费开始使用,zh_blog_chatgpt_data_analysis_semantic_layer_header,https://studio.datus.ai/?utm_source=datus.ai&utm_content=zh_blog_chatgpt_data_analysis_semantic_layer_header
+/zh/blog/chatgpt-data-analysis-semantic-layer/,zh,generated_cta,免费开始使用,zh_blog_chatgpt_data_analysis_semantic_layer_cta,https://studio.datus.ai/overview?utm_source=datus.ai&utm_content=zh_blog_chatgpt_data_analysis_semantic_layer_cta
+/zh/blog/ai-native-semantic-layer/,zh,header,免费开始使用,zh_blog_ai_native_semantic_layer_header,https://studio.datus.ai/?utm_source=datus.ai&utm_content=zh_blog_ai_native_semantic_layer_header
+/zh/blog/ai-native-semantic-layer/,zh,body,Datus Studio,zh_blog_ai_native_semantic_layer_body,https://studio.datus.ai/overview?utm_source=datus.ai&utm_content=zh_blog_ai_native_semantic_layer_body
+/zh/blog/ai-native-semantic-layer/,zh,generated_cta,免费开始使用,zh_blog_ai_native_semantic_layer_cta,https://studio.datus.ai/overview?utm_source=datus.ai&utm_content=zh_blog_ai_native_semantic_layer_cta
+/zh/blog/apache-ossie-dosi-quickstart/,zh,header,免费开始使用,zh_blog_apache_ossie_dosi_quickstart_header,https://studio.datus.ai/?utm_source=datus.ai&utm_content=zh_blog_apache_ossie_dosi_quickstart_header
+/zh/blog/apache-ossie-dosi-quickstart/,zh,body,Datus Studio,zh_blog_apache_ossie_dosi_quickstart_body,https://studio.datus.ai/overview?utm_source=datus.ai&utm_content=zh_blog_apache_ossie_dosi_quickstart_body
+/zh/blog/apache-ossie-dosi-quickstart/,zh,generated_cta,免费开始使用,zh_blog_apache_ossie_dosi_quickstart_cta,https://studio.datus.ai/overview?utm_source=datus.ai&utm_content=zh_blog_apache_ossie_dosi_quickstart_cta
+/zh/blog/chatbi-to-data-agent-13-months/,zh,header,免费开始使用,zh_blog_chatbi_to_data_agent_13_months_header,https://studio.datus.ai/?utm_source=datus.ai&utm_content=zh_blog_chatbi_to_data_agent_13_months_header
+/zh/blog/chatbi-to-data-agent-13-months/,zh,generated_cta,免费开始使用,zh_blog_chatbi_to_data_agent_13_months_cta,https://studio.datus.ai/overview?utm_source=datus.ai&utm_content=zh_blog_chatbi_to_data_agent_13_months_cta
+/zh/blog/data-agent-sandbox/,zh,header,免费开始使用,zh_blog_data_agent_sandbox_header,https://studio.datus.ai/?utm_source=datus.ai&utm_content=zh_blog_data_agent_sandbox_header
+/zh/blog/data-agent-sandbox/,zh,generated_cta,免费开始使用,zh_blog_data_agent_sandbox_cta,https://studio.datus.ai/overview?utm_source=datus.ai&utm_content=zh_blog_data_agent_sandbox_cta
+/zh/blog/datus-dosi-executable-business-context/,zh,header,免费开始使用,zh_blog_datus_dosi_executable_business_context_header,https://studio.datus.ai/?utm_source=datus.ai&utm_content=zh_blog_datus_dosi_executable_business_context_header
+/zh/blog/datus-dosi-executable-business-context/,zh,body,试用 Datus Studio,zh_blog_datus_dosi_executable_business_context_body,https://studio.datus.ai/?utm_source=datus.ai&utm_content=zh_blog_datus_dosi_executable_business_context_body
+/zh/blog/datus-dosi-executable-business-context/,zh,generated_cta,免费开始使用,zh_blog_datus_dosi_executable_business_context_cta,https://studio.datus.ai/overview?utm_source=datus.ai&utm_content=zh_blog_datus_dosi_executable_business_context_cta
+/zh/blog/from-chatbi-to-data-agent-what-changes/,zh,header,免费开始使用,zh_blog_from_chatbi_to_data_agent_what_changes_header,https://studio.datus.ai/?utm_source=datus.ai&utm_content=zh_blog_from_chatbi_to_data_agent_what_changes_header
+/zh/blog/from-chatbi-to-data-agent-what-changes/,zh,body,Datus Studio,zh_blog_from_chatbi_to_data_agent_what_changes_body,https://studio.datus.ai/overview?utm_source=datus.ai&utm_content=zh_blog_from_chatbi_to_data_agent_what_changes_body
+/zh/blog/from-chatbi-to-data-agent-what-changes/,zh,generated_cta,免费开始使用,zh_blog_from_chatbi_to_data_agent_what_changes_cta,https://studio.datus.ai/overview?utm_source=datus.ai&utm_content=zh_blog_from_chatbi_to_data_agent_what_changes_cta
+/zh/blog/full-stack-data-engineer-harness/,zh,header,免费开始使用,zh_blog_full_stack_data_engineer_harness_header,https://studio.datus.ai/?utm_source=datus.ai&utm_content=zh_blog_full_stack_data_engineer_harness_header
+/zh/blog/full-stack-data-engineer-harness/,zh,body,Datus Studio 在线体验环境,zh_blog_full_stack_data_engineer_harness_body,https://studio.datus.ai/overview?utm_source=datus.ai&utm_content=zh_blog_full_stack_data_engineer_harness_body
+/zh/blog/full-stack-data-engineer-harness/,zh,generated_cta,免费开始使用,zh_blog_full_stack_data_engineer_harness_cta,https://studio.datus.ai/overview?utm_source=datus.ai&utm_content=zh_blog_full_stack_data_engineer_harness_cta
+/zh/blog/meet_datus/,zh,header,免费开始使用,zh_blog_meet_datus_header,https://studio.datus.ai/?utm_source=datus.ai&utm_content=zh_blog_meet_datus_header
+/zh/blog/meet_datus/,zh,generated_cta,免费开始使用,zh_blog_meet_datus_cta,https://studio.datus.ai/overview?utm_source=datus.ai&utm_content=zh_blog_meet_datus_cta
+/zh/blog/ontology-for-ai-agents-five-approaches/,zh,header,免费开始使用,zh_blog_ontology_for_ai_agents_five_approaches_header,https://studio.datus.ai/?utm_source=datus.ai&utm_content=zh_blog_ontology_for_ai_agents_five_approaches_header
+/zh/blog/ontology-for-ai-agents-five-approaches/,zh,conclusion,试用 Datus Studio,zh_blog_ontology_five_approaches_conclusion,https://studio.datus.ai/overview?utm_source=datus.ai&utm_content=zh_blog_ontology_five_approaches_conclusion
+/zh/blog/ontology-for-ai-agents-five-approaches/,zh,generated_cta,免费开始使用,zh_blog_ontology_for_ai_agents_five_approaches_cta,https://studio.datus.ai/overview?utm_source=datus.ai&utm_content=zh_blog_ontology_for_ai_agents_five_approaches_cta
+/zh/blog/semantic-layer-in-the-agent-loop/,zh,header,免费开始使用,zh_blog_semantic_layer_in_the_agent_loop_header,https://studio.datus.ai/?utm_source=datus.ai&utm_content=zh_blog_semantic_layer_in_the_agent_loop_header
+/zh/blog/semantic-layer-in-the-agent-loop/,zh,generated_cta,免费开始使用,zh_blog_semantic_layer_in_the_agent_loop_cta,https://studio.datus.ai/overview?utm_source=datus.ai&utm_content=zh_blog_semantic_layer_in_the_agent_loop_cta
+/zh/blog/semantic-layer-lod-ontology/,zh,header,免费开始使用,zh_blog_semantic_layer_lod_ontology_header,https://studio.datus.ai/?utm_source=datus.ai&utm_content=zh_blog_semantic_layer_lod_ontology_header
+/zh/blog/semantic-layer-lod-ontology/,zh,body,Datus Studio,zh_blog_semantic_layer_lod_ontology_body,https://studio.datus.ai/?utm_source=datus.ai&utm_content=zh_blog_semantic_layer_lod_ontology_body
+/zh/blog/semantic-layer-lod-ontology/,zh,generated_cta,免费开始使用,zh_blog_semantic_layer_lod_ontology_cta,https://studio.datus.ai/overview?utm_source=datus.ai&utm_content=zh_blog_semantic_layer_lod_ontology_cta
