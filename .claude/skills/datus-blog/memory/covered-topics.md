@@ -967,6 +967,7 @@ land on the new article by design.
 
 ### html-dashboard-data-permissions
 - Title: HTML Dashboards: Who Owns the Data and Permissions?
+- Refreshed 2026-12-18: Show what changes when the same sales dashboard is delivered as a file or served to a signed-in viewer. Preserve the existing permissions example.
 - Target keyword: HTML dashboard; AI dashboard security; dashboard permissions. Exact keyword demand not newly measured.
 - Angle: IT centrally governs supported live SQL/metric reads while business users generate HTML interfaces; separate authenticated iframe/viewer policy from static snapshot distribution.
 - Source direction: operator-provided Reddit discussions and explicit request to inspect built-in Datus row/column policies.

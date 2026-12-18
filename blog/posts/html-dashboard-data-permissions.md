@@ -1,9 +1,9 @@
 ---
 title: "HTML Dashboards: Who Owns the Data and Permissions?"
-description: "Before replacing a BI interface with an agent-built HTML dashboard, check metric definitions, server-side permissions, refresh behavior, and result validation."
+description: "What is an HTML dashboard? Compare a saved snapshot with a live sales dashboard and see how to check data freshness, metric definitions and viewer permissions."
 author: "Evan Paul"
 date: 2026-11-13
-lastmod: 2026-11-13
+lastmod: 2026-12-18
 heroImage: "/images/html-dashboard-data-permissions/cover.svg"
 heroImageAlt: "A flexible HTML dashboard sits above a shared metric and a protected data service, with distinct business users seeing scoped results."
 heroLayout: stacked
@@ -16,7 +16,7 @@ head:
       content: "HTML Dashboards: Who Owns the Data and Permissions?"
   - - meta
     - property: og:description
-      content: "Before replacing a BI interface with an agent-built HTML dashboard, check metric definitions, server-side permissions, refresh behavior, and result validation."
+      content: "What is an HTML dashboard? Compare a saved snapshot with a live sales dashboard and see how to check data freshness, metric definitions and viewer permissions."
   - - meta
     - property: og:type
       content: article
@@ -38,7 +38,18 @@ head:
 
 ## TL;DR
 
-An Agent can replace a dashboard's presentation without replacing the data platform behind it. Before business users rely on the result, verify its metric definitions, server-side access controls, freshness, and calculations. Datus combines reusable metrics and HTML outputs with server-side SQL Policy: IT defines row filters and column masking, and supported live dashboard queries apply them to the authenticated viewer.
+A sales dashboard can look identical in an emailed file and a signed-in app. Before you share it, check two things: when the numbers were calculated and whose data the viewer can see.
+
+## What is an HTML dashboard?
+
+**An HTML dashboard is a web page that presents metrics, charts, and tables in a browser.** It can display data saved in a file or request fresh results from a service when someone opens the page.
+
+Suppose Finance sees 300 in October net sales and the North manager should see only 210. What happens if Finance shares the dashboard?
+
+- **Saved snapshot.** If the file contains all 300, the North manager receives that data too. A filter that hides the South region on screen leaves the underlying data in the file.
+- **Live dashboard.** The manager signs in. A service that enforces the regional rule before sending results returns only the North figure of 210. Test the download separately.
+
+Try opening the same link with both accounts. Then inspect the rows each account actually receives. That check tells you more about access than the chart does.
 
 ## A different interface does not remove the data work
 
@@ -46,7 +57,7 @@ A recent r/PowerBI discussion begins with a familiar tension: business users pre
 
 In a specific reply, u/halohunter describes using Claude with existing Power BI semantic models, with each user connecting through their own account. The commenter says their team invested in instructions and Skills covering details such as default date fields, while IT continued to maintain ETL, the warehouse, governance, and semantic models. Their claim that permissions and row-level security hold is an implementation report, not an independent test. <a href="https://www.reddit.com/r/PowerBI/comments/1xs97e4/comment/19sekobyss8w2/" rel="nofollow noopener">The implementation comment</a> illustrates a changing presentation layer over continuing data responsibilities.
 
-**An agent-built HTML dashboard is a generated presentation and interaction layer; its data contract and permission boundary depend on the services behind it.** The useful evaluation is not whether HTML can display a chart. It is whether the full path from user to query to result remains correct and supportable when the interface changes.
+An Agent can generate the charts and controls. The team still needs to decide which service calculates each metric, when it refreshes, and who can see the result.
 
 Our [AI dashboard article](/blog/is-the-dashboard-dead/) examines how dashboard authoring changes. Here, the question is narrower: what checks must an agent-built dashboard pass before business users can rely on it?
 
