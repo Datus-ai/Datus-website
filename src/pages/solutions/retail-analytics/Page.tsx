@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight, Database, FileText, MessageSquare, Monitor } 
 import Breadcrumb from '../../../components/Breadcrumb';
 import FAQ from '../../../components/FAQ';
 import SiteLayout from '../../../components/SiteLayout';
+import LakeshoreDemo from '../../../modules/lakeshore-demo/LakeshoreDemo';
 import { NORTHSTAR_REPORT } from '../../../content/northstarReport';
 import { useHref, useLocale, useT } from '../../../i18n/LocaleContext';
 import { UI } from '../../../i18n/ui';
@@ -31,6 +32,7 @@ export default function RetailAnalytics(){
   <RetailDecisionLab/>
   <section className="section retail-band"><div className="container"><details className="retail-evidence"><summary>{t.evidenceLabel}</summary><h2>{t.tableTitle}</h2><p>{t.tableLead}</p><p className="retail-rule">{t.ruleText}</p><div className="retail-filters" role="group" aria-label={t.filterLabel}>{t.views.map((label,i)=><button key={label} type="button" aria-pressed={premierOnly===(i===1)} onClick={()=>setPremierOnly(i===1)}>{label}</button>)}</div><div className="retail-table"><table><caption>{t.example}</caption><thead><tr>{t.headers.map(label=><th key={label} scope="col">{label}</th>)}</tr></thead><tbody>{customers.map(c=><tr key={c.customer_id}><th scope="row">{c.full_name}</th><td>{usd(c.margin)}</td><td>{c.orders}</td><td>{percent(c.return_rate)}</td><td><span className={c.premier_a?'retail-status retail-status--yes':'retail-status'}>{c.premier_a?t.yes:t.no}</span></td></tr>)}</tbody></table></div><p className="retail-explanation">{t.explanation}</p><p className="retail-note">{t.demoNote}</p></details></div></section>
   <section className="section container"><h2>{t.workflowTitle}</h2><p className="lead">{t.workflowLead}</p><RetailDataMap/></section>
+  <LakeshoreDemo video="dashboard" />
   <section className="section container"><h2>{t.outputsTitle}</h2><div className="retail-outputs">{t.outputs.map((item,i)=>{const Icon=outIcons[i];return <article key={item.title}><Icon size={35} aria-hidden/><h3>{item.title}</h3><p>{item.body}</p></article>;})}</div></section>
   <section className="section retail-band"><div className="container"><h2>{t.compareTitle}</h2><div className="retail-compare">{t.compare.map((item,i)=><article key={item.title}>{i===0?<Database size={30} aria-hidden/>:<img src="/brand-mark.svg" alt="Datus" width="30" height="30"/>}<h3>{item.title}</h3><ol className="retail-compare-nodes">{item.nodes.map((node,j)=><li key={node}><span>{node}</span>{j<2&&<ArrowRight size={18} aria-hidden/>}</li>)}</ol><p>{item.body}</p></article>)}</div><p className="retail-note">{t.compareNote}</p></div></section>
   <section className="section container"><h2>{t.resourcesTitle}</h2><div className="retail-resources">{t.resources.map(item=><a key={item.href} href={l(item.href)}>{item.title}<ArrowUpRight size={17}/></a>)}</div></section>
