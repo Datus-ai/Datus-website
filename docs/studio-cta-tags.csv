@@ -7,6 +7,7 @@
 /,en,mobile_menu,Get Started Free,home_mobile_menu,https://studio.datus.ai/?utm_source=datus.ai&utm_content=home_mobile_menu
 /chatbot/,en,body,Get Started Free,chatbot_closing,https://studio.datus.ai/?utm_source=datus.ai&utm_content=chatbot_closing
 /chatbot/,en,header,Get Started Free,chatbot_header,https://studio.datus.ai/?utm_source=datus.ai&utm_content=chatbot_header
+/chatbot/,en,body,Get Started Free,chatbot_hero,https://studio.datus.ai/?utm_source=datus.ai&utm_content=chatbot_hero
 /chatbot/,en,mobile_menu,Get Started Free,chatbot_mobile_menu,https://studio.datus.ai/?utm_source=datus.ai&utm_content=chatbot_mobile_menu
 /databases/,en,body,Get Started Free,databases_closing,https://studio.datus.ai/?utm_source=datus.ai&utm_content=databases_closing
 /databases/,en,header,Get Started Free,databases_header,https://studio.datus.ai/?utm_source=datus.ai&utm_content=databases_header
@@ -74,6 +75,7 @@
 /zh/,zh,mobile_menu,免费开始使用,zh_home_mobile_menu,https://studio.datus.ai/?utm_source=datus.ai&utm_content=zh_home_mobile_menu
 /zh/chatbot/,zh,body,免费开始使用,zh_chatbot_closing,https://studio.datus.ai/?utm_source=datus.ai&utm_content=zh_chatbot_closing
 /zh/chatbot/,zh,header,免费开始使用,zh_chatbot_header,https://studio.datus.ai/?utm_source=datus.ai&utm_content=zh_chatbot_header
+/zh/chatbot/,zh,body,免费开始使用,zh_chatbot_hero,https://studio.datus.ai/?utm_source=datus.ai&utm_content=zh_chatbot_hero
 /zh/chatbot/,zh,mobile_menu,免费开始使用,zh_chatbot_mobile_menu,https://studio.datus.ai/?utm_source=datus.ai&utm_content=zh_chatbot_mobile_menu
 /zh/databases/,zh,body,免费开始使用,zh_databases_closing,https://studio.datus.ai/?utm_source=datus.ai&utm_content=zh_databases_closing
 /zh/databases/,zh,header,免费开始使用,zh_databases_header,https://studio.datus.ai/?utm_source=datus.ai&utm_content=zh_databases_header
