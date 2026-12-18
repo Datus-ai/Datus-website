@@ -14,8 +14,8 @@ const EN: FaqItem[] = [
     a: "Yes. The default storage backend is LanceDB (vector) plus SQLite (relational), with zero configuration required. Data is written to data/datus_db_<namespace>/. Swap to PostgreSQL (pgvector) or Milvus as your deployment grows, without changing application code.",
   },
   {
-    q: "Is MetricFlow the only supported semantic layer?",
-    a: "MetricFlow is the only shipped adapter today, but the semantic layer is plugin-architected via Python entry points. You can register your own adapter alongside datus-semantic-metricflow through [project.entry-points.\"datus.semantic_adapters\"] and expose it to the agent's context.",
+    q: "Can we keep using dbt MetricFlow with Datus?",
+    a: "Yes. Keep dbt as the source for your metric definitions. For a Datus Agent workflow, convert a compiled semantic manifest to Apache Ossie, review the mapping, then compare DOSI results with MetricFlow. Repeat the check when the model changes.",
   },
   {
     q: "Which BI platforms are supported for Dashboard Copilot?",
@@ -37,8 +37,8 @@ const ZH: FaqItem[] = [
     a: "可以。默认存储后端是 LanceDB（向量）加 SQLite（关系型），零配置即可运行，数据写入 data/datus_db_<namespace>/。随着部署规模变大，可以换成 PostgreSQL（pgvector）或 Milvus，应用代码不用改。",
   },
   {
-    q: "语义层只支持 MetricFlow 吗？",
-    a: "目前随包发布的适配器只有 MetricFlow，但语义层本身是通过 Python entry points 做成插件架构的。你可以用 [project.entry-points.\"datus.semantic_adapters\"] 注册自己的适配器，与 datus-semantic-metricflow 并存，并把它暴露给 Agent 的上下文。",
+    q: "使用 Datus 后还能保留 dbt MetricFlow 吗？",
+    a: "可以。继续在 dbt 中维护指标定义。要在 Datus Agent 中使用这些指标，先把编译后的语义文件转换为 Apache Ossie，审阅映射，再核对 DOSI 和 MetricFlow 的结果。更新模型后需要重新验证。",
   },
   {
     q: "Dashboard Copilot 支持哪些 BI 平台？",

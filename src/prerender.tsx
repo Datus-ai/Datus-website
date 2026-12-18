@@ -20,6 +20,7 @@ import StudioPage from "./pages/products/studio/Page";
 import EnterprisePage from "./pages/products/enterprise/Page";
 import IntegrationsPage from "./pages/integrations/Page";
 import SupersetPage from "./pages/integrations/superset/Page";
+import DbtPage from "./pages/integrations/dbt/Page";
 import ClaudeCodePage from "./pages/integrations/claude-code/Page";
 import DatabasesPage from "./pages/databases/Page";
 import SnowflakePage from "./pages/databases/snowflake/Page";
@@ -86,6 +87,7 @@ const PAGES: { path: string; page: () => JSX.Element }[] = [
   { path: "/products/enterprise/", page: () => <EnterprisePage /> },
   { path: "/integrations/", page: () => <IntegrationsPage /> },
   { path: "/integrations/superset/", page: () => <SupersetPage /> },
+  { path: "/integrations/dbt/", page: () => <DbtPage /> },
   { path: "/integrations/claude-code/", page: () => <ClaudeCodePage /> },
   { path: "/databases/", page: () => <DatabasesPage /> },
   { path: "/databases/snowflake/", page: () => <SnowflakePage /> },

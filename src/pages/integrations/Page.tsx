@@ -109,43 +109,14 @@ export default function IntegrationsPage() {
       <CatalogSection alt>
         <SectionHead eyebrow={t.semantic.eyebrow} title={t.semantic.title} lead={t.semantic.lead} />
         <div className="grid grid-2" style={{ alignItems: "stretch" }}>
-          <SpecCard
-            name="MetricFlow"
-            tone={toneAt(2)}
-            badge={<><CheckCircle2 size={12} /> {t.labels.ready}</>}
-            rows={[
-              { label: t.labels.pkg, value: "datus-semantic-metricflow" },
-              { label: t.labels.install, value: "pip install datus-semantic-metricflow" },
-              { label: t.labels.notes, value: t.semantic.metricFlowNotes, mono: false },
-            ]}
-          />
-          <div className="card" style={{ display: "flex", flexDirection: "column" }}>
-            <div
-              style={{
-                fontFamily: "var(--font-mono)",
-                fontSize: 10.5,
-                letterSpacing: "0.12em",
-                textTransform: "uppercase",
-                color: "var(--ink-faint)",
-                marginBottom: 14,
-              }}
-            >
-              {t.semantic.coreInterface}
-            </div>
-            <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gap: 10 }}>
-              {t.semantic.methods.map((m) => (
-                <li key={m.method} style={{ fontSize: 13, lineHeight: 1.5 }}>
-                  <InlineCode>{m.method}</InlineCode>
-                  <span style={{ marginLeft: 8, color: "var(--ink-muted)" }}>— {m.desc}</span>
-                </li>
-              ))}
-            </ul>
-            <p style={{ marginTop: 16, marginBottom: 0, fontSize: 12.5, color: "var(--ink-muted)" }}>
-              {t.semantic.registerBefore}
-              <InlineCode>[project.entry-points."datus.semantic_adapters"]</InlineCode>
-              {t.semantic.registerAfter}
-            </p>
-          </div>
+          {t.semantic.paths.map((item, index) => (
+            <FeatureCard key={item.name} tone={toneAt(index + 2)} title={item.name} body={<>
+              <p>{item.body}</p>
+              <a className="btn btn-ghost" style={{ marginTop: 18 }} href={l(item.href)}>
+                {item.action}<ArrowRight size={15} aria-hidden />
+              </a>
+            </>} />
+          ))}
         </div>
       </CatalogSection>
 
