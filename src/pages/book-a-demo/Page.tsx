@@ -15,7 +15,7 @@ import { LeadContactFields, readLeadContact } from '../../components/LeadContact
 import DataStackPicker from '../../components/DataStackPicker';
 export default function BookDemo(){
  const t=useT(DEMO_CONTENT),ui=useT(UI),l=useHref(),locale=useLocale();
- const {status,submit}=useFormspree();
+ const {status,error,submit}=useFormspree(t.error);
  const tracking=useLeadFormTracking(locale,'website_demo_form');
  const [form,setForm]=useState({name:'',email:'',company:'',message:''});
  const [stacks,setStacks]=useState<string[]>([]);
@@ -48,7 +48,7 @@ export default function BookDemo(){
  <DataStackPicker value={stacks} onChange={value=>{tracking.start();setStacks(value);}} disabled={status==='submitting'}/>
  <label htmlFor="demo-message">{t.message}</label>
  <textarea id="demo-message" name="message" rows={3} placeholder={t.placeholder} value={form.message} onChange={e=>field('message',e.target.value)}/>
- {status==='error'&&<p className="demo-error" role="alert">{t.error}</p>}
+ {status==='error'&&<p className="demo-error" role="alert">{error}</p>}
  <button type="submit" className="btn btn-primary btn-lg" disabled={status==='submitting'}>{status==='submitting'?t.sending:t.submit}<ArrowRight size={17} aria-hidden/></button>
  <p className="demo-privacy">{ui.form.additionalContact?.notice ?? t.privacy} <a href={l('/policies/privacy/')}>{t.privacyLink}</a></p>
  </form>}

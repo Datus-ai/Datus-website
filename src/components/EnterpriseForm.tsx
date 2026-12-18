@@ -101,7 +101,7 @@ export default function EnterpriseForm() {
       </div>
 
       {status === "error" && error && (
-        <p role="alert" style={{ color: "#a62532", fontSize: 13, margin: 0 }}>{t.genericError} <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
+        <p role="alert" style={{ color: "#a62532", fontSize: 13, margin: 0 }}>{error} <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
       )}
 
       <div>

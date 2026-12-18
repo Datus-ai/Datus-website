@@ -141,6 +141,10 @@ export type UiMessages = {
     thanksBody: string;
     thanksBodyEmailSuffix: string;
     genericError: string;
+    submissionErrors?: Record<
+      "unconfigured" | "rateLimit" | "invalid" | "unavailable" | "rejected" | "unconfirmed",
+      string
+    >;
     other: string;
     close: string;
     cancel: string;
@@ -539,6 +543,14 @@ export const UI: Record<Locale, UiMessages> = {
       thanksBody: "我们通常在一个工作日内回复。也可以直接发邮件到 ",
       thanksBodyEmailSuffix: "。",
       genericError: "出了点问题，请重试。",
+      submissionErrors: {
+        unconfigured: "当前页面未配置收件地址，表单未发送。请通过邮件联系我们。",
+        rateLimit: "提交过于频繁，请稍后再试或发邮件联系我们。",
+        invalid: "提交未通过校验，请核对填写的信息后再试。",
+        unavailable: "暂时无法提交，请稍后再试或发邮件联系我们。",
+        rejected: "接收服务未接受本次提交，请核对信息或发邮件联系我们。",
+        unconfirmed: "未收到提交确认。为避免重复提交，请通过邮件联系我们核实。",
+      },
       other: "其他",
       close: "关闭",
       cancel: "取消",

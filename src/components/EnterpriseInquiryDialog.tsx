@@ -7,9 +7,8 @@ import { UI } from "../i18n/ui";
 import { trackLeadRequest } from "../lib/demo-tracking";
 import { useLeadFormTracking } from "../hooks/useLeadFormTracking";
 import { LeadContactFields, readLeadContact } from "./LeadContactFields";
+import { useFormspree } from "../hooks/useFormspree";
 import "./lead-form-surface.css";
-
-type Status = "idle" | "submitting" | "success" | "error";
 
 interface FormState {
   name: string;
@@ -26,9 +25,6 @@ const initialForm: FormState = {
   role: "",
   message: "",
 };
-
-const FORMSPREE_ENDPOINT = (import.meta as { env?: Record<string, string> })
-  .env?.VITE_FORMSPREE_ENDPOINT;
 
 const labelStyle: React.CSSProperties = {
   display: "block",
@@ -83,9 +79,8 @@ export function EnterpriseInquiryDialog({
   const tracking = useLeadFormTracking(locale, "enterprise_inquiry_dialog");
   const t = UI[locale].form;
   const [open, setOpen] = useState(false);
-  const [status, setStatus] = useState<Status>("idle");
+  const { status, error, submit, reset: resetRequest } = useFormspree();
   const [form, setForm] = useState<FormState>(initialForm);
-  const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   function update<K extends keyof FormState>(key: K, value: FormState[K]) {
     setForm((f) => ({ ...f, [key]: value }));
@@ -94,8 +89,7 @@ export function EnterpriseInquiryDialog({
   function reset() {
     tracking.reset();
     setForm(initialForm);
-    setStatus("idle");
-    setErrorMsg(null);
+    resetRequest();
   }
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -103,10 +97,7 @@ export function EnterpriseInquiryDialog({
     if (status === "submitting" || !e.currentTarget.reportValidity()) return;
     tracking.submit();
 
-    setStatus("submitting");
-    setErrorMsg(null);
-
-    const payload = {
+    const sent = await submit({
       name: form.name.trim(),
       email: form.email.trim(),
       company: form.company.trim(),
@@ -114,34 +105,9 @@ export function EnterpriseInquiryDialog({
       role: form.role.trim(),
       message: form.message.trim(),
       source,
-    };
-
-    try {
-      if (FORMSPREE_ENDPOINT) {
-        const res = await fetch(FORMSPREE_ENDPOINT, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json",
-          },
-          body: JSON.stringify(payload),
-        });
-        if (!res.ok) {
-          const text = await res.text().catch(() => "");
-          throw new Error(text || `Submission failed (${res.status})`);
-        }
-      } else {
-        throw new Error(t.genericError + " contact@datus.ai");
-      }
-      setStatus("success");
-      trackLeadRequest(locale, "enterprise_inquiry_dialog");
-    } catch (err) {
-      tracking.error();
-      setStatus("error");
-      setErrorMsg(
-        err instanceof Error ? err.message : UI[locale].form.genericError,
-      );
-    }
+    });
+    if (sent) trackLeadRequest(locale, "enterprise_inquiry_dialog");
+    else tracking.error();
   }
 
   return (
@@ -417,7 +383,7 @@ export function EnterpriseInquiryDialog({
                 </div>
               </div>
 
-              {status === "error" && errorMsg && (
+              {status === "error" && error && (
                 <p role="alert"
                   style={{
                     marginTop: "0.85rem",
@@ -426,7 +392,7 @@ export function EnterpriseInquiryDialog({
                     color: "#a62532",
                   }}
                 >
-                  {t.genericError} <a href="mailto:contact@datus.ai">contact@datus.ai</a>
+                  {error} <a href="mailto:contact@datus.ai">contact@datus.ai</a>
                 </p>
               )}
 
