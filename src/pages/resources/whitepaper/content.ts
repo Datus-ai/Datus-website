@@ -6,7 +6,7 @@ type Guide = {
   intro: string;
   cover: string;
   sample: string;
-  sampleAlt: string;
+  sampleAlt: [string, string, string];
   sampleClose: string;
   sampleNext: string;
   sampleBack: string;
@@ -40,8 +40,12 @@ export const GUIDE: Record<Locale, Guide> = {
     subject: "semantic layers for AI agents",
     intro: "Compare four architectures, see how a retail team checks an agent’s answers against its BI reports, and plan a 90-day pilot.",
     cover: "Cover of the Datus field guide to semantic layers for AI agents",
-    sample: "Preview the first 2 pages",
-    sampleAlt: "Opening page on when to invest in a semantic layer",
+    sample: "Read the first 3 pages",
+    sampleAlt: [
+      "When does a semantic layer earn its keep?",
+      "A declarative model makes the definition visible.",
+      "Meaning, calculation and reasoning work together.",
+    ],
     sampleClose: "Close preview",
     sampleNext: "Next page",
     sampleBack: "Previous page",
@@ -73,8 +77,12 @@ export const GUIDE: Record<Locale, Guide> = {
     subject: "语义层选型指南",
     intro: "对比四种语义层架构，通过零售补货案例了解如何核验 Agent 的分析结果，并用 90 天试点评估投入是否值得。",
     cover: "《面向 Agent 的语义层》白皮书封面",
-    sample: "试读前 2 页",
-    sampleAlt: "白皮书第二页，什么时候值得投入建设语义层？",
+    sample: "试读正文前 3 页",
+    sampleAlt: [
+      "什么时候值得投入建设语义层？",
+      "声明式模型，让业务定义看得见。",
+      "本体、语义模型与 Agent 各自解决什么问题？",
+    ],
     sampleClose: "关闭试读",
     sampleNext: "下一页",
     sampleBack: "上一页",

@@ -131,10 +131,32 @@ try {
       assert.equal(pageData.privacy,'/policies/privacy/'); // Approved legal document is English only.
       assert(pageData.otherLang.endsWith('/resources/semantic-layer-whitepaper/?utm_source=example'));
       assert(pageData.invalid && pageData.heroBottom <= 768);
+      const previous = '.guide-reader button:nth-of-type(1)';
+      const next = '.guide-reader button:nth-of-type(2)';
+      async function checkPreview(index) {
+        const src = '/whitepaper/preview-' + index + '-' + locale + '.png';
+        await page.waitForSelector('.guide-reader[open] img[src="' + src + '"]');
+        await page.$eval('.guide-reader img', img => img.decode());
+        assert.equal(await page.$eval('.guide-reader span', el => el.textContent), index + ' / 3');
+        assert.equal(await page.$eval(previous, el => el.disabled), index === 1);
+        assert.equal(await page.$eval(next, el => el.disabled), index === 3);
+      }
       await page.click('.guide-sample');
-      await page.click('.guide-reader button:nth-of-type(2)');
-      assert((await page.$eval('.guide-reader img', img=>img.src)).endsWith('/opening-'+locale+'.png'));
+      await checkPreview(1);
+      await page.keyboard.press('ArrowLeft');
+      await checkPreview(1);
+      await page.click(next);
+      await checkPreview(2);
+      await page.keyboard.press('ArrowRight');
+      await checkPreview(3);
+      await page.keyboard.press('ArrowRight');
+      await checkPreview(3);
+      await page.click(previous);
+      await checkPreview(2);
       await page.keyboard.press('Escape');
+      await page.click('.guide-book');
+      await checkPreview(1);
+      await page.click('.guide-reader button:last-child');
       await page.click('#guide-newsletter');
       assert.equal(await page.$eval('.guide-form', f=>new FormData(f).get('metadata__lang')),lang);
       if (!optIn) await page.click('#guide-newsletter');
