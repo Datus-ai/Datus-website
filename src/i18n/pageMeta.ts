@@ -188,7 +188,7 @@ export const ZH_PAGE_META: Record<string, PageMeta> = {
   },
   "/products/studio/": {
     title: "Datus Studio — Agent 驱动的数据工作空间",
-    description: "在 Datus Studio 中整合文件、SQL、结果与 Agent 对话。团队协作开展 Agent 驱动的数据工程与分析，并审核共享业务上下文。",
+    description: "在 Datus Studio 的浏览器工作空间里与 Agent 一起分析数据、开展数据工程工作。通过航班示例核对业务定义、SQL 和分析结果，无需先连接自己的数仓。",
     ogTitle: "Datus Studio — Agent 驱动的数据工作空间",
     ogDescription: "整合文件、SQL、结果与 Agent 对话，让团队协作开展数据工程与分析。",
   },

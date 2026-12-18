@@ -220,7 +220,7 @@
     "path": "/products/studio/",
     "entry": "/src/pages/products/studio/main.tsx",
     "title": "Datus Studio — Workspace for Agent-Driven Data Work",
-    "description": "Bring files, SQL, results, and Agent conversations together. Datus Studio is a shared workspace for agent-driven data engineering and analysis.",
+    "description": "Explore Datus Studio, a browser workspace for AI data analysis and engineering. Try a sample project and check business definitions, SQL and results together.",
     "image": "/og/products-studio-1200x630.png",
     "ogDescription": "A shared workspace for agent-driven data engineering and analysis. Bring files, SQL, results, and Agent conversations together.",
     "twitterDescription": "Bring files, SQL, results, and Agent conversations together for collaborative data engineering and analysis.",

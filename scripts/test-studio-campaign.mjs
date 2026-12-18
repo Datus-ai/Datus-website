@@ -6,9 +6,14 @@ import puppeteer from 'puppeteer';
 
 const KEY = 'datus_website_campaign';
 const MAX_AGE = 30 * 60 * 1000;
-const server = await preview({ preview: { host: '127.0.0.1', port: 0 } });
-const base = `http://127.0.0.1:${server.httpServer.address().port}`;
-const browser = await puppeteer.launch({ headless: true });
+// Consent changes are dispatched only on the website host. Resolve it to
+// the local build, as in test-analytics-campaign, and mock external requests.
+const server = await preview({ preview: { host: '127.0.0.1', port: 0, allowedHosts: ['datus.ai'] } });
+const base = `http://datus.ai:${server.httpServer.address().port}`;
+const browser = await puppeteer.launch({
+  headless: true,
+  args: ['--host-resolver-rules=MAP datus.ai 127.0.0.1', '--no-proxy-server'],
+});
 const errors = [];
 const choice = analytics => ({ necessary: true, analytics, version: '2026-10-15', savedAt: Date.now() });
 
@@ -23,7 +28,7 @@ async function newScenario(analytics, blockedStorage = false) {
   // Mock external resources: the real product and GA receive no test traffic.
   await page.setRequestInterception(true);
   page.on('request', request => {
-    if (request.url().startsWith(base) || /^(data:|blob:)/.test(request.url())) return request.continue();
+    if (request.url().startsWith(base + '/') || /^(data:|blob:)/.test(request.url())) return request.continue();
     if (request.url().includes('api.github.com')) return request.respond({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: '{"stargazers_count":1248}' });
     return request.respond({ status: 200, contentType: 'application/javascript', body: '' });
   });
@@ -137,6 +142,12 @@ try {
     const beforeMenu = await page.$eval(hero, link => link.href);
     await page.$eval(hero, link => link.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true })));
     assert.equal(await page.$eval(hero, link => link.href), beforeMenu);
+
+    for (const prefix of ['', '/zh']) {
+      await go(page, prefix + '/products/studio/');
+      const content = prefix ? 'zh_studio_flight_project' : 'studio_flight_project';
+      await campaign(page, '#flight-project a[href^="https://studio.datus.ai"]', { utm_content: content, ...linkedin });
+    }
 
     await go(page, '/solutions/semantic-layer/');
     await campaign(page, '.solution-actions a[href^="https://studio.datus.ai"]', { utm_content: 'semantic_layer_hero', ...linkedin });

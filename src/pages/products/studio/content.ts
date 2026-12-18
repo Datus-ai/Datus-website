@@ -1,145 +1,125 @@
-import { UI } from "../../../i18n/ui";
-import {
-  BadgeCheck, Boxes, Cloud, GitBranch, GitPullRequest, MessageSquare, Share2, Sparkles, Zap,
-} from "lucide-react";
-import type { ProductPageData } from "../../../components/ProductPageTemplate";
-import { SLACK_URL, STUDIO_START_URL } from "../../../config/nav";
 import type { Locale } from "../../../i18n/config";
-import { studioCtaUrl } from "../../../lib/studio-cta";
 
-const ENTERPRISE_CONTACT_URL = "/products/enterprise/#contact";
-const ENTERPRISE_URL = "/products/enterprise/";
+interface StudioCopy {
+  hero: { title: string; lead: string; sample: string };
+  flight: {
+    label: string; question: string; choose: string; unit: string; origin: string; destination: string;
+    departures: string; arrivals: string; explanation: string; try: string;
+  };
+  start: {
+    label: string; heading: string; open: string; project: string; check: string;
+    promptLabel: string; prompt: string; copy: string; copied: string; manual: string;
+    launch: string; note: string; ontology: string;
+  };
+  workspace: {
+    label: string; title: string; lead: string; steps: string[]; evidence: string[]; semantic: string;
+  };
+  team: {
+    label: string; title: string; lead: string;
+    warehouse: string; access: string; enterprise: string; contact: string;
+    start: string; support: string;
+  };
+}
 
-const EN: ProductPageData = {
-  eyebrow: "Datus Studio · Cloud",
-  positioning: "The easiest way to start and explore Datus, hosted, free.",
-  subhead:
-    "No install, no config. Connect your warehouse and watch a data engineering agent build context, write validated SQL, and answer real questions in minutes.",
-  heroCtas: [
-    { label: UI.en.common.tryStudio, href: studioCtaUrl(STUDIO_START_URL, "studio_hero_signup", "en"), external: true, variant: "primary" },
-    { label: "On-prem deployment", href: ENTERPRISE_CONTACT_URL, variant: "ghost" },
-  ],
-  problem: {
-    heading: "See it work before you install anything.",
-    body: "The hardest part of adopting an agent is the setup, and the doubt that it will actually help. Studio removes both: a hosted Datus workspace you can open right now, with sample data or your own.",
-    bullets: [
-      "Zero local setup, runs in your browser",
-      "Bring your own warehouse, or explore with sample data",
-      "Free during early access",
-    ],
+export const studioPage: Record<Locale, StudioCopy> = {
+  en: {
+    hero: {
+      title: "See how your data agent got the answer",
+      lead: "Ask Datus Agent a business question. Datus Studio brings the definitions, SQL and results together in your browser so you can check the answer.",
+      sample: "Start with sample data. No warehouse connection needed.",
+    },
+    flight: {
+      label: "Illustrative data",
+      question: "What was the average delay at Atlanta (ATL)?",
+      choose: "Which flights should count?",
+      departures: "Departures", arrivals: "Arrivals", unit: "min",
+      origin: "ATL is the origin. Compare actual and scheduled departure times.",
+      destination: "ATL is the destination. Compare actual and scheduled arrival times.",
+      explanation: "Mean delay", try: "Try this question in Studio",
+    },
+    start: {
+      label: "Sample project", heading: "Try the flight example in Studio",
+      open: "Sign in to Studio and look for this project in your demo workspace.",
+      project: "Business Ontology on Semantic Models",
+      check: "Paste the question into the project chat. Check that the SQL uses the origin for departures and the destination for arrivals.",
+      promptLabel: "Question for Datus Agent",
+      prompt: "For Atlanta (ATL), compare average departure delay on outbound flights with average arrival delay on inbound flights. Show the flight counts, airport relationships and SQL for each calculation.",
+      copy: "Copy question", copied: "Copied", manual: "Select the question above and copy it manually.",
+      launch: "Open Studio", note: "The demo uses its own flight data, so your numbers may differ.",
+      ontology: "How a business ontology works",
+    },
+    workspace: {
+      label: "Workspace tour", title: "Check a revenue report from definition to result",
+      lead: "A report groups order amounts by status. Before you share a number, find out whether it includes cancelled orders.",
+      steps: [
+        "Read the revenue definition in the project files.",
+        "See which business rules the agent used.",
+        "Check the grouping and filters in the SQL.",
+        "Review completed and cancelled orders separately.",
+      ],
+      evidence: [
+        "The project defines revenue as the sum of order amounts.",
+        "The agent refers to business-rules.md when preparing the query.",
+        "The query groups by status and includes cancelled orders.",
+        "Completed orders total 350. The 100 in cancelled orders appears separately.",
+      ],
+      semantic: "Explore reusable metrics",
+    },
+    team: {
+      label: "For data teams", title: "Bring a question from your own dashboard",
+      lead: "In a demo, walk through a metric your team already uses. Compare the agent’s SQL with a trusted report and discuss who should have access.",
+      warehouse: "Supported databases", access: "Data access and security", enterprise: "Private deployment and BYOC", contact: "Discuss deployment",
+      start: "Prefer to explore on your own?", support: "Join Slack",
+    },
   },
-  capabilities: [
-    { icon: Cloud, title: "Hosted workspace", body: "A managed Datus environment, no Python, no Docker, no version pinning. Just sign in and go." },
-    { icon: Zap, title: "Connect in minutes", body: "Point Studio at your warehouse and it indexes schemas and drafts a semantic model automatically." },
-    { icon: MessageSquare, title: "Chat + subagents", body: "Ask questions in natural language, generate validated SQL, and spin up domain-specific subagents." },
-    { icon: Sparkles, title: "Evolving context", body: "Every interaction is captured into memory, so accuracy improves the more you use it." },
-    { icon: Share2, title: "Share your work", body: "Save and share sessions, metrics, and dashboards with your team." },
-  ],
-  semanticLayer: {
-    eyebrow: "Enterprise Semantic Layer",
-    heading: "When you're ready, your metrics become a governed company asset.",
-    body: "Most metric platforms fail because they try to unify everything before delivering value. Datus flips it: metrics grow bottom-up from the SQL, dashboards, and reports your team already trusts, then converge into one governed semantic layer across the whole org.",
-    lifecycle: ["Unverified", "Verified", "Certified", "Deprecated", "Archived"],
-    cards: [
-      {
-        icon: GitBranch,
-        title: "One source of truth",
-        body: "Every workspace in your org shares a single metric tree, the one place a metric is defined, searched, and trusted.",
-      },
-      {
-        icon: BadgeCheck,
-        title: "Full-lifecycle governance",
-        body: "Each metric carries a status from Unverified to Certified to Archived, with version history and global search built in.",
-      },
-      {
-        icon: GitPullRequest,
-        title: "Managed like GitHub",
-        body: "Push and pull metrics, review and merge by PR, trace lineage from semantic model to dashboard, and scope access with RBAC.",
-      },
-      {
-        icon: Boxes,
-        title: "Open, never locked in",
-        body: "An OSI-aligned semantic layer that isn't bound to any BI tool or warehouse, with DB / BI adaptors for on-prem deployment.",
-      },
-    ],
-    highlight:
-      "Enterprise ontology isn't hand-drawn, it grows from the metrics your business actually queries, dashboards, and validates. The metric is the cornerstone of your data ontology.",
-    link: { label: "Explore Datus Enterprise", href: ENTERPRISE_URL },
-  },
-  closingCta: {
-    heading: "Start in Datus Studio.",
-    body: "Create an account with your work email. An invitation code is optional. Join our Slack community if you need help getting started.",
-    ctas: [
-      { label: UI.en.common.tryStudio, href: studioCtaUrl(STUDIO_START_URL, "studio_closing_signup", "en"), external: true, variant: "primary" },
-      { label: "Join Slack group", href: SLACK_URL, external: true, variant: "ghost" },
-    ],
+  zh: {
+    hero: {
+      title: "和 Agent 一起分析数据",
+      lead: "在 Datus Studio 里向 Agent 提问。把业务定义、SQL 和分析结果放在一起，直接在浏览器里核对答案是怎么算出来的。",
+      sample: "可先用示例数据体验，无需连接自己的数仓。",
+    },
+    flight: {
+      label: "模拟数据",
+      question: "亚特兰大机场（ATL）的航班平均延误多久？",
+      choose: "选择要统计的航班",
+      departures: "出发航班", arrivals: "到达航班", unit: "分钟",
+      origin: "ATL 是出发地，比较实际与计划出发时间。",
+      destination: "ATL 是目的地，比较实际与计划到达时间。",
+      explanation: "平均延误", try: "在 Studio 里试试这个问题",
+    },
+    start: {
+      label: "示例项目", heading: "用航班示例核对两种统计口径",
+      open: "登录 Studio，在演示工作空间中找到这个项目。",
+      project: "语义模型之上的业务本体",
+      check: "将问题粘贴到项目对话框里。查看 Agent 给出的 SQL，确认出发航班按出发地筛选，到达航班按目的地筛选。",
+      promptLabel: "向 Datus Agent 提问",
+      prompt: "请比较亚特兰大机场（ATL）出发航班的平均出发延误和到达航班的平均到达延误。分别列出航班数、机场与航线的关系，以及计算用的 SQL。",
+      copy: "复制问题", copied: "已复制", manual: "请选中上方问题，手动复制。",
+      launch: "打开 Studio", note: "示例项目使用另一批航班数据，核对时请关注计算口径。",
+      ontology: "了解业务本体的作用",
+    },
+    workspace: {
+      label: "工作空间演示", title: "从指标定义到结果，核对一张营收报表",
+      lead: "报表按订单状态汇总金额。分享数据前，先看看营收中有没有包含已取消的订单。",
+      steps: [
+        "在项目文件里查看营收定义。",
+        "确认 Agent 参考了哪些业务规则。",
+        "核对 SQL 的分组和筛选条件。",
+        "分别查看已完成和已取消的订单金额。",
+      ],
+      evidence: [
+        "项目文件里将营收定义为订单金额之和。",
+        "Agent 参考了项目里的 business-rules.md 文件。",
+        "查询按订单状态分组，保留了已取消的订单。",
+        "已完成订单合计 350，已取消订单的 100 单独列出。",
+      ],
+      semantic: "了解如何复用指标",
+    },
+    team: {
+      label: "面向数据团队", title: "带着团队常用的报表来聊聊",
+      lead: "预约演示时，选一个团队熟悉的指标。我们一起核对 Agent 生成的 SQL 与已有报表的计算口径，讨论哪些人可以查看结果。",
+      warehouse: "支持的数据库", access: "数据访问与安全", enterprise: "私有部署与 BYOC", contact: "咨询部署方案",
+      start: "想先自己试试？", support: "加入 Slack 社区",
+    },
   },
 };
-
-const ZH: ProductPageData = {
-  eyebrow: "Datus Studio · 云端",
-  positioning: "上手体验 Datus 最省事的方式：托管、免费。",
-  subhead:
-    "免安装、免配置。连上你的数仓，几分钟内就能看到一个数据工程 Agent 自己构建上下文、写出经过校验的 SQL，并回答真实的业务问题。",
-  heroCtas: [
-    { label: UI.zh.common.tryStudio, href: studioCtaUrl(STUDIO_START_URL, "studio_hero_signup", "zh"), external: true, variant: "primary" },
-    { label: "私有化部署", href: ENTERPRISE_CONTACT_URL, variant: "ghost" },
-  ],
-  problem: {
-    heading: "先看它跑起来，再决定要不要装。",
-    body: "引入 Agent 最难的两件事，一是部署配置，二是怀疑它到底有没有用。Studio 把这两点都拿掉了：一个现在就能打开的托管 Datus 工作空间，用示例数据或你自己的数据都行。",
-    bullets: [
-      "本地零配置，在浏览器里直接跑",
-      "可以接自己的数仓，也可以先用示例数据体验",
-      "早期体验期免费",
-    ],
-  },
-  capabilities: [
-    { icon: Cloud, title: "托管工作空间", body: "一套托管的 Datus 环境，不用装 Python、不用 Docker、不用锁版本。登录即可开始。" },
-    { icon: Zap, title: "几分钟接入", body: "把 Studio 指向你的数仓，它会自动索引表结构并起草一份语义模型。" },
-    { icon: MessageSquare, title: "对话 + 子代理", body: "用自然语言提问、生成经过校验的 SQL，并拉起面向特定业务域的子代理。" },
-    { icon: Sparkles, title: "可演进的上下文", body: "每一次交互都会写入记忆，用得越多，准确率越高。" },
-    { icon: Share2, title: "把成果共享出去", body: "把会话、指标和看板保存下来分享给团队。" },
-  ],
-  semanticLayer: {
-    eyebrow: "企业级语义层",
-    heading: "当你准备好时，指标就会变成受治理的公司资产。",
-    body: "大多数指标平台失败，是因为它们想先统一一切再产生价值。Datus 反过来：指标从团队已经在用、也已经信任的 SQL、看板和报表里自下而上长出来，再逐步收敛成全组织统一、受治理的语义层。",
-    lifecycle: ["未验证", "已验证", "已认证", "已废弃", "已归档"],
-    cards: [
-      {
-        icon: GitBranch,
-        title: "唯一口径来源",
-        body: "组织内的每个工作空间共享同一棵指标树——指标只在这里定义、检索，也只在这里被信任。",
-      },
-      {
-        icon: BadgeCheck,
-        title: "全生命周期治理",
-        body: "每个指标都带着从「未验证」到「已认证」再到「已归档」的状态，内置版本历史与全局检索。",
-      },
-      {
-        icon: GitPullRequest,
-        title: "像 GitHub 一样管理",
-        body: "指标可以 push / pull，用 PR 评审与合并，从语义模型到看板追踪血缘，并用 RBAC 控制权限范围。",
-      },
-      {
-        icon: Boxes,
-        title: "开放，不锁定",
-        body: "对齐 OSI 的语义层，不绑定任何 BI 工具或数仓，并为私有化部署提供 DB / BI 适配器。",
-      },
-    ],
-    highlight:
-      "企业本体不是画出来的，它从业务真正查询、真正上看板、真正验证过的指标里长出来。指标，就是数据本体的基石。",
-    link: { label: "了解 Datus 企业版", href: ENTERPRISE_URL },
-  },
-  closingCta: {
-    heading: "从 Datus Studio 开始。",
-    body: "使用工作邮箱注册，邀请码为选填项。如果需要上手帮助，欢迎加入我们的 Slack 社区。",
-    ctas: [
-      { label: UI.zh.common.tryStudio, href: studioCtaUrl(STUDIO_START_URL, "studio_closing_signup", "zh"), external: true, variant: "primary" },
-      { label: "加入 Slack 群组", href: SLACK_URL, external: true, variant: "ghost" },
-    ],
-  },
-};
-
-export const studioPage: Record<Locale, ProductPageData> = { en: EN, zh: ZH };
