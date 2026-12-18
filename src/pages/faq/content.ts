@@ -42,12 +42,12 @@ const EN: FaqPageCopy = {
     {
       name: "Datus Agent",
       href: "/products/cli/",
-      body: "The open-source core: a data engineering agent in your terminal. Point it at your warehouse and your own model, build an evolving context engine, and generate validated SQL. Apache-2.0 licensed.",
+      body: "Run this open-source data engineering agent in your terminal. Give it a schema, reference SQL and a business rule. Review the draft query against a trusted report before deploying it.",
     },
     {
       name: "VS Code & Cursor extension",
       href: "/products/vscode/",
-      body: "Datus Studio inside your editor. A local-first extension that talks to a Datus-agent web server on your own machine, so data and credentials never leave it. Works in VS Code, Cursor, and other VS Code-compatible editors.",
+      body: "The VS Code extension connects to Datus Agent on your machine. You choose the warehouse and model endpoint it uses. The extension also works in Cursor and other compatible editors.",
     },
     {
       name: "Datus Studio",
@@ -83,8 +83,13 @@ const EN: FaqPageCopy = {
       a: "A copilot autocompletes one query. Datus carries a persistent, evolving context engine, validates generated SQL against your warehouse, governs what the agent can access, and covers the full lifecycle of metrics, ETL, and monitoring, not just single-query generation.",
     },
     {
-      q: "Does Datus keep my data and credentials private?",
-      a: "Yes. Datus is local-first: the CLI and VS Code extension run on your machine, connect to the warehouse and model you choose, and store context you own. Database credentials live in your local Datus-agent, never in a cloud you do not control.",
+      q: "What stays local when I run Datus Agent?",
+      a: "The CLI and the Agent used by VS Code can run on your machine. Studio is hosted. Enterprise can run in your environment. Check which model endpoint receives schema details, SQL, code or query results. With an internal model, also check connected tools and logs. For an isolated network, test the full workflow with outbound access blocked.",
+      links: [{ label: "Review the deployment boundary", href: "/products/enterprise/#deployment-boundary" }],
+    },
+    {
+      q: "Where does DOSI fit in the Datus product family?",
+      a: "Datus Agent helps teams draft business definitions for review. DOSI is the semantic layer engine from Datus. It validates compatible Apache Ossie models and compiles supported metric requests into SQL. A configured warehouse runs the query under the permissions of the connection.",
     },
     {
       q: "How do I get started with Datus?",
@@ -116,12 +121,12 @@ const ZH: FaqPageCopy = {
     {
       name: "Datus Agent",
       href: "/products/cli/",
-      body: "开源内核：装在终端里的数据工程 Agent。把它指向你的数仓和你自己的模型，构建可演进的上下文引擎，并生成经过校验的 SQL。采用 Apache-2.0 许可。",
+      body: "在终端运行开源的数据工程 Agent。提供表结构、参考 SQL 和业务规则，让 Agent 起草查询。上线前，团队用已确认的报表核对结果。",
     },
     {
       name: "VS Code & Cursor 插件",
       href: "/products/vscode/",
-      body: "把 Datus Studio 装进编辑器。这是一个本地优先的插件，只与跑在你自己机器上的 Datus-agent web 服务通信，数据和凭据都不会离开本机。支持 VS Code、Cursor 及其他兼容 VS Code 的编辑器。",
+      body: "VS Code 插件连接本机运行的 Datus Agent。你可以指定使用哪个数仓和模型服务。插件也支持 Cursor 等兼容编辑器。",
     },
     {
       name: "Datus Studio",
@@ -153,8 +158,13 @@ const ZH: FaqPageCopy = {
       a: "Copilot 只补全一条查询。Datus 带着一套持久且不断演进的上下文引擎，会拿生成的 SQL 到你的数仓上做校验，会治理 Agent 能访问什么，并覆盖指标、ETL 与监控的完整生命周期，而不只是单条查询的生成。",
     },
     {
-      q: "Datus 会保护我的数据和凭据吗？",
-      a: "会。Datus 是本地优先的：CLI 与 VS Code 插件都跑在你自己的机器上，连接你选定的数仓与模型，沉淀的上下文归你所有。数据库凭据只保存在本地的 Datus-agent 中，绝不会进到你无法掌控的云上。",
+      q: "在本机运行 Datus Agent 时，哪些数据会离开本机？",
+      a: "CLI 和 VS Code 插件调用的 Datus Agent 可以在本机运行。Studio 提供云端托管，企业版支持私有部署。先核对模型服务的位置。根据任务需要，Agent 可能向模型发送表结构、SQL、代码或查询结果。即使用内部模型，也要检查外部工具和日志去向。如果要求完全断网，请在禁止外连的环境中测试完整流程。",
+      links: [{ label: "查看企业部署的数据流向", href: "/products/enterprise/#deployment-boundary" }],
+    },
+    {
+      q: "DOSI 在 Datus 产品中负责什么？",
+      a: "Datus Agent 帮助团队起草业务定义，交由业务专家审阅。DOSI 是 Datus 的语义层引擎，负责校验兼容的 Apache Ossie 模型，并将支持的指标请求编译为 SQL。已配置的数仓按连接身份的权限执行查询。",
     },
     {
       q: "怎么快速开始使用 Datus？",

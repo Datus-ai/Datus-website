@@ -12,12 +12,13 @@
 // remain indexable while collapsed.
 
 import { DEFAULT_LOCALE, SITE, localizePath, type Locale } from "../i18n/config";
-import { useLocale } from "../i18n/LocaleContext";
+import { useHref, useLocale } from "../i18n/LocaleContext";
 import { UI } from "../i18n/ui";
 
 export type FaqItem = {
   q: string;
   a: string;
+  links?: { label: string; href: string }[];
 };
 
 // A /zh page's FAQPage node must be keyed to the /zh URL, not the English one.
@@ -68,13 +69,15 @@ export default function FAQ({
   maxWidth?: number;
 }) {
   const locale = useLocale();
+  const l = useHref();
   const t = UI[locale].faq;
   heading = heading ?? t.heading;
   eyebrow = eyebrow ?? t.eyebrow;
   if (!items.length) return null;
   const jsonLd = faqPageJsonLd(items, currentUrl, locale);
+  const linked = items.some(item => item.links?.length);
   return (
-    <section className="section faq" aria-labelledby="faq-heading">
+    <section className={linked ? "section faq faq--linked" : "section faq"} aria-labelledby="faq-heading">
       <div className="container" style={{ maxWidth }}>
         <div className="section-head" style={{ marginBottom: 28 }}>
           {eyebrow && <span className="eyebrow">{eyebrow}</span>}
@@ -87,13 +90,20 @@ export default function FAQ({
           {items.map((item, i) => (
             // First item open by default — signals the section has content and
             // lowers the click cost; the rest stay collapsed for scannability.
-            <details className="faq__item" key={item.q} open={i === 0}>
+            <details className="faq__item" name={linked ? "faq" : undefined} key={item.q} open={i === 0}>
               <summary className="faq__summary">
                 <h3 className="faq__q">{item.q}</h3>
                 <span className="faq__icon" aria-hidden="true" />
               </summary>
               <div className="faq__a">
                 <p>{item.a}</p>
+                {item.links && (
+                  <div className="faq__links">
+                    {item.links.map(({ href, label }) => (
+                      <a key={href} className="link-arrow" href={l(href)}>{label}</a>
+                    ))}
+                  </div>
+                )}
               </div>
             </details>
           ))}

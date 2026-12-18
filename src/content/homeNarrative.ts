@@ -9,8 +9,8 @@ const en = {
   foundation:'Ontology + semantic model',
   modules:[
    {name:'Datus Studio',body:'A shared workspace for Agent-driven data engineering.'},
-   {name:'Datus Agent',body:'A complete data Agent for engineering and analysis.'},
-   {name:'DOSI Engine',body:'Execute compatible Ossie definitions as native SQL.'},
+   {name:'Datus Agent',body:'Draft SQL from your schema and check it against a report.'},
+   {name:'DOSI Engine',body:'Compile metric requests into warehouse SQL.'},
    {name:'Apache Ossie Spec',body:'An open, vendor-neutral semantic modeling specification.'},
   ],
   standardNote:'Apache Ossie (incubating)',videoTitle:'See Datus in a business workflow',
@@ -119,8 +119,8 @@ export const HOME_NARRATIVE:Record<Locale,typeof en>={en,zh:{
   foundation:'本体与语义模型',
   modules:[
    {name:'Datus Studio',body:'团队协作开展 Agent 驱动数据工程的工作区。'},
-   {name:'Datus Agent',body:'支持数据工程与分析的完整数据 Agent。'},
-   {name:'DOSI Engine',body:'将兼容的 Ossie 定义转为原生 SQL 执行。'},
+   {name:'Datus Agent',body:'结合表结构起草 SQL，对照已有报表核查结果。'},
+   {name:'DOSI Engine',body:'将指标请求编译为数仓原生 SQL。'},
    {name:'Apache Ossie Spec',body:'开放、中立的语义建模规范。'},
   ],standardNote:'Apache Ossie（孵化中）',videoTitle:'通过业务场景了解 Datus',
  },

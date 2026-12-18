@@ -3,7 +3,7 @@ title: "Semantic Layer Tools Compared: Stack Fit & Apache Ossie"
 description: "Compare 16 semantic layer tools for dbt metrics, embedded BI, warehouse-native views and portable AI agents. See Dosi's Apache Ossie path and each tool's fit."
 author: "Evan Paul"
 date: 2026-07-21
-lastmod: 2026-10-30
+lastmod: 2026-12-18
 head:
   - - meta
     - name: keywords
@@ -42,7 +42,7 @@ A comparison of 16 [semantic layer](/blog/what-is-semantic-layer/) tools across 
 ## TL;DR
 
 - **dbt MetricFlow** fits Git-governed metrics in dbt; **Cube** fits embedded analytics and pre-aggregated dashboards; **warehouse-native views** fit teams committed to one platform.
-- **Dosi** runs Apache Ossie models directly across 16 SQL dialects and exposes governed metrics to agents over MCP. Dosi is source-available under Elastic License 2.0, not open source.
+- **DOSI by Datus** compiles metric requests against compatible Apache Ossie models and exposes them to agents over MCP. The engine uses Elastic License 2.0.
 - **A converter is not the same as native support.** Apache Ossie has reference converters for several vendor formats, but the direction and fidelity vary. Check the specific mapping before migrating a model.
 - If you need portability, separate the **model format** from the **runtime** and test one representative metric end to end.
 
@@ -58,24 +58,24 @@ Semantic layer tools in 2026 fall into three architectural buckets. The category
 
 ## 2. Semantic layer tools at a glance
 
-The 16 options below solve different problems. The Apache Ossie column describes a verifiable path, not a claim that every feature round-trips. Converter status is based on the [Apache Ossie converter directory](https://github.com/apache/ossie/tree/main/converters), checked October 2026; pricing varies by plan and should be checked directly with each vendor.
+The 16 options below solve different problems. The last column shows how each tool works with Apache Ossie. Check the [reference converters](https://github.com/apache/ossie-converters) for supported directions, then test a metric from your own model.
 
 | Tool | Best fit | How agents access it | Apache Ossie path |
 |---|---|---|---|
 | **dbt Semantic Layer / MetricFlow** | Metrics governed alongside dbt transformations | dbt Semantic Layer API and MCP | Reference dbt converter |
-| **Cube** | Embedded analytics, APIs, and pre-aggregated dashboards | SQL, REST, GraphQL, MCP | No merged Cube converter in the checked directory; verify current project status |
+| **Cube** | Embedded analytics, APIs, and pre-aggregated dashboards | <a href="https://cube.dev/product/data-modeling" rel="nofollow noopener">SQL, REST, GraphQL, MCP</a> | <a href="https://cube.dev/blog/introducing-apache-ossie-integration" rel="nofollow noopener">Cube Ossie import and export</a>. Review conversion warnings. |
 | **AtScale** | OLAP-style access for existing BI tools | SQL, MDX, DAX, REST | Ask for an import/export demonstration |
-| **Dosi** | One vendor-neutral model for multiple SQL dialects and agents | CLI, REST, Python, MCP | Executes Apache Ossie models directly; Elastic License 2.0 |
+| **DOSI by Datus** | One vendor-neutral model for multiple SQL dialects and agents | CLI, REST, Python, MCP | Executes Apache Ossie models directly; Elastic License 2.0 |
 | **Snowflake Semantic Views** | Snowflake-first analytics | SQL, Cortex Analyst | Reference Snowflake converter |
 | **Databricks Metric Views** | Unity Catalog-first analytics | SQL, Genie | Reference Databricks converter |
 | **Looker (LookML)** | Governed modeling for Looker dashboards | Looker API | Verify conversion for your LookML constructs |
 | **Power BI semantic model** | Microsoft BI and DAX workflows | Power BI APIs | Verify current Microsoft converter and mapping support |
 | **GoodData** | BI-native logical data models | GoodData APIs | Reference GoodData converter |
-| **ThoughtSpot** | Search-driven analytics | ThoughtSpot APIs | Verify vendor import/export support |
+| **ThoughtSpot** | Search-driven analytics | ThoughtSpot APIs | Check the ThoughtSpot converter against your model |
 | **Sigma** | Spreadsheet-style cloud analytics | Sigma APIs | Reference Sigma converter |
-| **Lightdash** | dbt-based open-source BI | Lightdash APIs | Verify export/import for your model |
+| **Lightdash** | dbt-based open-source BI | Lightdash APIs | Check the Lightdash converter against your model |
 | **Preset (Superset)** | Self-hosted BI and visualization | SQL and platform APIs | Verify export/import for your model |
-| **Omni** | BI-native modeling across sources | Omni APIs | Reference Omni converter |
+| **Omni** | BI-native modeling across sources | <a href="https://omni.co/blog/introducing-omnis-mcp-server" rel="nofollow noopener">Omni APIs and MCP server</a> | Reference Omni converter |
 | **Domo** | BI plus data integration | Domo APIs | Verify export/import for your model |
 | **Dremio** | Lakehouse queries and analytics | SQL and platform APIs | Verify export/import for your model |
 
@@ -83,9 +83,9 @@ The 16 options below solve different problems. The Apache Ossie column describes
 
 ## 3. What Apache Ossie support means
 
-**Native model runtime:** Dosi reads Apache Ossie YAML and compiles it into warehouse SQL. The [Dosi documentation](https://dosi.datus.ai/) describes 16 dialects and a native MCP server. This is different from translating an existing vendor model into Ossie.
+**Native model runtime:** Dosi reads Apache Ossie YAML and compiles it into warehouse SQL. The [DOSI agent guide](https://dosi.datus.ai/agents/) covers SQL previews and execution through MCP. Check converter output separately before running a query.
 
-**Reference converter:** The [Apache Ossie repository](https://github.com/apache/ossie/tree/main/converters) contains mappings for dbt, GoodData, Snowflake, Databricks, Omni, Sigma and other formats. A repository directory proves a conversion path exists; it does not prove that every measure, security rule, time grain or extension survives a round trip. Check the converter's direction, tests and issues against your own model before calling it portable.
+**Reference converter:** The [Apache Ossie converters repository](https://github.com/apache/ossie-converters) contains mappings for dbt, GoodData, Snowflake, Databricks, Omni, Sigma and other formats. A repository directory proves a conversion path exists; it does not prove that every measure, security rule, time grain or extension survives a round trip. Check the converter's direction, tests and issues against your own model before calling it portable.
 
 **Vendor participation:** Joining an interoperability initiative is useful context, but it does not by itself create an import or export workflow. Ask for a demonstration with one of your real metrics, including a join, a filter and a time dimension.
 
@@ -96,7 +96,22 @@ The 16 options below solve different problems. The Apache Ossie column describes
 3. **Test portability.** If the model starts in a vendor format, run its Apache Ossie converter and compare results before and after. Record anything stored only in vendor-specific extensions.
 4. **Test the operational path.** Check the agent or BI interface, deployment location, query cost and who reviews metric changes. A portable file alone does not solve execution or governance.
 
-For a cross-warehouse agent workflow, [Dosi's Apache Ossie runtime](/solutions/semantic-layer/) offers a different choice from a semantic layer coupled to a BI or warehouse stack: the definitions stay in the open standard, while the runtime generates SQL for the selected warehouse. For dashboard traffic that needs pre-aggregation, a dedicated caching layer such as Cube can still be appropriate. These tools can coexist when the team has both requirements.
+### Are you replacing your BI workspace or sharing its metrics?
+
+If the team needs dashboards, embedding and self-service exploration, test those workflows in the BI product. Omni also offers an MCP server for agents to query its semantic model. If several clients need a separately maintained definition, [evaluate an independent semantic layer](/solutions/semantic-layer/) alongside your BI tools.
+
+Ask each vendor to demonstrate how a change reaches users. Treat the questions below as checks for your deployment. An MCP endpoint alone establishes neither a direct integration between products nor which identity the warehouse sees.
+
+| Interface to test | Where to review the definition | Execution identity to verify | Change to test |
+| --- | --- | --- | --- |
+| Omni dashboard and MCP | Omni model | User and database connection | Publish a rule and compare both surfaces |
+| Cube API and MCP | Cube model | Request context and source role | Update a measure and check cached results |
+| <a href="https://docs.getdbt.com/docs/dbt-ai/about-mcp" rel="nofollow noopener">dbt Semantic Layer and MCP</a> | Versioned dbt project | Configured credentials and environment | Deploy a revision and repeat the query |
+| <a href="https://www.atscale.com/platform/" rel="nofollow noopener">AtScale</a> through a BI client | Published semantic model | BI user and warehouse role | Refresh the model and reopen the report |
+| Snowflake or Databricks SQL | <a href="https://docs.snowflake.com/en/user-guide/views-semantic/overview" rel="nofollow noopener">Semantic view</a> or <a href="https://docs.databricks.com/aws/en/uc-semantics/metric-views" rel="nofollow noopener">metric view</a> | Effective warehouse or catalog permissions | Alter a definition and check dependent queries |
+| [DOSI by Datus](https://dosi.datus.ai/agents/) through MCP | Compatible Apache Ossie model | Configured database role and row policies | Load the approved revision and inspect the SQL |
+
+Run one permitted request and one that should be restricted. Record what the client returned and which policy enforced the boundary. Leave any unverified behavior open until you can reproduce it.
 
 ## 5. Beyond the list: why OSI matters for AI agents specifically
 
@@ -122,7 +137,7 @@ Sixteen: four standalone runtimes, four platform-native layers and eight BI/API-
 
 ### Which tools work with Apache Ossie?
 
-Dosi executes Ossie models natively. The [Apache Ossie repository](https://github.com/apache/ossie/tree/main/converters) also has reference converters for formats including dbt, GoodData, Snowflake, Databricks, Omni and Sigma. Conversion direction and coverage vary, so validate your own model before migrating.
+Dosi executes Ossie models natively. The [Apache Ossie converters repository](https://github.com/apache/ossie-converters) also has reference converters for formats including dbt, GoodData, Snowflake, Databricks, Omni and Sigma. Conversion direction and coverage vary, so validate your own model before migrating.
 
 ### Is a converter the same as native Apache Ossie support?
 
@@ -139,7 +154,7 @@ It helps with deployment control but does not automatically make definitions por
 ## Apache Ossie / OSI: official resources
 
 - [Apache Ossie project site](https://ossie.apache.org/) — the standard's home under the Apache Software Foundation
-- [Apache Ossie on GitHub](https://github.com/apache/ossie) — repository, reference converters, and examples
+- [Apache Ossie on GitHub](https://github.com/apache/ossie) — semantic model specification and examples
 - [Apache Ossie core specification](https://github.com/apache/ossie/blob/main/core-spec/spec.md) — the semantic model schema
 - [Apache Incubator status](https://incubator.apache.org/clutch/ossie.html) — incubation progress and governance
 - ["OSI is now Apache Ossie" announcement](https://ossie.apache.org/updates/ossie-enters-apache-incubator/)
