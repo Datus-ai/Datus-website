@@ -1,9 +1,9 @@
 ---
-title: "AI Analytics ROI: How to Measure Value Beyond Speed"
-description: "Learn how to measure AI analytics ROI with a worked example, costs and pilot metrics. See how Datus helps teams check answers using shared business definitions."
+title: "AI Analytics ROI: Metrics and Two Worked Examples"
+description: "Calculate AI analytics ROI with worked examples. Track cost per accepted answer, decisions and corrections, then isolate the value of a product analytics tool."
 author: "Evan Paul"
 date: 2026-11-16
-lastmod: 2026-11-16
+lastmod: 2026-12-18
 heroImage: /images/ai-analytics-roi/cover.png
 heroImageAlt: "An AI-generated chart passes through a magnifying glass and evidence checks before reaching a reviewed result."
 heroLayout: stacked
@@ -13,10 +13,10 @@ head:
       content: "AI analytics ROI, how to measure AI ROI, AI return on investment, AI productivity metrics, AI analytics verification"
   - - meta
     - property: og:title
-      content: "AI Analytics ROI: How to Measure Value Beyond Speed"
+      content: "AI Analytics ROI: Metrics and Two Worked Examples"
   - - meta
     - property: og:description
-      content: "Learn how to measure AI analytics ROI with a worked example, costs and pilot metrics. See how Datus helps teams check answers using shared business definitions."
+      content: "Calculate AI analytics ROI with worked examples. Track cost per accepted answer, decisions and corrections, then isolate the value of a product analytics tool."
   - - meta
     - property: og:type
       content: article
@@ -34,11 +34,17 @@ head:
       href: https://datus.ai/blog/ai-analytics-roi/
 ---
 
-# AI Analytics ROI: How to Measure Value Beyond Speed
+# AI Analytics ROI: Metrics and Two Worked Examples
 
 ## TL;DR
 
-Measure AI analytics ROI from the cost of reaching a usable answer, including verification and rework. Compare equivalent tasks, value the benefits you can demonstrate, and include setup and operating costs. Shared definitions can reduce repeated checking; measure that benefit in your own pilot.
+Start with **cost per accepted answer**. Count review time, corrections and failed attempts. Check whether those answers inform decisions. The illustrative pilot below shows a 12.5% return over three months when you value staff time saved, yet operating costs exceed that value if each task needs nine extra minutes of review.
+
+## Which metrics show that an AI analytics assistant creates business value?
+
+Follow a request through to a decision. Did the team accept the answer? Did anyone use it? How much did it cost to get there? Track the share of requests that lead to a documented decision alongside cost per accepted answer and the share of answers corrected later.
+
+Say a product team accepts 80 of 100 answers and uses 30 to make release decisions. That’s an **80% acceptance rate** and a **30% decision rate** across all requests. A decision to delay a release counts too. To tell whether the assistant helped, compare similar requests handled without it and check the outcomes after release.
 
 ## The answer arrived. The work is not finished.
 
@@ -94,6 +100,12 @@ For the first month, the modeled return is **($1,200 − $2,400) ÷ $2,400 = −
 Now change one input. If hidden verification and rework raise assisted effort to 27 minutes per task, the team frees only five hours, worth $300 at the assumed rate. That does not cover the $400 recurring cost, before setup. The software may still generate its first answer quickly. The complete workflow has a different economic result.
 
 This is why the checking work belongs inside the calculation. Use your own task mix, costs and observed quality; the example's value is showing which assumptions can change the conclusion.
+
+## How do you calculate ROI for a product analytics tool?
+
+Suppose an experiment shows that a checkout change brought in 50 extra orders at $20 contribution per order. That’s $1,000 of incremental contribution from the change. How much credit belongs to the analytics tool?
+
+If the team would have found the same issue a week later, count only the benefit of that week’s head start. If you can substantiate 15 extra orders during that week and the tool cost $250 for the evaluation period, the estimated return is **(15 × $20 − $250) ÷ $250 = 20%**. If the timing advantage is uncertain, report it as a scenario and keep it separate from measured savings.
 
 ## Which metrics should an AI analytics pilot track?
 
