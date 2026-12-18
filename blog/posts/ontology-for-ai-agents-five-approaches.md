@@ -1,8 +1,8 @@
 ---
 title: "Ontology for AI Agents: Five Approaches to Business Context"
-description: "Which freezer held the ice cream? See how ontology for AI agents connects business records, then compare five ways to model relationships and metrics."
-heroImage: "/images/ontology-for-ai-agents-five-approaches/lakeshore-freezers.jpg"
-heroImageAlt: "Vanilla ice cream beside two Seattle Market freezers. Only one has a temperature alert. Which one held the ice cream?"
+description: "Compare five approaches to ontology for AI agents and see where each defines business relationships, calculates metrics, and controls what an agent can do."
+heroImage: "/images/ontology-for-ai-agents-five-approaches/ontology-for-agents.jpg"
+heroImageAlt: "Five paths of connected entities converge into a knowledge graph inside the profile of an AI agent."
 author: "Joanna He"
 date: 2026-10-15
 lastmod: 2026-12-18
@@ -16,7 +16,7 @@ head:
       content: "Ontology for AI Agents: Five Approaches to Business Context"
   - - meta
     - property: og:description
-      content: "Which freezer held the ice cream? See how ontology for AI agents connects business records, then compare five ways to model relationships and metrics."
+      content: "Compare five approaches to ontology for AI agents and see where each defines business relationships, calculates metrics, and controls what an agent can do."
   - - meta
     - property: og:type
       content: article
@@ -25,7 +25,7 @@ head:
       content: https://datus.ai/blog/ontology-for-ai-agents-five-approaches/
   - - meta
     - property: og:image
-      content: https://datus.ai/images/ontology-for-ai-agents-five-approaches/lakeshore-freezers.jpg
+      content: https://datus.ai/images/ontology-for-ai-agents-five-approaches/ontology-for-agents.jpg
   - - meta
     - name: twitter:card
       content: summary_large_image
@@ -38,7 +38,7 @@ head:
 
 ## TL;DR
 
-An ontology tells an AI agent how business objects relate. A semantic layer tells it how to calculate a metric. At Seattle Market, the agent can calculate the ice cream shortfall. To say which freezer held it, the agent needs one more relationship.
+An ontology tells an AI agent how business objects relate. A semantic layer tells it how to calculate a metric. To choose among the five approaches, start with a question your agent gets wrong. Trace the error to a missing relationship, a calculation, or a rule about what the agent can do.
 
 ## What is ontology for AI agents?
 
