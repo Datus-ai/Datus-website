@@ -42,23 +42,15 @@ An ontology tells an AI agent how business objects relate. A semantic layer tell
 
 ## What is ontology for AI agents?
 
-**An ontology for AI agents is a machine-readable model of business entities, their properties, relationships, and constraints.** It gives an agent a way to check which records belong together and where the evidence runs out.
+**An ontology for AI agents defines business concepts and the relationships between them.** It helps an agent recognize what the data can tell it and what’s still missing.
 
-In the [Lakeshore Retail demo](/solutions/ontology/#lakeshore-demo), a fictional store called Seattle Market has two freezers. One ran warm. The manager asks, **“Was our vanilla ice cream in that freezer?”**
+In the [Lakeshore Retail demo](/solutions/ontology/#lakeshore-demo), one of Seattle Market’s two freezers runs warm. The manager asks, **“Was our ice cream in that freezer?”**
 
-The number eight appears twice in the [inventory report](/templates/retail-inventory-analysis/#demo). From 18:10 to 18:45 UTC, freezer `RU-SEA-01` recorded **eight readings** above its temperature limit. At 18:50 UTC the store had **eight units** of Vanilla Bean Ice Cream on hand. Join those records on the store ID alone and every frozen product in the store could appear next to the same alert.
+![The alert and the ice cream both lead to Seattle Market. A dashed line marks the missing link between the ice cream and the freezer.](/images/ontology-for-ai-agents-five-approaches/lakeshore-storage.svg)
 
-![The ice cream inventory and freezer RU-SEA-01 both link to Seattle Market. The records lack a storage assignment linking the ice cream to that freezer during the alert.](/images/ontology-for-ai-agents-five-approaches/lakeshore-storage.svg)
+The inventory record tells the agent which store **stocks** the ice cream. It doesn’t say which freezer **holds** it. An ontology makes that distinction explicit, so the agent knows to ask for the missing storage record.
 
-The [ontology](/templates/lakeshore-retail/ontology.yaml) connects the inventory to a store through `stocked_at`. It connects the freezer to a store through `operates_at`. Both paths lead to Seattle Market. Neither records which freezer held the ice cream during the alert.
-
-I’d want the agent to ask for one specific record.
-
-> I can confirm the alert at Seattle Market. I can’t tell which freezer held the ice cream. Can you check the storage log for RU-SEA-01 between 18:10 and 18:45 UTC?
-
-Ask **“How far below safety stock are we?”** and the same records are enough. The [semantic model](/templates/lakeshore-retail/model.yaml) compares the target of 20 units with the 8 on hand. The shortfall is **12 units**. That calculation holds whichever freezer the store used.
-
-So where should a team keep these relationships and calculations? I’ll compare five approaches, adapted from my earlier Medium essay.
+Where should a team define those relationships? I’ll compare five approaches, adapted from my earlier Medium essay.
 
 ## The money has arrived. The vocabulary hasn’t.
 
@@ -70,7 +62,7 @@ On the other side, practitioners still have to explain which kind of “meaning�
 
 The money has arrived. The vocabulary hasn’t.
 
-Organizations are investing in semantic skills while they are still deciding where business meaning should live. For years, data teams asked whether an agent could *find* the right data. Now they also need to ask whether the agent knows what it found. At Seattle Market a perfectly valid SQL join can put the right alert next to the wrong product.
+Organizations are hiring for a skill they’re still defining. When a team says an agent needs more context, does it mean a shared vocabulary, a calculation everyone trusts, or a way to follow relationships across systems?
 
 ## Ontology, semantic layer, and knowledge graph: four related jobs
 
@@ -78,10 +70,10 @@ The words in this space often overlap. I find it helpful to separate the job eac
 
 | Layer | Primary question | Example |
 | --- | --- | --- |
-| **Semantic layer** | How do we calculate a metric? | Calculate the shortfall for each product at each store using the same inventory snapshot. |
-| **Ontology** | Which relationships can we follow? | An inventory position refers to a product and a store. A temperature reading belongs to a refrigeration unit. |
-| **Knowledge graph** | Which specific connections do we know about? | Represent the fact that freezer `RU-SEA-01` operates at Seattle Market. |
-| **Runtime context** | Which records apply to this request? | Use the selected store, the alert window, and the records the manager may access. |
+| **Semantic layer** | How do we calculate a metric? | Define how much ice cream the store needs to restock. |
+| **Ontology** | What relationships are possible? | A store stocks a product. A freezer can hold that product. |
+| **Knowledge graph** | Which specific connections do we know about? | Seattle Market has two freezers. One triggered the alert. |
+| **Runtime context** | What matters for this request? | The manager is asking about the store they run and the time of the alert. |
 
 These are working distinctions, not universally accepted product names. A [knowledge graph](/blog/what-is-ontology/) may carry ontology rules; a [semantic layer](/blog/what-is-semantic-layer/) may model entities as well as metrics. The boundaries matter when an agent moves from a label to a query or an action. The model should be able to show which definition and relationship it used.
 
@@ -145,39 +137,25 @@ The question here extends beyond “can the agent explain this entity?” to “
 
 ## One question, five different places to resolve it
 
-At Seattle Market, two records shared a store ID and still needed a storage log to connect them. Procurement presents the reverse problem. Two different names can refer to the same supplier.
-
-Suppose a buyer asks, **“Show addressable spend for Acme this quarter and identify contracts that need review.”** Procurement has verified that `Acme Corp` and `Acme Corporation Ltd.` refer to one supplier. Where would you record that decision so the agent finds both sets of orders the next time someone asks?
+A buyer asks, **“How much did we spend with Acme, and which contracts need review?”** The orders use two names for the same supplier. If the agent recognizes only one, it can add up every order it finds and still give the buyer the wrong total.
 
 ### How an ontology-driven agent uses the model
 
-In this illustrative procurement workflow, the agent uses the model to select concepts and relationship paths. The query service executes the calculation and enforces access. Your team supplies the reviewed mappings and checks the result:
-
-| Part of the question | Context the agent needs | What to verify |
-| --- | --- | --- |
-| “Acme” | A maintained mapping from trading names to the intended supplier identity | The selected records belong to the same legal entity; similar names alone are insufficient. |
-| “Addressable spend this quarter” | The spend definition, excluded order statuses, tax treatment, and fiscal dates | The calculation matches an approved reference result at the same grain. |
-| “Contracts that need review” | The supplier-to-contract relationship and the agreed review criteria | The query returns only authorized contracts and shows why each meets the criteria. |
-
-The model makes these choices inspectable. It does not resolve duplicate supplier records or authorize access simply by naming a relationship. Those responsibilities remain with the mappings, data services, and policies behind the agent.
+The ontology connects suppliers, orders, and contracts. The procurement team confirms which names belong to Acme. The semantic layer defines what counts as spend. Together, they let the agent find the right orders and apply the same calculation the buyer uses.
 
 ### Where the five approaches put those responsibilities
 
-An **open interchange model** could carry the agreed spend definition, source mapping, and relationships to another tool. An analytics engine still has to interpret that model against the current warehouse. A team should test the model after importing it elsewhere: Does the spend metric keep its filter? Do the joins preserve the grain? Are unsupported annotations identified? The answer depends on the importer and runtime as well as on the standard.
+- **Open interchange** lets teams share the spend definition across tools.
+- **A platform-native model** keeps the definition alongside the orders in the warehouse.
+- **Metrics as code** lets the team review changes to the formula.
+- **A knowledge graph** connects Acme’s different names to one supplier and its contracts.
+- **An operational object model** defines who can open a contract review.
 
-A **platform-native model** could define the metric inside the warehouse's semantic objects and use that platform's permissions. This is a straightforward choice when the required data and agent already operate there. If the contract system sits elsewhere, the team still has to decide how contract identity and access rules reach the agent. The platform can be the natural home for the spend calculation without having to be the only source of context.
-
-A **metrics-as-code layer** could make “addressable spend” reviewable alongside source transformations. The data team can version the formula, test the cancelled-order filter, and expose the same number to BI and an agent. The next design decision is how that agent recognizes that two supplier labels refer to the same legal entity. Sometimes a modeled entity and a maintained mapping are enough. Sometimes the organization needs a broader identity graph.
-
-A **knowledge graph or ontology** could represent the supplier, legal entities, contracts, and ownership relationships explicitly. That helps the agent navigate from a trading name to the relevant contract. It does not, by itself, decide whether taxes belong in the spend metric. The team needs a bridge from those entity relationships back to the trusted analytical definition. The bridge may be a mapping, a query layer, or a shared model, but it must be tested with the actual question.
-
-An **operational object model** becomes relevant if “identify contracts that need review” turns into “open a review task.” Then the model has to include an allowed action and an audit record, not merely a read-only answer. An agent might be permitted to suggest a task while a human approves it; another workflow might authorize the agent to create a draft directly. That permission is part of the business meaning of “review,” not just a UI setting.
-
-None of these choices has to cover the entire question alone. In a real implementation, the spend definition might live in a semantic model, supplier identity in a graph, and the review action in a workflow system. The key is to make the boundaries visible. When the answer is challenged, the team should be able to locate the metric, the entity resolution, the access check, and the action rule that produced it.
+These approaches can work together. The graph identifies Acme’s orders, the metric calculates spend, and the operational model governs the review.
 
 ## The decisions that cut across all five approaches
 
-**Who owns a definition?** A machine-readable model can make business meaning explicit, but someone still has to decide what “addressable spend” includes. Finance may own the metric, procurement may own supplier identity, and legal may own contract status. If those owners disagree, the agent needs an escalation path. Treating a model as the source of truth works only when the people who own each term can review and change it.
+**Who owns a definition?** A machine-readable model can make business meaning explicit, but someone still has to decide which purchases count as spend. Finance may own the metric, procurement may own supplier identity, and legal may own contract status. If those owners disagree, the agent needs an escalation path. Treating a model as the source of truth works only when the people who own each term can review and change it.
 
 **How does the model stay current?** Schemas change, suppliers merge, definitions get revised, and permissions shift. A diagram that was accurate at launch can become an inaccurate prompt six months later. Each approach needs a maintenance process: versioned model changes, source checks, and examples with expected answers. “Self-improving” is a useful goal, but the practical question is what evidence promotes a proposed change into a trusted definition.
 
@@ -188,14 +166,6 @@ None of these choices has to cover the entire question alone. In a real implemen
 **What should an agent do when meaning is uncertain?** The right response is often a clarification, not a guess. “Acme” may name several entities; “this quarter” may refer to fiscal or calendar time. A well-scoped agent should show the assumptions it used or ask the user to choose. Ontology and semantic metadata reduce ambiguity, but they do not remove the need to handle unresolved business language deliberately.
 
 **Where does context end and action begin?** Read-only analysis and operational change carry different responsibilities. An agent can read a governed metric while still needing a separate authorization path to create a contract review. An operational ontology can encode actions, but a team must still decide which actions require approval and how to audit them. This is a use-case boundary, not a contest between product categories.
-
-Those questions are useful even if your team never adopts the word “ontology.” They turn a broad terminology debate into a set of design decisions: who defines business meaning, how systems exchange it, how agents use it, and how the organization corrects it.
-
-A small evaluation set can make the decision concrete. Write three versions of the procurement question before choosing a tool: one with the exact legal supplier name, one using the familiar trading name, and one that asks for the parent company's total. Record the expected supplier IDs, spend total, and visible contracts for each. If the first question works and the others fail, the missing piece is likely entity identity or relationship context rather than another metric formula. If all three identify the right supplier but disagree with the approved dashboard total, inspect the measure and its join path.
-
-Then repeat the questions after a controlled change: add a new supplier alias, close a contract, or update the spend definition. The agent should either use the revised context or indicate that it cannot validate the answer. This check tests the maintenance process as well as the modeling approach. It also gives business owners a way to review the outcome without learning the internals of an ontology language.
-
-Finally, ask the agent to explain its answer in plain terms: which supplier it resolved, which definition of spend it applied, which sources it queried, and whether it excluded any contract because of access rules. A system that can answer but cannot show these choices is difficult to correct when the business changes. The explanation does not need to expose every internal query plan; it should expose the decisions that an owner can verify.
 
 ## How to choose a starting point
 
