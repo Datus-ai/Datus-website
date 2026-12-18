@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import puppeteer from 'puppeteer';
 const base=process.env.DATUS_PREVIEW_URL||'http://127.0.0.1:4173';
 assert(/^http:\/\/(127\.0\.0\.1|localhost):\d+$/.test(base),'Use a local preview for composition checks.');
-const routes=['/solutions/embedded-analytics/','/templates/','/templates/retail-dashboard/','/templates/retail-inventory-analysis/','/templates/running-analytics-dashboard/'];
+const routes=['/pricing/','/solutions/embedded-analytics/','/templates/','/templates/retail-dashboard/','/templates/retail-inventory-analysis/','/templates/running-analytics-dashboard/'];
 const browser=await puppeteer.launch({headless:true,executablePath:process.env.PUPPETEER_EXECUTABLE_PATH});
 let passed=0;
 async function frameBounds(page){
@@ -19,6 +19,15 @@ try{for(const route of routes)for(const zh of [false,true])for(const [width,heig
  await page.setViewport({width,height});await page.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'reduce'}]);await page.evaluateOnNewDocument(t=>{try{localStorage.setItem('datus-home-theme',t)}catch{}},theme);
  page.on('pageerror',e=>errors.push(e.message));await page.setRequestInterception(true);page.on('request',r=>{if(r.method()==='POST')posts.push(r.url());return r.url().startsWith(base)||/^(data:|blob:)/.test(r.url())?r.continue():r.abort();});
  await page.goto(base+(zh?'/zh':'')+route,{waitUntil:'load'});await page.evaluate(async()=>document.fonts.ready);await sectionBounds(page);await frameBounds(page);
+ if(route==='/pricing/'){
+  const plans=await page.$$eval('.pricing-plans article',cards=>cards.map(card=>({
+   action:card.querySelector('.btn')?.getBoundingClientRect().bottom,
+   bottom:card.getBoundingClientRect().bottom,
+   details:card.querySelector('.plan-details')?.getAttribute('href'),
+  })));
+  assert.deepEqual(plans.map(plan=>plan.details),['cli','studio','enterprise'].map(product=>(zh?'/zh':'')+'/products/'+product+'/'));
+  assert(plans.every(plan=>plan.action>0 && plan.bottom<=height-16),JSON.stringify(plans));
+ }
  if(route==='/templates/')for(const button of await page.$$('.g-template-tabs button')){await button.evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));await button.click();await sectionBounds(page);}
  if(route==='/templates/retail-dashboard/'||route==='/templates/retail-inventory-analysis/'){
   const video = route === '/templates/retail-dashboard/' ? 'Ai9_tjreEMA' : 'tjQnKKJyzSA';
