@@ -3,7 +3,7 @@ title: "dbt MetricFlow Explained: Best Fit, Limits & OSI Options"
 description: "MetricFlow fits dbt teams that govern metrics in Git. See where it works, when an Apache Ossie runtime such as Dosi helps, and how to choose for AI agents."
 author: "Evan Paul"
 date: 2026-06-09
-lastmod: 2026-11-30
+lastmod: 2026-12-18
 head:
   - - meta
     - name: keywords
@@ -135,6 +135,21 @@ A practical first task might be documenting the refund rule and checking how it 
 Keep the operating boundaries explicit. The business owner approves meaning, engineers review and deploy definitions, and configured consumers request the intended revision. Agent assistance can reduce repetitive authoring work without bypassing that process. Datus Agent is Apache-2.0 open source; DOSI is source-available under Elastic License 2.0, and Studio is commercial.
 
 For a focused starting point, see the [Datus semantic layer](/solutions/semantic-layer/) and evaluate one metric with known behavior. A broader runtime comparison belongs in [DOSI vs MetricFlow](/blog/dosi-vs-metricflow/). This overview keeps the initial decision narrower: what already works, what capability is missing, and what evidence would justify adding another component.
+
+### How do I test DOSI alongside an existing dbt metric?
+
+If the goal is to let an agent query a trusted MetricFlow metric, check the <a href="https://docs.getdbt.com/docs/dbt-ai/about-mcp" rel="nofollow noopener">dbt MCP server</a> first. For a second execution path, use a closed month and the same data snapshot, region filters and reporting time zone on both sides.
+
+Get the reference result from dbt. [Review the model mapping](https://dosi.datus.ai/concepts/what-is-osi/), then run the equivalent request through DOSI. Save the model revisions and both SQL statements. Use this blank worksheet to record actual differences, including any rule you rewrote by hand.
+
+| Check | MetricFlow reference | DOSI result | Difference or rule to review |
+| --- | --- | --- | --- |
+| Monthly total and regional subtotals | | | |
+| Refund posted after the sale | | | |
+| Order near midnight at month end | | | |
+| Missing region or null refund | | | |
+
+Reconcile each case before expanding the trial. A successful model conversion alone tells you little about the result of a specific query.
 
 ## Conclusion
 
