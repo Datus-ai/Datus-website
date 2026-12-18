@@ -4,11 +4,13 @@ import type { Locale } from "../../i18n/config";
 import { studioCtaUrl } from "../../lib/studio-cta";
 
 export interface Tier {
+  product: "cli" | "studio" | "enterprise";
   name: string;
   price: string;
-  tagline: string;
+  terms: string;
   features: string[];
-  cta: { label: string; href?: string; external?: boolean; dialog?: boolean };
+  details: string;
+  cta: { label: string; href: string; external?: boolean } | { label: string; dialog: true };
   featured?: boolean;
 }
 
@@ -18,106 +20,113 @@ export interface PricingCopy {
   lead: string;
   tiers: Tier[];
   note: string;
-  faqLead: string;
   /** Source label sent with the Enterprise inquiry — kept in English for the CRM. */
   inquirySource: string;
 }
 
 const EN: PricingCopy = {
   eyebrow: "Pricing",
-  heading: "Free for individuals. Custom for enterprises.",
-  lead: "Personal productivity is fully open and free. We make money from the enterprise edition — shared context, governance, and support.",
+  heading: "Datus pricing",
+  lead: "Start free on your machine or in Datus Studio. Get a quote for a private team deployment.",
   tiers: [
     {
+      product: "cli",
       name: "Open Source",
       price: "Free",
-      tagline: "Apache-2.0 · self-hosted",
+      terms: "Apache 2.0",
       features: [
-        "Full Datus CLI + VS Code extension",
-        "Context engine & subagents",
-        "Bring your own warehouse & model",
-        "Community support",
+        "Use the CLI or VS Code extension locally",
+        "Use your own warehouse and model",
+        "Build context and configure subagents",
+        "Get community support",
       ],
+      details: "Explore Datus CLI",
       cta: { label: "View on GitHub", href: GITHUB_URL, external: true },
     },
     {
+      product: "studio",
       name: "Cloud Personal",
       price: "Free",
-      tagline: "Studio · Early access",
+      terms: "during early access",
       features: [
-        "Hosted workspace — no setup",
-        "Connect your warehouse in minutes",
-        "Chat, subagents & evolving context",
-        "Free during early access",
+        "Use Studio in your browser",
+        "Connect your warehouse",
+        "Ask questions about your data",
+        "Reuse context across subagents",
       ],
+      details: "Explore Datus Studio",
       cta: { label: UI.en.common.tryStudio, href: studioCtaUrl(STUDIO_START_URL, "pricing_cloud_signup", "en") },
       featured: true,
     },
     {
+      product: "enterprise",
       name: "Enterprise",
       price: "Custom",
-      tagline: "For data teams",
+      terms: "based on deployment",
       features: [
-        "SSO & access control",
-        "Org-level context store & versioning",
-        "Governance, sandboxing & approvals",
-        "Long-running agents",
-        "Deployment & support services",
+        "Deploy privately with support",
+        "Manage SSO and access controls",
+        "Share and version business definitions",
+        "Review audit logs for key actions",
       ],
-      cta: { label: "Contact us", dialog: true },
+      details: "Explore private deployment",
+      cta: { label: "Request a quote", dialog: true },
     },
   ],
-  note: "Open source is real and stays free. Enterprise pricing is tailored to your deployment.",
-  faqLead: "Free tiers, Enterprise quotes, the open-source license, and LLM billing.",
+  note: "Your model and warehouse providers may charge separately for usage.",
   inquirySource: "datus.ai pricing — Contact us",
 };
 
 const ZH: PricingCopy = {
   eyebrow: "定价",
-  heading: "对个人免费，对企业按需定制。",
-  lead: "个人效率相关的部分完全开源、完全免费。我们的收入来自企业版——共享上下文、治理能力与技术支持。",
+  heading: "Datus 定价",
+  lead: "个人可在本地或 Datus Studio 免费使用。团队如需私有部署，可申请企业版报价。",
   tiers: [
     {
+      product: "cli",
       name: "开源版",
       price: "免费",
-      tagline: "Apache-2.0 · 自行部署",
+      terms: "Apache 2.0",
       features: [
-        "完整的 Datus CLI + VS Code 插件",
-        "上下文引擎与子代理",
-        "自带数仓与模型",
-        "社区支持",
+        "在本地使用 Datus CLI 或 VS Code 插件",
+        "连接自己的数仓和大模型",
+        "构建上下文，配置子代理",
+        "获取社区支持",
       ],
+      details: "了解 Datus CLI",
       cta: { label: "在 GitHub 上查看", href: GITHUB_URL, external: true },
     },
     {
+      product: "studio",
       name: "云端个人版",
       price: "免费",
-      tagline: "Studio · 早期体验",
+      terms: "早期体验期间",
       features: [
-        "托管工作空间——免部署",
-        "几分钟接上你的数仓",
-        "对话、子代理与可演进的上下文",
-        "早期体验期免费",
+        "在浏览器中打开云端工作空间",
+        "连接自己的数仓",
+        "用自然语言提问，分析数据",
+        "让子代理复用业务上下文",
       ],
+      details: "了解 Datus Studio",
       cta: { label: UI.zh.common.tryStudio, href: studioCtaUrl(STUDIO_START_URL, "pricing_cloud_signup", "zh") },
       featured: true,
     },
     {
+      product: "enterprise",
       name: "企业版",
-      price: "按需定制",
-      tagline: "面向数据团队",
+      price: "按需报价",
+      terms: "根据部署方案定价",
       features: [
-        "SSO 与访问控制",
-        "组织级上下文存储与版本管理",
-        "治理、沙箱与审批流",
-        "长时运行 Agent",
-        "部署与支持服务",
+        "获得私有部署和技术支持",
+        "配置 SSO 和访问权限",
+        "共享业务定义，管理版本",
+        "通过审计日志查看关键操作",
       ],
-      cta: { label: "联系我们", dialog: true },
+      details: "了解私有部署方案",
+      cta: { label: "获取企业版报价", dialog: true },
     },
   ],
-  note: "开源是真开源，并且会一直免费。企业版价格会按你的部署方案定制。",
-  faqLead: "免费档位、企业版报价、开源许可，以及大模型计费。",
+  note: "大模型和数仓服务商可能根据实际用量另行收费。",
   inquirySource: "datus.ai pricing — Contact us",
 };
 

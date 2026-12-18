@@ -51,7 +51,7 @@ try {
    assert.equal(posts.length,0,'Choosing a stack must not submit');
    assert.equal(await page.$eval('button[data-stack="Snowflake"]',e=>e.getAttribute('aria-pressed')),String(consent));
   }
-  const submit = 'form button[type=submit]';
+  const submit = `form:has(#${fixture.prefix}-email) button[type=submit]`;
   const name = `#${fixture.prefix}-name`, email = `#${fixture.prefix}-email`, company = `#${fixture.prefix}-company`;
   await page.click(submit); assert.equal(posts.length,0);
   await page.type(name,'   '); await page.type(company,'Example Company'); await page.type(email,'reviewer@example.com');
