@@ -833,6 +833,7 @@ land on the new article by design.
 
 ### what-is-entity-attribute-value-model
 - Title: Entity-Attribute-Value (EAV) Model: Examples and Tradeoffs
+- Refreshed 2026-12-18. Moved the five-row EAV example to the introduction and paired row and customer counts.
 - Target keyword: entity-attribute-value model (EAV pattern, EAV database design, EAV analytics)
 - Angle: distinguish flexible attribute-row storage from analytical entity grain with a verified five-rows/three-customers SQL fixture, then show the typed, tested handoff into a semantic model.
 - Source direction: saved Cube keyword plan; distinct Semantic Layer spoke following business-glossary-vs-semantic-layer.
@@ -926,6 +927,7 @@ land on the new article by design.
 
 ### sql-to-business-metrics
 - Title: From Existing SQL to Reusable Business Metrics
+- Refreshed 2026-12-18. Added three reusable SQL patterns and a two-month revenue check.
 - Target keyword: SQL to semantic model; reusable business metrics. Exact-query demand unconfirmed; product education, no volume claim.
 - Angle: preserve a chosen SQL calculation, distinguish metric meaning from report scope, compare full reference results, reuse saved metrics.
 - Article type: Product educational overview; operator-selected; Gate A KEEP, distinct from semantic-model syntax examples and business-policy validation.

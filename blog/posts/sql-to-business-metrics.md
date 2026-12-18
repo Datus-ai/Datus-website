@@ -1,9 +1,9 @@
 ---
-title: "From Existing SQL to Reusable Business Metrics"
-description: "Turn existing SQL into reusable business metrics with Datus. Preserve calculation rules, compare results with the original query, and reuse shared definitions."
+title: "SQL Patterns for Consistent, Reusable Business Metrics"
+description: "Learn three SQL patterns for reusable business metrics. Use a revenue example to handle refunds, define eligible orders and check results across two months."
 author: "Evan Paul"
 date: 2026-11-10
-lastmod: 2026-11-10
+lastmod: 2026-12-18
 heroImage: "/images/sql-to-business-metrics/cover.svg"
 heroImageAlt: "SQL fragments converge into a shared revenue metric, then branch into a conversation, chart, and report."
 heroLayout: stacked
@@ -13,10 +13,10 @@ head:
       content: "SQL to semantic model, reusable business metrics, SQL metrics, business metric definitions, semantic modeling"
   - - meta
     - property: og:title
-      content: "From Existing SQL to Reusable Business Metrics"
+      content: "SQL Patterns for Consistent, Reusable Business Metrics"
   - - meta
     - property: og:description
-      content: "Turn existing SQL into reusable business metrics with Datus. Preserve calculation rules, compare results with the original query, and reuse shared definitions."
+      content: "Learn three SQL patterns for reusable business metrics. Use a revenue example to handle refunds, define eligible orders and check results across two months."
   - - meta
     - property: og:type
       content: article
@@ -34,11 +34,11 @@ head:
       href: https://datus.ai/blog/sql-to-business-metrics/
 ---
 
-# From Existing SQL to Reusable Business Metrics
+# SQL Patterns for Consistent, Reusable Business Metrics
 
 ## TL;DR
 
-Existing SQL often contains business knowledge worth reusing. Datus can use that SQL and live table information to build semantic definitions, compare model results with a reference query, and make saved metrics available for later questions. The team still needs to review what the calculation means.
+**Three SQL patterns keep a metric consistent across reports.** Use conditional aggregation to define which rows count, handle missing values explicitly, and keep report dates and grouping separate from the calculation. A change from October to November should change the orders you read while keeping the refund rule intact.
 
 ## Your useful metric may already exist in a query
 
@@ -50,7 +50,7 @@ Now several places contain a definition of revenue. They may agree today, but th
 
 A trusted query is a starting point, rather than proof that its definition suits every future question. Before adopting it, establish who owns the calculation, which business situation it covers, and whether its current rules are still intended. Our guide to [validating business rules before reuse](/blog/validate-business-rules-ai-agents/) covers that decision.
 
-## Separate the definition from the question
+## Which SQL patterns make business metrics reusable?
 
 Consider a fictional retailer whose chosen measure is **completed non-test order amounts, less recorded refunds, in USD**. This is a specific operational measure called `net_order_revenue`; it is not a universal accounting definition of revenue.
 
@@ -67,17 +67,35 @@ WHERE order_date >= '2026-10-01'
 GROUP BY region;
 ```
 
-The completed-order condition, test-order exclusion, and refund treatment define this metric. October and the regional breakdown describe this particular question. A November report can change the period while keeping the same calculation.
+| SQL pattern | Decision in this example | How to check it |
+| --- | --- | --- |
+| Conditional aggregation with `SUM(CASE … END)` | Only completed, non-test orders contribute revenue. | A cancelled order and a test order each contribute zero. |
+| Explicit handling of missing values with `COALESCE` | Here a missing refund means no refund has been recorded. | An $80 order with a null refund still contributes $80. |
+| Report filters and grouping outside the measure | The date range selects orders and `GROUP BY region` splits the result. | Change the month or drop the regional breakdown without editing the formula. |
 
-That distinction requires judgment. A fixed eligibility window or a denominator population can be part of a metric's meaning. Removing it because it looks like a filter would change the definition. Likewise, a join may determine which customers remain in the result, including customers with zero activity.
+If a null refund means “still under review,” treating it as zero could overstate revenue. Agree on that rule first. Similarly, a fixed eligibility window can be part of a metric even when it appears in a `WHERE` clause.
 
-| Keep in this metric's definition | Vary with this example's question |
-| --- | --- |
-| Only completed, non-test orders contribute | October or November |
-| Subtract recorded refunds | Company-wide or regional breakdown |
-| Treat a missing refund as zero | Display ordering |
+### Check the same definition across two months
 
-The table applies to this example. A cohort metric, rolling window, or ranked population can require a different boundary between definition and query scope.
+Run this query against the [eight sample orders](/examples/sql-to-business-metrics/seed.sql). The common table expression calculates each order’s contribution once in the SQL text. The outer query chooses how to report it. The sample keeps dates as ISO strings, so the first seven characters give the month.
+
+```sql
+WITH order_values AS (
+  SELECT order_date, region,
+         CASE WHEN status = 'completed' AND is_test = 0
+              THEN amount - COALESCE(refund_amount, 0)
+              ELSE 0 END AS net_amount
+  FROM orders
+)
+SELECT SUBSTR(order_date, 1, 7) AS order_month,
+       region, SUM(net_amount) AS net_order_revenue
+FROM order_values
+WHERE order_date >= '2026-10-01' AND order_date < '2026-12-01'
+GROUP BY SUBSTR(order_date, 1, 7), region
+ORDER BY order_month, region;
+```
+
+October should return **$210 for North and $90 for South**. November should return **$60 and $35**. To test another breakdown, remove `region` from the outer `SELECT`, `GROUP BY` and `ORDER BY`. You should get $300 and $95. For reuse across separate reports, put the reviewed rule in a shared view or named metric so teams can reference it without copying the expression.
 
 ## How Datus turns the calculation into a reusable model
 
@@ -136,7 +154,7 @@ A user can ask for November's net order revenue by region, or ask for the compan
 
 This also creates a clearer review path. When a number looks unexpected, inspect the named definition, source mappings, and actual query scope. [Metric lineage](/blog/data-lineage-ai-analytics/) helps connect the definition to its dependencies. It complements the original-query comparison by making the model's structure available for investigation.
 
-## Keep the calculation useful beyond its first report
+## Conclusion
 
 The useful outcome is a calculation that the team can explain and query again. Start with one important SQL statement, make its meaning explicit, check representative results, and reuse the definition where it fits.
 
