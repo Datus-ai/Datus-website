@@ -128,7 +128,7 @@
     "path": "/integrations/",
     "entry": "/src/pages/integrations/main.tsx",
     "title": "Integrations — Datus works with your data stack",
-    "description": "Datus integrates with storage backends, embedding models, semantic layers, BI platforms, MCP servers, skill marketplaces and LLM tracing tools. Every layer is a plugin.",
+    "description": "Datus integrates with storage backends, embedding models, semantic layers, BI platforms, MCP servers, skill marketplaces and LLM tracing tools.",
     "image": "/og/integrations-1200x630.png",
     "ogDescription": "Storage, embeddings, semantic layers, BI copilots, MCP, skills and observability — everything Datus plugs into beyond databases and models."
   },
@@ -375,6 +375,15 @@
     "author": false,
     "ogDescription": "Analyze company data with OpenAI GPT and Datus. Ask follow-up questions, use shared metrics and business relationships, and prepare reviewable reports.",
     "twitterDescription": "Analyze company data with OpenAI GPT and Datus. Ask follow-up questions, use shared metrics and business relationships, and prepare reviewable reports."
+  },
+  {
+    "path": "/integrations/dbt/",
+    "entry": "/src/pages/integrations/dbt/main.tsx",
+    "title": "dbt Semantic Layer for AI Agents | MetricFlow & Datus",
+    "description": "Compare a dbt Semantic Layer metric with DOSI before using it in Datus Agent. Download a runnable DuckDB project and trace a regional sales discrepancy.",
+    "image": "/og/integrations-1200x630.png",
+    "imageAlt": "Datus integrations",
+    "author": false
   },
   {
     "path": "/integrations/claude-code/",
