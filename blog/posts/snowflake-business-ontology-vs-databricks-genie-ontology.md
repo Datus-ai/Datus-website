@@ -1,22 +1,22 @@
 ---
-title: "Snowflake Business Ontology vs. Databricks Genie Ontology"
-description: "Compare Snowflake Business Ontology and Databricks Genie Ontology: release status, approved definitions, metric execution, external agents, and portability."
+title: "Databricks Genie vs Snowflake: Ontology, Semantic Views & AI"
+description: "Compare Databricks Genie Ontology, now Unity Ontology, with Snowflake Business Ontology, Semantic Views and Cortex Sense using one net sales example for AI."
 author: "Evan Paul"
 date: 2026-11-12
-lastmod: 2026-11-12
+lastmod: 2026-12-18
 heroImage: "/images/snowflake-business-ontology-vs-databricks-genie-ontology/cover.svg"
 heroImageAlt: "Two streams of business knowledge connect source documents and queries to reviewed definitions and analytical answers."
 heroLayout: stacked
 head:
   - - meta
     - name: keywords
-      content: "Snowflake Business Ontology, Databricks Genie Ontology, business ontology for AI agents, governed business context, semantic views, metric views"
+      content: "Snowflake Business Ontology, Databricks Genie Ontology, Databricks Unity Ontology, Cortex Sense, business ontology for AI agents, governed business context, semantic views, metric views"
   - - meta
     - property: og:title
-      content: "Snowflake Business Ontology vs. Databricks Genie Ontology"
+      content: "Databricks Genie vs Snowflake: Ontology, Semantic Views & AI"
   - - meta
     - property: og:description
-      content: "Compare Snowflake Business Ontology and Databricks Genie Ontology: release status, approved definitions, metric execution, external agents, and portability."
+      content: "Compare Databricks Genie Ontology, now Unity Ontology, with Snowflake Business Ontology, Semantic Views and Cortex Sense using one net sales example for AI."
   - - meta
     - property: og:type
       content: article
@@ -34,21 +34,31 @@ head:
       href: https://datus.ai/blog/snowflake-business-ontology-vs-databricks-genie-ontology/
 ---
 
-# Snowflake Business Ontology vs. Databricks Genie Ontology
+# Databricks Unity Ontology (formerly Genie) vs. Snowflake Business Ontology
 
 ## TL;DR
 
-Snowflake and Databricks are making shared business meaning part of their AI platforms. Their ontology announcements connect learned context with governed definitions and executable metrics. Evaluate how each handles authority, calculation, access, and portability—and distinguish capabilities available today from those still in preview or announced for later.
+**Databricks Genie Ontology, now Unity Ontology, combines knowledge learned from existing work with definitions your team maintains.** Snowflake separates these jobs across Business Ontology for approved meaning, Semantic Views for calculations, and Cortex Sense for inferred context. To compare them, ask one question: “Did last week's net sales include refunds?”
 
-## Ontology becomes a platform decision
+<a href="https://www.databricks.com/blog/introducing-unity-ontology-open-governed-context-layer-enterprise-ai" rel="nofollow noopener">Databricks announced the new name on December 16, 2026</a>. Existing snippets, Pages, domains, and Metric Views carry forward. Older documentation still uses the Genie name.
 
-A finance dashboard, a sales notebook, and an AI agent can all answer a revenue question differently. Each may execute valid SQL. The disagreement starts earlier: which revenue definition applies, where that definition came from, and who stands behind it.
+## Databricks Genie Ontology vs. Snowflake Semantic Views
 
-Two November announcements put that problem at the center of the data platform. On November 11, Databricks announced **Genie Ontology general availability**, bringing together learned and modeled knowledge. Its external BI knowledge sources remain Beta, while Ontology Manager is coming in Beta. Those component statuses matter even though the broader offering is GA. <a href="https://www.databricks.com/blog/announcing-ga-genie-ontology" rel="nofollow noopener">Databricks' announcement</a> describes the release and its availability boundaries.
+**For the calculation itself, compare a Snowflake Semantic View with a Databricks Metric View.** The broader ontology helps an agent identify which definition of sales applies. The view supplies the calculation.
 
-On November 3, Snowflake announced **Business Ontology**, with public preview coming soon. The announcement separates approved business meaning, Semantic Views for calculation, and Cortex Sense for inferred context. Its engineering article describes Business Ontology as private preview and also points to the forthcoming public preview. These descriptions should not be read as a generally available release. <a href="https://www.snowflake.com/en/news/press-releases/expedition-2026-business-ontology-ai-gateway/" rel="nofollow noopener">Snowflake's release announcement</a> labels the availability of each capability.
+Suppose a store had $1,000 in completed orders and $120 in refunds last week. Finance expects **$880** in net sales. Sales Operations tracks **$1,000** in booked orders. Give the agent both measures and ask for Finance's figure. Check which measure it chose and whether it deducted refunds exactly once.
 
-The architectural question is becoming more concrete: how does knowledge found in existing work become a definition that other people and agents can rely on? Buyers need to inspect that transition, along with the engine that computes the number. A product's use of the word ontology does not answer those questions by itself.
+| What to check | Snowflake | Databricks |
+| --- | --- | --- |
+| Which definition did Finance approve? | Follow the Business Ontology concept to its linked metric. | Inspect the governed definition and the Metric View it refers to. |
+| What produces $880? | Check the metric expression in the Semantic View. | Check the measure in the Unity Catalog Metric View. |
+| What if the agent returns $1,000? | Check whether the concept points to booked orders. | Check whether the agent selected the booked-orders measure. |
+
+## Databricks Genie Ontology vs. Snowflake Cortex Sense
+
+**Cortex Sense is closest to the learned part of Genie Ontology.** Both can draw on existing analytics work. Unity Ontology also includes deliberately modeled knowledge, such as a Page documenting Finance's rule. Snowflake uses <a href="https://docs.snowflake.com/en/user-guide/snowflake-horizon/business-ontology" rel="nofollow noopener">Business Ontology</a> to record approved concepts and link them to the assets that implement them.
+
+Imagine that most dashboards call the $1,000 figure “sales.” Ask the agent for “sales after refunds” and inspect the source it used. An old dashboard can explain the team's shorthand. Finance's rule determines which figure belongs in the close.
 
 ## Three jobs behind one business answer
 
@@ -70,7 +80,7 @@ These are evaluation questions for any implementation. A definition can be appro
 
 Databricks' documentation distinguishes **modeled knowledge** from **learned snippets**. Modeled knowledge includes metric views, Pages, domains, and certified assets. Snippets capture context from existing work. The documentation says modeled knowledge generally takes precedence when sources conflict, and unresolved conflicts may prompt clarification. It also documents how users inspect the snippets and sources behind answers. <a href="https://docs.databricks.com/aws/en/genie/genie-ontology" rel="nofollow noopener">The Genie Ontology documentation</a> is the source for these behaviors.
 
-Snowflake's proposed division assigns inferred context to Cortex Sense, business meaning to Business Ontology, and calculation to Semantic Views. Its product article says owners review proposed definitions, approved meaning takes precedence over inference, and intentional domain differences can remain explicit. <a href="https://www.snowflake.com/en/blog/business-ontology-context/" rel="nofollow noopener">Snowflake's Business Ontology overview</a> describes this separation.
+Snowflake assigns inferred context to Cortex Sense, business meaning to Business Ontology, and calculation to Semantic Views. Its product article says owners review proposed definitions, approved meaning takes precedence over inference, and intentional domain differences can remain explicit. <a href="https://www.snowflake.com/en/blog/business-ontology-context/" rel="nofollow noopener">Snowflake's Business Ontology overview</a> describes this separation.
 
 The practical similarity is important: both approaches give explicitly governed meaning a different role from knowledge inferred from existing work. The useful comparison is how that distinction behaves in a real project. Does a conflicting source remain discoverable? Can a reviewer see why one definition was selected? What happens after the underlying calculation changes?
 
@@ -82,16 +92,16 @@ The diagram separates responsibilities for comparison. It is not a deployment di
 
 ## What data teams should evaluate
 
-The table summarizes the cited materials **as of November 12, 2026**. It describes published behavior and announced plans, rather than the results of a hands-on comparison. Verify availability and configuration in the account being evaluated.
+This comparison uses the vendors’ documentation as of **December 18, 2026**. Check preview access in your account before planning a trial.
 
-| Question | Snowflake Business Ontology | Databricks Genie Ontology |
+| Question | Snowflake Business Ontology | Databricks Unity Ontology (formerly Genie) |
 | --- | --- | --- |
-| What is available? | Business Ontology public preview coming soon; engineering material describes the current private preview. | Genie Ontology GA; external knowledge sources Beta; Ontology Manager coming in Beta. |
+| What is available? | Snowflake lists Business Ontology and Cortex Sense in its <a href="https://docs.snowflake.com/en/release-notes/preview-features" rel="nofollow noopener">December preview list</a>. Rollout varies by account. | Databricks <a href="https://www.databricks.com/blog/announcing-ga-genie-ontology" rel="nofollow noopener">announced Genie Ontology GA</a> in November and the Unity name in December. Check individual features separately. |
 | What establishes authority? | Proposed concepts enter steward review; approved concepts supply official meaning. | Modeled knowledge and certified sources take priority over learned context, as documented. |
 | Where does calculation live? | Semantic Views implement metric calculations; ontology representations link concepts to assets. | Unity Catalog Metric Views define metrics, dimensions, and queryable business logic. |
 | How is access handled? | The engineering description separates domain navigation, reading, proposing, and steward permissions. | Learned context uses Unity Catalog controls; check source-specific visibility and client behavior. |
-| Can external agents use the context? | Published materials describe external MCP access to Semantic Views. Verify ontology access separately. | Genie MCP exposes context to external agents under Unity Catalog permissions. |
-| What can move between tools? | Published materials describe ontology import/export in open formats and Ossie Semantic View exchange. | The cited GA announcement establishes external access; validate the specific export artifact and destination behavior separately. |
+| Can external agents use the context? | Check which Semantic Views and approved terms your chosen client can retrieve. | Databricks documents MCP access to Unity Ontology subject to the caller’s permissions. |
+| What can move between tools? | Check whether the exported model preserves bindings between concepts and metrics. | Databricks lists Ossie support as forthcoming in its December announcement. Verify available export formats before choosing a migration path. |
 
 Snowflake's <a href="https://www.snowflake.com/en/blog/engineering/business-ontology-context/" rel="nofollow noopener">engineering explanation</a> supplies the steward workflow and concept-to-asset distinction. Databricks' <a href="https://docs.databricks.com/aws/en/uc-semantics/metric-views/" rel="nofollow noopener">Metric Views documentation</a> describes its executable semantic objects. A blank or unverified comparison point should lead to a product check, rather than an assumption that a capability is absent.
 
@@ -121,11 +131,11 @@ That placement can matter when Snowflake is one part of a broader stack, or when
 
 ### For Databricks users: a separate semantic runtime alongside lakehouse services
 
-Genie Ontology organizes learned context and modeled knowledge through the Databricks platform, with Unity Catalog Metric Views supplying executable definitions. Datus offers a model-centered workflow that can use Databricks as a query backend. DOSI's documented connector submits SQL to a Databricks SQL warehouse through its Statement Execution API; the lakehouse remains the execution environment.
+Unity Ontology organizes learned context and modeled knowledge through the Databricks platform, with Unity Catalog Metric Views supplying executable definitions. Datus offers a model-centered workflow that can use Databricks as a query backend. DOSI's documented connector submits SQL to a Databricks SQL warehouse through its Statement Execution API; the lakehouse remains the execution environment.
 
 The distinction becomes useful to evaluate when a team also has data on other supported engines or wants to serve the same modeled business logic through several tools without making a Databricks-native metric object the required execution contract everywhere. In the retail example, the team could maintain the net-sales definition in an Ossie model, query its Databricks-backed dataset, and evaluate that definition against an equivalent dataset on another supported engine. Source mappings, dialect behavior, and results still need checking in each environment.
 
-This workflow does not establish automatic reuse of Genie Ontology snippets, Pages, authority rankings, or approvals. Those remain separate platform artifacts unless an explicit integration demonstrates otherwise. The <a href="https://dosi.datus.ai/connectors/databricks/" rel="nofollow noopener">DOSI Databricks connector reference</a> confirms SQL connectivity, not a Genie Ontology synchronization service. Likewise, Datus model validation and knowledge-base synchronization do not amount to the steward approval process described in the native offerings.
+This workflow does not establish automatic reuse of Unity Ontology snippets, Pages, authority rankings, or approvals. Those remain separate platform artifacts unless an explicit integration demonstrates otherwise. The <a href="https://dosi.datus.ai/connectors/databricks/" rel="nofollow noopener">DOSI Databricks connector reference</a> confirms SQL connectivity, not a Genie Ontology synchronization service. Likewise, Datus model validation and knowledge-base synchronization do not amount to the steward approval process described in the native offerings.
 
 ### For other warehouse users: build shared context around the stack you have
 
@@ -141,7 +151,9 @@ Datus's vendor-neutral runtime gives teams an alternative to making one warehous
 
 DOSI supports Datus-specific semantics carried in Ossie's extension mechanism; other consumers may ignore them. Its <a href="https://dosi.datus.ai/datus-extensions/" rel="nofollow noopener">extension contract</a> explains why an export needs execution checks. Separately, teams need ownership, review, permissions, and a process for changing definitions. Datus Agent is open source, while DOSI uses Elastic License 2.0; the open standard and engine license are distinct facts.
 
-## Evaluate one disputed metric before choosing a platform
+## Conclusion
+
+**Evaluate one disputed metric before choosing a platform.**
 
 A useful proof of concept starts with a question your team already disagrees about. For the retailer, collect Finance's net-sales definition, a competing report, the SQL behind each, and a small dataset that includes refunds, test orders, and a period boundary. Ask the business owner to state the intended result before running the Agent.
 
@@ -153,11 +165,11 @@ Keep the definition, model version, query scope, generated SQL, and returned res
 
 ### Is Snowflake Business Ontology generally available?
 
-As of November 12, 2026, Snowflake's announcement says public preview is coming soon. Its engineering article describes Business Ontology as private preview. Treat the described capabilities according to those availability statements and confirm access for the account being evaluated.
+Snowflake lists Business Ontology as an open preview rolling out in phases. Confirm that your account has access before relying on it in a proof of concept.
 
-### Is every Genie Ontology component generally available?
+### What happened to Databricks Genie Ontology?
 
-No. The November 11 announcement makes Genie Ontology GA, but labels external knowledge sources Beta and Ontology Manager as coming in Beta. Component-level availability matters when a proof of concept depends on a particular source or curation interface.
+Databricks renamed it Unity Ontology in December 2026. Genie continues to use the knowledge your team has curated. If you are following an older guide, look for the same domains, Pages, snippets, and Metric Views in Unity Catalog.
 
 ### Does a business ontology replace a semantic layer?
 
