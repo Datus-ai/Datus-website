@@ -1,9 +1,9 @@
 ---
 title: "What Is Headless BI? Shared Metrics Beyond Dashboards"
-description: "Headless BI separates business metrics from dashboards so apps and AI agents can use them too. Learn when it helps, where it breaks, and how to test it."
+description: "What is a headless dashboard? See how headless BI separates metrics from charts, compare it with an embedded report, and test one definition across tools."
 author: "Evan Paul"
 date: 2026-10-15
-lastmod: 2026-10-15
+lastmod: 2026-12-18
 head:
   - - meta
     - name: keywords
@@ -13,7 +13,7 @@ head:
       content: "What Is Headless BI? Shared Metrics Beyond Dashboards"
   - - meta
     - property: og:description
-      content: "Headless BI separates business metrics from dashboards so apps and AI agents can use them too. Learn when it helps, where it breaks, and how to test it."
+      content: "What is a headless dashboard? See how headless BI separates metrics from charts, compare it with an embedded report, and test one definition across tools."
   - - meta
     - property: og:type
       content: article
@@ -42,7 +42,11 @@ head:
 
 **Headless BI separates the meaning and calculation of business metrics from any one dashboard interface.** A shared semantic layer defines a metric such as net revenue, accepts a request for it, and returns a result to the application that asked. That application decides whether to show a chart, a table, or an answer in a conversation.
 
-The idea is simple. Making it useful is harder: the same number must still mean the same thing when it reaches different tools. Headless BI is a way to organize that work, not a guarantee that every interface will agree automatically.
+## What is a headless dashboard?
+
+A **headless dashboard** is a display built on a separate analytics service. The application draws the charts. The service supplies the metrics. A developer can change the layout or replace the chart library without rewriting the revenue calculation.
+
+Imagine a customer portal that displays net revenue. Embedding a complete BI report puts another tool’s charts inside the portal. With a headless approach, the portal requests net revenue and draws its own chart. Either can work. To tell which setup you have, ask **who renders the chart and where the formula lives**.
 
 ## What does “headless” mean in BI?
 

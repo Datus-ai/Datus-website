@@ -1,9 +1,9 @@
 ---
 title: "What Is Conversational BI? From Questions to Trusted Metrics"
-description: "Learn how conversational BI answers business questions, check a multi-turn example, and evaluate how metrics, filters, and context stay consistent across turns."
+description: "See how conversational BI handles follow-up questions in Looker and Databricks Genie. Try a revenue example that tests filters, context and an explicit reset."
 author: "Evan Paul"
 date: 2026-10-12
-lastmod: 2026-11-04
+lastmod: 2026-12-18
 head:
   - - meta
     - name: keywords
@@ -13,7 +13,7 @@ head:
       content: "What Is Conversational BI? From Questions to Trusted Metrics"
   - - meta
     - property: og:description
-      content: "Learn how conversational BI answers business questions, check a multi-turn example, and evaluate how metrics, filters, and context stay consistent across turns."
+      content: "See how conversational BI handles follow-up questions in Looker and Databricks Genie. Try a revenue example that tests filters, context and an explicit reset."
   - - meta
     - property: og:type
       content: article
@@ -56,7 +56,16 @@ Natural language makes asking easier. It does not automatically make the answer 
 
 This connection between conversation and business definitions is not new. An <a href="https://research.ibm.com/publications/conversational-bi-an-ontology-driven-conversation-system-for-business-intelligence-applications" rel="nofollow noopener">IBM research paper on conversational BI</a> describes building dialogue around an underlying business model. Today's language models make the interaction more flexible, but the need for shared meaning remains.
 
-As of November 2026, <a href="https://docs.cloud.google.com/looker/docs/conversational-analytics-looker-data" rel="nofollow noopener">Looker’s documentation</a> describes follow-up questions that refine earlier results within the active conversation, including clarification when a field is ambiguous. This is a useful capability to evaluate if your business definitions already live in Looker. It does not imply that context persists across separate conversations or that other products behave identically.
+## Which analytics assistants handle follow-up questions?
+
+Two examples are **Looker Conversational Analytics** and **Databricks Genie**. Both document how to refine a question within a conversation. What matters for your team is which parts of the previous answer carry forward.
+
+| Assistant | What to try in the same conversation |
+| --- | --- |
+| <a href="https://docs.cloud.google.com/looker/docs/conversational-analytics-looker-data" rel="nofollow noopener">Looker Conversational Analytics</a> | Ask for revenue, then narrow it to Europe. If several region fields exist, check which one the assistant uses or asks you to clarify. |
+| <a href="https://docs.databricks.com/aws/en/genie-agents/talk-to-genie" rel="nofollow noopener">Databricks Genie</a> | Refine the first answer with a channel breakdown. Check the query to see whether the date range and region stayed in scope. |
+
+Try a reset too. After “Only Europe,” say “Now show all regions for the same quarter.” In the [worked conversation](#what-a-useful-conversation-looks-like) below, the total should return from $600 to $1,200. A tool that remembers every filter can be just as misleading as one that forgets them all.
 
 ## How it differs from dashboards and agentic analytics
 
