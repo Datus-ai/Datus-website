@@ -1,6 +1,8 @@
 ---
 title: "Ontology for AI Agents: Five Approaches to Business Context"
-description: "Compare five approaches to ontology for AI agents, with a business example, semantic layer distinctions, and guidance on choosing and reusing domain models."
+description: "Which freezer held the ice cream? See how ontology for AI agents connects business records, then compare five ways to model relationships and metrics."
+heroImage: "/images/ontology-for-ai-agents-five-approaches/lakeshore-freezers.jpg"
+heroImageAlt: "Vanilla ice cream beside two Seattle Market freezers. Only one has a temperature alert. Which one held the ice cream?"
 author: "Joanna He"
 date: 2026-10-15
 lastmod: 2026-12-18
@@ -14,7 +16,7 @@ head:
       content: "Ontology for AI Agents: Five Approaches to Business Context"
   - - meta
     - property: og:description
-      content: "Compare five approaches to ontology for AI agents, with a business example, semantic layer distinctions, and guidance on choosing and reusing domain models."
+      content: "Which freezer held the ice cream? See how ontology for AI agents connects business records, then compare five ways to model relationships and metrics."
   - - meta
     - property: og:type
       content: article
@@ -23,7 +25,7 @@ head:
       content: https://datus.ai/blog/ontology-for-ai-agents-five-approaches/
   - - meta
     - property: og:image
-      content: https://datus.ai/images/ontology-for-ai-agents-five-approaches/cover-business-meaning.svg
+      content: https://datus.ai/images/ontology-for-ai-agents-five-approaches/lakeshore-freezers.jpg
   - - meta
     - name: twitter:card
       content: summary_large_image
@@ -36,21 +38,27 @@ head:
 
 ## TL;DR
 
-An ontology gives AI agents explicit business entities, relationships, and rules; a semantic layer defines calculations. Compare five approaches by the question your agent gets wrong, then connect the model to data your team can verify.
+An ontology tells an AI agent how business objects relate. A semantic layer tells it how to calculate a metric. At Seattle Market, the agent can calculate the ice cream shortfall. To say which freezer held it, the agent needs one more relationship.
 
 ## What is ontology for AI agents?
 
-**An ontology for AI agents is a machine-readable model of business entities, their properties, relationships, and constraints.** It gives an agent a vocabulary for interpreting a request and finding relevant data. A semantic layer complements it by defining calculations, so the agent can connect *who or what* to *how much*.
+**An ontology for AI agents is a machine-readable model of business entities, their properties, relationships, and constraints.** It gives an agent a way to check which records belong together and where the evidence runs out.
 
-Imagine a procurement agent receives this request: “Show addressable spend for Acme this quarter, and identify contracts that need review.” The raw data is scattered across a purchase-order table, a supplier master, contract files, and a reporting model. The supplier master contains both `Acme Corp` and `Acme Corporation Ltd.`; the contracts use a third legal name. The purchase-order table includes taxes and cancelled orders, while the spend dashboard excludes both.
+In the [Lakeshore Retail demo](/solutions/ontology/#lakeshore-demo), a fictional store called Seattle Market has two freezers. One ran warm. The manager asks, **“Was our vanilla ice cream in that freezer?”**
 
-The agent has at least three separate tasks. It must identify **the supplier** despite several names. It must calculate **addressable spend** using the agreed filters and time window. And it must decide **which contracts this user may inspect** before it makes a recommendation. Good SQL generation solves only part of this problem. The differences between the five approaches become clearer when you ask where each one places these decisions.
+The number eight appears twice in the [inventory report](/templates/retail-inventory-analysis/#demo). From 18:10 to 18:45 UTC, freezer `RU-SEA-01` recorded **eight readings** above its temperature limit. At 18:50 UTC the store had **eight units** of Vanilla Bean Ice Cream on hand. Join those records on the store ID alone and every frozen product in the store could appear next to the same alert.
 
-In this example, procurement has verified that both names refer to the same supplier. The agent can follow that mapping to the purchase orders, then apply the spend definition. If the mapping is missing, it should ask which entity the buyer means before combining the records.
+![The ice cream inventory and freezer RU-SEA-01 both link to Seattle Market. The records lack a storage assignment linking the ice cream to that freezer during the alert.](/images/ontology-for-ai-agents-five-approaches/lakeshore-storage.svg)
 
-The interesting disagreement is not whether meaning matters. It is **where that meaning should live**. The five approaches below are a map of that design choice, adapted from my earlier Medium essay. They are categories of architecture, not a ranking of products.
+The [ontology](/templates/lakeshore-retail/ontology.yaml) connects the inventory to a store through `stocked_at`. It connects the freezer to a store through `operates_at`. Both paths lead to Seattle Market. Neither records which freezer held the ice cream during the alert.
 
-![A warehouse and an AI agent connect through shared business meaning, represented by a small network of metrics, entities, and relationships.](/images/ontology-for-ai-agents-five-approaches/cover-business-meaning.svg)
+I’d want the agent to ask for one specific record.
+
+> I can confirm the alert at Seattle Market. I can’t tell which freezer held the ice cream. Can you check the storage log for RU-SEA-01 between 18:10 and 18:45 UTC?
+
+Ask **“How far below safety stock are we?”** and the same records are enough. The [semantic model](/templates/lakeshore-retail/model.yaml) compares the target of 20 units with the 8 on hand. The shortfall is **12 units**. That calculation holds whichever freezer the store used.
+
+So where should a team keep these relationships and calculations? I’ll compare five approaches, adapted from my earlier Medium essay.
 
 ## The money has arrived. The vocabulary hasn’t.
 
@@ -62,7 +70,7 @@ On the other side, practitioners still have to explain which kind of “meaning�
 
 The money has arrived. The vocabulary hasn’t.
 
-That gap is the tell. Organizations are investing in semantic skills while they are still deciding where business meaning should live. For years, data teams asked whether an agent could *find* the right data. Now they also need to ask whether the agent knows what it found. A table named `suppliers` does not explain whether “Acme Corp” and “Acme Corporation Ltd.” are one supplier. A column named `revenue` does not say whether refunds count. An agent can produce valid SQL and still answer the wrong business question.
+Organizations are investing in semantic skills while they are still deciding where business meaning should live. For years, data teams asked whether an agent could *find* the right data. Now they also need to ask whether the agent knows what it found. At Seattle Market a perfectly valid SQL join can put the right alert next to the wrong product.
 
 ## Ontology, semantic layer, and knowledge graph: four related jobs
 
@@ -70,14 +78,12 @@ The words in this space often overlap. I find it helpful to separate the job eac
 
 | Layer | Primary question | Example |
 | --- | --- | --- |
-| **Semantic layer** | How do we calculate a trusted answer? | Define net revenue with agreed filters, grain, and joins. |
-| **Ontology** | What entities exist, and how may they relate? | Define `Supplier`, `Contract`, and the relationship between them. |
-| **Knowledge graph** | Which specific entities and relationships do we know about? | Link a supplier record to its contracts and subsidiaries. |
-| **Runtime context** | Which definitions and data apply to this request now? | Check a user's access, the relevant domain, and the current model version. |
+| **Semantic layer** | How do we calculate a metric? | Calculate the shortfall for each product at each store using the same inventory snapshot. |
+| **Ontology** | Which relationships can we follow? | An inventory position refers to a product and a store. A temperature reading belongs to a refrigeration unit. |
+| **Knowledge graph** | Which specific connections do we know about? | Represent the fact that freezer `RU-SEA-01` operates at Seattle Market. |
+| **Runtime context** | Which records apply to this request? | Use the selected store, the alert window, and the records the manager may access. |
 
 These are working distinctions, not universally accepted product names. A [knowledge graph](/blog/what-is-ontology/) may carry ontology rules; a [semantic layer](/blog/what-is-semantic-layer/) may model entities as well as metrics. The boundaries matter when an agent moves from a label to a query or an action. The model should be able to show which definition and relationship it used.
-
-Consider “addressable spend by supplier.” The ontology helps identify which supplier entities count as the same organization. The semantic layer defines the spend metric and its grain. The context around the request determines which contracts the user may see. Each layer answers a different part of one business question.
 
 ## What practitioners are arguing about
 
@@ -139,7 +145,9 @@ The question here extends beyond “can the agent explain this entity?” to “
 
 ## One question, five different places to resolve it
 
-Back to Acme. Where would you correct the supplier mapping if the agent missed a contract? The answer depends on which system owns that relationship.
+At Seattle Market, two records shared a store ID and still needed a storage log to connect them. Procurement presents the reverse problem. Two different names can refer to the same supplier.
+
+Suppose a buyer asks, **“Show addressable spend for Acme this quarter and identify contracts that need review.”** Procurement has verified that `Acme Corp` and `Acme Corporation Ltd.` refer to one supplier. Where would you record that decision so the agent finds both sets of orders the next time someone asks?
 
 ### How an ontology-driven agent uses the model
 

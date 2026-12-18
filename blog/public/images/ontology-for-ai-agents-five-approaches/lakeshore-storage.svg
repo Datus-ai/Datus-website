@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 480" width="840" height="480" role="img" aria-labelledby="title desc">
+  <title id="title">Which freezer held the ice cream at Seattle Market?</title>
+  <desc id="desc">The inventory and refrigeration records both identify Seattle Market. Eight units of vanilla ice cream were in stock at 18:50 UTC. Freezer RU-SEA-01 had eight above-limit readings between 18:10 and 18:45 UTC. A storage log would show whether the ice cream was in that freezer at the time.</desc>
+  <defs>
+    <pattern id="dots" width="15" height="15" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#3c299f" opacity=".12"/>
+    </pattern>
+    <clipPath id="pint"><path d="M-46 0H46L36 63Q0 76-36 63Z"/></clipPath>
+    <g id="flake" stroke="currentColor" fill="none" stroke-width="3" stroke-linecap="round">
+      <path d="M0-16V16M-14-8L14 8M-14 8L14-8M-5-12L0-8L5-12M-5 12L0 8L5 12"/>
+    </g>
+  </defs>
+  <rect width="840" height="480" rx="20" fill="#faf9f4"/>
+  <path d="M0 0H840V397H0Z" fill="url(#dots)"/>
+  <g fill="none" stroke="#4935dc" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.5">
+    <path d="M183 164V90Q183 65 211 65H344M657 164V90Q657 65 629 65H496"/>
+    <path d="M335 57L345 65L335 73M505 57L495 65L505 73"/>
+    <circle cx="183" cy="164" r="5" fill="#faf9f4"/>
+    <circle cx="657" cy="164" r="5" fill="#faf9f4"/>
+  </g>
+  <g transform="translate(420 64)" stroke="#22204e" stroke-width="3" stroke-linejoin="round">
+    <rect x="-48" y="-16" width="96" height="53" rx="2" fill="#e4e1ff"/>
+    <path d="M-37 37V6H-12V37M-1 5H37V24H-1Z" fill="#fff"/>
+    <path d="M-38-34H38L55-11V-7Q44 7 33-7Q22 7 11-7Q0 7-11-7Q-22 7-33-7Q-44 7-55-7V-11Z" fill="#fff"/>
+    <path d="M-37-33L-53-11V-7Q-44 4-33-7V-11L-23-33ZM-8-33L-11-11V-7Q0 4 11-7V-11L8-33ZM23-33L33-11V-7Q44 4 53-7V-11L37-33Z" fill="#4935dc" stroke="none"/>
+    <path d="M-56 37H56" stroke-linecap="round"/>
+  </g>
+  <g text-anchor="middle" font-family="Arial,Helvetica,sans-serif" fill="#201e43">
+    <text x="420" y="139" font-size="30" font-weight="700">Seattle Market</text>
+    <g fill="#4732c5" font-family="Menlo,Consolas,monospace" font-size="22">
+      <rect x="92" y="98" width="182" height="35" fill="#faf9f4"/>
+      <text x="183" y="122">stocked_at</text>
+      <rect x="562" y="98" width="190" height="35" fill="#faf9f4"/>
+      <text x="657" y="122">operates_at</text>
+    </g>
+    <g transform="translate(183 228)" stroke="#22204e" stroke-width="3" stroke-linejoin="round">
+      <ellipse cy="68" rx="64" ry="7" fill="#dbd7fa" stroke="none"/>
+      <path d="M-42-4Q-46-23-31-27Q-25-45-8-40Q10-57 25-36Q44-33 41-6Z" fill="#ffdda6"/>
+      <path d="M-27-25Q-16-38-4-30M5-37Q18-43 22-30" stroke="#fff9e4" stroke-width="6" stroke-linecap="round" fill="none"/>
+      <g clip-path="url(#pint)" stroke="none">
+        <rect x="-47" width="94" height="75" fill="#fffefd"/>
+        <path d="M-87 65L-30-11M-51 70L10-10M-13 75L50-9M25 77L85-3" stroke="#4935dc" stroke-width="18"/>
+      </g>
+      <path d="M-46 0H46L36 63Q0 76-36 63Z" fill="none"/>
+      <rect x="-51" y="-10" width="102" height="13" rx="6" fill="#fcfaff"/>
+    </g>
+    <g transform="translate(657 237)" stroke="#22204e" stroke-width="3" stroke-linejoin="round">
+      <ellipse cy="60" rx="66" ry="7" fill="#dbd7fa" stroke="none"/>
+      <rect x="-43" y="-55" width="86" height="115" rx="6" fill="#9d99ee"/>
+      <rect x="-33" y="-45" width="66" height="86" rx="3" fill="#e3efff"/>
+      <path d="M-24-14V9M-23 50H23" stroke-linecap="round" stroke-width="5"/>
+      <use href="#flake" color="#4033b8" x="4" y="-2"/>
+      <circle cx="45" cy="-37" r="20" fill="#ff7138" stroke="#faf9f4"/>
+      <path d="M45-48V-36M45-28V-28" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    <path d="M255 232H380M460 232H585" fill="none" stroke="#ce5018" stroke-width="3.5" stroke-dasharray="5 9" stroke-linecap="round"/>
+    <circle cx="420" cy="232" r="32" fill="#ffdfc2" stroke="#ce5018" stroke-width="2.5"/>
+    <text x="420" y="246" font-weight="700" font-size="41" fill="#9e370b">?</text>
+    <text x="420" y="300" font-size="25" font-weight="700" fill="#9e370b">Stored here?</text>
+    <g font-weight="700" font-size="27">
+      <text x="183" y="339">Vanilla ice cream</text>
+      <text x="657" y="339">Freezer RU-SEA-01</text>
+    </g>
+    <g font-size="23" fill="#474363">
+      <text x="183" y="372">8 units at 18:50</text>
+      <text x="657" y="372">8 readings above limit</text>
+    </g>
+    <rect x="19" y="396" width="802" height="67" rx="12" fill="#eae7ff"/>
+    <text x="420" y="438" font-size="24" fill="#302277"><tspan font-weight="700">Missing evidence</tspan> · Storage log for 18:10–18:45 UTC</text>
+  </g>
+</svg>
