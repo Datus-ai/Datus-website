@@ -37,6 +37,7 @@ import TermsPage from "./pages/policies/terms/Page";
 import SecurityPage from "./pages/security/Page";
 import SupportPage from "./pages/support/Page";
 import OsiFieldMappingPage from "./pages/osi-field-mapping/Page";
+import RowSecurityPage from "./pages/tools/row-level-security-test/Page";
 import OsiPlaygroundPage from "./pages/tools/osi-playground/Page";
 import SemanticConverterPage from "./pages/tools/semantic-model-converter/Page";
 import { CONVERTER_PATHS } from "./modules/semantic-converter/routes";
@@ -107,6 +108,7 @@ const PAGES: { path: string; page: () => JSX.Element }[] = [
   { path: "/security/", page: () => <SecurityPage /> },
   { path: "/support/", page: () => <SupportPage /> },
   { path: "/osi-field-mapping/", page: () => <OsiFieldMappingPage /> },
+  { path: "/tools/row-level-security-test/", page: () => <RowSecurityPage /> },
   { path: "/tools/osi-playground/", page: () => <OsiPlaygroundPage /> },
   ...CONVERTER_PATHS.map((path) => ({ path, page: () => <SemanticConverterPage /> })),
   { path: "/glossary/", page: () => <GlossaryPage /> },

@@ -24,6 +24,12 @@ export type PageMeta = {
 };
 
 export const ZH_PAGE_META: Record<string, PageMeta> = {
+  "/tools/row-level-security-test/": {
+    title: "AI 分析行级权限测试与验收样例 | Datus",
+    description: "切换四种身份，核对 AI 问答、实时看板和 CSV 导出时可见的订单。下载虚构订单、基准 SQL 和 12 项行级权限核查表，在自己的测试环境中复算。",
+    ogTitle: "AI 分析行级权限测试与验收样例 | Datus",
+    ogDescription: "用相同的复购率问题核查不同角色可见的订单，下载样例数据、基准 SQL 和权限核查表。",
+  },
   "/newsletter/submitted/": {
     title: "请查收确认邮件 | Datus",
     description: "请打开 Datus 发来的确认邮件，通过邮件中的链接验证邮箱。",

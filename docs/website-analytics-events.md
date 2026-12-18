@@ -58,7 +58,19 @@ login, and Studio's own GA choice and measurement configuration. Website UTM
 handoff does not by itself establish a cross-domain GA session or backend signup
 record. Do not infer registrations or activation from website link clicks.
 
+## Row-level security example
+
+On the English and Chinese row-level security test pages, `rls_example_action`
+records a cell selection (`inspect`), a scenario choice (`scenario`) or a
+request for the generated ZIP (`download_request`). The payload includes
+only the action, public page path, locale and transport type. The production
+host and analytics consent checks apply. A request does not confirm the file
+was saved. These interactions are separate from forms and sales enquiries.
+
 ## Verification
+
+- `node scripts/test-row-security.mjs` after a full build checks the example,
+  downloaded files, internal links and event isolation in a local browser.
 
 - `npm run test:analytics-host`: real browser origin/SDK/CTA/lead isolation;
   all external requests intercepted.

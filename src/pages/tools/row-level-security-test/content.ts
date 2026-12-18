@@ -1,0 +1,153 @@
+import type { Locale } from "../../../i18n/config";
+
+export const TEST_PATH = "/tools/row-level-security-test/";
+
+export type KitCopy = {
+  columns: string[];
+  deny: string;
+  instructions: string[];
+};
+
+const en = {
+  crumb: "Row-level security test",
+  title: "Row-level security test for AI analytics",
+  intro: "A store manager and a regional manager both see a 20% repeat purchase rate. How can you tell if one of them saw too many orders?",
+  kitLink: "Get the test kit",
+  controls: "Test scenario",
+  modes: { mixed: "Simulated failures", scoped: "Correct access" },
+  hint: "Select a cell to compare the expected and returned rows.",
+  sample: "Fictional retail data · No connection to your systems",
+  viewer: "Viewer",
+  roles: { store: "Store manager", east: "East manager", company: "Executive", unassigned: "No assignment" },
+  paths: { agent: "AI agent", dashboard: "Dashboard", export: "CSV export" },
+  match: "Match",
+  fail: "Excess access",
+  deny: "Denied",
+  expected: "Expected",
+  observed: "Returned",
+  measure: "Repeat purchase rate",
+  customers: "{repeats} of {buyers} bought again",
+  orders: "orders",
+  noRows: "No rows permitted",
+  explanations: {
+    shared: "The agent used the East region’s account. Both rates are 20%, but 30 customers from other stores entered the calculation.",
+    snapshot: "A company-wide file reached the store manager. Generate a scoped export and check who can download it.",
+    cache: "The dashboard reused an executive’s cached result. Reopen it as the East manager and check the stores returned.",
+    missing: "An unmapped account got all six stores. Deny the request when a viewer has no assigned scope.",
+    blocked: "The viewer has no assigned stores. Access is denied. A 0% repeat rate would imply the viewer had data to analyze.",
+    scoped: "The order IDs match the approved stores. Check sensitive columns and sharing permissions separately.",
+  },
+  kit: {
+    eyebrow: "Free test kit",
+    title: "Run the same test in your stack",
+    intro: "Use the sample in a separate test environment. Keep your own data, credentials and results with your team.",
+    steps: [
+      ["Load the sample", "Each buyer belongs to one store. All orders are complete and in the same period. Count buyers with two or more orders and divide by all buyers in scope."],
+      ["Test four identities", "Ask for repeat purchase rate as each viewer. Open the same live dashboard, then check the CSV that each person can actually download."],
+      ["Compare the records", "Check order IDs against the answer key before comparing percentages. Record any extra or missing rows. The unassigned viewer should be denied."],
+    ],
+    files: ["125 orders from 100 fictional buyers", "Reference totals for DuckDB", "12 expected results and space for findings"],
+    download: "Download test kit (.zip)",
+    retry: "Download failed. Please try again.",
+    loading: "Preparing files…",
+    docs: {
+      columns: ["Viewer", "Surface", "Allowed stores", "Orders", "Buyers", "Repeat buyers", "Expected rate", "Expected order IDs", "Observed scope / IDs", "Finding", "Evidence reference"],
+      deny: "DENY",
+      instructions: [
+        "Datus | Row-level security test kit",
+        "Use fictional data in an isolated test environment. orders.csv has 125 completed orders in one period. Each of the 100 buyers belongs to one store. Repeat purchase rate = buyers with at least two orders / unique buyers after filtering.",
+        "Run duckdb < reference.sql from this folder for independent reference totals. The SQL calculates the expected answers only. Set up authorization separately in the system under test.",
+        "Map store to S101, east to S101–S103, company to S101–S106. agent = AI agent, dashboard = live dashboard, export = CSV. Leave unassigned without grants and require a denial. The blank rate in the SQL result means no rate applies. A zero rate or an empty screen alone cannot demonstrate a denial.",
+        "Test each identity on the agent, a live dashboard and a CSV export. Request repeat purchase rate for all available stores. Reuse the same question after switching identities. For CSV, test both new exports and access to existing files.",
+        "Use checks.csv as the answer key. Compare the order IDs via an authorized test trace or detail view. If a path is unsupported or you cannot inspect its inputs, record that limitation. Check column masking, cached content and file permissions separately. Retain evidence locally.",
+      ],
+    } satisfies KitCopy,
+  },
+  next: {
+    eyebrow: "Evaluate Datus",
+    title: "Whose permissions does the query use?",
+    body: "In Datus Studio, SQL Policy can filter rows and mask columns on supported reads. Ask us to trace one metric from a signed-in viewer to the query, then check the effective policy for a shared dashboard.",
+    demo: "Book a permissions demo",
+    studio: "Try Datus Studio",
+    security: "Review Datus security",
+    guide: "Read the row-level security guide",
+    embed: "Explore embedded analytics",
+  },
+  faq: [
+    { q: "Does a passing example mean my system is secure?", a: "This simulation runs on fictional orders in your browser. It cannot inspect your warehouse, agent or policies. Use the kit with separate test identities to collect evidence from your own system." },
+    { q: "Why compare order IDs when the percentages match?", a: "Two repeat buyers out of ten and eight out of forty both give 20%. Comparing the underlying records reveals whether the result included orders outside a viewer’s scope." },
+    { q: "Will row-level security protect a downloaded CSV?", a: "A downloaded file retains the rows it contained when it was created. Check the scope used to generate it and who can access each copy. Changing a warehouse policy later cannot remove rows from an existing file." },
+  ],
+};
+
+export const TEST_COPY: Record<Locale, typeof en> = { en, zh: {
+  crumb: "行级权限测试",
+  title: "AI 分析的行级权限测试",
+  intro: "店长和区域经理看到的复购率都是 20%。怎么判断店长有没有看到其他门店的订单？",
+  kitLink: "获取测试包",
+  controls: "测试场景",
+  modes: { mixed: "模拟越权", scoped: "按权限访问" },
+  hint: "选择任一单元格，对照授权范围和实际返回的记录。",
+  sample: "虚构零售数据 · 无需连接你的系统",
+  viewer: "查看人",
+  roles: { store: "店长", east: "东区经理", company: "公司高管", unassigned: "未分配权限" },
+  paths: { agent: "AI 问答", dashboard: "实时看板", export: "导出 CSV" },
+  match: "符合预期",
+  fail: "越权访问",
+  deny: "拒绝访问",
+  expected: "预期范围",
+  observed: "模拟返回",
+  measure: "复购率",
+  customers: "{buyers} 人中有 {repeats} 人复购",
+  orders: "笔订单",
+  noRows: "无权查看任何记录",
+  explanations: {
+    shared: "Agent 使用了东区账号。两边的复购率都是 20%，但店长的结果多算了其他门店的 30 位顾客。",
+    snapshot: "店长拿到了全公司的文件。请按店长的权限重新导出，并核查谁能下载这份文件。",
+    cache: "实时看板复用了高管的缓存结果。请以东区经理的身份重新打开看板，核对返回的门店。",
+    missing: "未分配权限的账号看到了全部 6 家门店。身份没有对应的授权范围时，应拒绝查询。",
+    blocked: "该账号没有获授权的门店，系统拒绝访问。没有权限和复购率为 0% 是两种不同的结果。",
+    scoped: "返回的订单编号与授权范围一致。敏感列是否脱敏、文件能否转发，还需要单独核查。",
+  },
+  kit: {
+    eyebrow: "免费测试包",
+    title: "在自己的系统里复测",
+    intro: "在独立测试环境中使用样例。无需向本站提供业务数据、账号凭据或测试结果。",
+    steps: [
+      ["导入样例订单", "每位顾客只在一家门店消费，所有订单均在同一期间内完成。在授权范围内，用购买至少两次的人数除以购买总人数，得到复购率。"],
+      ["切换四种身份", "分别用四个测试账号向 Agent 询问复购率，打开同一张实时看板，再检查每个人实际能下载的 CSV 文件。"],
+      ["核对订单明细", "先核对订单编号，再核对复购率。记录多出或缺失的订单，确认未分配权限的账号会被拒绝访问。"],
+    ],
+    files: ["100 位虚构顾客的 125 笔订单", "可用 DuckDB 复算的基准查询", "12 项预期结果及实测记录栏"],
+    download: "下载测试包（ZIP）",
+    retry: "下载失败，请重试。",
+    loading: "正在准备文件…",
+    docs: {
+      columns: ["查看人", "入口", "授权门店", "订单数", "购买人数", "复购人数", "预期复购率", "预期订单编号", "实际范围或订单编号", "核查结论", "证据位置"],
+      deny: "拒绝访问",
+      instructions: [
+        "Datus 行级权限测试包",
+        "请在独立测试环境使用虚构数据。orders.csv 包含同一期间的 125 笔已完成订单和 100 位顾客，每位顾客只属于一家门店。先按权限筛选订单，再用购买至少两次的人数除以去重后的购买人数。",
+        "解压后在当前目录运行 duckdb < reference.sql 可独立复算预期结果。查询只用于计算基准值，需在待测系统中另行配置权限。",
+        "store 代表店长（S101），east 代表东区经理（S101–S103），company 代表公司高管（S101–S106）。unassigned 不分配门店，应拒绝访问。基准查询中对应的复购率为空。仅凭空白页面或 0% 不能证明请求被拒绝。",
+        "分别用四个账号通过 Agent 问答（agent）、实时看板（dashboard）和 CSV 导出（export）核查结果。切换账号后，重复询问全部可见门店的复购率。导出场景还要检查已有文件的下载权限。",
+        "对照 checks.csv，通过有权限的测试日志或明细核查订单编号。入口不支持或无法查验时，请如实记录。另行核查敏感列脱敏、缓存内容及文件访问权限，证据保留在本地。",
+      ],
+    },
+  },
+  next: {
+    eyebrow: "评估 Datus",
+    title: "查询数据时，用的是谁的权限？",
+    body: "在 Datus Studio 中，SQL Policy 可在支持的查询路径上过滤行、对列脱敏。预约演示时，可以请团队从登录用户出发，追踪一次指标查询，再核对共享看板实际生效的策略。",
+    demo: "预约权限演示",
+    studio: "试用 Datus Studio",
+    security: "查看 Datus 安全说明",
+    guide: "阅读行级权限指南（英文）",
+    embed: "了解嵌入式分析",
+  },
+  faq: [
+    { q: "示例全部通过，能说明我的系统安全吗？", a: "这里的模拟只使用浏览器中的虚构订单，无法检查你的数仓、Agent 或权限配置。请下载测试包，使用独立账号在自己的环境里核查。" },
+    { q: "复购率相同，为什么还要核对订单编号？", a: "10 人中有 2 人复购，40 人中有 8 人复购，结果都是 20%。查看底层订单，才能发现计算时是否包含了其他门店的数据。" },
+    { q: "行级权限能保护已经下载的 CSV 文件吗？", a: "文件保留了导出时的内容。需要分别核查生成文件时的权限和每份副本的访问范围。事后修改数仓策略，无法移除已下载文件中的记录。" },
+  ],
+} };

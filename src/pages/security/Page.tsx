@@ -284,7 +284,9 @@ export default function SecurityPage() {
                 );
               })}
             </div>
-            <p className="security-control-note">{t.controls.note}</p>
+            <p className="security-control-note">{t.controls.note}{" "}
+              <a className="link-arrow" href={l("/tools/row-level-security-test/")}>{t.controls.test} <ArrowRight size={14} aria-hidden="true" /></a>
+            </p>
           </div>
         </section>
 
