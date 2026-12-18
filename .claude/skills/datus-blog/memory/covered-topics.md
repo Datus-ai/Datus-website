@@ -232,6 +232,7 @@ Data Contract, Medallion Architecture, Change Data Capture.
 
 ### osi-vs-dbt-metricflow
 - Title: OSI vs dbt MetricFlow: Key Differences & Why It Matters for AI Agents
+- Refreshed 2026-12-18: Link the dbt manifest step to the practical walkthrough and show how to check the converted metric at the same grain.
 - Target keyword: OSI vs dbt MetricFlow (OSI vs MetricFlow, Apache Ossie, dbt MetricFlow, MetricFlow to OSI converter, semantic layer standard)
 - Angle: definition (interchange format) vs execution (metric runtime); 6-dimension key-differences table; author→convert→interchange→consume converter flow; when-to-use-which/both decision; AI-agent angle (OSI prevents mis-recognition, MetricFlow prevents mis-execution); 5 misconceptions. Distinct from existing osi-vs-metricflow (concept-level standard-vs-engine) — now reciprocally cross-linked + differentiated to avoid split ranking
 - Source direction: operator draft 34-osi-vs-dbt-metricflow.md

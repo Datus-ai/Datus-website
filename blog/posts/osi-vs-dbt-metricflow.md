@@ -3,7 +3,7 @@ title: "Apache Ossie (OSI) vs dbt MetricFlow: Key Differences & Why It Matters f
 description: "Apache Ossie (formerly Open Semantic Interchange, OSI) vs dbt MetricFlow: definition vs execution, portability, and why both matter for AI agents."
 author: "Evan Paul"
 date: 2026-08-05
-lastmod: 2026-10-30
+lastmod: 2026-12-18
 head:
   - - meta
     - name: keywords
@@ -100,7 +100,9 @@ The authoring step stays in MetricFlow. A team defines a `net_revenue` metric as
 
 For the conversion step, the [official dbt converter](https://github.com/apache/ossie-converters/tree/main/dbt) takes a compiled `semantic_manifest.json` and produces Ossie YAML. The reverse direction produces a semantic manifest. Raw dbt project YAML is not the input for this importer; inspect conversion issues rather than assuming all metric types and semantics survive unchanged.
 
-The interchange step is where portability becomes real. That OSI document can be handed to any tool that implements the specification — a BI tool, a catalog, another semantic layer, or an AI agent — without re-authoring the definition. The consume step closes the loop: the downstream tool reads the document, understands what `net_revenue` means, and executes it with its own engine. Author once, consume anywhere is the pattern the standard was built for.
+To try this with your own project, follow the [dbt manifest conversion walkthrough](/blog/convert-semantic-models-to-ossie/#4.-use-the-compiled-semantic-artifact-for-dbt). Compare a day with a refund and a day without one. Run the same date range and grouping in both systems, then check each daily value of `net_revenue`. A matching monthly total can hide a refund assigned to the wrong day.
+
+The downstream tool must be able to interpret the exported definitions. Check how it handles the order filter, refund expression, and daily grain before sharing the metric with a dashboard or an agent.
 
 A converter is distinct from an in-product export action and from a runtime. The official ecosystem now documents concrete product integrations, so blanket statements that no native import or export exists are outdated. Verify the specific product, artifact, direction, and version you plan to use; see the [semantic layer tools list](/blog/semantic-layer-tools-list-osi/).
 
