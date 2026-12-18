@@ -547,6 +547,11 @@ const guideTopics = new Map([
 ]);
 
 function articleProse(slug, html) {
+  if (slug === "row-level-security-ai-analytics") {
+    const kit = `<aside class="field-guide-wrap"><a class="link-arrow" href="/tools/row-level-security-test/">Try the interactive row-level security test and download the sample orders →</a></aside>`;
+    const test = html.indexOf('<h2 id="a-practical-rls-test-before-launch"');
+    return test < 0 ? html + kit : html.slice(0, test) + kit + html.slice(test);
+  }
   const topic = guideTopics.get(slug);
   if (!topic) return html;
   const card = `<aside class="field-guide-wrap">${guideMarkup("inline", topic)}</aside>`;

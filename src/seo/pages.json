@@ -1,5 +1,13 @@
 [
   {
+    "path": "/tools/row-level-security-test/",
+    "entry": "/src/pages/tools/row-level-security-test/main.tsx",
+    "title": "Row-Level Security Test for AI Analytics | Datus",
+    "description": "Compare which rows four users can see in an AI agent, a dashboard and a CSV export. Download sample orders, reference SQL and 12 row-level security checks.",
+    "image": "/og/security-1200x630.png",
+    "author": false
+  },
+  {
     "path": "/resources/semantic-layer-whitepaper/check-email/",
     "entry": "/src/pages/resources/whitepaper/receipt-main.tsx",
     "title": "Check Your Inbox for the Semantic Layer Guide | Datus",

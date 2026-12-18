@@ -39,6 +39,7 @@ const en = {
     links: [
       { label: "How shared semantic definitions work", href: "/solutions/semantic-layer/" },
       { label: "See analytics and report workflows", href: "/solutions/ai-bi/" },
+      { label: "Test row-level access", href: "/tools/row-level-security-test/" },
       { label: "Read SQL Policy coverage and limits", href: studioCtaUrl("https://studio.datus.ai/docs?doc=security/sql-policy", "enterprise_sql_policy_guide", "en") },
     ],
   },
@@ -92,6 +93,7 @@ export const enterpriseEvaluation: Record<Locale, typeof en> = { en, zh: {
     ],
     links: [
       { label: "了解如何共享语义定义", href: "/solutions/semantic-layer/" },
+      { label: "测试行级权限", href: "/tools/row-level-security-test/" },
       { label: "查看分析与报表工作流程", href: "/solutions/ai-bi/" },
       { label: "阅读 SQL Policy 的覆盖范围与限制", href: studioCtaUrl("https://studio.datus.ai/docs?doc=security/sql-policy", "enterprise_sql_policy_guide", "zh") },
     ],

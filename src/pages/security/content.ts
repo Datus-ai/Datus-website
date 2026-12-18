@@ -54,6 +54,7 @@ interface ISecurityPageCopy {
     title: string;
     lead: string;
     detailsLabel: string;
+    test: string;
     note: string;
     cards: {
       id: string;
@@ -189,6 +190,7 @@ const EN: ISecurityPageCopy = {
     title: "Protecting Each Step of Data Access",
     lead: "Security measures across your connections, task execution, and shared work.",
     detailsLabel: "View Controls",
+    test: "Try the row-level security test",
     note: "SQL Policy supports configured row filters and column masking on supported read paths. Coverage depends on the effective project or artifact policy and runtime; external tools and static report content need separate review.",
     cards: [
       {
@@ -442,6 +444,7 @@ const ZH: ISecurityPageCopy = {
     title: "保护每一次数据访问",
     lead: "从连接到执行，再到分享，把安全措施落实到具体环节。",
     detailsLabel: "查看措施",
+    test: "体验行级权限测试",
     note: "SQL Policy 可在受支持的读取路径应用已配置的行过滤与列脱敏。覆盖范围取决于实际生效的项目或发布对象策略及运行时；外部工具和静态报表内容需单独审核。",
     cards: [
       {

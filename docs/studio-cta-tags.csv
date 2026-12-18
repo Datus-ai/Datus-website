@@ -266,3 +266,9 @@
 /zh/templates/retail-inventory-analysis/,zh,body,开始使用 Datus Studio,zh_template_retail_inventory_analysis_start,https://studio.datus.ai/?utm_source=datus.ai&utm_content=zh_template_retail_inventory_analysis_start
 /templates/running-analytics-dashboard/,en,body,Start in Datus Studio,template_running_analytics_dashboard_start,https://studio.datus.ai/?utm_source=datus.ai&utm_content=template_running_analytics_dashboard_start
 /zh/templates/running-analytics-dashboard/,zh,body,开始使用 Datus Studio,zh_template_running_analytics_dashboard_start,https://studio.datus.ai/?utm_source=datus.ai&utm_content=zh_template_running_analytics_dashboard_start
+/tools/row-level-security-test/,en,body,Try Datus Studio,rls_test_studio,https://studio.datus.ai/?utm_source=datus.ai&utm_content=rls_test_studio
+/tools/row-level-security-test/,en,header,Get Started Free,tools_row_level_security_test_header,https://studio.datus.ai/?utm_source=datus.ai&utm_content=tools_row_level_security_test_header
+/tools/row-level-security-test/,en,mobile_menu,Get Started Free,tools_row_level_security_test_mobile_menu,https://studio.datus.ai/?utm_source=datus.ai&utm_content=tools_row_level_security_test_mobile_menu
+/zh/tools/row-level-security-test/,zh,body,试用 Datus Studio,zh_rls_test_studio,https://studio.datus.ai/?utm_source=datus.ai&utm_content=zh_rls_test_studio
+/zh/tools/row-level-security-test/,zh,header,免费开始使用,zh_tools_row_level_security_test_header,https://studio.datus.ai/?utm_source=datus.ai&utm_content=zh_tools_row_level_security_test_header
+/zh/tools/row-level-security-test/,zh,mobile_menu,免费开始使用,zh_tools_row_level_security_test_mobile_menu,https://studio.datus.ai/?utm_source=datus.ai&utm_content=zh_tools_row_level_security_test_mobile_menu
