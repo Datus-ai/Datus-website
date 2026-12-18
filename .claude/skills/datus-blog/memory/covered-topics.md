@@ -940,6 +940,7 @@ land on the new article by design.
 
 ### snowflake-business-ontology-vs-databricks-genie-ontology
 - Title: Snowflake Business Ontology vs. Databricks Genie Ontology
+- Refreshed 2026-12-18: Clarify the Genie Ontology name change and compare the data model and context used for net sales. Update release notes, FAQ, and diagram labels.
 - Target: Snowflake Business Ontology; Databricks Genie Ontology. Exact query demand unconfirmed; timely product evaluation.
 - Angle: Nov3/Nov11 announcements through authority, calculation, permissions, external access and portable artifacts; compare handoffs rather than generic ontology definitions.
 - Type: Comparison, concise buyer overview (operator readability preference); Gate A KEEP, different from five-approach landscape and warehouse integration pages.
