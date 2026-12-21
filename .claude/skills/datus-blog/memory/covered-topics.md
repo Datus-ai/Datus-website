@@ -1225,3 +1225,12 @@ land on the new article by design.
 - Category: Semantic Layer
 - Article: /blog/build-ai-context-layer/
 - PR: https://github.com/Datus-ai/Datus-website/pull/155 — awaiting review; not published.
+
+### ai-trends-for-data-engineers
+- Title: 10 AI Trends Data Engineers Can’t Ignore in 2027
+- Scope: 2026 retrospective and 2027 outlook for data engineers, with ten trends and seven linked community discussions.
+- Category: Data Engineering Agent. Date: 2026-12-21.
+- Article: /blog/ai-trends-for-data-engineers/
+- Related reading: platform-native-data-agents-compared, what-is-semantic-layer, agentic-etl-what-changes-beyond-traditional-etl, the-operating-model-of-an-agentic-data-team.
+- Validation: production build, SEO, article links and responsive card interaction checks passed.
+- PR: https://github.com/Datus-ai/Datus-website/pull/225. Status: open draft.

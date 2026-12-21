@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320" role="img" aria-labelledby="title desc">
+  <title id="title">From vector similarity to graph traversal</title>
+  <desc id="desc">A vector search finds a close match. A highlighted path through the graph reaches related information beyond the nearest matches.</desc>
+  <rect width="800" height="320" fill="#1c1938"/>
+  <g stroke="#191637" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <g fill="none" stroke="#bcaeff" opacity=".38" stroke-width="1.5">
+      <ellipse cx="203" cy="130" rx="190" ry="92" transform="rotate(-18 203 130)"/>
+      <ellipse cx="203" cy="130" rx="150" ry="72" transform="rotate(-18 203 130)"/>
+      <ellipse cx="203" cy="130" rx="110" ry="52" transform="rotate(-18 203 130)"/>
+      <ellipse cx="203" cy="130" rx="70" ry="32" transform="rotate(-18 203 130)"/>
+    </g>
+    <g fill="#bcaeff" stroke="none">
+      <circle cx="60" cy="170" r="5"/>
+      <circle cx="78" cy="157" r="3"/>
+      <circle cx="92" cy="186" r="3"/>
+      <circle cx="101" cy="120" r="3"/>
+      <circle cx="126" cy="194" r="5"/>
+      <circle cx="138" cy="167" r="3"/>
+      <circle cx="135" cy="147" r="3"/>
+      <circle cx="168" cy="191" r="3"/>
+      <circle cx="184" cy="164" r="5"/>
+      <circle cx="187" cy="115" r="3"/>
+      <circle cx="157" cy="123" r="3"/>
+      <circle cx="213" cy="47" r="3"/>
+      <circle cx="219" cy="68" r="5"/>
+      <circle cx="223" cy="205" r="3"/>
+      <circle cx="230" cy="168" r="3"/>
+      <circle cx="237" cy="139" r="3"/>
+      <circle cx="241" cy="98" r="5"/>
+      <circle cx="280" cy="67" r="3"/>
+      <circle cx="267" cy="84" r="3"/>
+      <circle cx="247" cy="58" r="3"/>
+      <circle cx="269" cy="174" r="5"/>
+      <circle cx="289" cy="158" r="3"/>
+      <circle cx="299" cy="90" r="3"/>
+      <circle cx="306" cy="57" r="3"/>
+      <circle cx="335" cy="61" r="5"/>
+      <circle cx="346" cy="100" r="3"/>
+      <circle cx="178" cy="79" r="3"/>
+      <circle cx="134" cy="95" r="3"/>
+      <circle cx="200" cy="194" r="5"/>
+      <circle cx="105" cy="206" r="3"/>
+      <circle cx="62" cy="215" r="3"/>
+      <circle cx="88" cy="143" r="3"/>
+      <circle cx="263" cy="110" r="5"/>
+      <circle cx="319" cy="184" r="3"/>
+      <circle cx="135" cy="58" r="3"/>
+      <circle cx="252" cy="190" r="3"/>
+      <circle cx="174" cy="144" r="5"/>
+      <circle cx="142" cy="213" r="3"/>
+      <circle cx="358" cy="139" r="3"/>
+      <circle cx="56" cy="108" r="3"/>
+      <circle cx="214" cy="98" r="5"/>
+      <circle cx="94" cy="67" r="3"/>
+    </g>
+    <circle cx="203" cy="130" r="22" fill="#67dfba"/>
+    <path d="M203 97v66m-33-33h66" stroke="#67dfba" stroke-width="2"/>
+    <circle cx="203" cy="130" r="7" fill="#191637"/>
+    <g stroke="#8177bb" stroke-width="2">
+      <path d="M396 128 449 41 544 74 576 25M396 128l30 91 88-38 82 51 84-69 70 51M514 181l30-107 82-35 54 124 59-68-113-56M739 95l11 119M449 41l65 140"/>
+    </g>
+    <g fill="#bcaeff" stroke-width="4">
+      <circle cx="449" cy="41" r="12"/><circle cx="576" cy="25" r="10"/><circle cx="426" cy="219" r="15"/>
+      <circle cx="514" cy="181" r="18"/><circle cx="596" cy="232" r="10"/><circle cx="626" cy="39" r="12"/>
+      <circle cx="739" cy="95" r="16"/><circle cx="750" cy="214" r="10"/>
+    </g>
+    <path d="M226 130h147" stroke-dasharray="5 10" stroke="#67dfba" stroke-width="4"/>
+    <path d="M396 128 544 74 680 163" stroke="#67dfba" stroke-width="6"/>
+    <circle cx="396" cy="128" r="21" fill="#67dfba"/>
+    <circle cx="544" cy="74" r="21" fill="#67dfba"/>
+    <circle cx="680" cy="163" r="29" fill="#ffda66"/>
+    <circle cx="680" cy="163" r="39" stroke="#ffda66" stroke-width="2"/>
+    <text x="196" y="286" fill="#fffdf5" stroke="none" font-family="Helvetica Neue,Arial,sans-serif" font-size="28" font-weight="bold" text-anchor="middle" letter-spacing="-.65">Vector match</text>
+    <text x="586" y="286" fill="#fffdf5" stroke="none" font-family="Helvetica Neue,Arial,sans-serif" font-size="28" font-weight="bold" text-anchor="middle" letter-spacing="-.65">Related facts</text>
+  </g>
+</svg>
