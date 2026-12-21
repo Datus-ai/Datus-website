@@ -4,6 +4,9 @@ description: "A 2026 year in review and 10 AI trends for data engineers in 2027,
 author: "Evan Paul"
 date: 2026-12-21
 lastmod: 2026-12-21
+tags: insight
+heroImage: /images/ai-trends-for-data-engineers/cover.png
+heroImageAlt: "2027 AI trends for data engineers, with a database, code terminal and connected data paths."
 head:
   - - meta
     - name: keywords
