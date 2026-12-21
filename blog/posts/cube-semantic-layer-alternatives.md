@@ -5,7 +5,7 @@ author: "Evan Paul"
 heroImage: /images/cube-semantic-layer-alternatives/alternatives-cover.png
 heroImageAlt: "Cube.dev alternatives for agent workflows, metric logic and open execution"
 date: 2026-09-25
-lastmod: 2026-11-20
+lastmod: 2026-12-18
 head:
   - - meta
     - name: keywords
@@ -40,7 +40,7 @@ head:
 - **Stay on Cube** if your pain is latency, embedded multi-tenant analytics or serving one model to many APIs — Cube's pre-aggregations, Cube Store and SQL / REST / GraphQL / MCP surface are hard to beat. If the pain is only the Cube Cloud bill, Cube Core and Cube Store are Apache 2.0 and self-hostable: you may be replacing a hosting plan, not a semantic layer.
 - **dbt Semantic Layer (MetricFlow)** fits teams whose metrics already live next to dbt models; MetricFlow has been Apache 2.0 since October 2025 and dbt has a reference converter in Apache Ossie.
 - **AtScale** fits Excel- and Power BI-heavy enterprises; **LookML** fits Looker shops; **Snowflake Semantic Views** or **Databricks Metric Views** fit single-platform estates; **Malloy** fits teams that want an MIT-licensed modeling language.
-- **Apache Ossie (OSI) + Dosi** fits teams that need one set of definitions to compile for several warehouses and to be read by agents over MCP — and it can run alongside Cube rather than replace it.
+- **DOSI by Datus** lets agents query reviewed metrics from a compatible Apache Ossie model. Test it alongside Cube with one metric before moving a dashboard.
 - **Cube now supports Ossie import/export.** The decision is which execution semantics remain usable in another runtime, not whether a model can leave Cube.
 
 This page concerns **Cube (cube.dev), the semantic layer and analytics platform**. It does not cover Cube financial-planning software, theCUBE Research, marketing agencies or design companies. If you searched for “cube dev alternatives,” compare the workflow and runtime your team actually needs.
@@ -85,13 +85,15 @@ Portability and warehouse reach matter more than they did two years ago because 
 
 ## 4. The alternatives
 
-Each option below uses the same five fields. Apache Ossie + DOSI comes first for readers evaluating a local agent workflow and native execution of compatible open definitions. The remaining options cover dbt-centered teams, enterprise BI and warehouse-native deployments; the order is not a universal ranking.
+Each entry covers the same five buying questions. Start with the workload you need to support.
 
-### Apache Ossie + DOSI — best for local agent workflows and Ossie-native execution
+### DOSI by Datus — a semantic execution engine for AI agents
 
-**Best for:** teams that need the same metric definitions compiled for several warehouses and read by AI agents, and that want those definitions in an open standard rather than any one vendor's format.
+**Best for:** teams that want an agent to query a reviewed metric from a compatible Apache Ossie model while their dashboards keep running on Cube.
 
-**Where it wins:** Apache Ossie (incubating, formerly Open Semantic Interchange) is an Apache 2.0 specification for semantic models; it defines and moves semantics but executes nothing. <a href="https://dosi.datus.ai/">**Dosi**</a> is an execution engine for that format: it compiles Ossie YAML into native SQL for 16 warehouse dialects — DuckDB, Postgres, Snowflake, ClickHouse and StarRocks among them — and serves it over a CLI, REST with Apache Arrow, MCP and Python. It executes by SQL pushdown — the warehouse runs the compiled query — and installs as two local binaries or with `pip install dosi-engine`. Agents such as Claude Code, Codex or OpenCode get metric-level tools over MCP with structured error codes instead of generating raw SQL, including an attribution tool that explains why a metric changed between two periods. The [10-minute Apache Ossie + Dosi quick start](/blog/apache-ossie-dosi-quickstart/) walks through a first metric query from the CLI and from Claude Code.
+**How it works:** [Apache Ossie](https://ossie.apache.org/) defines the exchange format. A <a href="https://cube.dev/blog/introducing-apache-ossie-integration" rel="nofollow noopener">converter</a> translates definitions and flags unsupported constructs. DOSI validates the compatible model and compiles a metric request into SQL. The configured warehouse runs the query under the connection’s permissions.
+
+<a href="https://cube.dev/product/data-modeling" rel="nofollow noopener">Cube also exposes metrics over MCP</a>. To compare the two paths, keep the dashboard in place. Request the same metric over the same period, then check totals, access rules and response time under a representative load. [See how DOSI handles a metric request](https://dosi.datus.ai/agents/).
 
 **Where it gets harder:** Dosi is a newer option, and Apache Ossie's core spec is still evolving. Dosi is source-available under the Elastic License 2.0, not open source. Because it pushes every query down to the warehouse, there is no pre-aggregation store comparable to Cube Store — for sub-second dashboards at high concurrency, Cube is the stronger tool. Some semantics the core spec can't yet express, such as time grains and window metrics, live in Datus extensions inside Ossie's vendor-extension field; the document stays Ossie-valid, but other Ossie consumers ignore those parts. Cube now offers an Ossie converter. Review its output and warnings, then validate the destination runtime against independent results.
 
@@ -109,7 +111,7 @@ Install Dosi by following https://dosi.datus.ai/agent-install.md
 
 Start with read-only sample data. Local execution does not mean an external model provider never receives tool output: review the agent's provider, credentials and data-access settings. No workflow is automatically risk-free.
 
-Cube also has MCP. Its <a href="https://cube.dev/pricing" rel="nofollow noopener">current pricing page</a> includes MCP in the Free tier, so a mandatory paid-MCP claim would be incorrect. Compare platform-managed authentication and deployment controls with a standalone local runtime instead.
+Check the <a href="https://cube.dev/pricing" rel="nofollow noopener">Cube plan</a> you use for managed authentication and deployment controls. Decide who would operate those controls for a standalone server.
 
 ### Richer definitions, native attribution and business context
 
@@ -195,13 +197,13 @@ What changes that answer is usually a **second consumer that can't read Cube's f
 
 ## 6. Cube alternatives at a glance
 
-| | Cube | dbt SL / MetricFlow | AtScale | LookML | Snowflake / Databricks native | Malloy | Apache Ossie + Dosi |
+| | Cube | dbt SL / MetricFlow | AtScale | LookML | Snowflake / Databricks native | Malloy | DOSI by Datus |
 |---|---|---|---|---|---|---|---|
-| **Open format / converter** | Cube YAML ↔ Ossie converter; inspect warnings | Merged dbt converter in Ossie | Ossie participant | LookML only | Platform YAML | Malloy language | Ossie is the format |
+| **Open format / converter** | Cube YAML ↔ Ossie converter; inspect warnings | Merged dbt converter in Ossie | Ossie participant | LookML only | Platform YAML | Malloy language | Runs compatible Ossie models |
 | **Licence** | Core Apache 2.0; Cloud commercial | MetricFlow Apache 2.0; APIs paid | Proprietary | Proprietary | Platform feature | MIT | Ossie Apache 2.0; Dosi Elastic License 2.0 |
 | **Caching** | Pre-aggregations + Cube Store | Result / declarative (Enterprise) | Aggregate awareness | Looker caching | Platform (Databricks materialisation) | None built in | None (warehouse pushdown) |
 | **Interfaces** | SQL, REST, GraphQL, MCP | Semantic Layer APIs | Excel, Power BI, Tableau | Looker; JDBC (preview, BigQuery) | SQL; platform agents | REST, MCP (Publisher) | CLI, REST + Arrow, MCP, Python |
-| **Warehouse reach** | Many | Many | Many | Many (JDBC: BigQuery) | One platform | Nine engines | 16 dialects |
+| **Warehouse reach** | Many | Many | Many | Many (JDBC: BigQuery) | One platform | Nine engines | Supported SQL dialects |
 | **Entry price (Sept 2026)** | Free tier; $40/dev/mo | $100/seat/mo | Quote | Quote | Compute | Free | Free (ELv2) |
 | **Main trade-off** | Platform-specific execution and extensions | dbt plan required | Heavier, enterprise | Looker-bound | Platform-bound | Small ecosystem | Pre-1.0; no cache |
 

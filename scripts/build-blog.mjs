@@ -132,6 +132,17 @@ const categoryFor = (slug) => SLUG_CATEGORY.get(slug) || "";
 const esc = (s = "") => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;")
   .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
+// Keep the article and Converter on the same pinned Apache fixture. The
+// download includes the original header. Display every model property below it.
+const salesFile = join(ROOT, 'src/modules/semantic-converter/samples/omni_sales.yml');
+function salesExample(name) {
+  const html = readFileSync(join(ROOT, 'blog', 'partials', name + '.html'), 'utf8').trim();
+  if (name !== 'sales-model') return html;
+  const yaml = readFileSync(salesFile, 'utf8').replace(/^(?:#[^\n]*\n|\s*\n)*/, '');
+  const highlighted = esc(yaml).replace(/^( *)(- )?([a-z_]+:)/gm, '$1$2<b>$3</b>');
+  return html.replace('<!--sales-yaml-->', () => highlighted);
+}
+
 // The post template already renders the title as the page <h1>. Render the body
 // so each post has exactly one <h1> (duplicate top-level headings are an on-page
 // SEO issue): drop a leading markdown H1 (the redundant title), then demote any
@@ -139,7 +150,9 @@ const esc = (s = "") => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;")
 // headings, which would otherwise emit multiple <h1>s.
 function renderBody(content, locale = "en") {
   const stripped = content.replace(/^\s*#\s+.+\r?\n+/, "");
-  const html = md.render(stripped).replace(/<(\/?)h1\b/g, "<$1h2");
+  const html = md.render(stripped)
+    .replace(/<(\/?)h1\b/g, "<$1h2")
+    .replace(/<div data-blog-(sales-chat|sales-model)><\/div>/g, (_, name) => salesExample(name));
   const marker = '<div data-blog-home-architecture></div>';
   if (!html.includes(marker)) return html;
   // Keep the original English snapshot. Use the homepage component for the
@@ -656,6 +669,8 @@ function postPage(post, locale = "en") {
     (post.keywords ? `<meta name="keywords" content="${esc(post.keywords)}" />\n` : "") +
     `<script type="application/ld+json">${ldJson(jsonLd)}</script>` +
     faqLd +
+    (post.html.includes('data-sales-chat') || post.html.includes('data-sales-model')
+      ? '\n<link rel="stylesheet" href="/blog/sales-examples.css" /><script type="module" src="/blog/sales-examples.js"></script>' : '') +
     (post.slug === 'datus-dosi-executable-business-context'
       ? '\n<link rel="stylesheet" href="/blog/home-architecture.css" />' : '');
   const updated = post.lastmod && post.lastmod !== post.date
@@ -1058,6 +1073,7 @@ function main() {
     cpSync(PUBLIC_DIR, DIST, { recursive: true });
   }
 
+  write(join(DIST, "examples", "omni_sales.yml"), readFileSync(salesFile));
   write(join(DIST, "blog", "blog.css"), blogCss());
   // Use the homepage's architecture styles for the in-article HTML diagram.
   // The article-specific overrides let it span the two-column blog layout.

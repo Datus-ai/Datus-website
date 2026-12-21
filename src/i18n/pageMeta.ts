@@ -129,7 +129,7 @@ export const ZH_PAGE_META: Record<string, PageMeta> = {
   },
   "/solutions/semantic-layer/": {
     title: "面向团队与 AI Agent 的语义层解决方案 — Datus",
-    description: "将业务关系、指标与源数据映射连接为可审核的语义层。Apache Ossie 提供开放规范，DOSI 将兼容的定义转为原生 SQL 执行。",
+    description: "DOSI 是 Datus 的语义层引擎。团队可以在兼容的 Apache Ossie 模型中审阅指标定义，由 DOSI 将 AI Agent 和 BI 工具的指标请求编译为数仓 SQL。",
     ogTitle: "语义层解决方案 — Datus",
     ogDescription: "团队与 AI Agent 共享业务定义，通过 DOSI 执行兼容的 Apache Ossie 模型，并核查 SQL 与结果来源。",
   },

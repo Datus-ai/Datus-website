@@ -667,6 +667,17 @@ body {
   margin: 0;
 }
 .faq__a a { color: var(--brand-bright); }
+.faq__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: 10px;
+}
+@media (min-width: 1024px) {
+  .section.faq--linked { padding-block: clamp(20px, 9vh - 48px, 64px); }
+  .faq--linked .faq__summary { padding-block: clamp(10px, 3vh - 13px, 18px); }
+  .faq--linked .faq__a { padding-bottom: 16px; max-width: 100%; }
+}
 
 /* ----------------------------- terminal ----------------------------- */
 .term {

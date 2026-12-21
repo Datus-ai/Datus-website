@@ -1,9 +1,9 @@
 ---
 title: "Apache Ossie Converters: YAML to dbt, Cube and More"
-description: "Use Apache Ossie converters to export semantic model YAML to dbt, Cube, Snowflake and more. Try examples, inspect output files, and check conversion limits."
+description: "Copy a complete Apache Ossie YAML example with datasets, fields, dimensions, metrics, relationships and AI context. Try it in the converter and compare exports."
 author: "Evan Paul"
 date: 2026-10-15
-lastmod: 2026-10-30
+lastmod: 2026-12-21
 head:
   - - meta
     - name: keywords
@@ -13,7 +13,7 @@ head:
       content: "Apache Ossie Converters: YAML to dbt, Cube and More"
   - - meta
     - property: og:description
-      content: "Use Apache Ossie converters to export semantic model YAML to dbt, Cube, Snowflake and more. Try examples, inspect output files, and check conversion limits."
+      content: "Copy a complete Apache Ossie YAML example with datasets, fields, dimensions, metrics, relationships and AI context. Try it in the converter and compare exports."
   - - meta
     - property: og:type
       content: article
@@ -31,8 +31,6 @@ head:
       href: https://datus.ai/blog/apache-ossie-converters/
 ---
 
-For the standard, compatible execution, and other adoption paths, see the [Apache Ossie guide](/apache-ossie/).
-
 # Apache Ossie Converters: YAML to dbt, Cube and More
 
 ## TL;DR
@@ -44,33 +42,25 @@ For the standard, compatible execution, and other adoption paths, see the [Apach
 
 **Apache Ossie** is the open specification formerly known as Open Semantic Interchange, or OSI, for exchanging semantic metadata across analytics, AI, and BI systems. Our [Apache Ossie guide](/apache-ossie/) explains the standard; this guide follows the practical export path from YAML to the files another platform consumes.
 
-The useful starting question is what you want to hand to the destination: a manifest, a model document, or a directory of related definitions. That choice determines the converter, its options, and the checks you should run afterward. The walkthrough below uses real Apache fixtures and the browser workbench, with the expected artifacts recorded as of October 15, 2026.
+## What does Ossie YAML look like?
 
-Already have a Cube, Omni, dbt or Power BI definition? Follow the companion [guide to importing semantic models into Ossie](/blog/convert-semantic-models-to-ossie/) for complete source bundles, prefilled examples and import diagnostics.
+**Ossie YAML describes where your data lives, how datasets connect and how to calculate a metric.** Consider the question “How much did we sell each day?” This complete sales model connects orders to customers, so you can also see who placed those orders.
+
+<div data-blog-sales-model></div>
+
+The **time dimension** lives on the `o_orderdate` field. The **relationship** matches the customer key on each order to the customer dataset. The **metric** sums order prices. In `ai_context`, “sales” and “revenue” are two ways to refer to that same metric.
+
+[Open this model in the Apache Ossie Converter](/apache-ossie-converter/?direction=export&platform=omni&example=omni#converter) to inspect the Omni export. To see the reverse direction, try the [OSI Playground](/tools/osi-playground/) with its built-in MetricFlow example. Its validator checks a different OSI layout with `osi_version` and `entities`. Use the Converter for the file above.
 
 ## 1. Identify the source model and conversion direction
 
 An Ossie export starts with a semantic model, while an import starts with another platform's model. The [upstream converter guide](https://github.com/apache/ossie/blob/main/converters/README.md) describes both directions around a shared Ossie representation. A path from platform A through Ossie to platform B therefore depends on both the relevant import and export implementations. Check those implementations before planning a migration between two vendor formats.
 
-The source also needs a compatible document shape. As checked on October 15, 2026, the [development core specification](https://github.com/apache/ossie/blob/main/core-spec/spec.md) is marked draft `0.2.0.dev0` and places a single model's properties at the document root. Earlier snapshots and some runtime-produced files use a `semantic_model` wrapper. Keep the originating runtime and schema revision with the file; the version string alone may not distinguish development snapshots.
+The [Omni Sales fixture](https://github.com/apache/ossie/blob/eabe562128c4fe2ca4ec30780fa743317ca8a81e/converters/omni/tests/fixtures/fixtureA_ossie.yaml) above uses the Converter’s `0.2.0.dev0` example format. The model name, datasets, relationships and metrics appear at the document root. Some older files wrap the model in `semantic_model`. Check the layout your converter expects before changing a file.
 
-For a visual reference, this is the opening of the included [NVIDIA Sales fixture](https://github.com/apache/ossie/blob/eabe562128c4fe2ca4ec30780fa743317ca8a81e/converters/nvidia/tests/fixtures/sales.ossie.yaml). It is an excerpt, with fields, relationships, and metrics omitted here; load the complete example in the tool when converting:
+In this example, `orders` is the logical dataset and `samples.tpch.orders` is its physical source. Check the exported file against that source. Converting a model leaves the rows in place, so the target still needs a working database connection. For more on these building blocks, see the [worked semantic model examples](/blog/semantic-model-examples/).
 
-```yaml
-version: 0.2.0.dev0
-name: sales
-description: Sales model
-ai_context:
-  instructions: Use approved metrics
-datasets:
-- name: orders
-  source: analytics.public.orders
-  primary_key:
-  - order_id
-  description: Orders
-```
-
-Read `source` separately from `name`: `orders` is the logical dataset, while `analytics.public.orders` identifies the physical relation in this example. Changing the export platform does not copy that relation or create its connection. For an introduction to fields, metrics, and relationships, the [worked semantic model examples](/blog/semantic-model-examples/) provide the business-modeling background without requiring you to learn a second platform first.
+Already have a Cube, Omni, dbt or Power BI definition? Follow the [guide to importing semantic models into Ossie](/blog/convert-semantic-models-to-ossie/) for source bundles and diagnostics.
 
 Before uploading your own YAML, establish which model you intend to export and who owns its definitions. A catalog containing several models needs an explicit selection; silently exporting whichever appears first can produce a plausible file for the wrong business domain. Keep ontology documents distinct from core semantic-model documents as well. This walkthrough covers semantic-model conversion and makes no claim that an ontology's entire structure will survive a vendor export.
 

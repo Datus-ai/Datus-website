@@ -259,7 +259,7 @@
     "path": "/solutions/semantic-layer/",
     "entry": "/src/pages/solutions/semantic-layer/main.tsx",
     "title": "Semantic Layer for AI Agents and Analytics | Datus",
-    "description": "Connect business relationships, metrics, and source mappings in a reviewable semantic layer. DOSI executes compatible Apache Ossie definitions as native SQL.",
+    "description": "DOSI, the semantic layer engine from Datus, compiles metrics from compatible Apache Ossie models into warehouse SQL for AI agents and BI tools.",
     "image": "/og/solutions-semantic-layer-1200x630.png",
     "ogDescription": "Shared business definitions, native SQL execution, and source lineage for teams and AI agents.",
     "imageAlt": "Semantic layer — Apache Ossie definitions, DOSI native SQL execution",

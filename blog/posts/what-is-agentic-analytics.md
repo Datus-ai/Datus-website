@@ -3,7 +3,7 @@ title: "What Is Agentic Analytics? How It Works and Examples"
 description: "Agentic analytics uses AI agents to plan and check multi-step analysis. Explore how it works, business examples, semantic layers, and the limits to test."
 author: "Evan Paul"
 date: 2026-09-29
-lastmod: 2026-12-04
+lastmod: 2026-12-18
 head:
   - - meta
     - name: keywords
@@ -164,6 +164,16 @@ Where DOSI is configured, the Agent can use reviewed semantic definitions expres
 Datus also documents <a href="https://docs.datus.ai/dev/integration/mcp/">MCP access to its data and context tools</a>, so supported external clients can participate in a configured workflow. The important implementation choice is which tools, definitions, and permissions that client actually receives. A shared definition can travel across interfaces without implying that every client or database supports the same behavior.
 
 The Datus Agent is open-source. DOSI uses Elastic License 2.0, and Apache Ossie is the open standard underneath its model format. This approach lets teams review the business definition separately from the interface that consumes it. A practical starting point is to [try Datus Studio](/products/studio/) with one familiar question and compare the answer with a result your team already trusts.
+
+### How would an agent investigate a drop in average order value?
+
+> **Worked example · Orders demo, January–February 2025**
+>
+> Datus Agent can help a team draft the metric definition. In the public DOSI Orders demo, divide total order amount by order count. The average fell from **687.36 per order in January to 581.00 in February**, a change of **−106.36 per order**.
+>
+> DOSI allocates that overall change across regions. West contributed **−262.40**, East **−38.69** and orders with no recorded region **+194.73**. The three contributions sum to **−106.36**. West’s own average fell by 1,150.00, a different quantity from its contribution to the overall decline.
+>
+> February has no row for orders without a region. Check whether the source started filling in missing labels or whether a join dropped those orders. The breakdown gives the team a question to investigate. [Reproduce the calculation with demo data](https://dosi.datus.ai/attribution/).
 
 ## A practical evaluation before adopting it
 

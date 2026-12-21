@@ -3,7 +3,7 @@ title: "Business Glossary vs Semantic Layer: From Terms to SQL"
 description: "Business glossary vs semantic layer: see how approved terms become tested metrics. Follow one active-customer example from wording to SQL and agent answers."
 author: "Evan Paul"
 date: 2026-10-16
-lastmod: 2026-10-16
+lastmod: 2026-12-18
 head:
   - - meta
     - name: keywords
@@ -39,7 +39,7 @@ head:
 - The handoff is testable: term → source fields → metric logic → expected result.
 - Agents can reuse the metric instead of guessing from column names. A human still owns the definition.
 
-**A business glossary and a semantic layer solve different parts of the same problem.** The glossary gives people an approved meaning for a term such as “active paying customer.” The semantic layer connects that meaning to specific tables, filters, time rules, and joins so a dashboard or agent can calculate it. The useful question is not which one replaces the other. It is whether the calculation still matches the approved definition.
+**A business glossary tells you who qualifies as an active customer. A semantic layer tells a query how to count them.** If one paying customer places two qualifying orders, the glossary explains why that person counts once. The semantic layer applies the rule by counting distinct customer IDs.
 
 ![An approved business term passes through a governed metric definition before dashboards and agents receive the same answer.](/images/business-glossary-vs-semantic-layer/cover.svg)
 

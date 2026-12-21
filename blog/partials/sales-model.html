@@ -1,0 +1,29 @@
+<figure class="sales-map" data-sales-model aria-label="Omni Sales model diagram and complete YAML">
+  <figcaption><b>Omni Sales</b><span>2 datasets · 6 fields</span></figcaption>
+  <div class="sales-schema">
+    <div class="sales-entity">
+      <div><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="2"/><path d="M2 8h16M8 8v9"/></svg>orders</div>
+      <span class="sales-key">o_custkey</span>
+      <span>o_orderkey</span>
+      <span class="sales-date">o_orderdate <small>Time dimension</small></span>
+      <span class="sales-price">o_totalprice</span>
+    </div>
+    <div class="sales-join"><span>Relationship</span><i></i><small>Many to one</small></div>
+    <div class="sales-entity">
+      <div><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="2"/><path d="M2 8h16M8 8v9"/></svg>customer</div>
+      <span class="sales-key">c_custkey</span>
+      <span>c_name</span>
+    </div>
+    <div class="sales-rollup">
+      <div><small>Metric</small><b>total_revenue</b><span>SUM(orders.o_totalprice)</span></div>
+      <div><small>AI context · synonyms</small><b>“revenue” · “sales”</b></div>
+    </div>
+  </div>
+  <div class="sales-toolbar">
+    <b>omni_sales.yml</b>
+    <a href="/examples/omni_sales.yml" download>Download</a>
+    <button type="button" data-copy-yaml aria-live="polite" hidden>Copy YAML</button>
+  </div>
+  <pre id="omni-sales-source" tabindex="0" aria-label="Complete Omni Sales model"><code class="language-yaml"><!--sales-yaml--></code></pre>
+  <button type="button" data-expand-yaml aria-controls="omni-sales-source" aria-expanded="false" hidden>Show all lines</button>
+</figure>
