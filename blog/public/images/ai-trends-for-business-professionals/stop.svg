@@ -1,20 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320" role="img" aria-labelledby="title desc">
-  <title id="title">One more version?</title>
-  <desc id="desc">A stack of alternate drafts ends at a large pause button.</desc>
-  <defs>
-    <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.35" fill="#191637"/></pattern>
-  </defs>
-  <rect width="800" height="320" fill="#5135f2"/>
-  <g stroke="#191637" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
-    <circle r="154" fill="url(#dots)" cx="581" cy="156" stroke="none"/>
-    <g transform="translate(77 85) rotate(-15 55 85)"><rect width="131" height="163" fill="#67dfba" rx="9"/><path d="M27 38H102M27 61H104M27 84H78" stroke-width="6"/></g>
-    <g transform="translate(138 77) rotate(-11 55 85)"><rect width="131" height="163" fill="#bcaeff" rx="9"/><path d="M27 38H102M27 61H104M27 84H78" stroke-width="6"/></g>
-    <g transform="translate(199 69) rotate(-7 55 85)"><rect width="131" height="163" fill="#ff805a" rx="9"/><path d="M27 38H102M27 61H104M27 84H78" stroke-width="6"/></g>
-    <g transform="translate(260 61) rotate(-3 55 85)"><rect width="131" height="163" fill="#ffda66" rx="9"/><path d="M27 38H102M27 61H104M27 84H78" stroke-width="6"/></g>
-    <g transform="translate(321 53) rotate(1 55 85)"><rect width="131" height="163" fill="#fffdf5" rx="9"/><path d="M27 38H102M27 61H104M27 84H78" stroke-width="6"/></g>
-    <path d="M414 207Q513 298 596 234" stroke-dasharray="8 10" stroke-width="5" stroke="#fffdf5"/>
-    <circle cx="606" cy="167" r="110" fill="#191637"/><circle cx="598" cy="157" r="110" fill="#ff805a"/>
-    <rect x="551" y="108" width="32" height="98" rx="7" fill="#fffdf5"/><rect x="612" y="108" width="32" height="98" rx="7" fill="#fffdf5"/>
-    <path d="M714 76L743 54M732 115L769 111M684 48L703 18" stroke-width="7" stroke="#ffda66"/>
-  </g>
+<title id="title">A stopping rule for revisions</title>
+<desc id="desc">A new draft is useful if more information could change the decision. Otherwise close the file.</desc>
+<g font-family="Inter, Arial, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<rect x="0" y="0" width="800" height="320" rx="0" fill="#F7F7F2" stroke="none" stroke-width="1.5"/>
+<text x="40" y="57" fill="#252624" font-size="29" font-weight="640" text-anchor="start" letter-spacing="-0.5">Would another draft change the choice?</text><text x="760" y="55" fill="#62645E" font-size="17" font-weight="560" text-anchor="end" letter-spacing="0.9"></text><path d="M40 81h720" fill="none" stroke="#DCDED4" stroke-width="1.5" opacity="1"/><path d="M400 82V115Q400 142 373 142H205V193M400 115Q400 142 427 142H595V193" fill="none" stroke="#402DF3" stroke-width="2" opacity="1"/><circle cx="400" cy="112" r="8" fill="#F7F7F2" stroke="#402DF3" stroke-width="2"/><circle cx="400" cy="112" r="3.76" fill="#402DF3" stroke="none" stroke-width="1.5"/><text x="205" y="127" fill="#402DF3" font-size="22" font-weight="560" text-anchor="middle" letter-spacing="-0.5">Yes</text><text x="595" y="127" fill="#402DF3" font-size="22" font-weight="560" text-anchor="middle" letter-spacing="-0.5">No</text><path d="M198 186l7 7 7-7M588 186l7 7 7-7" fill="none" stroke="#402DF3" stroke-width="2" opacity="1"/><rect x="61" y="206" width="288" height="64" rx="4" fill="#fff" stroke="#DCDED4" stroke-width="1.5"/><text x="205" y="245.48" fill="#252624" font-size="22" font-weight="550" text-anchor="middle" letter-spacing="-0.5">Test the open question</text><rect x="451" y="206" width="288" height="64" rx="4" fill="#402DF3" stroke="#402DF3" stroke-width="1.5"/><text x="595" y="245.48" fill="#F7F7F2" font-size="22" font-weight="550" text-anchor="middle" letter-spacing="-0.5">Close the file</text>
+</g>
 </svg>

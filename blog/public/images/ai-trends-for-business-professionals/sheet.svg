@@ -1,23 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320" role="img" aria-labelledby="title desc">
-  <title id="title">What counts as active?</title>
-  <desc id="desc">A magnifier highlights two spreadsheet rows with different definitions of an active customer.</desc>
-  <defs>
-    <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.35" fill="#191637"/></pattern>
-  </defs>
-  <rect width="800" height="320" fill="#eee9ff"/>
-  <g stroke="#191637" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
-    <rect x="134" y="50" width="490" height="235" rx="14" fill="#191637"/>
-    <rect x="125" y="40" width="490" height="235" rx="14" fill="#fffdf5"/>
-    <path d="M125 54Q125 40 139 40H601Q615 40 615 54V95H125Z" fill="#5135f2"/>
-    <path d="M125 95H615M125 155H615M125 215H615M185 95V275M422 95V275"/>
-    <circle cx="154" cy="68" r="7" fill="#ff805a"/><circle cx="180" cy="68" r="7" fill="#ffda66"/>
-    <text x="338" y="77" fill="#fffdf5" stroke="none" font-family="Helvetica Neue,Arial,sans-serif" font-size="30" font-weight="bold" text-anchor="middle" letter-spacing="-.65">Active?</text>    <text x="154" y="134" fill="#191637" stroke="none" font-family="Helvetica Neue,Arial,sans-serif" font-size="28" font-weight="bold" text-anchor="middle" letter-spacing="-.65">1</text>    <text x="154" y="194" fill="#191637" stroke="none" font-family="Helvetica Neue,Arial,sans-serif" font-size="28" font-weight="bold" text-anchor="middle" letter-spacing="-.65">2</text>    <text x="154" y="254" fill="#191637" stroke="none" font-family="Helvetica Neue,Arial,sans-serif" font-size="28" font-weight="bold" text-anchor="middle" letter-spacing="-.65">3</text>
-    <text x="298" y="135" fill="#191637" stroke="none" font-family="Helvetica Neue,Arial,sans-serif" font-size="28" font-weight="bold" text-anchor="middle" letter-spacing="-.65">Paid</text>    <text x="298" y="195" fill="#191637" stroke="none" font-family="Helvetica Neue,Arial,sans-serif" font-size="28" font-weight="bold" text-anchor="middle" letter-spacing="-.65">Logged in</text>
-    <path d="M224 244H360" stroke="#bcaeff" stroke-width="9"/>
-    <g transform="translate(543 148)">
-      <path d="M60 70L161 139" stroke-width="40"/><path d="M60 70L161 139" stroke="#ff805a" stroke-width="31"/>
-      <circle r="113" fill="#ffda66"/><circle r="94" fill="#fffdf5"/>
-      <path d="M-93 7H93"/><path d="M-25-39L-7-22 27-58" stroke-width="11" stroke="#5135f2"/><path d="M-17 30L17 64M-17 64L17 30" stroke-width="11" stroke="#ff805a"/>
-    </g>
-  </g>
+<title id="title">Two ways to define active</title>
+<desc id="desc">A customer with a paid contract and no logins counts as active for finance but not under the monthly usage rule.</desc>
+<g font-family="Inter, Arial, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<rect x="0" y="0" width="800" height="320" rx="0" fill="#F7F7F2" stroke="none" stroke-width="1.5"/>
+<text x="40" y="57" fill="#252624" font-size="29" font-weight="640" text-anchor="start" letter-spacing="-0.5">Does this customer count as active?</text><text x="760" y="55" fill="#62645E" font-size="17" font-weight="560" text-anchor="end" letter-spacing="0.9">EXAMPLE</text><path d="M40 81h720" fill="none" stroke="#DCDED4" stroke-width="1.5" opacity="1"/><rect x="40" y="103" width="720" height="59" rx="4" fill="#EEEBFB" stroke="none" stroke-width="1.5"/><text x="65" y="140" fill="#402DF3" font-size="23" font-weight="620" text-anchor="start" letter-spacing="-0.5">Paid contract</text><path d="M348 115v33" fill="none" stroke="#B3A4FF" stroke-width="1.5" opacity="1"/><text x="378" y="140" fill="#402DF3" font-size="23" font-weight="620" text-anchor="start" letter-spacing="-0.5">No logins this month</text><text x="43" y="213" fill="#62645E" font-size="21" font-weight="500" text-anchor="start" letter-spacing="-0.5">Finance</text><text x="43" y="277" fill="#62645E" font-size="21" font-weight="500" text-anchor="start" letter-spacing="-0.5">Customer success</text><text x="287" y="213" fill="#252624" font-size="22" font-weight="520" text-anchor="start" letter-spacing="-0.5">Has a paid contract?</text><text x="287" y="277" fill="#252624" font-size="22" font-weight="520" text-anchor="start" letter-spacing="-0.5">Logged in this month?</text><path d="M40 237h720" fill="none" stroke="#DCDED4" stroke-width="1.5" opacity="1"/><text x="711" y="213" fill="#402DF3" font-size="25" font-weight="650" text-anchor="middle" letter-spacing="-0.5">Yes</text><text x="711" y="277" fill="#252624" font-size="25" font-weight="650" text-anchor="middle" letter-spacing="-0.5">No</text>
+</g>
 </svg>

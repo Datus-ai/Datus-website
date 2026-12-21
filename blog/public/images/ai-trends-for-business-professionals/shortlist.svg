@@ -1,22 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320" role="img" aria-labelledby="title desc">
-  <title id="title">Before the buyer calls</title>
-  <desc id="desc">Three vendor pages feed a single recommendation in a buyer’s chat window.</desc>
-  <defs>
-    <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.35" fill="#191637"/></pattern>
-  </defs>
-  <rect width="800" height="320" fill="#dcd5ff"/>
-  <g stroke="#191637" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
-    <path d="M218 77Q343 77 375 161M248 157H427M255 240Q346 240 375 161" stroke-width="4" stroke-dasharray="7 10"/>
-    <g transform="translate(80 45)"><rect width="178" height="65" rx="10" fill="#fffdf5"/><circle cx="32" cy="32" r="17" fill="#67dfba"/><path d="M66 25H153M66 41H116" stroke-width="6"/></g>
-    <g transform="translate(100 125)"><rect width="178" height="65" rx="10" fill="#fffdf5"/><circle cx="32" cy="32" r="17" fill="#ffda66"/><path d="M66 25H153M66 41H116" stroke-width="6"/></g>
-    <g transform="translate(120 205)"><rect width="178" height="65" rx="10" fill="#fffdf5"/><circle cx="32" cy="32" r="17" fill="#ff805a"/><path d="M66 25H153M66 41H116" stroke-width="6"/></g>
-    <g transform="translate(405 45)">
-      <rect x="10" y="8" width="294" height="211" rx="20" fill="#191637"/>
-      <rect width="294" height="211" rx="20" fill="#5135f2"/>
-      <rect x="107" y="21" width="163" height="48" rx="24" fill="#bcaeff"/>
-    <text x="189" y="54" fill="#191637" stroke="none" font-family="Helvetica Neue,Arial,sans-serif" font-size="24" font-weight="bold" text-anchor="middle" letter-spacing="-.65">Compare</text>
-      <path d="M25 90H242V176H70L46 194V176H25Z" fill="#fffdf5"/><circle cx="66" cy="132" r="22" fill="#ffda66"/>
-      <path d="M110 116H214M110 134H192M110 152H164" stroke-width="6"/>
-    </g>
-  </g>
+<title id="title">Where does the information come from?</title>
+<desc id="desc">A buyer separates the claims in an AI comparison by source and flags missing evidence for a follow-up.</desc>
+<g font-family="Inter, Arial, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<rect x="0" y="0" width="800" height="320" rx="0" fill="#EEEBFB" stroke="none" stroke-width="1.5"/>
+<text x="40" y="57" fill="#252624" font-size="29" font-weight="640" text-anchor="start" letter-spacing="-0.5">What can the buyer verify?</text><text x="760" y="55" fill="#62645E" font-size="17" font-weight="560" text-anchor="end" letter-spacing="0.9"></text><path d="M40 81h720" fill="none" stroke="#DCDED4" stroke-width="1.5" opacity="1"/><rect x="43" y="128" width="189" height="120" rx="4" fill="#F7F7F2" stroke="#402DF3" stroke-width="1.5"/><text x="138" y="184" fill="#402DF3" font-size="24" font-weight="630" text-anchor="middle" letter-spacing="-0.5">AI</text><text x="138" y="214" fill="#402DF3" font-size="23" font-weight="630" text-anchor="middle" letter-spacing="-0.5">comparison</text><path d="M232 188C281.5 188 281.5 125 331 125" fill="none" stroke="#9a98aa" stroke-width="2" opacity="1"/><circle cx="331" cy="125" r="6" fill="#62645E" stroke="none" stroke-width="1.5"/><text x="353" y="133" fill="#252624" font-size="22" font-weight="560" text-anchor="start" letter-spacing="-0.5">Plan limits</text><path d="M499 125h43" fill="none" stroke="#62645E" stroke-width="2" opacity="1"/><path d="M535 118l7 7 -7 7" fill="none" stroke="#62645E" stroke-width="2" opacity="1"/><text x="569" y="133" fill="#252624" font-size="21" font-weight="540" text-anchor="start" letter-spacing="-0.5">Vendor terms</text>
+<path d="M232 188C281.5 188 281.5 191 331 191" fill="none" stroke="#9a98aa" stroke-width="2" opacity="1"/><circle cx="331" cy="191" r="6" fill="#62645E" stroke="none" stroke-width="1.5"/><text x="353" y="199" fill="#252624" font-size="22" font-weight="560" text-anchor="start" letter-spacing="-0.5">Experience</text><path d="M499 191h43" fill="none" stroke="#62645E" stroke-width="2" opacity="1"/><path d="M535 184l7 7 -7 7" fill="none" stroke="#62645E" stroke-width="2" opacity="1"/><text x="569" y="199" fill="#252624" font-size="21" font-weight="540" text-anchor="start" letter-spacing="-0.5">Customer reviews</text>
+<path d="M232 188C281.5 188 281.5 257 331 257" fill="none" stroke="#402DF3" stroke-width="2" opacity="1"/><circle cx="331" cy="257" r="6" fill="#402DF3" stroke="none" stroke-width="1.5"/><text x="353" y="265" fill="#252624" font-size="22" font-weight="560" text-anchor="start" letter-spacing="-0.5">Unknowns</text><path d="M499 257h43" fill="none" stroke="#402DF3" stroke-width="2" opacity="1"/><path d="M535 250l7 7 -7 7" fill="none" stroke="#402DF3" stroke-width="2" opacity="1"/><text x="569" y="265" fill="#402DF3" font-size="21" font-weight="540" text-anchor="start" letter-spacing="-0.5">Ask the vendor</text>
+</g>
 </svg>

@@ -1,26 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320" role="img" aria-labelledby="title desc">
-  <title id="title">Waiting for Friday</title>
-  <desc id="desc">Tuesday’s completed brief waits on a dotted line for the Friday meeting.</desc>
-  <defs>
-    <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.35" fill="#191637"/></pattern>
-  </defs>
-  <rect width="800" height="320" fill="#ebe6ff"/>
-  <g stroke="#191637" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
-    <path d="M10 167H792" stroke-dasharray="9 12"/>
-    <g transform="translate(110 51) rotate(-7 94 109)">
-      <path d="M9 10H189V222H9Z" fill="#191637"/><path d="M0 0H135L180 45V212H0Z" fill="#fffdf5"/><path d="M135 0V45H180" fill="#ffda66"/>
-    <text x="66" y="51" fill="#191637" stroke="none" font-family="Helvetica Neue,Arial,sans-serif" font-size="34" font-weight="bold" text-anchor="middle" letter-spacing="-.65">Tue</text>
-      <path d="M28 86H150M28 111H130M28 136H94"/><circle cx="153" cy="175" r="48" fill="#67dfba"/>
-      <path d="M133 175l16 15 26-30" stroke-width="10"/>
-    </g>
-    <path d="M360 121h74M360 212h74" stroke-width="7"/><path d="M364 125Q364 149 392 166Q364 185 364 209H430Q430 185 402 166Q430 149 430 125Z" fill="#fffdf5"/>
-    <path d="M374 142H420L397 166ZM372 204H422L397 184Z" fill="#ff805a" stroke="none"/>
-    <g transform="translate(507 58) rotate(6 90 95)">
-      <rect x="7" y="8" width="191" height="193" rx="18" fill="#191637"/>
-      <rect width="191" height="193" rx="18" fill="#fffdf5"/><path d="M0 17Q0 0 17 0H174Q191 0 191 17V62H0Z" fill="#5135f2"/>
-      <path d="M39-11V16M152-11V16" stroke-width="10"/>
-    <text x="95" y="46" fill="#fffdf5" stroke="none" font-family="Helvetica Neue,Arial,sans-serif" font-size="35" font-weight="bold" text-anchor="middle" letter-spacing="-.65">Fri</text>
-      <circle cx="96" cy="127" r="45" fill="#ffda66"/><path d="M96 99V127L122 139" stroke-width="6"/>
-    </g>
-  </g>
+<title id="title">Faster drafts, same decision date</title>
+<desc id="desc">The brief moves from Thursday to Tuesday, but both timelines still reach a decision on Friday.</desc>
+<g font-family="Inter, Arial, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<rect x="0" y="0" width="800" height="320" rx="0" fill="#F7F7F2" stroke="none" stroke-width="1.5"/>
+<text x="44" y="61" fill="#252624" font-size="29" font-weight="650" text-anchor="start" letter-spacing="-0.5">Time to decision</text><text x="278" y="111" fill="#62645E" font-size="23" font-weight="520" text-anchor="middle" letter-spacing="-0.5">Tue</text><path d="M278 132V266" fill="none" stroke="#DCDED4" stroke-width="1.2" opacity="0.8" stroke-dasharray="5 7"/>
+<text x="423" y="111" fill="#62645E" font-size="23" font-weight="520" text-anchor="middle" letter-spacing="-0.5">Wed</text><path d="M423 132V266" fill="none" stroke="#DCDED4" stroke-width="1.2" opacity="0.8" stroke-dasharray="5 7"/>
+<text x="568" y="111" fill="#62645E" font-size="23" font-weight="520" text-anchor="middle" letter-spacing="-0.5">Thu</text><path d="M568 132V266" fill="none" stroke="#DCDED4" stroke-width="1.2" opacity="0.8" stroke-dasharray="5 7"/>
+<text x="713" y="111" fill="#62645E" font-size="23" font-weight="520" text-anchor="middle" letter-spacing="-0.5">Fri</text><path d="M713 132V266" fill="none" stroke="#402DF3" stroke-width="1.7" opacity="0.8" stroke-dasharray="5 7"/><text x="44" y="175" fill="#252624" font-size="24" font-weight="550" text-anchor="start" letter-spacing="-0.5">Before</text><text x="44" y="250" fill="#402DF3" font-size="24" font-weight="640" text-anchor="start" letter-spacing="-0.5">With AI</text><path d="M278 167h435" fill="none" stroke="#c7cabe" stroke-width="3" opacity="1"/><path d="M278 241h435" fill="none" stroke="#c7cabe" stroke-width="3" opacity="1"/><path d="M568 167h145" fill="none" stroke="#402DF3" stroke-width="3" opacity="1"/><path d="M278 241h435" fill="none" stroke="#402DF3" stroke-width="3" opacity="1"/><circle cx="568" cy="167" r="8" fill="#402DF3" stroke="none" stroke-width="1.5"/><circle cx="278" cy="241" r="8" fill="#402DF3" stroke="none" stroke-width="1.5"/><circle cx="713" cy="167" r="12" fill="#F7F7F2" stroke="#402DF3" stroke-width="2"/><circle cx="713" cy="167" r="5.64" fill="#402DF3" stroke="none" stroke-width="1.5"/><circle cx="713" cy="241" r="12" fill="#F7F7F2" stroke="#402DF3" stroke-width="2"/><circle cx="713" cy="241" r="5.64" fill="#402DF3" stroke="none" stroke-width="1.5"/><text x="568" y="148" fill="#252624" font-size="19" font-weight="560" text-anchor="middle" letter-spacing="-0.5">Brief</text><text x="278" y="222" fill="#252624" font-size="19" font-weight="560" text-anchor="middle" letter-spacing="-0.5">Brief</text><text x="713" y="295" fill="#402DF3" font-size="20" font-weight="560" text-anchor="middle" letter-spacing="-0.5">Decision</text>
+</g>
 </svg>

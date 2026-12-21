@@ -1,32 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320" role="img" aria-labelledby="title desc">
-  <title id="title">Who can run it next?</title>
-  <desc id="desc">A single working document becomes three copies, with a wrench marking the upkeep.</desc>
-  <defs>
-    <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.35" fill="#191637"/></pattern>
-  </defs>
-  <rect width="800" height="320" fill="#fff0ba"/>
-  <g stroke="#191637" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
-    <path d="M230 154H399M376 133L399 154 376 175" stroke-width="6"/>
-    <g transform="translate(93 58) rotate(-8 70 100)">
-      <rect width="144" height="194" rx="10" x="7" y="9" fill="#191637"/>
-      <rect width="144" height="194" rx="10" fill="#fffdf5"/>
-      <path d="M28 49L39 60 55 37M28 95L39 106 55 83M28 141L39 152 55 129" stroke="#5135f2" stroke-width="7"/><path d="M75 49H117M75 95H117M75 141H117" stroke-width="6"/>
-    </g>
-    <g transform="translate(442 50) rotate(-9 70 100)">
-      <rect width="143" height="193" rx="10" fill="#ff805a"/>
-      <path d="M26 43H109M26 75H99M26 107H109M26 139H71" stroke-width="7"/>
-    </g>
-    <g transform="translate(499 61) rotate(0 70 100)">
-      <rect width="143" height="193" rx="10" fill="#bcaeff"/>
-      <path d="M26 43H109M26 75H99M26 107H109M26 139H71" stroke-width="7"/>
-    </g>
-    <g transform="translate(556 72) rotate(9 70 100)">
-      <rect width="143" height="193" rx="10" fill="#67dfba"/>
-      <path d="M26 43H109M26 75H99M26 107H109M26 139H71" stroke-width="7"/>
-    </g>
-    <g transform="translate(497 206) rotate(44)">
-      <path d="M-16-36A43 43 0 0 1-20-113V-76L0-65 20-76V-113A43 43 0 0 1 16-36V68A16 16 0 0 1-16 68Z" fill="#5135f2"/>
-      <circle cy="65" r="6" fill="#fffdf5"/>
-    </g>
-  </g>
+<title id="title">When a shortcut becomes a shared tool</title>
+<desc id="desc">A personal shortcut becomes a weekly team digest. An owner, sample input and expected result make it easier to maintain.</desc>
+<g font-family="Inter, Arial, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<rect x="0" y="0" width="800" height="320" rx="0" fill="#F7F7F2" stroke="none" stroke-width="1.5"/>
+<text x="40" y="57" fill="#252624" font-size="29" font-weight="640" text-anchor="start" letter-spacing="-0.5">Can a teammate run it without you?</text><text x="760" y="55" fill="#62645E" font-size="17" font-weight="560" text-anchor="end" letter-spacing="0.9"></text><path d="M40 81h720" fill="none" stroke="#DCDED4" stroke-width="1.5" opacity="1"/><rect x="40" y="159" width="163" height="64" rx="4" fill="#fff" stroke="#DCDED4" stroke-width="1.5"/><text x="121.5" y="198.14" fill="#252624" font-size="21" font-weight="550" text-anchor="middle" letter-spacing="-0.5">Interview notes</text><path d="M203 191h37" fill="none" stroke="#402DF3" stroke-width="2" opacity="1"/><path d="M233 184l7 7 -7 7" fill="none" stroke="#402DF3" stroke-width="2" opacity="1"/><rect x="251" y="159" width="174" height="64" rx="4" fill="#402DF3" stroke="#402DF3" stroke-width="1.5"/><text x="338" y="198.14" fill="#F7F7F2" font-size="21" font-weight="550" text-anchor="middle" letter-spacing="-0.5">Weekly digest</text><path d="M425 191C490 191 490 125 555 125" fill="none" stroke="#402DF3" stroke-width="1.7" opacity="1"/><circle cx="555" cy="125" r="5" fill="#402DF3" stroke="none" stroke-width="1.5"/><text x="578" y="132" fill="#252624" font-size="22" font-weight="540" text-anchor="start" letter-spacing="-0.5">Named owner</text>
+<path d="M425 191C490 191 490 192 555 192" fill="none" stroke="#402DF3" stroke-width="1.7" opacity="1"/><circle cx="555" cy="192" r="5" fill="#402DF3" stroke="none" stroke-width="1.5"/><text x="578" y="199" fill="#252624" font-size="22" font-weight="540" text-anchor="start" letter-spacing="-0.5">Sample input</text>
+<path d="M425 191C490 191 490 259 555 259" fill="none" stroke="#402DF3" stroke-width="1.7" opacity="1"/><circle cx="555" cy="259" r="5" fill="#402DF3" stroke="none" stroke-width="1.5"/><text x="578" y="266" fill="#252624" font-size="22" font-weight="540" text-anchor="start" letter-spacing="-0.5">Expected result</text>
+</g>
 </svg>

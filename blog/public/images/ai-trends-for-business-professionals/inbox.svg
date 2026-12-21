@@ -1,30 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320" role="img" aria-labelledby="title desc">
-  <title id="title">The expanding message</title>
-  <desc id="desc">Three brief lines become a long letter that eight people must read.</desc>
-  <defs>
-    <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.35" fill="#191637"/></pattern>
-  </defs>
-  <rect width="800" height="320" fill="#ffedda"/>
-  <g stroke="#191637" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
-    <g transform="translate(67 103) rotate(-8)">
-      <path d="M0 0H151V115H45L15 142V115H0Z" fill="#5135f2"/>
-      <path d="M27 28H123M27 54H123M27 80H81" stroke="#fffdf5" stroke-width="7"/>
-    </g>
-    <path d="M256 158H313L299 145M313 158L299 171" stroke-width="6"/>
-    <rect x="338" y="112" width="196" height="153" rx="8" fill="#ff805a"/>
-    <path d="M338 115L436 43 534 115 436 204Z" fill="#ffda66"/>
-    <path d="M368 178V29H510V213Z" fill="#fffdf5"/>
-    <path d="M391 55H469M391 73H489M391 91H489M391 109H489M391 127H484M391 145H459" stroke-width="5"/>
-    <path d="M338 115L436 196 534 115V261H338Z" fill="#ffda66"/>
-    <path d="M338 261L418 189Q436 168 454 189L534 261Z" fill="#ff805a"/>
-    <path d="M554 158H598L585 145M598 158L585 171" stroke-width="6"/>
-    <g transform="translate(648 54)"><path d="M-26 28Q-26-5 0-5T26 28Z" fill="#5135f2"/><circle r="15" cy="-8" fill="#fffdf5"/></g>
-    <g transform="translate(713 54)"><path d="M-26 28Q-26-5 0-5T26 28Z" fill="#67dfba"/><circle r="15" cy="-8" fill="#fffdf5"/></g>
-    <g transform="translate(648 115)"><path d="M-26 28Q-26-5 0-5T26 28Z" fill="#67dfba"/><circle r="15" cy="-8" fill="#fffdf5"/></g>
-    <g transform="translate(713 115)"><path d="M-26 28Q-26-5 0-5T26 28Z" fill="#5135f2"/><circle r="15" cy="-8" fill="#fffdf5"/></g>
-    <g transform="translate(648 176)"><path d="M-26 28Q-26-5 0-5T26 28Z" fill="#67dfba"/><circle r="15" cy="-8" fill="#fffdf5"/></g>
-    <g transform="translate(713 176)"><path d="M-26 28Q-26-5 0-5T26 28Z" fill="#67dfba"/><circle r="15" cy="-8" fill="#fffdf5"/></g>
-    <g transform="translate(648 237)"><path d="M-26 28Q-26-5 0-5T26 28Z" fill="#5135f2"/><circle r="15" cy="-8" fill="#fffdf5"/></g>
-    <g transform="translate(713 237)"><path d="M-26 28Q-26-5 0-5T26 28Z" fill="#67dfba"/><circle r="15" cy="-8" fill="#fffdf5"/></g>
-  </g>
+<title id="title">Who spends the extra time?</title>
+<desc id="desc">An illustrative email saves the writer five minutes and costs ten readers a minute each, adding five minutes overall.</desc>
+<g font-family="Inter, Arial, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<rect x="0" y="0" width="800" height="320" rx="0" fill="#F7F7F2" stroke="none" stroke-width="1.5"/>
+<text x="40" y="57" fill="#252624" font-size="29" font-weight="640" text-anchor="start" letter-spacing="-0.5">The cost of one long email</text><text x="760" y="55" fill="#62645E" font-size="17" font-weight="560" text-anchor="end" letter-spacing="0.9">ILLUSTRATIVE</text><path d="M40 81h720" fill="none" stroke="#DCDED4" stroke-width="1.5" opacity="1"/><text x="45" y="145" fill="#252624" font-size="23" font-weight="580" text-anchor="start" letter-spacing="-0.5">Writer</text><text x="45" y="221" fill="#252624" font-size="23" font-weight="580" text-anchor="start" letter-spacing="-0.5">Readers</text><rect x="215" y="120" width="30" height="33" rx="2" fill="#B3A4FF" stroke="none" stroke-width="1.5"/>
+<rect x="251" y="120" width="30" height="33" rx="2" fill="#B3A4FF" stroke="none" stroke-width="1.5"/>
+<rect x="287" y="120" width="30" height="33" rx="2" fill="#B3A4FF" stroke="none" stroke-width="1.5"/>
+<rect x="323" y="120" width="30" height="33" rx="2" fill="#B3A4FF" stroke="none" stroke-width="1.5"/>
+<rect x="359" y="120" width="30" height="33" rx="2" fill="#B3A4FF" stroke="none" stroke-width="1.5"/><rect x="215" y="196" width="30" height="33" rx="2" fill="#402DF3" stroke="none" stroke-width="1.5"/>
+<rect x="251" y="196" width="30" height="33" rx="2" fill="#402DF3" stroke="none" stroke-width="1.5"/>
+<rect x="287" y="196" width="30" height="33" rx="2" fill="#402DF3" stroke="none" stroke-width="1.5"/>
+<rect x="323" y="196" width="30" height="33" rx="2" fill="#402DF3" stroke="none" stroke-width="1.5"/>
+<rect x="359" y="196" width="30" height="33" rx="2" fill="#402DF3" stroke="none" stroke-width="1.5"/>
+<rect x="395" y="196" width="30" height="33" rx="2" fill="#402DF3" stroke="none" stroke-width="1.5"/>
+<rect x="431" y="196" width="30" height="33" rx="2" fill="#402DF3" stroke="none" stroke-width="1.5"/>
+<rect x="467" y="196" width="30" height="33" rx="2" fill="#402DF3" stroke="none" stroke-width="1.5"/>
+<rect x="503" y="196" width="30" height="33" rx="2" fill="#402DF3" stroke="none" stroke-width="1.5"/>
+<rect x="539" y="196" width="30" height="33" rx="2" fill="#402DF3" stroke="none" stroke-width="1.5"/><text x="600" y="146" fill="#252624" font-size="22" font-weight="500" text-anchor="start" letter-spacing="-0.5">5 min saved</text><text x="600" y="222" fill="#402DF3" font-size="22" font-weight="600" text-anchor="start" letter-spacing="-0.5">10 min spent</text><path d="M40 257h720" fill="none" stroke="#DCDED4" stroke-width="1.5" opacity="1"/><text x="44" y="295" fill="#62645E" font-size="22" font-weight="500" text-anchor="start" letter-spacing="-0.5">Total extra time</text><text x="760" y="295" fill="#402DF3" font-size="23" font-weight="650" text-anchor="end" letter-spacing="-0.5">+5 minutes</text>
+</g>
 </svg>
