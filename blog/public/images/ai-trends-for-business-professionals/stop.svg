@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320" role="img" aria-labelledby="title desc">
+  <title id="title">One more version?</title>
+  <desc id="desc">A stack of alternate drafts ends at a large pause button.</desc>
+  <defs>
+    <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.35" fill="#191637"/></pattern>
+  </defs>
+  <rect width="800" height="320" fill="#5135f2"/>
+  <g stroke="#191637" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <circle r="154" fill="url(#dots)" cx="581" cy="156" stroke="none"/>
+    <g transform="translate(77 85) rotate(-15 55 85)"><rect width="131" height="163" fill="#67dfba" rx="9"/><path d="M27 38H102M27 61H104M27 84H78" stroke-width="6"/></g>
+    <g transform="translate(138 77) rotate(-11 55 85)"><rect width="131" height="163" fill="#bcaeff" rx="9"/><path d="M27 38H102M27 61H104M27 84H78" stroke-width="6"/></g>
+    <g transform="translate(199 69) rotate(-7 55 85)"><rect width="131" height="163" fill="#ff805a" rx="9"/><path d="M27 38H102M27 61H104M27 84H78" stroke-width="6"/></g>
+    <g transform="translate(260 61) rotate(-3 55 85)"><rect width="131" height="163" fill="#ffda66" rx="9"/><path d="M27 38H102M27 61H104M27 84H78" stroke-width="6"/></g>
+    <g transform="translate(321 53) rotate(1 55 85)"><rect width="131" height="163" fill="#fffdf5" rx="9"/><path d="M27 38H102M27 61H104M27 84H78" stroke-width="6"/></g>
+    <path d="M414 207Q513 298 596 234" stroke-dasharray="8 10" stroke-width="5" stroke="#fffdf5"/>
+    <circle cx="606" cy="167" r="110" fill="#191637"/><circle cx="598" cy="157" r="110" fill="#ff805a"/>
+    <rect x="551" y="108" width="32" height="98" rx="7" fill="#fffdf5"/><rect x="612" y="108" width="32" height="98" rx="7" fill="#fffdf5"/>
+    <path d="M714 76L743 54M732 115L769 111M684 48L703 18" stroke-width="7" stroke="#ffda66"/>
+  </g>
+</svg>

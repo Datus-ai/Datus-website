@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320" role="img" aria-labelledby="title desc">
+  <title id="title">Before the buyer calls</title>
+  <desc id="desc">Three vendor pages feed a single recommendation in a buyer’s chat window.</desc>
+  <defs>
+    <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.35" fill="#191637"/></pattern>
+  </defs>
+  <rect width="800" height="320" fill="#dcd5ff"/>
+  <g stroke="#191637" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M218 77Q343 77 375 161M248 157H427M255 240Q346 240 375 161" stroke-width="4" stroke-dasharray="7 10"/>
+    <g transform="translate(80 45)"><rect width="178" height="65" rx="10" fill="#fffdf5"/><circle cx="32" cy="32" r="17" fill="#67dfba"/><path d="M66 25H153M66 41H116" stroke-width="6"/></g>
+    <g transform="translate(100 125)"><rect width="178" height="65" rx="10" fill="#fffdf5"/><circle cx="32" cy="32" r="17" fill="#ffda66"/><path d="M66 25H153M66 41H116" stroke-width="6"/></g>
+    <g transform="translate(120 205)"><rect width="178" height="65" rx="10" fill="#fffdf5"/><circle cx="32" cy="32" r="17" fill="#ff805a"/><path d="M66 25H153M66 41H116" stroke-width="6"/></g>
+    <g transform="translate(405 45)">
+      <rect x="10" y="8" width="294" height="211" rx="20" fill="#191637"/>
+      <rect width="294" height="211" rx="20" fill="#5135f2"/>
+      <rect x="107" y="21" width="163" height="48" rx="24" fill="#bcaeff"/>
+    <text x="189" y="54" fill="#191637" stroke="none" font-family="Helvetica Neue,Arial,sans-serif" font-size="24" font-weight="bold" text-anchor="middle" letter-spacing="-.65">Compare</text>
+      <path d="M25 90H242V176H70L46 194V176H25Z" fill="#fffdf5"/><circle cx="66" cy="132" r="22" fill="#ffda66"/>
+      <path d="M110 116H214M110 134H192M110 152H164" stroke-width="6"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320" role="img" aria-labelledby="title desc">
+  <title id="title">What will you do with Friday?</title>
+  <desc id="desc">A clock divides the afternoon between producing ad variations and listening to a customer.</desc>
+  <defs>
+    <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.35" fill="#191637"/></pattern>
+  </defs>
+  <rect width="800" height="320" fill="#ffdfd7"/>
+  <g stroke="#191637" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M195 161H606" stroke-dasharray="8 10" stroke-width="5"/>
+    <g transform="translate(103 61) rotate(-13 65 180)"><rect width="123" height="157" rx="12" fill="#5135f2"/><rect x="16" y="15" width="91" height="80" rx="6" fill="#ffda66"/><path d="M16 95L60 45 107 95Z" fill="#67dfba"/><circle cx="83" cy="37" r="10" fill="#ff805a"/><path d="M19 117H102M19 133H73" stroke-width="5"/></g>
+    <g transform="translate(103 61) rotate(0 65 180)"><rect width="123" height="157" rx="12" fill="#bcaeff"/><rect x="16" y="15" width="91" height="80" rx="6" fill="#ffda66"/><path d="M16 95L60 45 107 95Z" fill="#67dfba"/><circle cx="83" cy="37" r="10" fill="#ff805a"/><path d="M19 117H102M19 133H73" stroke-width="5"/></g>
+    <g transform="translate(103 61) rotate(13 65 180)"><rect width="123" height="157" rx="12" fill="#fffdf5"/><rect x="16" y="15" width="91" height="80" rx="6" fill="#ffda66"/><path d="M16 95L60 45 107 95Z" fill="#67dfba"/><circle cx="83" cy="37" r="10" fill="#ff805a"/><path d="M19 117H102M19 133H73" stroke-width="5"/></g>
+    <circle cx="400" cy="149" r="97" fill="#191637"/><circle cx="396" cy="142" r="97" fill="#5135f2"/>
+    <circle cx="396" cy="142" r="77" fill="#fffdf5"/>
+    <path d="M396 142V65A77 77 0 0 1 473 142Z" fill="#ffda66"/><path d="M396 86V142H446" stroke-width="9"/><circle cx="396" cy="142" r="8" fill="#ff805a"/>
+    <rect x="546" y="69" width="132" height="95" rx="28" fill="#bcaeff"/><path d="M569 100H644M569 120H610" stroke-width="6"/>
+    <path d="M606 114H710Q730 114 730 136V179Q730 201 708 201H690V229L655 201H606Q586 201 586 179V136Q586 114 606 114Z" fill="#67dfba"/>
+    <path d="M612 154V164M630 143V174M648 131V185M666 145V172M684 152V165M702 143V173" stroke-width="6"/>
+    <text x="168" y="281" fill="#191637" stroke="none" font-family="Helvetica Neue,Arial,sans-serif" font-size="28" font-weight="bold" text-anchor="middle" letter-spacing="-.65">More ads</text>    <text x="641" y="281" fill="#191637" stroke="none" font-family="Helvetica Neue,Arial,sans-serif" font-size="25" font-weight="bold" text-anchor="middle" letter-spacing="-.65">One conversation</text>
+  </g>
+</svg>

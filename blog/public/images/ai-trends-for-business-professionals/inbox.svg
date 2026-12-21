@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320" role="img" aria-labelledby="title desc">
+  <title id="title">The expanding message</title>
+  <desc id="desc">Three brief lines become a long letter that eight people must read.</desc>
+  <defs>
+    <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.35" fill="#191637"/></pattern>
+  </defs>
+  <rect width="800" height="320" fill="#ffedda"/>
+  <g stroke="#191637" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <g transform="translate(67 103) rotate(-8)">
+      <path d="M0 0H151V115H45L15 142V115H0Z" fill="#5135f2"/>
+      <path d="M27 28H123M27 54H123M27 80H81" stroke="#fffdf5" stroke-width="7"/>
+    </g>
+    <path d="M256 158H313L299 145M313 158L299 171" stroke-width="6"/>
+    <rect x="338" y="112" width="196" height="153" rx="8" fill="#ff805a"/>
+    <path d="M338 115L436 43 534 115 436 204Z" fill="#ffda66"/>
+    <path d="M368 178V29H510V213Z" fill="#fffdf5"/>
+    <path d="M391 55H469M391 73H489M391 91H489M391 109H489M391 127H484M391 145H459" stroke-width="5"/>
+    <path d="M338 115L436 196 534 115V261H338Z" fill="#ffda66"/>
+    <path d="M338 261L418 189Q436 168 454 189L534 261Z" fill="#ff805a"/>
+    <path d="M554 158H598L585 145M598 158L585 171" stroke-width="6"/>
+    <g transform="translate(648 54)"><path d="M-26 28Q-26-5 0-5T26 28Z" fill="#5135f2"/><circle r="15" cy="-8" fill="#fffdf5"/></g>
+    <g transform="translate(713 54)"><path d="M-26 28Q-26-5 0-5T26 28Z" fill="#67dfba"/><circle r="15" cy="-8" fill="#fffdf5"/></g>
+    <g transform="translate(648 115)"><path d="M-26 28Q-26-5 0-5T26 28Z" fill="#67dfba"/><circle r="15" cy="-8" fill="#fffdf5"/></g>
+    <g transform="translate(713 115)"><path d="M-26 28Q-26-5 0-5T26 28Z" fill="#5135f2"/><circle r="15" cy="-8" fill="#fffdf5"/></g>
+    <g transform="translate(648 176)"><path d="M-26 28Q-26-5 0-5T26 28Z" fill="#67dfba"/><circle r="15" cy="-8" fill="#fffdf5"/></g>
+    <g transform="translate(713 176)"><path d="M-26 28Q-26-5 0-5T26 28Z" fill="#67dfba"/><circle r="15" cy="-8" fill="#fffdf5"/></g>
+    <g transform="translate(648 237)"><path d="M-26 28Q-26-5 0-5T26 28Z" fill="#5135f2"/><circle r="15" cy="-8" fill="#fffdf5"/></g>
+    <g transform="translate(713 237)"><path d="M-26 28Q-26-5 0-5T26 28Z" fill="#67dfba"/><circle r="15" cy="-8" fill="#fffdf5"/></g>
+  </g>
+</svg>

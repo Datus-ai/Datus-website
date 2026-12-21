@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320" role="img" aria-labelledby="title desc">
+  <title id="title">A ticket with limits</title>
+  <desc id="desc">A travel booking splits into a refundable hold and a cancellation that needs permission.</desc>
+  <defs>
+    <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.35" fill="#191637"/></pattern>
+  </defs>
+  <rect width="800" height="320" fill="#daf7ec"/>
+  <g stroke="#191637" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M287 160H373Q411 160 411 123V109Q411 81 441 81H492M373 160Q411 160 411 197V211Q411 239 441 239H492" stroke-width="5"/>
+    <g transform="translate(65 86) rotate(-8 122 72)">
+      <path d="M0 0H245V47A25 25 0 0 0 245 97V144H0V97A25 25 0 0 0 0 47Z" fill="#191637" transform="translate(5 8)"/>
+      <path d="M0 0H245V47A25 25 0 0 0 245 97V144H0V97A25 25 0 0 0 0 47Z" fill="#ffda66"/>
+      <path d="M181 0V144" stroke-dasharray="6 6"/>
+      <path d="M37 46L50 45 74 61 96 56 72 19H93L126 52 151 50Q173 53 163 67L128 75 109 120H88L98 79 68 82 54 98H39L50 74Z" fill="#fffdf5"/>
+    </g>
+    <rect x="473" y="35" width="270" height="92" rx="46" fill="#67dfba"/><path d="M506 78L520 92 544 67" stroke-width="7"/>
+    <text x="631" y="90" fill="#191637" stroke="none" font-family="Helvetica Neue,Arial,sans-serif" font-size="28" font-weight="bold" text-anchor="middle" letter-spacing="-.65">Can hold</text>
+    <rect x="473" y="193" width="270" height="92" rx="46" fill="#ff805a"/><path d="M511 225V253M530 225V253" stroke-width="8"/>
+    <text x="635" y="248" fill="#191637" stroke="none" font-family="Helvetica Neue,Arial,sans-serif" font-size="25" font-weight="bold" text-anchor="middle" letter-spacing="-.65">Ask to cancel</text>
+  </g>
+</svg>

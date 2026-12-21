@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320" role="img" aria-labelledby="title desc">
+  <title id="title">Compare the reasoning</title>
+  <desc id="desc">A person and an assistant make different choices, opening a discussion about why.</desc>
+  <defs>
+    <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.35" fill="#191637"/></pattern>
+  </defs>
+  <rect width="800" height="320" fill="#d8f5ef"/>
+  <g stroke="#191637" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <g transform="translate(80 45) rotate(-6 110 105)">
+      <path d="M0 0H216V173H80L51 205V173H0Z" fill="#ffda66"/>
+      <circle cx="58" cy="55" r="26" fill="#fffdf5"/><path d="M14 122Q17 80 58 80Q99 80 102 122Z" fill="#ff805a"/>
+    <text x="155" y="105" fill="#191637" stroke="none" font-family="Helvetica Neue,Arial,sans-serif" font-size="70" font-weight="bold" text-anchor="middle" letter-spacing="-.65">A</text>
+      <path d="M27 144H177" stroke-width="5"/>
+    </g>
+    <g transform="translate(504 45) rotate(6 110 105)">
+      <path d="M0 0H216V173H165V205L136 173H0Z" fill="#bcaeff"/>
+      <path d="M154 26Q157 68 196 74Q156 79 154 120Q149 79 112 74Q149 67 154 26Z" fill="#5135f2"/>
+    <text x="59" y="105" fill="#191637" stroke="none" font-family="Helvetica Neue,Arial,sans-serif" font-size="70" font-weight="bold" text-anchor="middle" letter-spacing="-.65">B</text>
+      <path d="M35 144H182" stroke-width="5"/>
+    </g>
+    <path d="M292 151H509" stroke-dasharray="6 9" stroke-width="4"/>
+    <circle r="78" cx="400" cy="151" fill="#fffdf5"/>
+    <text x="400" y="163" fill="#5135f2" stroke="none" font-family="Helvetica Neue,Arial,sans-serif" font-size="39" font-weight="bold" text-anchor="middle" letter-spacing="-.65">Why?</text>
+  </g>
+</svg>

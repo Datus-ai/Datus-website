@@ -289,6 +289,7 @@ They reduce some of the work. Shared table formats help engines read the same da
 
 ## Related articles
 
+- [10 AI Trends Business Professionals Can’t Ignore in 2027](/blog/ai-trends-for-business-professionals/)
 - [How platform-native data engineering agents compare](/blog/platform-native-data-agents-compared/)
 - [What changes with agentic ETL](/blog/agentic-etl-what-changes-beyond-traditional-etl/)
 - [How a data team divides work with agents](/blog/the-operating-model-of-an-agentic-data-team/)

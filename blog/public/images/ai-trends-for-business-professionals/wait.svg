@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320" role="img" aria-labelledby="title desc">
+  <title id="title">Waiting for Friday</title>
+  <desc id="desc">Tuesday’s completed brief waits on a dotted line for the Friday meeting.</desc>
+  <defs>
+    <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.35" fill="#191637"/></pattern>
+  </defs>
+  <rect width="800" height="320" fill="#ebe6ff"/>
+  <g stroke="#191637" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M10 167H792" stroke-dasharray="9 12"/>
+    <g transform="translate(110 51) rotate(-7 94 109)">
+      <path d="M9 10H189V222H9Z" fill="#191637"/><path d="M0 0H135L180 45V212H0Z" fill="#fffdf5"/><path d="M135 0V45H180" fill="#ffda66"/>
+    <text x="66" y="51" fill="#191637" stroke="none" font-family="Helvetica Neue,Arial,sans-serif" font-size="34" font-weight="bold" text-anchor="middle" letter-spacing="-.65">Tue</text>
+      <path d="M28 86H150M28 111H130M28 136H94"/><circle cx="153" cy="175" r="48" fill="#67dfba"/>
+      <path d="M133 175l16 15 26-30" stroke-width="10"/>
+    </g>
+    <path d="M360 121h74M360 212h74" stroke-width="7"/><path d="M364 125Q364 149 392 166Q364 185 364 209H430Q430 185 402 166Q430 149 430 125Z" fill="#fffdf5"/>
+    <path d="M374 142H420L397 166ZM372 204H422L397 184Z" fill="#ff805a" stroke="none"/>
+    <g transform="translate(507 58) rotate(6 90 95)">
+      <rect x="7" y="8" width="191" height="193" rx="18" fill="#191637"/>
+      <rect width="191" height="193" rx="18" fill="#fffdf5"/><path d="M0 17Q0 0 17 0H174Q191 0 191 17V62H0Z" fill="#5135f2"/>
+      <path d="M39-11V16M152-11V16" stroke-width="10"/>
+    <text x="95" y="46" fill="#fffdf5" stroke="none" font-family="Helvetica Neue,Arial,sans-serif" font-size="35" font-weight="bold" text-anchor="middle" letter-spacing="-.65">Fri</text>
+      <circle cx="96" cy="127" r="45" fill="#ffda66"/><path d="M96 99V127L122 139" stroke-width="6"/>
+    </g>
+  </g>
+</svg>

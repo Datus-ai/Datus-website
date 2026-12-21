@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320" role="img" aria-labelledby="title desc">
+  <title id="title">Who can run it next?</title>
+  <desc id="desc">A single working document becomes three copies, with a wrench marking the upkeep.</desc>
+  <defs>
+    <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.35" fill="#191637"/></pattern>
+  </defs>
+  <rect width="800" height="320" fill="#fff0ba"/>
+  <g stroke="#191637" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M230 154H399M376 133L399 154 376 175" stroke-width="6"/>
+    <g transform="translate(93 58) rotate(-8 70 100)">
+      <rect width="144" height="194" rx="10" x="7" y="9" fill="#191637"/>
+      <rect width="144" height="194" rx="10" fill="#fffdf5"/>
+      <path d="M28 49L39 60 55 37M28 95L39 106 55 83M28 141L39 152 55 129" stroke="#5135f2" stroke-width="7"/><path d="M75 49H117M75 95H117M75 141H117" stroke-width="6"/>
+    </g>
+    <g transform="translate(442 50) rotate(-9 70 100)">
+      <rect width="143" height="193" rx="10" fill="#ff805a"/>
+      <path d="M26 43H109M26 75H99M26 107H109M26 139H71" stroke-width="7"/>
+    </g>
+    <g transform="translate(499 61) rotate(0 70 100)">
+      <rect width="143" height="193" rx="10" fill="#bcaeff"/>
+      <path d="M26 43H109M26 75H99M26 107H109M26 139H71" stroke-width="7"/>
+    </g>
+    <g transform="translate(556 72) rotate(9 70 100)">
+      <rect width="143" height="193" rx="10" fill="#67dfba"/>
+      <path d="M26 43H109M26 75H99M26 107H109M26 139H71" stroke-width="7"/>
+    </g>
+    <g transform="translate(497 206) rotate(44)">
+      <path d="M-16-36A43 43 0 0 1-20-113V-76L0-65 20-76V-113A43 43 0 0 1 16-36V68A16 16 0 0 1-16 68Z" fill="#5135f2"/>
+      <circle cy="65" r="6" fill="#fffdf5"/>
+    </g>
+  </g>
+</svg>
