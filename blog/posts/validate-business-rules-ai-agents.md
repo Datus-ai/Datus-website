@@ -1,9 +1,9 @@
 ---
-title: "How Should AI Agents Validate Business Rules Before Reusing Them?"
-description: "How should AI agents validate business rules before reuse? See how Datus builds a metric, checks reference SQL, and prepares findings for owner review."
+title: "How AI Agents Validate Business Rules Before Acting"
+description: "Learn how AI agents validate business rules before acting. Test an example policy against missing data and duplicate credits, then check who can approve it."
 author: "Evan Paul"
 date: 2026-11-09
-lastmod: 2026-11-10
+lastmod: 2026-12-18
 heroImage: "/images/validate-business-rules-ai-agents/cover.svg"
 heroImageAlt: "A Datus workflow moves from a reviewed metric through reference SQL comparison and investigation to an owner-approved rule."
 head:
@@ -12,10 +12,10 @@ head:
       content: "AI agent business rule validation, validate business rules for AI agents, agent-discovered rules, semantic layer governance, business rule approval, AI analytics feedback loop"
   - - meta
     - property: og:title
-      content: "How Should AI Agents Validate Business Rules Before Reusing Them?"
+      content: "How AI Agents Validate Business Rules Before Acting"
   - - meta
     - property: og:description
-      content: "How should AI agents validate business rules before reuse? See how Datus builds a metric, checks reference SQL, and prepares findings for owner review."
+      content: "Learn how AI agents validate business rules before acting. Test an example policy against missing data and duplicate credits, then check who can approve it."
   - - meta
     - property: og:type
       content: article
@@ -33,7 +33,7 @@ head:
       href: https://datus.ai/blog/validate-business-rules-ai-agents/
 ---
 
-# How Should AI Agents Validate Business Rules Before Reusing Them?
+# How AI Agents Validate Business Rules Before Acting
 
 ## TL;DR
 
@@ -42,6 +42,20 @@ An agent-discovered pattern is a candidate, not an approved business rule. Check
 ## An agent found a pattern. Is it a business rule?
 
 Imagine Northstar, a fictional retailer. An AI agent notices that customers whose first delivery was late appear less likely to buy again. Another agent could soon repeat that finding in a report—or act on it as if it were a company rule. But the first agent may have counted repeat purchases differently from the finance team, missed customers whose deliveries were never recorded, or found a pattern that only held during one sales period. What has to happen before the finding becomes knowledge that other agents can trust?
+
+## How can an AI agent check a business rule before acting?
+
+**Business context validation starts with the action the agent wants to take.** At Northstar, an analyst may use a delivery pattern to investigate repeat purchases. Sending a customer a discount requires a separate, approved offer policy.
+
+Suppose that policy allows one credit per order for deliveries at least two days late. Before issuing a credit, check the order against the current policy and the credit history.
+
+| What the agent finds | What should happen |
+| --- | --- |
+| Two days late, no prior credit | Check the agent’s authority to issue the credit. |
+| Three days late, already credited | Skip the duplicate and show the existing credit. |
+| Promised delivery date missing | Ask for the missing date before deciding eligibility. |
+
+These are illustrative policy tests. The team can run them again whenever the rule changes. The delivery pattern alone gives the agent no authority to issue a credit.
 
 ## What practitioners questioned about agent-discovered rules
 

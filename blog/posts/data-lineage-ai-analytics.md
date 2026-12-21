@@ -1,9 +1,9 @@
 ---
 title: "Data Lineage for AI Analytics: From Answers to Sources"
-description: "Trace AI analytics answers back to metric definitions, source fields, and query context. See how Datus makes semantic model lineage available for review."
+description: "See how Datus maps customer data lineage from a revenue metric to source tables. Check customer joins, order filters and the SQL behind an AI-generated answer."
 author: "Evan Paul"
 date: 2026-11-10
-lastmod: 2026-11-10
+lastmod: 2026-12-21
 heroImage: "/images/data-lineage-ai-analytics/cover.svg"
 heroImageAlt: "A highlighted path connects source orders through a completed-revenue definition to an AI answer of 330, while a cancelled-order branch stays outside the calculation."
 heroLayout: stacked
@@ -16,7 +16,7 @@ head:
       content: "Data Lineage for AI Analytics: From Answers to Sources"
   - - meta
     - property: og:description
-      content: "Trace AI analytics answers back to metric definitions, source fields, and query context. See how Datus makes semantic model lineage available for review."
+      content: "See how Datus maps customer data lineage from a revenue metric to source tables. Check customer joins, order filters and the SQL behind an AI-generated answer."
   - - meta
     - property: og:type
       content: article
@@ -38,7 +38,7 @@ head:
 
 ## TL;DR
 
-Data lineage helps connect an AI answer to the data and calculations behind it. For analytics, review the metric definition, its source dependencies, and the actual query context together. Datus exposes semantic model lineage; a complete investigation also needs evidence about the query and source data.
+**Data lineage connects a result to the data and calculations behind it.** With Datus, you can follow a metric back to its source fields and check the query that produced an answer. For upstream changes, such as a customer merge, you also need the history of the system that made the change.
 
 ## A number is easier to trust when you can follow it
 
@@ -47,6 +47,14 @@ An analyst asks an AI agent, “How much completed revenue did we make?” The a
 **Data lineage describes how data moves through sources and transformations to an output.** In AI analytics, that output might be a number in a conversation, a chart, or a generated report. The useful question is concrete: can a reviewer follow this particular answer back to its calculation and source? A graph becomes valuable when it helps the reviewer answer that question.
 
 The same revenue figure could come from an approved metric, an agent-written query, or a stale report copied into the conversation. Those routes require different evidence. Knowing which table exists is a starting point; knowing which definition and query produced the answer is what makes the result reviewable.
+
+## Can AI map customer data lineage automatically?
+
+**Datus automatically maps the dependencies defined in your semantic model.** Ask Datus Agent for Q3 revenue from returning customers. In [Datus Studio’s Semantic Explorer](#connect-the-metric-to-its-dataset-and-source), you can follow that metric back through the orders and customer datasets to their source tables. DOSI builds this map from the model.
+
+Say your team counts a customer as returning if they have a completed order before the start of the quarter. Follow the customer ID from orders to customers in the [lineage graph](https://dosi.datus.ai/lineage/). Then check the SQL behind the answer. Does it look back far enough to find an earlier purchase, or did it limit the order history to this quarter?
+
+A customer who completed an order in June and bought again in July should count as a returning customer in Q3. A query that starts reading order history on July 1 would miss that June purchase. If someone merged two customer IDs in a spreadsheet before loading the data, you’ll need that change record to verify the match.
 
 ## Three kinds of evidence behind an AI answer
 
