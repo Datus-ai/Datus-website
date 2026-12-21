@@ -1234,3 +1234,18 @@ land on the new article by design.
 - Related reading: platform-native-data-agents-compared, what-is-semantic-layer, agentic-etl-what-changes-beyond-traditional-etl, the-operating-model-of-an-agentic-data-team.
 - Validation: production build, SEO, article links and responsive card interaction checks passed.
 - PR: https://github.com/Datus-ai/Datus-website/pull/225. Status: merged.
+
+### ai-trends-for-business-professionals
+- Title: 10 AI Trends Business Professionals Can’t Ignore in 2027
+- Target keyword: AI trends for business professionals
+- Angle: Follow an hour saved with AI through the 2026 workday to see where managers, marketers and operators can invest it in 2027. The engineering companion addresses technical reliability.
+- Source direction: operator-specified
+- Article type: Research
+- Investment Score: 4.4/5   Gate A: KEEP — separate audience, intent and workplace evidence.
+- Audit: 88.8/100, grade A (editorial self-assessment). P0 pass. Source links retained for verification. The insight tag drives the category.
+- Key sources: https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai , https://academic.oup.com/pnasnexus/article/5/12/pgag371/9231789 , https://supermetrics.com/marketing-data-report-2027 , https://hbr.org/2026/02/ai-doesnt-reduce-work-it-intensifies-it
+- Internal links added: ai-analytics-roi, agent-memory-approved-metrics, ai-trends-for-data-engineers (reciprocal), /solutions/semantic-layer/
+- Glossary updated: no — a year-end research article.
+- Category: Product & Insight
+- PR: https://github.com/Datus-ai/Datus-website/pull/229   Status: open draft, based on #228
+- Date: 2026-12-21
