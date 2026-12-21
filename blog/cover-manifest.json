@@ -538,5 +538,9 @@
   "open-semantic-layer-apache-doris-data-agents": {
     "image": "/images/open-semantic-layer-apache-doris-data-agents/architecture.svg",
     "source": "reused"
+  },
+  "omni-vs-cube": {
+    "image": "/images/omni-vs-cube/editorial-cover.svg",
+    "source": "generated-flat-svg"
   }
 }

@@ -1234,3 +1234,5 @@ land on the new article by design.
 - Related reading: platform-native-data-agents-compared, what-is-semantic-layer, agentic-etl-what-changes-beyond-traditional-etl, the-operating-model-of-an-agentic-data-team.
 - Validation: production build, SEO, article links and responsive card interaction checks passed.
 - PR: https://github.com/Datus-ai/Datus-website/pull/225. Status: open draft.
+
+- 2026-12-21 · [Omni vs Cube: Choosing a Semantic Layer for BI and AI Agents](/blog/omni-vs-cube/) · Buyer comparison and metric reconciliation example.
