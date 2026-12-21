@@ -176,11 +176,13 @@ The more tools an agent can reach, the less comfortable it feels to rely on a pa
 
 On December 1, AWS <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aws-greenlight-preview/" rel="nofollow noopener">announced the preview of Greenlight</a>. Its design lets teams review proposed rules and enforce approved ones outside the agent, checking actions before they run. That separation gives engineers a place to inspect a decision even if the model changes its plan halfway through a task.
 
-Data teams already know how to grant a role access to a table. The harder question is what happens when an agent combines privileges across tools. Permission to read a dataset and permission to send a message can add up to a distribution channel that nobody intended to create.
+Two people can share the [same metric definition](#datus-business-context) and have permission to see different rows. **What happens if the agent forgets the filter?**
+
+In Datus Studio, [SQL Policy](/blog/row-level-security-ai-analytics/#how-datus-implements-row-level-access) handles that check. The server looks up the signed-in user’s access attributes and applies the configured row filters and column masks to supported SQL queries and DOSI metric requests. Those rules still apply when the agent writes SQL without a `WHERE` clause.
+
+Sharing the result raises a separate question. Permission to read a dataset and permission to send a message can add up to a distribution channel that nobody intended to create.
 
 In 2027, watch the **identity behind a request** as it travels between systems. Whose permissions apply? Does an approval survive a retry? Can the agent pass the result to another tool? A well-designed system can answer those questions from its access controls and logs.
-
-This leaves plenty of room for a model to exercise judgment about how to solve a problem. It gives the organization the final say over what the model may do.
 
 > A rule that matters should still hold when the agent forgets it.
 
