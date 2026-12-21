@@ -100,26 +100,23 @@ const EN_COPY = {
       }
     ],
     "deliveryLead": "The right integration depends on whether the browser receives an approved export or requests current results as an identified viewer.",
-    "accessTitle": "Define the contract around the embed.",
-    "accessLead": "A store filter improves navigation. Identity, permissions and refresh belong to the system behind the interface.",
+    "accessTitle": "One report, two store managers. What can each see?",
+    "accessLead": "The reference app above uses a public snapshot. To evaluate a protected live report, sign in with two separate test accounts.",
+    "accessGuide": "Read about row-level security for analytics",
     "accessRows": [
       {
-        "title": "Viewer identity and data scope",
-        "body": "Choose who can open the artifact, which data-source identity executes the query, and which row or column rules apply."
+            "title": "Store A manager",
+            "body": "Open the report and drill into sales. The total should match Store A’s settlement report and every visible order should belong to Store A."
       },
       {
-        "title": "Freshness and runtime",
-        "body": "Decide between captured and current results. Assign an owner for refresh, query failures and source changes."
+            "title": "Store B manager",
+            "body": "Open the same link in a separate session. Totals and order details should now cover Store B. Request Store A explicitly and check that its data stays outside the response."
       },
       {
-        "title": "Design and user interaction",
-        "body": "Customize the HTML layout and the surrounding application. The reference shows a host-to-frame store selection, not a tenant authorization mechanism."
-      },
-      {
-        "title": "Definitions and evidence",
-        "body": "Keep the model, source query and result time available for review. Test one business question across the relevant views."
+            "title": "Follow up in an external assistant",
+            "body": "Ask for the same week as the same manager. Verify the identity scope, metric definition and refresh time on that integration, then record what the assistant returned."
       }
-    ],
+],
     "differenceTitle": "Change the interface. Keep the metric definition.",
     "differenceBody": "A new chart, report or app should not require another handwritten version of net sales. Datus separates the shared definition from the generated presentation, so your team can review the business meaning and adapt the user experience independently.",
     "migrationEyebrow": "GET STARTED",
@@ -578,26 +575,23 @@ export const GROWTH_COPY: Record<Locale, typeof EN_COPY> = {
       }
     ],
     "deliveryLead": "集成方式取决于浏览器拿到的是已批准导出的结果，还是以明确身份请求当前数据。",
-    "accessTitle": "明确嵌入体验背后的约定。",
-    "accessLead": "门店筛选改善导航，身份、权限与刷新则由界面背后的系统负责。",
+    "accessTitle": "同一份报表，两位店长各能看到什么？",
+    "accessLead": "上方示例使用公开快照。验收受保护的在线报表时，请用两个真实测试账号分别登录。",
+    "accessGuide": "了解分析查询的行级权限",
     "accessRows": [
       {
-        "title": "访问身份与数据范围",
-        "body": "确认谁能打开产物、查询使用哪个数据源身份，以及哪些行列规则生效。"
+            "title": "A 店店长",
+            "body": "打开报表并下钻明细。销售额应与 A 店结算单一致，可见订单都属于 A 店。"
       },
       {
-        "title": "新鲜度与运行方式",
-        "body": "明确展示快照还是当前结果，并指定刷新、查询失败与来源变化的负责人。"
+            "title": "B 店店长",
+            "body": "用独立会话打开同一链接。汇总和明细都应切换为 B 店，即使请求 A 店的数据，也只能得到授权范围内的结果。"
       },
       {
-        "title": "设计与用户交互",
-        "body": "改造 HTML 布局与外层应用。参考应用展示宿主到 iframe 的门店选择，不把筛选当成租户授权。"
-      },
-      {
-        "title": "定义与证据",
-        "body": "保留可审阅的模型、来源查询与结果时间，并用同一个业务问题核对不同视图。"
+            "title": "从外部助手追问",
+            "body": "用同一店长身份询问同一周的销售额，核对授权范围、指标定义和刷新时间，记录该接入方式的实测结果。"
       }
-    ],
+],
     "differenceTitle": "界面可以变化，指标定义保持共享。",
     "differenceBody": "新增图表、报告或应用，不必再手写一次净销售额。Datus 把共享定义与生成的展示分开，让团队分别审阅业务含义、改造用户体验。",
     "migrationEyebrow": "如何开始",
