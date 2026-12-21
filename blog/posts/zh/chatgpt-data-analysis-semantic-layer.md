@@ -40,7 +40,7 @@ OpenAI 的 <a href="https://help.openai.com/en/articles/20001518-using-the-data-
 
 Datus 可以帮助团队把业务知识和数据源的表结构整理成可供审阅的语义模型。DOSI 负责语义执行，校验兼容 Apache Ossie 规范的定义，把支持的查询请求编译成数仓 SQL。ChatGPT、Datus Agent 和其他兼容的客户端都可以使用这份模型，无需各自维护一套 Premier 资格规则。
 
-<picture><source media="(max-width: 600px)" srcset="/images/chatgpt-data-analysis-semantic-layer/shared-model-flow-mobile.svg"><img src="/images/chatgpt-data-analysis-semantic-layer/shared-model-flow.svg" alt="团队在 Datus 中把业务知识整理成语义模型，经审阅后由 DOSI 提供查询，ChatGPT Data 用结果生成报告和看板。" loading="lazy"></picture>
+<picture><source media="(max-width: 600px)" srcset="/images/chatgpt-data-analysis-semantic-layer/shared-model-flow-mobile-zh.svg"><img src="/images/chatgpt-data-analysis-semantic-layer/shared-model-flow-zh.svg" alt="团队在 Datus 中把业务知识整理成语义模型，经审阅后由 DOSI 提供查询，ChatGPT Data 用结果生成报告和看板。" loading="lazy"></picture>
 
 如果问题需要沿着业务关系查找数据，本体可以描述其中的概念和关系路径。例如，客户下单，订单包含商品明细，退货影响客户贡献利润。这些关系有助于 Agent 找到相关对象。至于某笔退款是否应计入本期，还要看指标定义中的计算规则。
 
@@ -131,7 +131,7 @@ OpenAI 的 <a href="https://help.openai.com/en/articles/20001518-using-the-data-
 
 一位同事在 ChatGPT 里探索问题，另一位在 Datus Studio 里核对数据，工程师也可以使用兼容的编程 Agent。每个客户端都要分别配置连接和权限。要得到一致的结果，关键是它们选用了相同的指标定义和统计范围。
 
-<picture><source media="(max-width: 600px)" srcset="/images/chatgpt-data-analysis-semantic-layer/cross-interface-reuse-mobile.svg"><img src="/images/chatgpt-data-analysis-semantic-layer/cross-interface-reuse.svg" alt="ChatGPT Data、Datus Studio 和编程 Agent 分别通过获准的连接和访问检查，经 DOSI 使用同一份业务模型。" loading="lazy"></picture>
+<picture><source media="(max-width: 600px)" srcset="/images/chatgpt-data-analysis-semantic-layer/cross-interface-reuse-mobile-zh.svg"><img src="/images/chatgpt-data-analysis-semantic-layer/cross-interface-reuse-zh.svg" alt="ChatGPT Data、Datus Studio 和编程 Agent 分别通过获准的连接和访问检查，经 DOSI 使用同一份业务模型。" loading="lazy"></picture>
 
 Datus 可以帮助团队构建和审阅业务模型，DOSI 则为支持的客户端提供语义执行能力。Apache Ossie 提供开放的模型规范。DOSI 按 Elastic License 2.0 许可提供源代码，Datus Agent 按 Apache 2.0 许可开源。接入前还要确认各个客户端支持哪些接口和扩展。共享模型本身并不意味着可以任意跨数仓联合查询。
 
