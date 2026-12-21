@@ -1,7 +1,8 @@
 import type { Locale } from '../../../i18n/config';
 const en = {
- sharedTitle: 'Define business meaning once. Use it everywhere.',
- sharedLead: 'A semantic model brings business logic and its data mappings together. Give teams, BI tools, and agents a shared definition to work from as they ask different questions.',
+ sharedExample: 'The semantic model calculates net sales. The ontology links the refund to its original order and store. The agent uses that scope to query the metric; the analyst checks the result against the settlement report.',
+ sharedTitle: 'What is a semantic layer for AI agents?',
+ sharedLead: 'A semantic layer gives an agent named metrics, their calculation rules and the fields they use. Suppose a store collects $100 and issues a $20 refund. Finance defines net sales as collections less refunds, so the expected answer is $80.',
  sharedItems: [
   { title: 'Metrics & dimensions', body: 'Keep calculations, business attributes, and supported ways to group data together, so each consumer can reference the same meaning.' },
   { title: 'Business relationships', body: 'Describe how business entities relate and map to data. Keep that context alongside the definitions your team uses.' },
@@ -70,8 +71,9 @@ const en = {
  ],
 };
 export const SOLUTION_EXPERIENCE: Record<Locale, typeof en> = { en, zh: {
- sharedTitle: '统一定义业务含义，在不同工具中复用。',
- sharedLead: '语义模型将业务逻辑与数据映射放在一起，让团队、BI 工具和 Agent 在回答不同问题时，使用同一套业务定义。',
+ sharedExample: '语义模型负责计算净销售额，本体说明退款对应哪笔订单、归属哪家门店。Agent 按这个范围查询指标，分析师再用结算报表核对结果。',
+ sharedTitle: '面向 AI Agent 的语义层是什么？',
+ sharedLead: '语义层把指标名称、计算口径和数据字段对应起来，供 Agent 查询。比如一家门店收款 100 元、退款 20 元。财务把净销售额定义为收款减退款，这笔业务的净销售额就应是 80 元。',
  sharedItems: [
   { title: '指标与维度', body: '集中维护计算规则、业务属性与受支持的数据分组方式，让不同消费方使用相同的业务含义。' },
   { title: '业务关系', body: '描述业务实体之间的关系及其数据映射，让团队使用的定义包含必要的业务上下文。' },
