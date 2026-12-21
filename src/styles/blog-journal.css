@@ -107,3 +107,32 @@ html:lang(zh) .prose a[href^="/blog/"]::after { content:"（英文）"; font-siz
   .journal-zh .journal-count { margin:0; }
   .site-nav__inner:has(.blog-lang) .nav-studio-btn { display:none; }
 }
+
+/* Linked discussion cards in long-form posts. */
+.prose .field-note { margin:24px 0; }
+.prose .field-note > a {
+  display:grid;
+  gap:7px;
+  padding:18px 22px;
+  border:1px solid var(--line-strong);
+  border-top:3px solid var(--brand-bright);
+  border-radius:var(--r);
+  background:var(--panel-solid);
+  color:var(--ink-dim);
+  font-size:15px;
+  line-height:1.55;
+  text-decoration:none;
+}
+.prose .field-note__byline {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  gap:3px 14px;
+  font-size:13px;
+  font-weight:600;
+  color:var(--brand-bright);
+}
+.prose .field-note strong { font-size:18px; line-height:1.35; }
+.prose .field-note > a:is(:hover,:focus-visible) { border-color:var(--brand-bright); }
+.prose .field-note > a:is(:hover,:focus-visible) strong { text-decoration:underline; text-underline-offset:3px; }
+.prose .field-note > a:focus-visible { outline:2px solid var(--brand-bright); outline-offset:4px; }
