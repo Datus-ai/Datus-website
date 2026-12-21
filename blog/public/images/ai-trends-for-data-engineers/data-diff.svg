@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320" role="img" aria-labelledby="title desc">
+  <title id="title">From a code change to a data diff</title>
+  <desc id="desc">A code edit on the left leads to a table on the right. A magnifying glass picks out the two affected rows.</desc>
+  <defs>
+    <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.35" fill="#191637"/></pattern>
+  </defs>
+  <rect width="800" height="320" fill="#faf3dd"/>
+  <g stroke="#191637" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path fill="#fbe4b0" stroke="none" d="M-10 112Q245 257 398 144T815 46V0H-10Z"/>
+    <path d="M224 128C359 42 348 218 520 96M224 141C359 55 348 231 520 109M224 154C359 68 348 244 520 122M224 167C359 81 348 257 520 135" stroke="#5135f2" stroke-width="2"/>
+    <g transform="translate(88 59) rotate(-6 118 80)">
+      <rect x="9" y="11" width="236" height="158" rx="10" fill="#191637"/>
+      <rect width="236" height="158" rx="10" fill="#fffdf5"/>
+      <path d="M0 31H236"/>
+      <circle cx="17" cy="15" r="4" fill="#ff805a"/><circle cx="32" cy="15" r="4" fill="#ffda66"/><circle cx="47" cy="15" r="4" fill="#67dfba"/>
+      <path fill="#ffd2c6" stroke="none" d="M2 70H234V100H2Z"/>
+      <path fill="#b2f7dd" stroke="none" d="M2 100H234V130H2Z"/>
+      <path d="M18 85h14M18 115h14m-7-7v14" stroke-width="4"/>
+      <path d="M50 51h27m15 0h61M50 143h56" stroke-width="7" stroke="#a9a1d0"/>
+      <path d="M50 85h51m17 0h33M50 115h30m17 0h76m15 0h15" stroke-width="7"/>
+    </g>
+    <g transform="translate(478 51) rotate(5 109 80)">
+      <rect x="10" y="12" width="215" height="162" fill="url(#dots)" stroke="none"/>
+      <rect width="215" height="162" fill="#fffdf5" rx="4"/>
+      <path d="M0 0H215V27H0Z" fill="#5135f2"/>
+      <path fill="#fdc0ad" stroke="none" d="M2 81H213v27H2Z"/>
+      <path fill="#67dfba" stroke="none" d="M2 108H213v27H2Z"/>
+      <path d="M0 54H215M0 81H215M0 108H215M0 135H215M45 27V162M122 27V162M175 27V162" stroke-width="2"/>
+    </g>
+    <path d="M626 179l63 50" stroke-width="24"/>
+    <path d="M626 179l63 50" stroke="#5135f2" stroke-width="17"/>
+    <circle cx="578" cy="145" r="74" fill="#bcaeff"/>
+    <circle cx="578" cy="145" r="63" fill="#fffdf5"/>
+    <g transform="rotate(5 578 145)">
+      <path d="M517 130H639Q645 150 631 179H525Q511 155 517 130Z" fill="#67dfba" stroke="none"/>
+      <path d="M542 94H614Q633 106 641 140H515Q519 110 542 94Z" fill="#ffab8d" stroke="none"/>
+      <path d="M515 140h126M542 94h72M525 179h106M548 90v110m61-110v110"/>
+      <path d="M570 117h17M570 159h17m-8.5-8.5v17" stroke-width="4.5"/>
+    </g>
+    <path d="M706 66l21-20m-6 40 28-9" stroke-width="4"/>
+    <text x="210" y="282" fill="#191637" stroke="none" font-family="Helvetica Neue,Arial,sans-serif" font-size="28" font-weight="bold" text-anchor="middle" letter-spacing="-.65">Code change</text>
+    <text x="587" y="282" fill="#191637" stroke="none" font-family="Helvetica Neue,Arial,sans-serif" font-size="28" font-weight="bold" text-anchor="middle" letter-spacing="-.65">Rows affected</text>
+  </g>
+</svg>

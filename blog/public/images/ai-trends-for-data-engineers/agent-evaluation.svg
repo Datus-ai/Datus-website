@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320" role="img" aria-labelledby="title desc">
+  <title id="title">Two ways to inspect an agent run</title>
+  <desc id="desc">Two different paths lead to the same outcome. Check the steps for policy violations and the final state for correctness.</desc>
+  <defs>
+    <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.35" fill="#191637"/></pattern>
+  </defs>
+  <rect width="800" height="320" fill="#fff3dd"/>
+  <g stroke="#191637" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M0 117C132 16 257 7 411 88S630 248 815 57V241C671 360 580 323 383 231S113 150 0 229Z" fill="#ffe6b5" stroke="none"/>
+    <g stroke-width="1.7" stroke="#c4aa7e" stroke-dasharray="2 9">
+      <path d="M37 61h730M37 101h730M37 141h730M37 181h730M37 221h730"/>
+    </g>
+    <g stroke-width="7">
+      <path d="M99 141C165 141 168 61 239 61H405C490 61 479 141 586 141" stroke="#5135f2"/>
+      <path d="M99 141C165 141 168 221 239 221S308 141 380 141 430 221 498 221 533 141 601 141" stroke="#16876d" stroke-dasharray="9 12"/>
+    </g>
+    <g fill="#fffdf5">
+      <circle cx="99" cy="141" r="35" fill="#191637"/>
+      <path d="M92 127l21 14-21 14Z" stroke="#fffdf5"/>
+      <circle cx="239" cy="61" r="15" fill="#bcaeff"/>
+      <circle cx="405" cy="61" r="15" fill="#bcaeff"/>
+      <circle cx="239" cy="221" r="15" fill="#67dfba"/>
+      <circle cx="380" cy="141" r="15" fill="#67dfba"/>
+      <circle cx="498" cy="221" r="15" fill="#67dfba"/>
+    </g>
+    <circle cx="664" cy="147" r="92" fill="#191637"/>
+    <circle cx="657" cy="140" r="92" fill="#fffdf5"/>
+    <circle cx="657" cy="140" r="77" fill="url(#dots)" opacity=".55"/>
+    <circle cx="657" cy="140" r="61" fill="#5135f2"/>
+    <circle cx="657" cy="140" r="44" fill="#67dfba"/>
+    <path d="m636 141 14 15 28-32" stroke-width="9"/>
+    <path d="M728 62l15-16m-40 0 10-19m32 59 20-7" stroke-width="4"/>
+    <text x="101" y="289" fill="#191637" stroke="none" font-family="Helvetica Neue,Arial,sans-serif" font-size="28" font-weight="bold" text-anchor="middle" letter-spacing="-.65">Task</text>
+    <text x="370" y="289" fill="#191637" stroke="none" font-family="Helvetica Neue,Arial,sans-serif" font-size="28" font-weight="bold" text-anchor="middle" letter-spacing="-.65">Agent traces</text>
+    <text x="656" y="289" fill="#191637" stroke="none" font-family="Helvetica Neue,Arial,sans-serif" font-size="28" font-weight="bold" text-anchor="middle" letter-spacing="-.65">Outcome</text>
+  </g>
+</svg>

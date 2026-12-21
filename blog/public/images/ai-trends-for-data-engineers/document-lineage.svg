@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320" role="img" aria-labelledby="title desc">
+  <title id="title">A source for every extracted field</title>
+  <desc id="desc">A highlighted sentence on a PDF page is linked to the specific field it supports.</desc>
+  <defs>
+    <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.35" fill="#191637"/></pattern>
+  </defs>
+  <rect width="800" height="320" fill="#fbefdf"/>
+  <g stroke="#191637" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path fill="#ffd8bf" stroke="none" d="M0 0h260l112 320H0Z"/>
+    <circle cx="637" cy="139" r="114" fill="url(#dots)" opacity=".22" stroke="none"/>
+    <g transform="rotate(-7 192 133)">
+      <rect x="107" y="50" width="188" height="198" fill="#191637" rx="4"/>
+      <rect x="95" y="40" width="188" height="198" fill="#bcaeff" rx="4"/>
+      <path d="M81 29H224L268 73V228H81Z" fill="#fffdf5"/>
+      <path d="M224 29v44h44Z" fill="#ffda66"/>
+      <rect x="64" y="46" width="92" height="36" fill="#5135f2" rx="5"/>
+    <text x="110" y="73" fill="#fffdf5" stroke="none" font-family="Helvetica Neue,Arial,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" letter-spacing="-.65">PDF</text>
+      <path d="M111 100h120m-120 15h83M111 173h124M111 188h74" stroke-width="6" stroke="#938cae"/>
+      <path d="M100 128h146v29H100Z" fill="#ffda66" stroke="none"/>
+      <path d="M111 142h47m13 0h56" stroke-width="7"/>
+      <path d="M103 125H94v13m0 9v13h9m141-35h9v13m0 9v13h-9" stroke="#5135f2"/>
+    </g>
+    <g transform="translate(262 132)">
+      <path d="M0-15C71-17 116-53 266-51V27C116 29 71 13 0 15Z" fill="#ffca46" opacity=".58" stroke="none"/>
+      <path d="M0-15C71-17 116-53 266-51M0 15C71 13 116 29 266 27" stroke-dasharray="6 8" stroke-width="2"/>
+    </g>
+    <rect x="483" y="73" width="242" height="144" fill="#191637" rx="5"/>
+    <rect x="475" y="65" width="242" height="144" fill="#fffdf5" rx="5"/>
+    <path d="M475 65h242v36H475Z" fill="#bcaeff"/>
+    <path d="M475 137h242M475 173h242M527 65v144M643 65v144"/>
+    <rect x="515" y="92" width="140" height="54" rx="5" fill="#ffda66" stroke-width="4"/>
+    <path d="M536 120h27m16 0h50" stroke-width="8"/>
+    <g stroke-width="4"><path d="M589 65V38m26 31 12-22M562 70l-13-23"/></g>
+    <text x="190" y="289" fill="#191637" stroke="none" font-family="Helvetica Neue,Arial,sans-serif" font-size="28" font-weight="bold" text-anchor="middle" letter-spacing="-.65">Source passage</text>
+    <text x="592" y="289" fill="#191637" stroke="none" font-family="Helvetica Neue,Arial,sans-serif" font-size="28" font-weight="bold" text-anchor="middle" letter-spacing="-.65">Extracted field</text>
+  </g>
+</svg>

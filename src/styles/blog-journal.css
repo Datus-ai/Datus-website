@@ -136,3 +136,13 @@ html:lang(zh) .prose a[href^="/blog/"]::after { content:"（英文）"; font-siz
 .prose .field-note > a:is(:hover,:focus-visible) { border-color:var(--brand-bright); }
 .prose .field-note > a:is(:hover,:focus-visible) strong { text-decoration:underline; text-underline-offset:3px; }
 .prose .field-note > a:focus-visible { outline:2px solid var(--brand-bright); outline-offset:4px; }
+
+.prose img.trend-plate {
+  scroll-margin-top:100px;
+  display:block;
+  width:100%;
+  height:auto;
+  margin:20px 0;
+  border:0;
+  border-radius:8px;
+}

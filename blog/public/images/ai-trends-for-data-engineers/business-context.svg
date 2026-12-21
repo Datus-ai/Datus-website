@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320" role="img" aria-labelledby="title desc">
+  <title id="title">How Datus makes business context reusable</title>
+  <desc id="desc">Business concepts and their relationships map to a reviewed semantic model. DOSI uses the model to compile supported requests into SQL.</desc>
+  <rect width="800" height="320" fill="#312397"/>
+  <g stroke="#191637" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <g stroke="#8976fc" opacity=".65" stroke-width="1.6">
+      <path id="strand" d="M-15 18C182-5 177 255 399 133S671 41 815 166"/>
+      <use href="#strand" y="11"/><use href="#strand" y="22"/><use href="#strand" y="33"/><use href="#strand" y="44"/><use href="#strand" y="55"/><use href="#strand" y="66"/><use href="#strand" y="77"/>
+    </g>
+    <g stroke="#67dfba" stroke-width="4">
+      <path d="M208 141h85m-15-13 15 13-15 13M506 141h71m-15-13 15 13-15 13"/>
+    </g>
+    <g stroke="#fffdf5" stroke-width="4">
+      <path d="M65 130l79-70 52 91-83 49-48-70 131 21m-52-91-31 140"/>
+    </g>
+    <circle cx="65" cy="130" r="21" fill="#ffda66"/>
+    <circle cx="144" cy="60" r="24" fill="#bcaeff"/>
+    <circle cx="196" cy="151" r="27" fill="#67dfba"/>
+    <circle cx="113" cy="200" r="19" fill="#ff805a"/>
+    <g transform="translate(329 42)">
+      <rect x="18" y="15" width="144" height="176" rx="8" fill="#bcaeff"/>
+      <rect x="9" y="8" width="144" height="176" rx="8" fill="#5135f2"/>
+      <rect width="144" height="176" rx="8" fill="#fffdf5"/>
+      <path fill="#5135f2" d="M20 22h42v11H37l17 20-17 20h25v11H20V73l18-20-18-20Z" stroke="none"/>
+      <path d="M82 34h39M82 51h27M82 68h34M22 107h97M22 127h63M22 147h38" stroke-width="6"/>
+      <circle cx="132" cy="151" r="34" fill="#67dfba"/>
+      <path d="m116 151 11 10 21-23" stroke-width="6"/>
+    </g>
+    <g transform="translate(591 71) rotate(5 83 70)">
+      <rect x="8" y="9" width="166" height="139" rx="10" fill="#ffda66"/>
+      <rect width="166" height="139" rx="10" fill="#191637" stroke="#fffdf5"/>
+      <path d="M0 32h166" stroke="#fffdf5"/>
+      <path d="M16 16h.1m13 0h.1m13 0h.1" stroke="#fffdf5" stroke-width="7"/>
+      <path d="M22 67l19 17-19 17m36 0h24" stroke="#67dfba" stroke-width="7"/>
+      <path d="M66 60h27m14 0h37M66 78h44" stroke="#bcaeff" stroke-width="6"/>
+    </g>
+    <text x="130" y="284" fill="#fffdf5" stroke="none" font-family="Helvetica Neue,Arial,sans-serif" font-size="28" font-weight="bold" text-anchor="middle" letter-spacing="-.65">Ontology</text>
+    <text x="405" y="284" fill="#fffdf5" stroke="none" font-family="Helvetica Neue,Arial,sans-serif" font-size="28" font-weight="bold" text-anchor="middle" letter-spacing="-.65">Reviewed model</text>
+    <text x="676" y="284" fill="#fffdf5" stroke="none" font-family="Helvetica Neue,Arial,sans-serif" font-size="28" font-weight="bold" text-anchor="middle" letter-spacing="-.65">DOSI → SQL</text>
+  </g>
+</svg>
