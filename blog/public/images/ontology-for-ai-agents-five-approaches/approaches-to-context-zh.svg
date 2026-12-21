@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">构建业务上下文的五种方法</title>
+  <desc id="desc">五种方法分别把业务含义放在不同位置。</desc>
+  <rect width="1200" height="800" fill="#f7f7f2"/>
+  <path d="M64 55H1136" stroke="#402df3" stroke-width="3"/>
+  <text x="64" y="91" fill="#402df3" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="700" letter-spacing="3">DATUS ／ Agent 上下文</text>
+  <text x="64" y="157" fill="#181818" font-family="Arial,Helvetica,sans-serif" font-size="43" font-weight="600" letter-spacing="-1.4">应该在哪里定义业务含义？</text>
+  <text x="64" y="195" fill="#656560" font-family="Arial,Helvetica,sans-serif" font-size="21">构建本体与语义上下文的五种起点</text>
+
+  <path d="M107 260V697" fill="none" stroke="#402df3" stroke-width="3"/>
+  <circle cx="107" cy="260" r="11" fill="#402df3"/>
+  <circle cx="107" cy="697" r="11" fill="#402df3"/>
+
+  <g font-family="Arial,Helvetica,sans-serif">
+    <g>
+      <path d="M107 289H161" stroke="#402df3" stroke-width="3"/>
+      <circle cx="107" cy="289" r="7" fill="#402df3"/>
+      <rect x="161" y="240" width="975" height="98" rx="6" fill="#eeebfb" stroke="#d3cbfb" stroke-width="2"/>
+      <rect x="161" y="240" width="12" height="98" fill="#402df3"/>
+      <text x="200" y="278" fill="#402df3" font-size="17" font-weight="700" letter-spacing="2">01 ／ 开放标准</text>
+      <text x="200" y="312" fill="#181818" font-size="24" font-weight="600">跨工具共享定义</text>
+      <text x="913" y="296" fill="#5b5c58" font-size="18" text-anchor="middle">语义规范</text>
+    </g>
+    <g>
+      <path d="M107 391H161" stroke="#402df3" stroke-width="3"/>
+      <circle cx="107" cy="391" r="7" fill="#402df3"/>
+      <rect x="161" y="342" width="975" height="98" rx="6" fill="#ffffff" stroke="#d3cbfb" stroke-width="2"/>
+      <rect x="161" y="342" width="12" height="98" fill="#9385f6"/>
+      <text x="200" y="380" fill="#402df3" font-size="17" font-weight="700" letter-spacing="2">02 ／ 平台原生模型</text>
+      <text x="200" y="414" fill="#181818" font-size="24" font-weight="600">让定义靠近数据与治理</text>
+      <text x="913" y="398" fill="#5b5c58" font-size="18" text-anchor="middle">数仓或湖仓</text>
+    </g>
+    <g>
+      <path d="M107 493H161" stroke="#402df3" stroke-width="3"/>
+      <circle cx="107" cy="493" r="7" fill="#402df3"/>
+      <rect x="161" y="444" width="975" height="98" rx="6" fill="#eeebfb" stroke="#d3cbfb" stroke-width="2"/>
+      <rect x="161" y="444" width="12" height="98" fill="#402df3"/>
+      <text x="200" y="482" fill="#402df3" font-size="17" font-weight="700" letter-spacing="2">03 ／ 指标即代码</text>
+      <text x="200" y="516" fill="#181818" font-size="24" font-weight="600">度量、维度和关联可追踪版本</text>
+      <text x="913" y="500" fill="#5b5c58" font-size="18" text-anchor="middle">语义模型</text>
+    </g>
+    <g>
+      <path d="M107 595H161" stroke="#402df3" stroke-width="3"/>
+      <circle cx="107" cy="595" r="7" fill="#402df3"/>
+      <rect x="161" y="546" width="975" height="98" rx="6" fill="#ffffff" stroke="#d3cbfb" stroke-width="2"/>
+      <rect x="161" y="546" width="12" height="98" fill="#9385f6"/>
+      <text x="200" y="584" fill="#402df3" font-size="17" font-weight="700" letter-spacing="2">04 ／ 知识图谱</text>
+      <text x="200" y="618" fill="#181818" font-size="24" font-weight="600">实体类型、关系与推理</text>
+      <text x="913" y="602" fill="#5b5c58" font-size="18" text-anchor="middle">本体与实例</text>
+    </g>
+    <g>
+      <path d="M107 697H161" stroke="#402df3" stroke-width="3"/>
+      <circle cx="107" cy="697" r="7" fill="#402df3"/>
+      <rect x="161" y="648" width="975" height="98" rx="6" fill="#eeebfb" stroke="#d3cbfb" stroke-width="2"/>
+      <rect x="161" y="648" width="12" height="98" fill="#402df3"/>
+      <text x="200" y="686" fill="#402df3" font-size="17" font-weight="700" letter-spacing="2">05 ／ 操作模型</text>
+      <text x="200" y="720" fill="#181818" font-size="24" font-weight="600">对象、权限与操作</text>
+      <text x="913" y="704" fill="#5b5c58" font-size="18" text-anchor="middle">业务工作流</text>
+    </g>
+  </g>
+</svg>
