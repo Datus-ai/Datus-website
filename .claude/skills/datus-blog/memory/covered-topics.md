@@ -734,7 +734,7 @@ land on the new article by design.
 
 ### what-is-conversational-bi
 - Refreshed 2026-11-04: front-loaded BI/call-analytics distinction; added checked illustrative quarter/region/channel totals and explicit filter-reset case; acceptance checklist; updated DOSI execution boundaries and removed stale dialect count; linked semantic-model-examples. Original URL/date, diagram and approved shorter style retained. Validation: build:all and SEO checks pass; desktop/mobile checked; article check 14 PASS / 1 inherited short-form WARN / 0 FAIL. Sources: IBM Research, current Looker query documentation and DOSI agent guide. Approved in preview before submission. PR https://github.com/Datus-ai/Datus-website/pull/134 (open).
-- Refreshed 2026-12-18: Added documented examples of follow-ups in Looker and Genie, plus a scope reset using the existing sales data.
+- Refreshed 2026-12-21: Illustrated Datus Agent follow-ups with sample sales, a channel breakdown, a quarter comparison and a return to all regions.
 - Title: What Is Conversational BI? From Questions to Trusted Metrics
 - Target keyword: conversational BI (conversational business intelligence, conversational analytics)
 - Angle: user-directed follow-ups preserve reviewed business meaning; Dosi shares Apache Ossie definitions across interfaces and supported sources. Retail walkthrough and native SVG diagram; distinct from autonomous agentic analytics.
@@ -770,7 +770,7 @@ land on the new article by design.
 
 ### apache-ossie-converters
 - Title: Apache Ossie Converters: YAML to dbt, Cube and More
-- Refreshed 2026-12-18: Added a reading guide for the existing Ossie YAML example and clarified the two different export artifacts.
+- Refreshed 2026-12-21: Added the full Omni Sales YAML, a model diagram and links to the matching Converter example and separate Playground workflow.
 - Target keyword: Apache Ossie converters (Ossie YAML converter, semantic model converter, Ossie to dbt, Ossie to Cube, Ossie to Snowflake)
 - Angle: choose exports by their artifact contract; reproduce three pinned Apache fixtures, distinguish offline conversion checks from destination import/execution, and retain source/options/results for upgrades. Conversion workflow spoke, distinct from the OSI definition hub and semantic-model-examples.
 - Source direction: operator-specified; title and slug selected by Arno; added to the existing converter PR.
@@ -919,7 +919,7 @@ land on the new article by design.
 
 ### data-lineage-ai-analytics
 - Title: Data Lineage for AI Analytics: From Answers to Sources
-- Refreshed 2026-12-18: Explained the limits of automatic lineage capture and how to trace a marketing report back to its inputs.
+- Refreshed 2026-12-21: Showed how Datus maps metric dependencies and how to check a returning-customer calculation against order history.
 - Target keyword: data lineage for AI analytics (data lineage, AI data lineage, metric lineage)
 - Angle: distinguish a model's source dependencies from pipeline history and the record of a particular query; show how to review a completed-revenue answer against its definition and six source orders.
 - Source direction: operator-selected from Nov 10 OpenSEO shortlist; applied overview for readers evaluating Datus, without detailed UI or CLI instructions.

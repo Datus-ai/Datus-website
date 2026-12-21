@@ -1,9 +1,9 @@
 ---
 title: "Data Lineage for AI Analytics: From Answers to Sources"
-description: "See what AI can trace automatically, where customer data lineage can break and how to check a report number against its sources, metric definition and SQL."
+description: "See how Datus maps customer data lineage from a revenue metric to source tables. Check customer joins, order filters and the SQL behind an AI-generated answer."
 author: "Evan Paul"
 date: 2026-11-10
-lastmod: 2026-12-18
+lastmod: 2026-12-21
 heroImage: "/images/data-lineage-ai-analytics/cover.svg"
 heroImageAlt: "A highlighted path connects source orders through a completed-revenue definition to an AI answer of 330, while a cancelled-order branch stays outside the calculation."
 heroLayout: stacked
@@ -16,7 +16,7 @@ head:
       content: "Data Lineage for AI Analytics: From Answers to Sources"
   - - meta
     - property: og:description
-      content: "See what AI can trace automatically, where customer data lineage can break and how to check a report number against its sources, metric definition and SQL."
+      content: "See how Datus maps customer data lineage from a revenue metric to source tables. Check customer joins, order filters and the SQL behind an AI-generated answer."
   - - meta
     - property: og:type
       content: article
@@ -38,7 +38,7 @@ head:
 
 ## TL;DR
 
-Data lineage helps connect an AI answer to the data and calculations behind it. For analytics, review the metric definition, its source dependencies, and the actual query context together. Datus exposes semantic model lineage; a complete investigation also needs evidence about the query and source data.
+**Data lineage connects a result to the data and calculations behind it.** With Datus, you can follow a metric back to its source fields and check the query that produced an answer. For upstream changes, such as a customer merge, you also need the history of the system that made the change.
 
 ## A number is easier to trust when you can follow it
 
@@ -50,11 +50,11 @@ The same revenue figure could come from an approved metric, an agent-written que
 
 ## Can AI map customer data lineage automatically?
 
-**Only where the systems leave a trace.** A pipeline can record which tables it read and wrote. SQL can show how it joined a customer ID to an order. If someone later adjusts a chart in a spreadsheet, the warehouse history alone can’t explain the final number.
+**Datus automatically maps the dependencies defined in your semantic model.** Ask Datus Agent for Q3 revenue from returning customers. In [Datus Studio’s Semantic Explorer](#connect-the-metric-to-its-dataset-and-source), you can follow that metric back through the orders and customer datasets to their source tables. DOSI builds this map from the model.
 
-<a href="https://docs.cloud.google.com/knowledge-catalog/docs/about-data-lineage" rel="nofollow noopener">Google Cloud’s lineage documentation</a> distinguishes automatic capture in supported services from lineage that teams supply for custom sources. An agent can suggest a link between two similar fields. Before relying on it, ask to see the transformation or run that connects them.
+Say your team counts a customer as returning if they have a completed order before the start of the quarter. Follow the customer ID from orders to customers in the [lineage graph](https://dosi.datus.ai/lineage/). Then check the SQL behind the answer. Does it look back far enough to find an earlier purchase, or did it limit the order history to this quarter?
 
-For a marketing report, pick one number, such as revenue from returning customers. Ask the assistant to show the customer matching rule, the orders it included and the filters on the report. Then change the date range. A useful answer shows which records changed and why, and flags any step it can’t trace.
+A customer who completed an order in June and bought again in July should count as a returning customer in Q3. A query that starts reading order history on July 1 would miss that June purchase. If someone merged two customer IDs in a spreadsheet before loading the data, you’ll need that change record to verify the match.
 
 ## Three kinds of evidence behind an AI answer
 

@@ -1,6 +1,6 @@
 ---
 title: "What Is Conversational BI? From Questions to Trusted Metrics"
-description: "See how Datus Agent handles follow-up questions in conversational BI. Trace the metric, dates and filters through a DOSI query over MCP using a sales example."
+description: "See how Datus Agent handles follow-up questions in conversational BI. Narrow sales to Europe, compare quarters and switch back to a global view in one chat."
 author: "Evan Paul"
 date: 2026-10-12
 lastmod: 2026-12-21
@@ -13,7 +13,7 @@ head:
       content: "What Is Conversational BI? From Questions to Trusted Metrics"
   - - meta
     - property: og:description
-      content: "See how Datus Agent handles follow-up questions in conversational BI. Trace the metric, dates and filters through a DOSI query over MCP using a sales example."
+      content: "See how Datus Agent handles follow-up questions in conversational BI. Narrow sales to Europe, compare quarters and switch back to a global view in one chat."
   - - meta
     - property: og:type
       content: article
@@ -35,9 +35,7 @@ head:
 
 ## TL;DR
 
-**Conversational BI lets you explore business data by asking a question and refining it in plain language.** Ask Datus Agent for quarterly net revenue, then say “Only Europe.” The agent can use the conversation to work out which quarter and metric you mean. DOSI applies the shared calculation to the requested region.
-
-“What was revenue last quarter?” is a starting point. “Only Europe” and “Which channels changed most?” turn that answer into a conversation. A useful assistant shows you which choices carried over so you can spot a change in scope before acting on a number.
+**Conversational BI lets you explore business data by asking questions in plain language.** Start with “What was net revenue last quarter?” A follow-up as short as “Only Europe” can narrow the result while keeping the same quarter and definition of revenue.
 
 ## What conversational BI makes easier
 
@@ -51,28 +49,11 @@ This connection between conversation and business definitions is not new. An <a 
 
 ## Which analytics assistants handle follow-up questions?
 
-**Datus Agent can answer follow-ups in the same conversation.** Say you ask for Q3 net revenue, narrow it to Europe, then ask “Which channels made up that total?” The word “that” refers to Europe’s Q3 net revenue. The agent keeps the metric, quarter and region in scope and asks for a breakdown by acquisition channel.
+**[Datus Agent](https://docs.datus.ai/0.4/subagent/ask_metrics/) can answer follow-up questions without making you repeat the original request.** Ask for Q3 net revenue, narrow it to Europe, then choose a follow-up below.
 
-### Following up in Datus Agent
+<div data-blog-sales-chat></div>
 
-In the Datus CLI, use `/agent ask_metrics` to ask a series of questions about existing metrics. The <a href="https://docs.datus.ai/0.4/subagent/ask_metrics/" rel="noopener">AskMetrics subagent</a> looks up the metric and checks which dimensions it can use for filters and breakdowns. DOSI runs the calculation against the selected data source. If you use the <a href="https://docs.datus.ai/0.4/API/chat/" rel="noopener">Datus chat API</a>, send the next message with the same `session_id` so the agent has the earlier turns.
-
-In the [sales example below](#what-a-useful-conversation-looks-like), the channel split should give you **$360 organic and $240 paid**. That adds up to the $600 you just saw for Europe. If you meant shipping region and the agent used customer region, correct that choice in the conversation and check which field the next answer uses.
-
-### Following up through DOSI over MCP
-
-You can also connect an assistant to the same semantic model through the <a href="https://dosi.datus.ai/mcp/" rel="noopener">DOSI MCP server</a>. The assistant interprets “that total” using its chat history. DOSI handles each request independently, so the assistant must include the quarter and region again when it calls `run_query`. Here are the arguments for the channel question in our example.
-
-```json
-{
-  "metrics": ["net_revenue"],
-  "where_sql": "period = '2026-Q3' AND customer_region = 'Europe'",
-  "group_by": [{"field": "sales.channel"}],
-  "include_sql": true
-}
-```
-
-Drop the region from that request and the result changes to **$640 organic and $560 paid**. Both queries run successfully. Only the first answers the follow-up about Europe. With `include_sql` enabled, an analyst can inspect the executed SQL to see exactly which filter the assistant sent.
+You can also [connect another assistant to the same metrics through MCP](https://dosi.datus.ai/mcp/). Try the [five questions below](#what-a-useful-conversation-looks-like) to check what carries over when you change the scope.
 
 ## How it differs from dashboards and agentic analytics
 
@@ -160,7 +141,7 @@ DOSI compiles supported requests against compatible [Apache Ossie models](/apach
 
 Start with questions your team already asks and answers an analyst can verify. Test a whole conversation, including follow-ups and corrections, rather than judging a single impressive demo.
 
-Use the reference conversation above as a small acceptance test, then replace its fixture with questions and definitions from your own business. Check each turn rather than scoring only the final answer.
+Use the sales example above as a quick test. Then repeat it with a metric your team knows well. Ask a colleague to check each answer against a trusted report. A correct final total can hide a mistake in an earlier breakdown.
 
 | Test | What should happen |
 | --- | --- |
