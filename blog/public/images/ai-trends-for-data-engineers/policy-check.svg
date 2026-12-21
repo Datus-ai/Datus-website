@@ -1,37 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320" role="img" aria-labelledby="title desc">
-  <title id="title">Permissions outside the prompt</title>
-  <desc id="desc">An external policy gate lets one requested action through and blocks another before it reaches a tool.</desc>
-  <defs>
-    <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.35" fill="#191637"/></pattern>
-  </defs>
-  <rect width="800" height="320" fill="#f3edff"/>
-  <g stroke="#191637" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
-    <circle cx="399" cy="155" r="141" fill="#e6dfff" stroke="none"/>
-    <path d="M0 255 326 86 800 255M0 274 326 105 800 274M0 293 326 124 800 293" stroke="#bcaeff" stroke-width="1.5"/>
-    <g transform="translate(78 98)">
-      <path d="M8 20Q8 6 24 6H160Q176 6 176 20V92Q176 106 160 106H65L29 133V106H24Q8 106 8 92Z" fill="#191637"/>
-      <path d="M0 14Q0 0 16 0H152Q168 0 168 14V86Q168 100 152 100H57L21 127V100H16Q0 100 0 86Z" fill="#fffdf5"/>
-      <path d="M25 29h58m17 0h41M25 51h33m15 0h50M25 73h60" stroke-width="7" stroke="#5135f2"/>
-    </g>
-    <path d="M246 142C312 142 273 89 354 89H540" stroke-width="9" stroke="#5135f2"/>
-    <path d="M246 163C293 163 290 213 335 213H397" stroke-width="9" stroke="#ff805a"/>
-    <path d="M348 55 467 20 483 29V212L364 249 348 240Z" fill="#191637"/>
-    <path d="M348 55 467 20V204L348 240Z" fill="#bcaeff"/>
-    <path d="M348 55 467 20V204L348 240Z" stroke="none" fill="url(#dots)" opacity=".28"/>
-    <ellipse cx="401" cy="89" rx="28" ry="32" fill="#191637"/>
-    <path d="M312 89H400" stroke="#5135f2" stroke-width="9"/>
-    <path d="M400 89h213" stroke="#16876d" stroke-width="9"/>
-    <path d="m595 74 22 15-22 15" stroke-width="8" stroke="#16876d"/>
-    <path d="M310 208q14 6 27 0l30-16" stroke="#ff805a" stroke-width="9"/>
-    <path d="M429 191h177" stroke-dasharray="3 9" stroke-width="4" stroke="#a398ce"/>
-    <path d="M380 155h33l20 20v32l-20 20h-33l-20-20v-32Z" fill="#ff805a"/>
-    <path d="M380 191h34" stroke-width="9"/>
-    <circle cx="668" cy="89" r="37" fill="#67dfba"/>
-    <path d="M651 89l12 12 23-26" stroke-width="7"/>
-    <circle cx="668" cy="191" r="37" fill="#e6dfff" stroke="#a398ce" stroke-dasharray="4 7"/>
-    <path d="M655 178l26 26m0-26-26 26" stroke="#8377b8" stroke-width="6"/>
-    <text x="154" y="287" fill="#191637" stroke="none" font-family="Helvetica Neue,Arial,sans-serif" font-size="28" font-weight="bold" text-anchor="middle" letter-spacing="-.65">Agent requests</text>
-    <text x="405" y="287" fill="#191637" stroke="none" font-family="Helvetica Neue,Arial,sans-serif" font-size="28" font-weight="bold" text-anchor="middle" letter-spacing="-.65">Policy gate</text>
-    <text x="668" y="287" fill="#191637" stroke="none" font-family="Helvetica Neue,Arial,sans-serif" font-size="28" font-weight="bold" text-anchor="middle" letter-spacing="-.65">Tools</text>
-  </g>
+<title id="title">Enforce permissions outside the model</title>
+<desc id="desc">The agent asks for an action. A separate policy check can allow the tool call or block it before execution.</desc>
+<g font-family="Inter, Arial, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<rect x="0" y="0" width="800" height="320" rx="0" fill="#F7F7F2" stroke="none" stroke-width="1.5"/>
+<text x="40" y="57" fill="#252624" font-size="29" font-weight="640" text-anchor="start" letter-spacing="-0.5">Who authorizes the action?</text><text x="760" y="55" fill="#62645E" font-size="17" font-weight="560" text-anchor="end" letter-spacing="0.9"></text><path d="M40 81h720" fill="none" stroke="#DCDED4" stroke-width="1.5" opacity="1"/><rect x="40" y="164" width="163" height="64" rx="4" fill="#fff" stroke="#DCDED4" stroke-width="1.5"/><text x="121.5" y="203.14" fill="#252624" font-size="21" font-weight="550" text-anchor="middle" letter-spacing="-0.5">Agent request</text><path d="M204 196h73" fill="none" stroke="#402DF3" stroke-width="2" opacity="1"/><path d="M270 189l7 7 -7 7" fill="none" stroke="#402DF3" stroke-width="2" opacity="1"/><rect x="290" y="164" width="168" height="64" rx="4" fill="#402DF3" stroke="#402DF3" stroke-width="1.5"/><text x="374" y="203.48" fill="#F7F7F2" font-size="22" font-weight="550" text-anchor="middle" letter-spacing="-0.5">Policy check</text><path d="M458 196C523 196 523 138 588 138" fill="none" stroke="#402DF3" stroke-width="2" opacity="1"/><path d="M458 196C523 196 523 254 588 254" fill="none" stroke="#62645E" stroke-width="2" opacity="1"/><path d="M582 131l7 7 -7 7" fill="none" stroke="#402DF3" stroke-width="2" opacity="1"/><path d="M588 241v26" fill="none" stroke="#62645E" stroke-width="3" opacity="1"/><text x="610" y="145" fill="#402DF3" font-size="23" font-weight="650" text-anchor="start" letter-spacing="-0.5">Run tool</text><text x="610" y="261" fill="#252624" font-size="23" font-weight="600" text-anchor="start" letter-spacing="-0.5">Block</text>
+</g>
 </svg>

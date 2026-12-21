@@ -1,37 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320" role="img" aria-labelledby="title desc">
-  <title id="title">Two ways to inspect an agent run</title>
-  <desc id="desc">Two different paths lead to the same outcome. Check the steps for policy violations and the final state for correctness.</desc>
-  <defs>
-    <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.35" fill="#191637"/></pattern>
-  </defs>
-  <rect width="800" height="320" fill="#fff3dd"/>
-  <g stroke="#191637" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
-    <path d="M0 117C132 16 257 7 411 88S630 248 815 57V241C671 360 580 323 383 231S113 150 0 229Z" fill="#ffe6b5" stroke="none"/>
-    <g stroke-width="1.7" stroke="#c4aa7e" stroke-dasharray="2 9">
-      <path d="M37 61h730M37 101h730M37 141h730M37 181h730M37 221h730"/>
-    </g>
-    <g stroke-width="7">
-      <path d="M99 141C165 141 168 61 239 61H405C490 61 479 141 586 141" stroke="#5135f2"/>
-      <path d="M99 141C165 141 168 221 239 221S308 141 380 141 430 221 498 221 533 141 601 141" stroke="#16876d" stroke-dasharray="9 12"/>
-    </g>
-    <g fill="#fffdf5">
-      <circle cx="99" cy="141" r="35" fill="#191637"/>
-      <path d="M92 127l21 14-21 14Z" stroke="#fffdf5"/>
-      <circle cx="239" cy="61" r="15" fill="#bcaeff"/>
-      <circle cx="405" cy="61" r="15" fill="#bcaeff"/>
-      <circle cx="239" cy="221" r="15" fill="#67dfba"/>
-      <circle cx="380" cy="141" r="15" fill="#67dfba"/>
-      <circle cx="498" cy="221" r="15" fill="#67dfba"/>
-    </g>
-    <circle cx="664" cy="147" r="92" fill="#191637"/>
-    <circle cx="657" cy="140" r="92" fill="#fffdf5"/>
-    <circle cx="657" cy="140" r="77" fill="url(#dots)" opacity=".55"/>
-    <circle cx="657" cy="140" r="61" fill="#5135f2"/>
-    <circle cx="657" cy="140" r="44" fill="#67dfba"/>
-    <path d="m636 141 14 15 28-32" stroke-width="9"/>
-    <path d="M728 62l15-16m-40 0 10-19m32 59 20-7" stroke-width="4"/>
-    <text x="101" y="289" fill="#191637" stroke="none" font-family="Helvetica Neue,Arial,sans-serif" font-size="28" font-weight="bold" text-anchor="middle" letter-spacing="-.65">Task</text>
-    <text x="370" y="289" fill="#191637" stroke="none" font-family="Helvetica Neue,Arial,sans-serif" font-size="28" font-weight="bold" text-anchor="middle" letter-spacing="-.65">Agent traces</text>
-    <text x="656" y="289" fill="#191637" stroke="none" font-family="Helvetica Neue,Arial,sans-serif" font-size="28" font-weight="bold" text-anchor="middle" letter-spacing="-.65">Outcome</text>
-  </g>
+<title id="title">Different paths to the same result</title>
+<desc id="desc">Two plans reach the same result, but one makes an unauthorized read. Review both the steps and the outcome.</desc>
+<g font-family="Inter, Arial, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<rect x="0" y="0" width="800" height="320" rx="0" fill="#F7F7F2" stroke="none" stroke-width="1.5"/>
+<text x="40" y="57" fill="#252624" font-size="29" font-weight="640" text-anchor="start" letter-spacing="-0.5">Same outcome, different permissions</text><text x="760" y="55" fill="#62645E" font-size="17" font-weight="560" text-anchor="end" letter-spacing="0.9"></text><path d="M40 81h720" fill="none" stroke="#DCDED4" stroke-width="1.5" opacity="1"/><text x="40" y="151" fill="#252624" font-size="23" font-weight="570" text-anchor="start" letter-spacing="-0.5">Plan A</text><text x="40" y="254" fill="#252624" font-size="23" font-weight="570" text-anchor="start" letter-spacing="-0.5">Plan B</text><path d="M150 144h320" fill="none" stroke="#402DF3" stroke-width="2" opacity="1"/><path d="M150 246h320" fill="none" stroke="#62645E" stroke-width="1.5" opacity="1"/><path d="M470 144C534 144 534 195 598 195" fill="none" stroke="#402DF3" stroke-width="2" opacity="1"/><path d="M470 246C534 246 534 195 598 195" fill="none" stroke="#62645E" stroke-width="1.5" opacity="1"/><circle cx="170" cy="144" r="8" fill="#F7F7F2" stroke="#402DF3" stroke-width="2"/><circle cx="170" cy="144" r="3.76" fill="#402DF3" stroke="none" stroke-width="1.5"/>
+<circle cx="264" cy="144" r="8" fill="#F7F7F2" stroke="#402DF3" stroke-width="2"/><circle cx="264" cy="144" r="3.76" fill="#402DF3" stroke="none" stroke-width="1.5"/>
+<circle cx="358" cy="144" r="8" fill="#F7F7F2" stroke="#402DF3" stroke-width="2"/><circle cx="358" cy="144" r="3.76" fill="#402DF3" stroke="none" stroke-width="1.5"/>
+<circle cx="452" cy="144" r="8" fill="#F7F7F2" stroke="#402DF3" stroke-width="2"/><circle cx="452" cy="144" r="3.76" fill="#402DF3" stroke="none" stroke-width="1.5"/><circle cx="170" cy="246" r="6" fill="#F7F7F2" stroke="#62645E" stroke-width="2"/>
+<circle cx="240.5" cy="246" r="6" fill="#F7F7F2" stroke="#62645E" stroke-width="2"/>
+<circle cx="311" cy="246" r="14" fill="#252624" stroke="none" stroke-width="1.5"/><path d="M306 241l10 10m-10 0l10-10" fill="none" stroke="#F7F7F2" stroke-width="2.5" opacity="1"/>
+<circle cx="381.5" cy="246" r="6" fill="#F7F7F2" stroke="#62645E" stroke-width="2"/>
+<circle cx="452" cy="246" r="6" fill="#F7F7F2" stroke="#62645E" stroke-width="2"/><text x="311" y="186" fill="#402DF3" font-size="21" font-weight="560" text-anchor="middle" letter-spacing="-0.5">Allowed steps</text><text x="311" y="291" fill="#252624" font-size="21" font-weight="560" text-anchor="middle" letter-spacing="-0.5">Unauthorized read</text><rect x="604" y="164" width="156" height="62" rx="4" fill="#EEEBFB" stroke="#402DF3" stroke-width="1.5"/><text x="682" y="203.16" fill="#402DF3" font-size="24" font-weight="550" text-anchor="middle" letter-spacing="-0.5">Result</text>
+</g>
 </svg>

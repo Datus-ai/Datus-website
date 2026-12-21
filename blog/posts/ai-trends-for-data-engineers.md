@@ -6,7 +6,7 @@ date: 2026-12-21
 lastmod: 2026-12-21
 tags: insight
 heroImage: /images/ai-trends-for-data-engineers/cover.png
-heroImageAlt: "2027 AI trends for data engineers, with a database, code terminal and connected data paths."
+heroImageAlt: "2027 AI trends for data engineers. A highlighted path through a pipeline connects a change, a check and a result."
 head:
   - - meta
     - name: keywords
@@ -39,7 +39,7 @@ That’s the thread connecting these ten shifts. Here’s what changed in 2026 a
 
 One of the biggest advances in **AI ETL** this year came after deployment. Agents started picking up work that used to begin with a pager alert.
 
-<img class="trend-plate" src="/images/ai-trends-for-data-engineers/on-call.svg" alt="A pipeline splits at an alert. A safe retry loops back, while an ambiguous change goes to a human reviewer." width="800" height="320" loading="lazy" decoding="async">
+<img class="trend-plate" src="/images/ai-trends-for-data-engineers/on-call.svg" alt="An alert branches into a retry for a temporary timeout and a human review for a change in meaning." width="800" height="320" loading="lazy" decoding="async">
 
 By the end of 2026, <a href="https://docs.cloud.google.com/bigquery/docs/data-engineering-agent-pipelines" rel="nofollow noopener">BigQuery’s Data Engineering Agent</a> could turn natural language requests into changes to a Dataform pipeline. In November, Databricks <a href="https://www.databricks.com/blog/genie-zeroops-now-public-beta-autonomous-agent-fixes-data-pipelines-lessons-80000-customer" rel="nofollow noopener">opened the public beta of Genie ZeroOps</a>, which investigates pipeline failures and data quality anomalies and can prepare fixes for review.
 
@@ -63,7 +63,7 @@ My bet for 2027 is that **the most useful autonomous pipelines will have a short
 
 A code review tells you what changed in a transformation. A **data diff** tells you which records changed because of it. In 2026, the second started to become part of the agent’s job.
 
-<img class="trend-plate" src="/images/ai-trends-for-data-engineers/data-diff.svg" alt="A code edit on the left leads to a table on the right. A magnifying glass picks out the two affected rows." width="800" height="320" loading="lazy" decoding="async">
+<img class="trend-plate" src="/images/ai-trends-for-data-engineers/data-diff.svg" alt="A sample row comparison shows the updated build including a record that the original build excluded." width="800" height="320" loading="lazy" decoding="async">
 
 In October, the dbt team <a href="https://docs.getdbt.com/blog/wizard-agent-harness" rel="nofollow noopener">described how Wizard validates a change</a>. It can reuse existing upstream production tables, build the edited model in development, compare the results and check downstream impact. That gives a reviewer something concrete to inspect without paying to rebuild every dependency.
 
@@ -107,7 +107,7 @@ Teams also have to decide which knowledge belongs in a [shared semantic layer](/
 
 Here’s my test. **Could a second agent apply the same rule in a fresh conversation?**
 
-<img id="datus-business-context" class="trend-plate" src="/images/ai-trends-for-data-engineers/business-context.svg" alt="Business concepts and their relationships map to a reviewed semantic model. DOSI uses the model to compile supported requests into SQL." width="800" height="320" loading="lazy" decoding="async">
+<img id="datus-business-context" class="trend-plate" src="/images/ai-trends-for-data-engineers/business-context.svg" alt="Business concepts in an ontology map to measures in a semantic model. DOSI compiles compatible queries into SQL." width="800" height="320" loading="lazy" decoding="async">
 
 At Datus, we start with SQL the team already trusts. [Datus Agent can draft a semantic model](/solutions/semantic-layer/#modeling-workspace) from those queries. Engineers review the calculations with the people who own the definitions. An [ontology](/solutions/ontology/#build-context) connects those definitions to the business concepts and relationships an agent can explore. When the agent asks for a supported metric, DOSI uses the reviewed model to generate warehouse SQL the team can inspect. The next agent can use the same rule without inheriting the chat.
 
@@ -117,7 +117,7 @@ At Datus, we start with SQL the team already trusts. [Datus Agent can draft a se
 
 One of the most useful lakehouse features of 2026 is the chance to delete an export job.
 
-<img class="trend-plate" src="/images/ai-trends-for-data-engineers/portability.svg" alt="Two engines can read one snapshot. Comparing their outputs tests whether the same metric definition survived the move." width="800" height="320" loading="lazy" decoding="async">
+<img class="trend-plate" src="/images/ai-trends-for-data-engineers/portability.svg" alt="Two query engines read the same snapshot. Compare the outputs to test whether the metric has the same meaning." width="800" height="320" loading="lazy" decoding="async">
 
 In October, Amazon Redshift <a href="https://aws.amazon.com/blogs/big-data/materialize-once-query-anywhere-introducing-iceberg-materialized-views-in-amazon-redshift/" rel="nofollow noopener">introduced Iceberg materialized views</a>. A team can compute a result in Redshift and let compatible engines such as Athena and Spark read the stored result. That removes a reason to maintain another export job and another copy for each consumer.
 
@@ -143,7 +143,7 @@ By 2027, I think **portability will have two tests**. Can another engine read th
 
 For years, a lineage diagram could tell you exactly which transformation produced a column and then go oddly quiet about where the value came from. That gap is especially painful when the source is a document.
 
-<img class="trend-plate" src="/images/ai-trends-for-data-engineers/document-lineage.svg" alt="A highlighted sentence on a PDF page is linked to the specific field it supports." width="800" height="320" loading="lazy" decoding="async">
+<img class="trend-plate" src="/images/ai-trends-for-data-engineers/document-lineage.svg" alt="An extracted payment term of 30 days links back to its highlighted source passage on page four of an illustrative document." width="800" height="320" loading="lazy" decoding="async">
 
 In November, Snowflake <a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-11-18-ai-extract-citations" rel="nofollow noopener">previewed citations for AI_EXTRACT</a>. A value extracted through SQL can carry a page number and the coordinates of the supporting passage. In December, <a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-12-10-ai-extract-accuracy-ga" rel="nofollow noopener">an update to the extraction function</a> raised the document limit to 1,000 pages with cross-region inference enabled.
 
@@ -159,7 +159,7 @@ This also changes what you need to preserve when a model improves. Rerunning ext
 
 Vector search is good at finding material that resembles a question. A different problem comes up when the answer depends on how two things are connected.
 
-<img class="trend-plate" src="/images/ai-trends-for-data-engineers/graph-retrieval.svg" alt="A vector search finds a close match. A highlighted path through the graph reaches related information beyond the nearest matches." width="800" height="320" loading="lazy" decoding="async">
+<img class="trend-plate" src="/images/ai-trends-for-data-engineers/graph-retrieval.svg" alt="Similarity finds a starting point. Ownership and dependency links reach records outside the nearest matches." width="800" height="320" loading="lazy" decoding="async">
 
 In 2026, that distinction became easier to express in a single database query. Neo4j added <a href="https://neo4j.com/docs/cypher-manual/current/clauses/search/" rel="nofollow noopener">vector search through Cypher’s SEARCH clause</a> in its January release. Its <a href="https://neo4j.com/docs/neo4j-graphrag-python/current/user_guide_rag.html" rel="nofollow noopener">GraphRAG retrieval library</a> can use a similarity search to find a starting point, then follow explicit relationships to gather more context.
 
@@ -175,7 +175,7 @@ My prediction for 2027 is **selective adoption**. Teams with reliable relationsh
 
 The more tools an agent can reach, the less comfortable it feels to rely on a paragraph of instructions to keep it within bounds. In 2026, that concern started to shape the architecture of agent platforms.
 
-<img class="trend-plate" src="/images/ai-trends-for-data-engineers/policy-check.svg" alt="An external policy gate lets one requested action through and blocks another before it reaches a tool." width="800" height="320" loading="lazy" decoding="async">
+<img class="trend-plate" src="/images/ai-trends-for-data-engineers/policy-check.svg" alt="The agent asks for an action. A separate policy check can allow the tool call or block it before execution." width="800" height="320" loading="lazy" decoding="async">
 
 On December 1, AWS <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aws-greenlight-preview/" rel="nofollow noopener">announced the preview of Greenlight</a>. Its design lets teams review proposed rules and enforce approved ones outside the agent, checking actions before they run. That separation gives engineers a place to inspect a decision even if the model changes its plan halfway through a task.
 
@@ -193,7 +193,7 @@ In 2027, watch the **identity behind a request** as it travels between systems. 
 
 You can look up the list price of a token in seconds. The cost of a useful answer can be scattered across several systems. In 2026, the gap between those two numbers started to get serious attention.
 
-<img class="trend-plate" src="/images/ai-trends-for-data-engineers/costs.svg" alt="The token bill is visible above the waterline. Warehouse scans, retries and human review also contribute to cost per accepted result." width="800" height="320" loading="lazy" decoding="async">
+<img class="trend-plate" src="/images/ai-trends-for-data-engineers/costs.svg" alt="Divide model, query and human review costs across all attempts by the number of accepted results." width="800" height="320" loading="lazy" decoding="async">
 
 The FinOps Foundation’s <a href="https://www.finops.org/wg/total-cost-of-ai-tca/" rel="nofollow noopener">work on the total cost of AI</a> makes a case for allocating shared costs to individual products and measuring spending against outcomes. That’s especially relevant for data agents. A run can use a modest number of tokens while repeatedly scanning expensive tables, rebuilding intermediate results and occupying a reviewer’s afternoon.
 
@@ -217,7 +217,7 @@ The trade-off gets interesting when a cheaper model needs extra attempts. Each a
 
 The success message at the end of an agent run tells you what the agent thinks happened. There’s a better place to look.
 
-<img class="trend-plate" src="/images/ai-trends-for-data-engineers/agent-evaluation.svg" alt="Two different paths lead to the same outcome. Check the steps for policy violations and the final state for correctness." width="800" height="320" loading="lazy" decoding="async">
+<img class="trend-plate" src="/images/ai-trends-for-data-engineers/agent-evaluation.svg" alt="Two plans reach the same result, but one makes an unauthorized read. Review both the steps and the outcome." width="800" height="320" loading="lazy" decoding="async">
 
 In January, Anthropic’s <a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents" rel="nofollow noopener">guide to evaluating agents</a> drew a useful distinction between the transcript of a run and its outcome. The transcript records the steps the agent took. The outcome is the state it left behind.
 
@@ -241,7 +241,7 @@ By December, Databricks was <a href="https://www.databricks.com/blog/building-se
 
 One finding from 2026 complicates the story that AI mostly helps beginners catch up. In <a href="https://newsletter.pragmaticengineer.com/p/ai-tooling-2026" rel="nofollow noopener">The Pragmatic Engineer’s survey</a> of more than 900 respondents, 63.5% of staff-level and more senior engineers reported using agents regularly, compared with 49.7% in the survey’s “regular engineers” group.
 
-<img class="trend-plate" src="/images/ai-trends-for-data-engineers/judgment.svg" alt="Two people face each other. A winding line connects their ideas, suggesting the thinking that an experienced reviewer can pass on." width="800" height="320" loading="lazy" decoding="async">
+<img class="trend-plate" src="/images/ai-trends-for-data-engineers/judgment.svg" alt="An engineer proposes a change. A reviewer explains a risk, and the next revision tests that risk." width="800" height="320" loading="lazy" decoding="async">
 
 Those figures tell us about adoption in one sample. They leave a more interesting question open. What does an experienced engineer know that makes it easier to delegate work?
 

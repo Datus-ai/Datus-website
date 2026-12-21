@@ -1,76 +1,42 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320" role="img" aria-labelledby="title desc">
-  <title id="title">From vector similarity to graph traversal</title>
-  <desc id="desc">A vector search finds a close match. A highlighted path through the graph reaches related information beyond the nearest matches.</desc>
-  <rect width="800" height="320" fill="#1c1938"/>
-  <g stroke="#191637" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
-    <g fill="none" stroke="#bcaeff" opacity=".38" stroke-width="1.5">
-      <ellipse cx="203" cy="130" rx="190" ry="92" transform="rotate(-18 203 130)"/>
-      <ellipse cx="203" cy="130" rx="150" ry="72" transform="rotate(-18 203 130)"/>
-      <ellipse cx="203" cy="130" rx="110" ry="52" transform="rotate(-18 203 130)"/>
-      <ellipse cx="203" cy="130" rx="70" ry="32" transform="rotate(-18 203 130)"/>
-    </g>
-    <g fill="#bcaeff" stroke="none">
-      <circle cx="60" cy="170" r="5"/>
-      <circle cx="78" cy="157" r="3"/>
-      <circle cx="92" cy="186" r="3"/>
-      <circle cx="101" cy="120" r="3"/>
-      <circle cx="126" cy="194" r="5"/>
-      <circle cx="138" cy="167" r="3"/>
-      <circle cx="135" cy="147" r="3"/>
-      <circle cx="168" cy="191" r="3"/>
-      <circle cx="184" cy="164" r="5"/>
-      <circle cx="187" cy="115" r="3"/>
-      <circle cx="157" cy="123" r="3"/>
-      <circle cx="213" cy="47" r="3"/>
-      <circle cx="219" cy="68" r="5"/>
-      <circle cx="223" cy="205" r="3"/>
-      <circle cx="230" cy="168" r="3"/>
-      <circle cx="237" cy="139" r="3"/>
-      <circle cx="241" cy="98" r="5"/>
-      <circle cx="280" cy="67" r="3"/>
-      <circle cx="267" cy="84" r="3"/>
-      <circle cx="247" cy="58" r="3"/>
-      <circle cx="269" cy="174" r="5"/>
-      <circle cx="289" cy="158" r="3"/>
-      <circle cx="299" cy="90" r="3"/>
-      <circle cx="306" cy="57" r="3"/>
-      <circle cx="335" cy="61" r="5"/>
-      <circle cx="346" cy="100" r="3"/>
-      <circle cx="178" cy="79" r="3"/>
-      <circle cx="134" cy="95" r="3"/>
-      <circle cx="200" cy="194" r="5"/>
-      <circle cx="105" cy="206" r="3"/>
-      <circle cx="62" cy="215" r="3"/>
-      <circle cx="88" cy="143" r="3"/>
-      <circle cx="263" cy="110" r="5"/>
-      <circle cx="319" cy="184" r="3"/>
-      <circle cx="135" cy="58" r="3"/>
-      <circle cx="252" cy="190" r="3"/>
-      <circle cx="174" cy="144" r="5"/>
-      <circle cx="142" cy="213" r="3"/>
-      <circle cx="358" cy="139" r="3"/>
-      <circle cx="56" cy="108" r="3"/>
-      <circle cx="214" cy="98" r="5"/>
-      <circle cx="94" cy="67" r="3"/>
-    </g>
-    <circle cx="203" cy="130" r="22" fill="#67dfba"/>
-    <path d="M203 97v66m-33-33h66" stroke="#67dfba" stroke-width="2"/>
-    <circle cx="203" cy="130" r="7" fill="#191637"/>
-    <g stroke="#8177bb" stroke-width="2">
-      <path d="M396 128 449 41 544 74 576 25M396 128l30 91 88-38 82 51 84-69 70 51M514 181l30-107 82-35 54 124 59-68-113-56M739 95l11 119M449 41l65 140"/>
-    </g>
-    <g fill="#bcaeff" stroke-width="4">
-      <circle cx="449" cy="41" r="12"/><circle cx="576" cy="25" r="10"/><circle cx="426" cy="219" r="15"/>
-      <circle cx="514" cy="181" r="18"/><circle cx="596" cy="232" r="10"/><circle cx="626" cy="39" r="12"/>
-      <circle cx="739" cy="95" r="16"/><circle cx="750" cy="214" r="10"/>
-    </g>
-    <path d="M226 130h147" stroke-dasharray="5 10" stroke="#67dfba" stroke-width="4"/>
-    <path d="M396 128 544 74 680 163" stroke="#67dfba" stroke-width="6"/>
-    <circle cx="396" cy="128" r="21" fill="#67dfba"/>
-    <circle cx="544" cy="74" r="21" fill="#67dfba"/>
-    <circle cx="680" cy="163" r="29" fill="#ffda66"/>
-    <circle cx="680" cy="163" r="39" stroke="#ffda66" stroke-width="2"/>
-    <text x="196" y="286" fill="#fffdf5" stroke="none" font-family="Helvetica Neue,Arial,sans-serif" font-size="28" font-weight="bold" text-anchor="middle" letter-spacing="-.65">Vector match</text>
-    <text x="586" y="286" fill="#fffdf5" stroke="none" font-family="Helvetica Neue,Arial,sans-serif" font-size="28" font-weight="bold" text-anchor="middle" letter-spacing="-.65">Related facts</text>
-  </g>
+<title id="title">From a close match to useful context</title>
+<desc id="desc">Similarity finds a starting point. Ownership and dependency links reach records outside the nearest matches.</desc>
+<g font-family="Inter, Arial, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<rect x="0" y="0" width="800" height="320" rx="0" fill="#171A17" stroke="none" stroke-width="1.5"/>
+<g opacity="0.08"><path d="M40 32v256" fill="none" stroke="#B3A4FF" stroke-width="1" opacity="1"/>
+<path d="M88 32v256" fill="none" stroke="#B3A4FF" stroke-width="1" opacity="1"/>
+<path d="M136 32v256" fill="none" stroke="#B3A4FF" stroke-width="1" opacity="1"/>
+<path d="M184 32v256" fill="none" stroke="#B3A4FF" stroke-width="1" opacity="1"/>
+<path d="M232 32v256" fill="none" stroke="#B3A4FF" stroke-width="1" opacity="1"/>
+<path d="M280 32v256" fill="none" stroke="#B3A4FF" stroke-width="1" opacity="1"/>
+<path d="M328 32v256" fill="none" stroke="#B3A4FF" stroke-width="1" opacity="1"/>
+<path d="M376 32v256" fill="none" stroke="#B3A4FF" stroke-width="1" opacity="1"/>
+<path d="M424 32v256" fill="none" stroke="#B3A4FF" stroke-width="1" opacity="1"/>
+<path d="M472 32v256" fill="none" stroke="#B3A4FF" stroke-width="1" opacity="1"/>
+<path d="M520 32v256" fill="none" stroke="#B3A4FF" stroke-width="1" opacity="1"/>
+<path d="M568 32v256" fill="none" stroke="#B3A4FF" stroke-width="1" opacity="1"/>
+<path d="M616 32v256" fill="none" stroke="#B3A4FF" stroke-width="1" opacity="1"/>
+<path d="M664 32v256" fill="none" stroke="#B3A4FF" stroke-width="1" opacity="1"/>
+<path d="M712 32v256" fill="none" stroke="#B3A4FF" stroke-width="1" opacity="1"/>
+<path d="M760 32v256" fill="none" stroke="#B3A4FF" stroke-width="1" opacity="1"/><path d="M40 32h720" fill="none" stroke="#B3A4FF" stroke-width="1" opacity="1"/>
+<path d="M40 74.66666666666666h720" fill="none" stroke="#B3A4FF" stroke-width="1" opacity="1"/>
+<path d="M40 117.33333333333333h720" fill="none" stroke="#B3A4FF" stroke-width="1" opacity="1"/>
+<path d="M40 160h720" fill="none" stroke="#B3A4FF" stroke-width="1" opacity="1"/>
+<path d="M40 202.66666666666666h720" fill="none" stroke="#B3A4FF" stroke-width="1" opacity="1"/>
+<path d="M40 245.33333333333334h720" fill="none" stroke="#B3A4FF" stroke-width="1" opacity="1"/>
+<path d="M40 288h720" fill="none" stroke="#B3A4FF" stroke-width="1" opacity="1"/></g><circle cx="191" cy="160" r="105" fill="none" stroke="#645d87" stroke-width="1.3"/><circle cx="191" cy="160" r="76" fill="none" stroke="#645d87" stroke-width="1.3"/><circle cx="216" cy="160" r="5.6" fill="#62645E" stroke="none" stroke-width="1.5"/>
+<circle cx="169.02566727687088" cy="178.7103301012669" r="3.3" fill="#62645E" stroke="none" stroke-width="1.5"/>
+<circle cx="194.02746482700485" cy="127.72426667371877" r="5.6" fill="#62645E" stroke="none" stroke-width="1.5"/>
+<circle cx="214.96904179257086" cy="189.44507774880356" r="3.3" fill="#62645E" stroke="none" stroke-width="1.5"/>
+<circle cx="147.4767967738996" cy="152.71314054487945" r="5.6" fill="#62645E" stroke="none" stroke-width="1.5"/>
+<circle cx="232.3488439778921" cy="135.0493593129798" r="3.3" fill="#62645E" stroke="none" stroke-width="1.5"/>
+<circle cx="177.02182623570002" cy="209.44167815932303" r="5.6" fill="#62645E" stroke="none" stroke-width="1.5"/>
+<circle cx="164.00423477769417" cy="110.3850028227939" r="3.3" fill="#62645E" stroke="none" stroke-width="1.5"/>
+<circle cx="250.5465699805816" cy="180.80488468648565" r="5.6" fill="#62645E" stroke="none" stroke-width="1.5"/>
+<circle cx="127.951024950857" cy="184.8956571050678" r="3.3" fill="#62645E" stroke="none" stroke-width="1.5"/>
+<circle cx="221.96506753560078" cy="96.60951465953633" r="5.6" fill="#62645E" stroke="none" stroke-width="1.5"/>
+<circle cx="214.2542571151559" cy="231.28509655860447" r="3.3" fill="#62645E" stroke="none" stroke-width="1.5"/>
+<circle cx="119.55183567905227" cy="120.15792949896665" r="5.6" fill="#62645E" stroke="none" stroke-width="1.5"/>
+<circle cx="276.37042349273963" cy="141.98136136111583" r="3.3" fill="#62645E" stroke="none" stroke-width="1.5"/><path d="M238 151L366 124 480 216 632 127 703 192M366 124L379 63 528 55 632 127M480 216L384 265M632 127L718 78M480 216L621 252 703 192" fill="none" stroke="#716e87" stroke-width="1.5" opacity="1"/><circle cx="366" cy="124" r="7" fill="#747185" stroke="none" stroke-width="1.5"/><circle cx="480" cy="216" r="7" fill="#747185" stroke="none" stroke-width="1.5"/><circle cx="632" cy="127" r="7" fill="#747185" stroke="none" stroke-width="1.5"/><circle cx="703" cy="192" r="7" fill="#747185" stroke="none" stroke-width="1.5"/><circle cx="379" cy="63" r="7" fill="#747185" stroke="none" stroke-width="1.5"/><circle cx="528" cy="55" r="7" fill="#747185" stroke="none" stroke-width="1.5"/><circle cx="384" cy="265" r="7" fill="#747185" stroke="none" stroke-width="1.5"/><circle cx="718" cy="78" r="7" fill="#747185" stroke="none" stroke-width="1.5"/><circle cx="621" cy="252" r="7" fill="#747185" stroke="none" stroke-width="1.5"/><path d="M191 160L366 124 480 216 632 127" fill="none" stroke="#B3A4FF" stroke-width="3.2" opacity="1"/><circle cx="191" cy="160" r="12" fill="#171A17" stroke="#B3A4FF" stroke-width="2"/><circle cx="191" cy="160" r="5.64" fill="#B3A4FF" stroke="none" stroke-width="1.5"/><circle cx="366" cy="124" r="12" fill="#171A17" stroke="#B3A4FF" stroke-width="2"/><circle cx="366" cy="124" r="5.64" fill="#B3A4FF" stroke="none" stroke-width="1.5"/><circle cx="480" cy="216" r="12" fill="#171A17" stroke="#B3A4FF" stroke-width="2"/><circle cx="480" cy="216" r="5.64" fill="#B3A4FF" stroke="none" stroke-width="1.5"/><circle cx="632" cy="127" r="12" fill="#171A17" stroke="#B3A4FF" stroke-width="2"/><circle cx="632" cy="127" r="5.64" fill="#B3A4FF" stroke="none" stroke-width="1.5"/><text x="191" y="48" fill="#F7F7F2" font-size="23" font-weight="560" text-anchor="middle" letter-spacing="-0.5">Closest match</text><text x="575" y="292" fill="#F7F7F2" font-size="23" font-weight="560" text-anchor="middle" letter-spacing="-0.5">Follow relationships</text>
+</g>
 </svg>

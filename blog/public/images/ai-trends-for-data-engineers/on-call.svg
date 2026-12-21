@@ -1,37 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320" role="img" aria-labelledby="title desc">
-  <title id="title">Two paths after a pipeline alert</title>
-  <desc id="desc">A pipeline splits at an alert. A safe retry loops back, while an ambiguous change goes to a human reviewer.</desc>
-  <defs>
-    <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.35" fill="#191637"/></pattern>
-  </defs>
-  <rect width="800" height="320" fill="#efebff"/>
-  <g stroke="#191637" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
-    <circle cx="308" cy="160" r="125" fill="#d3caff" stroke="none"/>
-    <circle cx="322" cy="165" r="112" fill="url(#dots)" opacity=".32" stroke="none"/>
-    <path id="fork" d="M-5 162H355C437 162 413 79 501 79H609M355 162C437 162 413 246 501 246H609"/>
-    <use href="#fork" stroke-width="48"/>
-    <use href="#fork" stroke="#5135f2" stroke-width="42"/>
-    <use href="#fork" transform="translate(0 -9)" stroke="#bcaeff" stroke-width="4"/>
-    <path stroke="#fffdf5" stroke-width="6" d="m45 151 11 11-11 11m25-22 11 11-11 11M472 75l13 7-8 13M477 229l8 13-13 7"/>
-    <g fill="#fffdf5">
-      <rect x="127" y="130" width="17" height="64" rx="5"/><rect x="150" y="130" width="17" height="64" rx="5"/>
-      <rect x="514" y="48" width="15" height="62" rx="5"/><rect x="514" y="215" width="15" height="62" rx="5"/>
-    </g>
-    <g transform="translate(303 162)">
-      <circle cx="6" cy="8" r="72" fill="#191637"/>
-      <circle r="72" fill="#fffdf5"/>
-      <circle r="59" fill="#ffda66"/>
-      <path fill="#ff805a" d="M-9-32Q0-48 9-32L42 25Q48 36 35 36H-35Q-48 36-42 25Z"/>
-      <path stroke-width="7" d="M0-8V9M0 22v.1"/>
-      <path stroke-width="4" d="M0-92v-23m-38 33-10-19m86 19 10-19"/>
-    </g>
-    <circle cx="609" cy="84" r="53" fill="#191637"/><circle cx="605" cy="79" r="53" fill="#67dfba"/>
-    <path d="M629 81a25 25 0 1 1-8-20" stroke-width="7"/>
-    <path d="M623 44l5 24-24-3Z" fill="#191637"/>
-    <circle cx="609" cy="249" r="53" fill="#191637"/><circle cx="605" cy="244" r="53" fill="#ffda66"/>
-    <circle cx="605" cy="231" r="14" fill="#fffdf5"/>
-    <path d="M577 270q2-22 28-22t28 22Z" fill="#fffdf5"/>
-    <text x="717" y="88" fill="#191637" stroke="none" font-family="Helvetica Neue,Arial,sans-serif" font-size="28" font-weight="bold" text-anchor="middle" letter-spacing="-.65">Retry</text>
-    <text x="722" y="253" fill="#191637" stroke="none" font-family="Helvetica Neue,Arial,sans-serif" font-size="28" font-weight="bold" text-anchor="middle" letter-spacing="-.65">Review</text>
-  </g>
+<title id="title">Which failures can an agent retry?</title>
+<desc id="desc">An alert branches into a retry for a temporary timeout and a human review for a change in meaning.</desc>
+<g font-family="Inter, Arial, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<rect x="0" y="0" width="800" height="320" rx="0" fill="#F7F7F2" stroke="none" stroke-width="1.5"/>
+<text x="40" y="57" fill="#252624" font-size="29" font-weight="640" text-anchor="start" letter-spacing="-0.5">Should the agent retry?</text><text x="760" y="55" fill="#62645E" font-size="17" font-weight="560" text-anchor="end" letter-spacing="0.9"></text><path d="M40 81h720" fill="none" stroke="#DCDED4" stroke-width="1.5" opacity="1"/><path d="M145 191C215 191 215 136 285 136" fill="none" stroke="#402DF3" stroke-width="2" opacity="1"/><path d="M145 191C215 191 215 248 285 248" fill="none" stroke="#9f9dad" stroke-width="2" opacity="1"/><text x="41" y="200" fill="#252624" font-size="27" font-weight="650" text-anchor="start" letter-spacing="-0.5">Alert</text><path d="M113 191h35" fill="none" stroke="#402DF3" stroke-width="2" opacity="1"/><circle cx="145" cy="191" r="12" fill="#F7F7F2" stroke="#402DF3" stroke-width="2"/><circle cx="145" cy="191" r="5.64" fill="#402DF3" stroke="none" stroke-width="1.5"/><text x="392" y="143" fill="#252624" font-size="24" font-weight="560" text-anchor="middle" letter-spacing="-0.5">Timeout</text><text x="392" y="256" fill="#252624" font-size="23" font-weight="560" text-anchor="middle" letter-spacing="-0.5">Meaning changed</text><path d="M514 136h62" fill="none" stroke="#402DF3" stroke-width="2" opacity="1"/><path d="M569 129l7 7 -7 7" fill="none" stroke="#402DF3" stroke-width="2" opacity="1"/><path d="M514 248h62" fill="none" stroke="#62645E" stroke-width="2" opacity="1"/><path d="M569 241l7 7 -7 7" fill="none" stroke="#62645E" stroke-width="2" opacity="1"/><rect x="590" y="107" width="170" height="58" rx="4" fill="#402DF3" stroke="#402DF3" stroke-width="1.5"/><text x="675" y="143.82" fill="#F7F7F2" font-size="23" font-weight="550" text-anchor="middle" letter-spacing="-0.5">Retry</text><rect x="590" y="219" width="170" height="58" rx="4" fill="#F7F7F2" stroke="#DCDED4" stroke-width="1.5"/><text x="675" y="255.82" fill="#252624" font-size="23" font-weight="550" text-anchor="middle" letter-spacing="-0.5">Review</text><circle cx="280" cy="136" r="5" fill="#402DF3" stroke="none" stroke-width="1.5"/><circle cx="280" cy="248" r="5" fill="#62645E" stroke="none" stroke-width="1.5"/>
+</g>
 </svg>
