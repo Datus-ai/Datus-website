@@ -1,9 +1,9 @@
 ---
 title: "5 Agentic Analytics Platforms Compared by Use Case"
-description: "Compare five agentic analytics platforms by workflow. Test how Cube, Hex, Sigma, ThoughtSpot and Datus handle metric definitions, permissions and reports."
+description: "Compare five agentic analytics platforms by strengths, trade-offs and deployment. Try the same sales question in Hex, Sigma, ThoughtSpot, Cube and Datus + DOSI."
 author: "Evan Paul"
 date: 2026-11-20
-lastmod: 2026-12-18
+lastmod: 2026-12-21
 heroImage: /images/agentic-analytics-platforms/cover.png
 heroImageAlt: "Different analytics interfaces connect through shared business definitions, an access checkpoint, and query evidence before producing a dashboard."
 head:
@@ -15,7 +15,7 @@ head:
       content: "5 Agentic Analytics Platforms Compared by Use Case"
   - - meta
     - property: og:description
-      content: "Compare five agentic analytics platforms by workflow. Test how Cube, Hex, Sigma, ThoughtSpot and Datus handle metric definitions, permissions and reports."
+      content: "Compare five agentic analytics platforms by strengths, trade-offs and deployment. Try the same sales question in Hex, Sigma, ThoughtSpot, Cube and Datus + DOSI."
   - - meta
     - property: og:type
       content: article
@@ -37,135 +37,96 @@ head:
 
 ## TL;DR
 
-The best agentic analytics platform for your team depends on who needs to work with the answer next. Compare the tools on one sales question, then ask a manager to open the result, an analyst to inspect it and an engineer to change the metric.
+The best agentic analytics platform depends on what your team needs to do with the answer. Start with **Hex** for analyst review, **Sigma** for workbook analysis or **ThoughtSpot** for conversational BI. For shared metrics, compare **Cube** for serving applications with **Datus + DOSI** for turning existing business rules into reusable definitions.
+
+## Which agentic analytics platform fits your team?
+
+Start with the same question for all five platforms. **“Why did net sales fall last week?”** Choose by what your team needs to do next.
+
+| Platform | Best for | Key strengths | Trade-offs | Deployment |
+| --- | --- | --- | --- | --- |
+| **Hex** | Analyst review | Inspect chat results in a notebook. | Notebook access requires an Editor role or higher. | <a href="https://hex.tech/security/" rel="nofollow noopener">Hosted</a>, with a single-tenant option |
+| **Sigma** | Workbook analysis | Turn a conversation into a workbook. | Assistant can’t edit existing workbooks. | <a href="https://help.sigmacomputing.com/docs/region-warehouse-and-feature-support" rel="nofollow noopener">Sigma on AWS, Azure or GCP</a> |
+| **ThoughtSpot** | Conversational BI | Spotter respects data permissions on follow-ups. | Business terms need modeling. | <a href="https://docs.thoughtspot.com/cloud/26.12.0.cl/deployment-options" rel="nofollow noopener">Cloud or private cloud</a>. Customer hosting for eligible teams. |
+| **Cube** | Shared metrics across apps | Serve metrics and access rules through APIs. | Core needs a separate agent interface. | <a href="https://cube.dev/blog/cube-core-and-cube" rel="nofollow noopener">Cloud or self-hosted Core</a> |
+| **Datus + DOSI** | Reusable business definitions | Turn SQL into metrics agents can query. | Review mappings and connector support. | [Studio or standalone DOSI](/solutions/semantic-layer/#choose-dosi) (CLI or API) |
+
+**If two products look close, compare what you can keep.** Choose between Hex and Sigma by asking whether the next person needs to edit code or work with a spreadsheet. Try ThoughtSpot first if managers want to keep asking questions themselves. For Cube and Datus, check what you already have. An application ready to call a metrics API points toward Cube. If finance has trusted SQL queries and wants to turn them into a shared [semantic model](/solutions/semantic-layer/), start with Datus.
+
+These are our recommendations based on the linked product documentation, reviewed in December 2026. Datus publishes this guide. The tasks below let you test each recommendation on your own data. We use the same sales question throughout so you can compare the work required to reach an answer you trust.
+
+## Five demos using the same sales question
+
+Bring a sales query that finance trusts and one order with two fulfilled lines worth $60 and $40 after discounts. Give that order two eligible refunds of $10 and $5. **Every candidate should return $85 in net sales** for that order. The useful difference is how your team can check, change and reuse the calculation.
+
+### Hex: conversational exploration in an analytical workspace
+
+Pick Hex when an analyst regularly takes over an investigation that started in chat. Each <a href="https://learn.hex.tech/docs/explore-data/threads" rel="nofollow noopener">Hex Thread</a> has a project behind it. Editors can open the notebook to inspect how the agent built the answer. If the person who needs to correct the analysis has view access alone, work out who will make that change.
+
+**Demo task.** Open the notebook behind the sales chart. Have the analyst change the refund rule to exclude the $5 refund and rerun the calculation. The result should move from $85 to $90. Ask a colleague to locate the edited step.
+
+### Sigma: warehouse-connected workbooks and AI tools
+
+Pick Sigma when an operations team needs to filter and adapt the results of a conversation throughout the week. <a href="https://help.sigmacomputing.com/docs/ask-natural-language-queries-with-assistant" rel="nofollow noopener">Sigma Assistant</a> can turn a conversation into a new workbook. If the team already maintains a weekly sales workbook, plan how its owner will update it. Assistant’s workbook creation feature targets new workbooks.
+
+**Demo task.** Create a workbook from the sales question, filter to the region containing the test order and inspect its $85 contribution. Ask a regional manager to open the workbook under their own account and check which rows they can see.
+
+### ThoughtSpot: conversational analysis over modeled data
+
+Pick ThoughtSpot when a sales manager wants to ask a series of questions without waiting for an analyst to rebuild a report. Spotter works with the data available to that user under <a href="https://docs.thoughtspot.com/cloud/26.12.0.cl/spotter-data-handling" rel="nofollow noopener">row and column access rules</a>. The trial should cover your team’s vocabulary. For example, “region” could refer to the customer’s address or the sales team’s territory.
+
+**Demo task.** Ask for last week’s net sales in one territory, then ask “How much of that came from returning customers?” Check the territory, dates and refund treatment in the follow-up. Ask the model owner how they would resolve an ambiguous term.
+
+### Cube: a semantic foundation for agents and applications
+
+Pick Cube when an application and an agent need to consume the same metrics through APIs. Cube’s <a href="https://cube.dev/product/ai-context-layer" rel="nofollow noopener">context layer</a> brings measures, joins and access rules together. Confirm which product the demo uses. Self-hosting Cube Core gives you the semantic layer, while the commercial platform includes the agent experience.
+
+**Demo task.** Request net sales for the same order as the same user in an embedded app and an agent. Both should show $85 for a user with access to the order. Change one refund rule in the shared model and check whether both consumers pick up the revision without separate formula edits.
+
+### Datus + DOSI: build reusable context around the data work
+
+Pick Datus when the rule for net sales lives in finance’s SQL and the next analyst or agent would otherwise have to reconstruct it. Datus Agent can help [turn SQL into business metrics](/blog/sql-to-business-metrics/). A reviewer checks which order lines and refunds qualify. DOSI compiles supported requests against the approved Apache Ossie model into SQL for the selected data source.
+
+**Demo task.** Start from finance’s query, review the modeled refund rule and inspect the SQL returned by the <a href="https://dosi.datus.ai/mcp/" rel="noopener">DOSI MCP server</a>. Check that the two refunds reduce $100 to $85 exactly once. Ask for a regional breakdown from another client using the same model and verify the total again.
+
+If ownership matters, separate the components in your evaluation. Datus Agent is open source under Apache 2.0. DOSI uses Elastic License 2.0. [Apache Ossie](/apache-ossie/) is the open model specification. Check your target connector and the permissions used by each client before committing to a rollout.
 
 ## What is an agentic analytics platform?
 
 **An agentic analytics platform combines an AI agent with data access, business context, and analytical tools.** The agent can interpret a question, plan an investigation, run queries, inspect results, and choose a follow-up step. The platform also provides ways for people to review the work and use its outputs, such as conversations, dashboards, or reports.
 
-A business user asks, “Why did net sales fall last week?” The first answer looks useful: a chart, a regional breakdown, and a short explanation. Then finance asks whether refunds are included. A regional manager opens the shared link and asks why another region is visible. The analyst who built the original calculation wants to see which definition the agent used.
-
-Those follow-ups are a useful way to narrow the field. Start with the handoff that causes your team the most trouble.
-
-## Which agentic analytics platform fits your team?
-
-| Where to start | What to try during the demo |
-| --- | --- |
-| **Hex** for analyst review | Open the steps behind a sales chart and revise the refund filter. |
-| **Sigma** for workbook analysis | Change a workbook filter and inspect which rows the user can see. |
-| **ThoughtSpot** for conversational BI | Ask a follow-up and check which metric and filters carry over. |
-| **Cube** for shared metrics across apps | Compare net sales in an app and an agent for the same user. |
-| **Datus and DOSI** for reusable business definitions | Review the refund rule, then trace the resulting metric to its SQL. |
-
-The [platform profiles](#notable-platforms-in-the-market) below link to each product’s documentation. If you’re still exploring the category, start with [what agentic analytics means](/blog/what-is-agentic-analytics/).
-
 ## Core Architecture & Components
 
-An agentic analytics platform connects a user's question to an analytical workflow, with business context and access controls around the execution. The agent decides what to investigate; tools carry out the queries and calculations. Results return to the agent, which can inspect them, ask for clarification, or continue the investigation. People remain responsible for approving business meaning and deciding whether the evidence supports an action.
-
-A typical workflow is **question → plan → retrieve context → query → inspect results → answer or investigate further**. A finding can lead back to an earlier step: a sales decline may prompt a regional comparison, followed by a check of refunds or data completeness. This feedback within an investigation differs from maintaining the shared definitions that later investigations reuse. Both loops need a clear place in the architecture.
+A manager’s question reaches an agent, which selects a metric, requests data and checks the results. For the $85 example, the model defines which refunds count, the query service calculates the total, and the application presents it. A follow-up about regional sales adds a grouping. The person opening the result still needs permission to see the underlying sales.
 
 <picture>
   <source media="(max-width: 640px)" srcset="/images/agentic-analytics-platforms/core-architecture-mobile.svg" />
   <img src="/images/agentic-analytics-platforms/core-architecture.svg" alt="An AI agent uses shared business context, requests authorized queries over connected data, and returns an answer with evidence. Users review results and clarify the question." width="1200" height="860" loading="lazy" style="max-width:100%;height:auto" />
 </picture>
 
-| Component | What it does | Example in a sales investigation |
-| --- | --- | --- |
-| User interface | Receives questions, clarifications, and review feedback | A manager asks why sales fell and confirms the reporting period. |
-| Agent and analytical tools | Plan work, request queries, inspect results, and choose follow-up steps | The agent compares regions, then checks the refund pattern. |
-| Business context and semantic models | Describe concepts, metrics, relationships, and relevant source knowledge | Net sales has an agreed refund treatment, grain, and calendar. |
-| Query and data services | Execute supported calculations over connected sources | The service queries orders, order lines, and eligible refunds. |
-| Identity and policy enforcement | Determine which operations and data the requester may access | A regional manager receives results within their permitted scope. |
-| Output and operations | Present, share, refresh, and retain evidence of the work | The team reviews an answer, publishes a dashboard, or distributes a dated report. |
-
-These components can live in one product or span several services. An agent may use a warehouse's semantic objects, a separate metrics engine, or models maintained inside a BI platform. A shared interface such as MCP can connect tools to an external agent, but the service behind the tool still owns its execution contract. During implementation, draw the actual connections rather than assuming that a single product name describes the entire system.
-
-The distinction matters when a team adds a new interface. A metric can retain its definition while a new client introduces a different default date or display calculation. Likewise, an application can authenticate a user while a downstream service runs with a broader shared identity. A clear architecture makes those handoffs visible before the team relies on the output.
-
-
-## Notable Platforms in the Market
-
-The meaningful comparison is between complete workflows. A conversational interface, a semantic engine, and a published reporting application are different components even when one platform packages them together. Ask which components are included in the proposed deployment. Then connect each promised result to the person responsible for keeping it working.
-
-The user perspectives below come from public discussions, with links to the original accounts. Reddit identities and deployments are not independently verified; older comments describe the workflow at that time, rather than establishing the capabilities of a current release.
-
-### Cube: a semantic foundation for agents and applications
-
-Cube's <a href="https://cube.dev/product/ai-context-layer" rel="nofollow noopener">AI context-layer page</a> describes metrics, joins, business guidance, access rules, and external context, with MCP access for agents. It also describes evaluation cases that pair questions with expected answers. Its starting point gives the trial a concrete modeling artifact to inspect. A useful strength to examine is how a maintained semantic model serves multiple analytical consumers.
-
-**User perspective.** In an <a href="https://www.reddit.com/r/analytics/comments/18id35d/comment/kdg2xru/" rel="nofollow noopener">older Reddit deployment account</a>, u/chaos87johnito described serving business users through a React dashboard backed by Cube. They valued the range of requests it supported while noting that complex models required data-engineering time. This is a self-reported semantic-layer deployment, not a review of Cube's current AI features. It makes model-authoring and maintenance effort a useful trial question.
-
-### Hex: conversational exploration in an analytical workspace
-
-Hex's <a href="https://learn.hex.tech/docs/explore-data/threads" rel="nofollow noopener">Threads documentation</a> describes conversational work over semantic models and warehouse tables, with expandable tool calls and results including tables and visualizations. Governed mode can restrict the sources agents use. Threads also has sharing requirements tied to the underlying data connections. These controls make the handoff between a business user and an analytical workspace an important part of the evaluation.
-
-**User perspectives.** In a <a href="https://www.reddit.com/r/dataengineering/comments/1qhzxaw/comment/o0pucu1/" rel="nofollow noopener">January 2026 discussion</a>, u/nonobility86 reported using Hex and praised Threads for exploratory analysis. Another evaluator, <a href="https://www.reddit.com/r/dataengineering/comments/1qhzxaw/comment/o0wd2du/" rel="nofollow noopener">u/clr0101</a>, described a more technical, notebook-oriented experience and less success with their agent setup. These contrasting accounts do not establish present-day product performance. They suggest testing the handoff between a business question and the analyst who will inspect or extend the work.
-
-### Sigma: warehouse-connected workbooks and AI tools
-
-Sigma documents <a href="https://help.sigmacomputing.com/docs/create-and-manage-data-models" rel="nofollow noopener">reusable data models</a> that can supply workbooks and other models, including relationships and metrics. Its <a href="https://www.sigmacomputing.com/product/ai" rel="nofollow noopener">AI toolkit page</a> describes governed-model access through MCP and AI-assisted creation of workbooks. That makes the relationship between an AI request and a maintained workbook a useful comparison point.
-
-**User perspectives.** In the <a href="https://www.reddit.com/r/dataengineering/comments/1qhzxaw/comment/o0pivlh/" rel="nofollow noopener">same product-evaluation discussion</a>, u/fleetswealth highlighted Sigma's actions and input tables as useful for data applications. A separate <a href="https://www.reddit.com/r/dataanalytics/comments/1dpbe6t/sigma_computing_for_newbies/" rel="nofollow noopener">2024 onboarding discussion</a> shows another side: u/RevDrMaux was comfortable with spreadsheets but still wanted help learning the reporting workflow. The older account is about onboarding, not current AI quality. Together, the comments make a case for trying a real workbook task with the people who will build and consume it.
-
-### ThoughtSpot: conversational analysis over modeled data
-
-ThoughtSpot's <a href="https://docs.thoughtspot.com/cloud/26.10.0.cl/spotter-enable" rel="nofollow noopener">Spotter documentation</a> describes instance, model, and user enablement. Its <a href="https://docs.thoughtspot.com/cloud/26.10.0.cl/spotter-data-handling" rel="nofollow noopener">data-handling guide</a> states that row- and column-level rules apply to the data Spotter can access. These are documented controls to verify in the proposed setup, rather than an independent security-test result.
-
-**User perspective.** In a <a href="https://www.reddit.com/r/BusinessIntelligence/comments/1rc0arr/has_anyone_actually_rolled_out_talk_to_your_data/" rel="nofollow noopener">Reddit discussion about deploying conversational analytics</a>, u/spooky_cabbage_5 described a ThoughtSpot-centered team whose users valued self-service and sharing findings. The same account described a small analytics-engineering team with a backlog of modeling requests. This is one organization's experience, not a measure of Spotter accuracy. It highlights a practical question: how much of the business's question space has the team modeled, and who expands that coverage?
-
-### Datus + DOSI: build reusable context around the data work
-
-Datus is an open-source data engineering agent; Datus Studio provides a workspace for Agent-assisted work. Its <a href="https://docs.datus.ai/0.4/subagent/semantic_modeling/" rel="noopener">semantic-modeling workflow</a> helps turn physical structures and business definitions into reusable models. DOSI executes compatible Apache Ossie semantic definitions. The [AI/BI solution](/solutions/ai-bi/) illustrates how reviewed definitions can support exploration, metric monitoring, and reports.
-
-The comparison point is the work needed to establish that context. If net sales exists in a trusted SQL query and a finance document, start there. Have the team review the resulting metric and source mapping, then ask the business question through the model. This is a semantic-layer-first approach to making expert knowledge reusable. It keeps the definition visible as the analysis moves between interfaces.
-
-DOSI's <a href="https://dosi.datus.ai/agents/" rel="noopener">documented agent interfaces</a> include semantic discovery, query preview, and execution. That creates a path for supported external agents to consume the same definitions. It does not establish that every client applies identical prompts, permissions, or presentation logic. Test the actual clients your team uses, and distinguish semantic reuse from arbitrary cross-warehouse federation.
-
-For deployment, separate the components. Datus Agent is open source under Apache-2.0; DOSI uses Elastic License 2.0; Apache Ossie is the open specification. A privately deployed Agent and a hosted Studio workspace are different operating choices. Review the model provider, data connection, and policy enforcement for the chosen setup. An open-source component alone does not establish where every part of an analysis runs.
+A platform can provide all of these components, or your team can connect an existing BI tool to a separate metrics service. Ask the vendor to trace one request from the signed-in user to the warehouse and back. This reveals which system owns the calculation, where access rules apply and which parts your team must operate.
 
 ## Key Implementation Challenges
 
-The implementation work centers on making business knowledge, access, and generated outputs dependable across repeated use. A successful first conversation can hide gaps that appear when another user asks a related question or opens a shared result. Teams need owners for the definitions and services behind the interface. Those responsibilities should appear in the implementation plan alongside model and warehouse configuration.
+Before you commit, name the people who will own the metric, manage access and maintain the final report. A weekly sales workbook needs someone to update it when refund policy changes. A metric served through an API also needs a way to check which applications depend on it.
 
-### Building context that covers real questions
-
-A warehouse schema tells the agent what tables exist, but a business question also needs definitions, relationships, time rules, and exceptions. The team must decide which source is authoritative when a document, saved query, and dashboard disagree. It also needs a way to handle questions outside the reviewed model. Expanding coverage takes business input as well as engineering work; adding a conversational interface does not approve the missing definitions.
-
-### Carrying identity through every data path
-
-User access must survive the handoffs between the application, agent tools, query service, and source system. A shared connection may need an additional policy layer to apply the caller's permitted scope. Sharing creates a second question: whether the recipient sees a saved copy or requests fresh data under their own identity. Document both paths so that dashboard convenience does not obscure who is entitled to the data.
-
-### Making generated work maintainable
-
-An exploratory chart can become a recurring report before anyone assigns it an owner. The team then needs to manage refresh, definition changes, review, and retirement. On <a href="https://www.linkedin.com/posts/timngwena_data-analytics-ai-activity-7518398019885641729-uMdZ" rel="nofollow noopener">LinkedIn, analytics consultant Tim Ngwena</a> discussed walkthroughs of Sigma, Hex, and ThoughtSpot and observed that the tools follow different product philosophies. That is a useful evaluation lens: try the full working process, including how another person maintains what the agent creates.
-
-### Controlling cost and review effort
-
-Agent calls, warehouse queries, recurring refreshes, and human verification all contribute to operating effort. A long investigation may request several intermediate results before producing an answer. A widely shared dashboard introduces a different usage pattern. Measure those paths separately in the trial, and include the time spent checking definitions and evidence rather than judging value by response speed alone.
-
+Compare costs for the same workload. Ask for a quote covering the people who need to edit, explore and view the result. Add model calls, warehouse compute, scheduled refreshes and staff time for setup and review. Divide the combined cost by the number of investigations your team can actually use. Our [AI analytics ROI guide](/blog/ai-analytics-roi/) shows how to compare that cost with a business outcome.
 
 ## What to evaluate
 
-Evaluate the platform by tracing the same business question through definitions, access, evidence, and output. First establish a reference answer, then repeat the task across users and sharing methods. The checks below turn the architecture and implementation concerns into a trial your business owner, analyst, and IT team can review together.
+Run the same investigation on each shortlisted platform. Give each team the same data, the approved definition, two user roles and a deadline. Keep the expected totals with the reviewers so they can independently score the results.
 
 ### Use one business question throughout the trial
 
-A small, agreed example makes platform differences visible. Use an existing metric that finance and the data team can already reconcile, then ask for an explanation and a shareable output. The following fictional retail example is an evaluation design, not a report of measured vendor performance. Its purpose is to hold the task steady while the interfaces change.
+Extend the $85 test to two complete weeks. Finance defines net sales as fulfilled line value after discounts, less eligible refunds. Assign each refund to the original order week. Include one late refund and one order near the week boundary, then freeze the data and agree on the reporting time zone.
 
-Suppose your warehouse contains orders, order lines, refunds, and customer regions. Finance defines net sales as fulfilled line value after discounts, less eligible refunds. For this trial, refunds belong to the original order's reporting period. Finance also specifies the timezone, the week boundary, and the treatment of cancelled orders. Those choices matter because another perfectly reasonable definition could book refunds in the period they were issued.
-
-Ask every candidate platform the same question:
-
-> Why did net sales fall last week? Compare the completed weeks, show the regional breakdown I am allowed to see, and explain which definition and data support the answer.
-
-Use the same frozen source extract for the first comparison. Include a refunded order, an order with several lines, and a transaction near the reporting-week boundary. Keep a trusted reference calculation beside the source data. The agent should help investigate the change, but the evaluation should not depend on accepting its first explanation as the expected answer.
+> Why did net sales fall last week? Compare the two completed weeks, show the regions I can see and explain how you calculated the change.
 
 #### Check the calculation before the explanation
 
 A correct regional total requires more than valid SQL. Joining order lines directly to several refund events can multiply the line value. Filtering only the order date can omit a late refund that belongs in the agreed reporting period. An answer can sound sensible while either mistake changes the baseline. Ask the platform to expose the selected metric and query evidence before it explains the business movement.
 
-A regional contribution to a decline is also different from a business cause. If one region accounts for most of the change, the next question might concern product mix, a refund batch, incomplete data, or an actual demand shift. Require the answer to distinguish what the query demonstrates from what needs further investigation. That gives the reviewer a concrete way to judge the analysis beyond whether the chart looks plausible.
+A region can account for most of the decline without telling you why it happened. Ask about product mix, late refunds, missing data or a shift in demand. Require the answer to distinguish what the query demonstrates from what needs further investigation. That gives the reviewer a concrete way to judge the analysis beyond whether the chart looks plausible.
 
 #### Repeat the task as a different user
 
@@ -226,11 +187,15 @@ Include total operating effort in the decision. Model authoring, permission setu
 
 ## Conclusion
 
-An agentic analytics platform should earn its place by helping your team turn a business question into a checked result that other people can use. Compare the full path: approved meaning, permitted query, inspectable evidence, and maintained output. Choose against the work your team needs to complete, then retain the evaluation cases as the models and workflows evolve.
+Shortlist the two tools that fit your most frequent task. Eliminate a setup that cannot reproduce the $85 result or enforce regional access. If both pass, let the person who will own the next refund-rule change make that update in each tool. Compare how long it takes and how many reports they have to fix.
 
-For a vendor-neutral approach to that path, [explore Datus AI/BI](/solutions/ai-bi/) or [try Datus Studio](https://studio.datus.ai/overview?utm_content=blog_agentic_analytics_platforms_conclusion). Start with an existing business definition and an answer your team can verify. Build the context for that question, then test how another analysis or agent reuses it.
+To test the shared-definition route, [try Datus Studio](https://studio.datus.ai/overview?utm_content=blog_agentic_analytics_platforms_conclusion) with a sales query your team already trusts.
 
 ## Frequently asked questions
+
+### Which agentic analytics platform is best if we already have a BI tool?
+
+Start with the part of your workflow that still needs work. If dashboards already serve the team well, test whether Cube or Datus + DOSI can supply consistent metrics to your existing clients. If analysts regularly rebuild answers from chat, try Hex. For workbook users, try Sigma. For managers who prefer follow-up questions, try ThoughtSpot.
 
 ### What is the difference between agentic analytics tools and traditional BI?
 
