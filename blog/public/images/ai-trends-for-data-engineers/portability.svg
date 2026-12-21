@@ -1,38 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320" role="img" aria-labelledby="title desc">
-  <title id="title">The second test of portability</title>
-  <desc id="desc">Two engines can read one snapshot. Comparing their outputs tests whether the same metric definition survived the move.</desc>
-  <defs>
-    <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.35" fill="#191637"/></pattern>
-  </defs>
-  <rect width="800" height="320" fill="#dcf4eb"/>
-  <g stroke="#191637" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
-    <path d="M-5 267Q82 205 216 266T510 256T810 263V322H-5Z" fill="#b2ead7" stroke="none"/>
-    <g stroke-width="2" stroke="#72bda9">
-      <path d="M0 115h800m-800 29h800m-800 29h800m-800 29h800" stroke-dasharray="1 9"/>
-    </g>
-    <g stroke-width="4">
-      <path d="M307 63Q202 55 178 90m-4-19 4 19 19-4M493 63q105-8 129 27m4-19-4 19-19-4"/>
-    </g>
-    <g transform="translate(321 24)">
-      <path d="M0 42v16l79 41 79-41V42Z" fill="#191637"/>
-      <path d="M0 42 79 1l79 41-79 41Z" fill="#fffdf5"/>
-      <path d="M39 22l79 41M79 2l79 40M20 32l78 41M60 12l78 41M27 56l79-41m-54 55 79-41" stroke-width="2"/>
-      <path d="M27 56 106 15l25 14-79 41Z" fill="#67dfba"/>
-    </g>
-    <g id="engine" transform="translate(95 104)">
-      <path d="M0 40V77c0 43 166 43 166 0V40" fill="#5135f2"/>
-      <path d="M0 23V54c0 43 166 43 166 0V23" fill="#bcaeff"/>
-      <ellipse cx="83" cy="25" rx="83" ry="32" fill="#fffdf5"/>
-      <ellipse cx="83" cy="25" rx="59" ry="19" fill="url(#dots)" opacity=".55" stroke="none"/>
-      <path d="M121 71l15-4m-15 27 15-4" stroke="#fffdf5" stroke-width="5"/>
-    </g>
-    <use href="#engine" x="444"/>
-    <g fill="#fffdf5" stroke-width="3">
-      <circle cx="400" cy="211" r="44" fill="#ffda66"/>
-      <path d="M189 221q0 32 47 32H284q20 0 42-19l8-7-16-1m16 1-2 16M611 221q0 32-47 32H516q-20 0-42-19l-8-7 16-1m-16 1 2 16" fill="none"/>
-    </g>
-    <text x="400" y="230" fill="#191637" stroke="none" font-family="Helvetica Neue,Arial,sans-serif" font-size="56" font-weight="bold" text-anchor="middle" letter-spacing="-.65">?</text>
-    <text x="400" y="151" fill="#191637" stroke="none" font-family="Helvetica Neue,Arial,sans-serif" font-size="28" font-weight="bold" text-anchor="middle" letter-spacing="-.65">One snapshot</text>
-    <text x="402" y="295" fill="#191637" stroke="none" font-family="Helvetica Neue,Arial,sans-serif" font-size="28" font-weight="bold" text-anchor="middle" letter-spacing="-.65">Same result?</text>
-  </g>
+<title id="title">Two tests for portability</title>
+<desc id="desc">Two query engines read the same snapshot. Compare the outputs to test whether the metric has the same meaning.</desc>
+<g font-family="Inter, Arial, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<rect x="0" y="0" width="800" height="320" rx="0" fill="#F7F7F2" stroke="none" stroke-width="1.5"/>
+<text x="40" y="57" fill="#252624" font-size="29" font-weight="640" text-anchor="start" letter-spacing="-0.5">Can both engines reproduce the result?</text><text x="760" y="55" fill="#62645E" font-size="17" font-weight="560" text-anchor="end" letter-spacing="0.9"></text><path d="M40 81h720" fill="none" stroke="#DCDED4" stroke-width="1.5" opacity="1"/><path d="M203 195C260.5 195 260.5 141 318 141" fill="none" stroke="#402DF3" stroke-width="2" opacity="1"/><path d="M203 195C260.5 195 260.5 247 318 247" fill="none" stroke="#402DF3" stroke-width="2" opacity="1"/><path d="M488 141C554 141 554 195 620 195" fill="none" stroke="#402DF3" stroke-width="2" opacity="1"/><path d="M488 247C554 247 554 195 620 195" fill="none" stroke="#402DF3" stroke-width="2" opacity="1"/><rect x="39" y="159" width="168" height="72" rx="4" fill="#fff" stroke="#DCDED4" stroke-width="1.5"/><text x="123" y="202.48" fill="#252624" font-size="22" font-weight="550" text-anchor="middle" letter-spacing="-0.5">One snapshot</text><rect x="309" y="114" width="182" height="55" rx="4" fill="#EEEBFB" stroke="#402DF3" stroke-width="1.5"/><text x="400" y="149.32" fill="#402DF3" font-size="23" font-weight="550" text-anchor="middle" letter-spacing="-0.5">Engine A</text><rect x="309" y="220" width="182" height="55" rx="4" fill="#EEEBFB" stroke="#402DF3" stroke-width="1.5"/><text x="400" y="255.32" fill="#402DF3" font-size="23" font-weight="550" text-anchor="middle" letter-spacing="-0.5">Engine B</text><circle cx="607" cy="195" r="6" fill="#402DF3" stroke="none" stroke-width="1.5"/><path d="M611 195h8" fill="none" stroke="#402DF3" stroke-width="2" opacity="1"/><rect x="619" y="146" width="141" height="98" rx="4" fill="#402DF3" stroke="none" stroke-width="1.5"/><text x="689" y="188" fill="#F7F7F2" font-size="24" font-weight="560" text-anchor="middle" letter-spacing="-0.5">Same</text><text x="689" y="218" fill="#F7F7F2" font-size="24" font-weight="560" text-anchor="middle" letter-spacing="-0.5">result?</text>
+</g>
 </svg>

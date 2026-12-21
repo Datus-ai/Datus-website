@@ -1,33 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320" role="img" aria-labelledby="title desc">
-  <title id="title">What a token price leaves out</title>
-  <desc id="desc">The token bill is visible above the waterline. Warehouse scans, retries and human review also contribute to cost per accepted result.</desc>
-  <defs>
-    <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.35" fill="#191637"/></pattern>
-  </defs>
-  <rect width="800" height="320" fill="#e2f5ef"/>
-  <g stroke="#191637" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
-    <circle cx="229" cy="85" r="61" fill="#ffda66" stroke="none"/>
-    <path d="M76 80h109M117 62h85m-46 35h84M646 69h121m-79-17h40" stroke="#fffdf5" stroke-width="6"/>
-    <path d="M564 34q12-6 23 4 9-13 22-12m50 48q7-6 17 1 6-11 15-10" stroke-width="2.5"/>
-    <path d="M0 108q40 11 80 0t80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0v212H0Z" fill="#343094"/>
-    <path d="M0 124q40 11 80 0t80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0M0 143q40 11 80 0t80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0" stroke="#7465d3" stroke-width="2"/>
-    <path d="M238 108 280 71 302 73 363 16 429 67 452 57 514 108Z" fill="#fffdf5"/>
-    <path d="M363 16 350 77 329 91 324 108H514l-62-51-23 10Z" fill="#bcaeff" stroke-width="2"/>
-    <path d="M418 108 429 67 452 57 459 108Z" fill="url(#dots)" stroke="none"/>
-    <path d="M126 108H541l-47 82-88 31-54 72-108-48-71-10Z" fill="#6c58ff"/>
-    <path d="M126 108h189l-71 137-71-10Z" fill="#bcaeff" stroke-width="2"/>
-    <path d="M315 108 352 293 406 221 494 190 448 108Z" fill="#67dfba" stroke-width="2"/>
-    <path d="M126 108l118 137-71-10Z" fill="url(#dots)" opacity=".54" stroke="none"/>
-    <path d="M315 108l91 113M352 293l-55-81-53 33m204-137-42 113M126 108h415" stroke-width="2"/>
-    <path d="M31 165h67m-22 30h44m-31 69h88m-40 16h80m198 7h46m-37-13h81" stroke="#7465d3" stroke-width="3"/>
-    <g stroke-width="2.5">
-      <path d="M380 56h122" stroke="#191637"/><circle cx="380" cy="56" r="5" fill="#191637"/>
-      <path d="M482 161h65M390 211h165M341 261h215" stroke="#fffdf5"/>
-      <circle cx="482" cy="161" r="5" fill="#fffdf5"/><circle cx="390" cy="211" r="5" fill="#fffdf5"/><circle cx="341" cy="261" r="5" fill="#fffdf5"/>
-    </g>
-    <text x="561" y="64" fill="#191637" stroke="none" font-family="Helvetica Neue,Arial,sans-serif" font-size="28" font-weight="bold" text-anchor="middle" letter-spacing="-.65">Tokens</text>
-    <text x="670" y="169" fill="#fffdf5" stroke="none" font-family="Helvetica Neue,Arial,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" letter-spacing="-.65">Warehouse scans</text>
-    <text x="614" y="220" fill="#fffdf5" stroke="none" font-family="Helvetica Neue,Arial,sans-serif" font-size="28" font-weight="bold" text-anchor="middle" letter-spacing="-.65">Retries</text>
-    <text x="646" y="270" fill="#fffdf5" stroke="none" font-family="Helvetica Neue,Arial,sans-serif" font-size="28" font-weight="bold" text-anchor="middle" letter-spacing="-.65">Review time</text>
-  </g>
+<title id="title">A fuller accounting of AI costs</title>
+<desc id="desc">Divide model, query and human review costs across all attempts by the number of accepted results.</desc>
+<g font-family="Inter, Arial, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<rect x="0" y="0" width="800" height="320" rx="0" fill="#EEEBFB" stroke="none" stroke-width="1.5"/>
+<text x="40" y="57" fill="#252624" font-size="29" font-weight="640" text-anchor="start" letter-spacing="-0.5">Cost per accepted result</text><text x="760" y="55" fill="#62645E" font-size="17" font-weight="560" text-anchor="end" letter-spacing="0.9">INCLUDE RETRIES</text><path d="M40 81h720" fill="none" stroke="#DCDED4" stroke-width="1.5" opacity="1"/><text x="65" y="155" fill="#402DF3" font-size="26" font-weight="650" text-anchor="start" letter-spacing="-0.5">Model fees</text><text x="261" y="154" fill="#62645E" font-size="26" font-weight="500" text-anchor="start" letter-spacing="-0.5">+</text>
+<text x="330" y="155" fill="#402DF3" font-size="26" font-weight="650" text-anchor="start" letter-spacing="-0.5">Query costs</text><text x="526" y="154" fill="#62645E" font-size="26" font-weight="500" text-anchor="start" letter-spacing="-0.5">+</text>
+<text x="585" y="155" fill="#402DF3" font-size="26" font-weight="650" text-anchor="start" letter-spacing="-0.5">Review cost</text><path d="M40 185h720" fill="none" stroke="#252624" stroke-width="2" opacity="1"/><text x="400" y="243" fill="#252624" font-size="27" font-weight="600" text-anchor="middle" letter-spacing="-0.5">Number of accepted results</text>
+</g>
 </svg>
