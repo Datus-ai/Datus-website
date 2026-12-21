@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="464" viewBox="0 0 840 464" role="img" aria-labelledby="title desc">
+  <title id="title">同一家门店，哪台冷柜？</title>
+  <desc id="desc">温度告警来自西雅图门店的一台冷柜，库存记录表明该店有售冰淇淋。虚线表示尚待核实的存放关系。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1 1l7 4-7 4" fill="none" stroke="#4231ed" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <g id="tub" stroke-linejoin="round">
+      <path fill="#fafaf5" d="M-14 0l3 19q10 5 22 0l3-19z"/>
+      <path d="M-8 10q8 3 16 0" stroke="#9996ad" fill="none"/>
+      <ellipse rx="14" ry="3.3" fill="#4631ff" stroke="#3828c7"/>
+    </g>
+  </defs>
+  <rect width="840" height="464" rx="16" fill="#f6f6f2"/>
+  <g font-family="Inter, Arial, sans-serif" fill="#1b1e1a">
+    <text x="36" y="62" font-size="34" font-weight="500" letter-spacing="-1.2">同一家门店，<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="47" fill="#4231ed">哪台冷柜？</tspan></text>
+
+    <!-- Known relationships converge on the store. The missing link is the only dotted path. -->
+    <g fill="none" stroke="#4231ed" stroke-width="2" marker-end="url(#arrow)">
+      <path d="M175 182H329"/>
+      <path d="M448 182H613"/>
+      <path d="M473 370C570 370 558 211 614 211"/>
+      <path d="M298 372C207 372 208 213 329 213" stroke-dasharray="5 6" stroke-linecap="round"/>
+    </g>
+    <g font-size="26" text-anchor="middle" fill="#3927e4" font-weight="500">
+      <text x="252" y="164">来自</text>
+      <text x="530" y="164">位于</text>
+      <text x="218" y="302" text-anchor="end" font-weight="600">存放于？</text>
+      <text x="592" y="337" text-anchor="start">有售于</text>
+    </g>
+
+    <g fill="#deded7" opacity=".63">
+      <ellipse cx="107" cy="218" rx="56" ry="8"/>
+      <ellipse cx="387" cy="220" rx="60" ry="8"/>
+      <ellipse cx="710" cy="222" rx="94" ry="10"/>
+      <ellipse cx="386" cy="399" rx="85" ry="9"/>
+    </g>
+    <g stroke="#20231f" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="#f8f8f3">
+      <!-- Temperature sensor and wired probe -->
+      <g transform="translate(66 129)">
+        <path d="M0 9L12 0l64 9-13 9z"/>
+        <path d="M63 18L76 9v64l-13 9z" fill="#dcded4"/>
+        <path d="M0 9l63 9v64L0 72z" fill="#eeeee7"/>
+        <path d="M8 23l47 7v32L8 55z" fill="#edeafd" stroke-width="1.2"/>
+        <path d="M23 43v-10a3 3 0 0 1 6 1v10a5.6 5.6 0 1 1-6-1zM26 40v7M36 37l4 .6m-4 5 3 .5" fill="none" stroke="#4231ed" stroke-width="2.3"/>
+        <path d="M10 62l3 .5m5 .8 3 .5m5 .8 3 .4" stroke-width="1.3"/>
+        <path d="M28 77C26 102 48 102 56 89Q64 76 76 83" fill="none"/>
+        <path d="M76 83l13-14" stroke="#4231ed" stroke-width="4"/>
+        <circle cx="89" cy="69" r="2" fill="#20231f"/>
+      </g>
+      <!-- Freezer -->
+      <g transform="translate(345 91)">
+        <path d="M0 11L22 0l65 10-22 12z"/>
+        <path d="M65 22l22-12v104l-22 13z" fill="#dcddd3"/>
+        <path d="M0 11l65 11v105L0 116z"/>
+        <path d="M6 17l24 4v5L6 22z" fill="#4231ed" stroke-width=".8"/>
+        <path d="M55 25l4 .7" stroke="#4231ed"/>
+        <g stroke-width="1.1">
+          <path d="M4 28l57 10v74l-57-10z"/>
+          <path d="M8 34l22 4v62l-22-4zm27 5l22 4v62l-22-4z" fill="#ece9fc" stroke="#787871"/>
+          <path d="M11 68l16-11m-13 16 9-6m15 5 15-10m-12 15 9-6" stroke="#a49cf9"/>
+          <path d="M6 107l47 8m-47-5 47 8m-47-5 47 8" stroke="#85867a"/>
+        </g>
+        <path d="M28 72v10m9-9v10m-31 35v4m51 4v4m24-16v4"/>
+      </g>
+      <!-- Seattle Market -->
+      <g transform="translate(629 101)">
+        <path d="M5 30l113 20v72L5 102z" fill="#eeeee7"/>
+        <path d="M118 50l39-22v70l-39 24z" fill="#dbddd3"/>
+        <path d="M0 22L42 0l119 20-43 23zM0 22l118 21v9L0 32zM118 43l43-23v9l-43 23z" fill="#eeebfb"/>
+        <g stroke-width="1.2">
+          <path d="M12 41l96 17v20L12 61z"/>
+          <text transform="matrix(1 .175 0 1 18 55)" font-family="Arial,sans-serif" font-weight="700" font-size="13" letter-spacing="1.2" stroke="none" fill="#20231f">门店</text>
+          <path d="M12 70l48 9v27l-48-9zM132 60l14-8v29l-14 9z" fill="#edebfc"/>
+          <path d="M31 75v25m-15-10 9-6m11 9 10-7" stroke="#94929e"/>
+          <path d="M69 80l29 5v28l-29-5zM74 86l19 3v12l-19-3zM92 105v2"/>
+          <path d="M12 61l98 17-9 11L2 71zM2 71l99 18v5L2 76z"/>
+          <path d="M12 61l-10 10 8 1.5 10-10zm16 3-10 10 8 1.5 10-10zm16 3-10 10 8 1.5 10-10zm16 3-10 10 8 1.5 10-10zm16 3-10 10 8 1.5 10-10zm16 3-10 10 8 1.5 10-10z" fill="#4231ed" stroke="none"/>
+        </g>
+      </g>
+      <!-- Store inventory -->
+      <g transform="translate(314 324)">
+        <path d="M0 34l37-17 108 19-36 19z" fill="#eeeee7"/>
+        <path d="M109 55l36-19v19l-36 20z" fill="#dbddd3"/>
+        <path d="M0 34l109 21v20L0 54z"/>
+        <path d="M9 43l18 3m-18 2 10 2m52 5 20 4" stroke="#62645e" stroke-width="1.2"/>
+        <g stroke-width="1.2">
+          <use href="#tub" x="38" y="4"/><use href="#tub" x="65" y="9"/>
+          <use href="#tub" x="92" y="14"/><use href="#tub" x="119" y="19"/>
+          <use href="#tub" x="18" y="15"/><use href="#tub" x="45" y="20"/>
+          <use href="#tub" x="72" y="25"/><use href="#tub" x="99" y="30"/>
+        </g>
+      </g>
+    </g>
+    <g font-size="28" letter-spacing="-.7" font-weight="600" text-anchor="middle">
+      <text x="106" y="254">温度告警</text>
+      <text x="387" y="254">冷柜</text>
+      <text x="710" y="254">西雅图门店</text>
+      <text x="386" y="437">冰淇淋</text>
+    </g>
+  </g>
+</svg>

@@ -74,8 +74,7 @@ const Footer = ({ logoSrc = "/logo_dark.svg" }: { logoSrc?: string }) => {
             <h3 className="site-footer__heading">{t.resources}</h3>
             <ul>
               <li><a href={l("/pricing/")}>{t.pricing}</a></li>
-              {/* The blog is English-only — no /zh mirror, so the href is left bare. */}
-              <li><a href="/blog/">{t.blog}</a></li>
+              <li><a href={l("/blog/")}>{t.blog}</a></li>
               <li><a href={l("/templates/")}>{GROWTH_UI[locale].templatesNav}</a></li>
               <li><a href={l("/newsletter/")}>{UI[locale].newsletter.menuLabel}</a></li>
               <li><a href={l("/resources/semantic-layer-whitepaper/")}>{UI[locale].whitepaper}</a></li>

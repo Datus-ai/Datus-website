@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="540" viewBox="0 0 1200 540" role="img" aria-labelledby="title desc">
+  <title id="title">可移植性涉及多个层次</title>
+  <desc id="desc">定义文件可以迁移，执行、权限和操作流程仍可能依赖原平台。</desc>
+  <rect width="1200" height="540" fill="#0c0d22"/>
+  <path d="M55 55H1145" stroke="#7765ff" stroke-width="3"/>
+  <text x="55" y="94" fill="#a99cff" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="700" letter-spacing="3">DATUS ／ 可移植性</text>
+  <text x="55" y="209" fill="#a99cff" font-family="Arial,Helvetica,sans-serif" font-size="102" font-weight="700">“</text>
+  <text x="132" y="206" fill="#ffffff" font-family="Arial,Helvetica,sans-serif" font-size="47" font-weight="600" letter-spacing="-1.3">模型文件可以迁移，</text>
+  <text x="132" y="270" fill="#ffffff" font-family="Arial,Helvetica,sans-serif" font-size="47" font-weight="600" letter-spacing="-1.3">执行引擎、访问策略</text>
+  <text x="132" y="334" fill="#ffffff" font-family="Arial,Helvetica,sans-serif" font-size="47" font-weight="600" letter-spacing="-1.3">和业务操作流程，却可能</text>
+  <text x="132" y="398" fill="#a99cff" font-family="Arial,Helvetica,sans-serif" font-size="47" font-weight="600" letter-spacing="-1.3">仍然依赖原来的平台。</text>
+  <path d="M55 463H1145" stroke="#3c366a" stroke-width="2"/>
+  <text x="55" y="503" fill="#aaa8c8" font-family="Arial,Helvetica,sans-serif" font-size="17">面向 AI Agent 的本体 · 五种方法</text>
+  <g fill="none" stroke="#4e438f" stroke-width="2"><circle cx="1064" cy="118" r="30"/><circle cx="1113" cy="150" r="13"/><circle cx="1019" cy="156" r="9"/><path d="m1089 134 12 10m-59-7-14 13"/></g>
+</svg>

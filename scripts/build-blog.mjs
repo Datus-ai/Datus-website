@@ -1,3 +1,4 @@
+import { createServer } from "vite";
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { GUIDE_PATH, GuideCard, resourceLinks } from '../src/modules/whitepaper/guide.mjs';
@@ -26,6 +27,15 @@ import { latestDate, sitemapIndex } from "./lib/sitemap-dates.mjs";
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, "..");
 const POSTS_DIR = join(ROOT, "blog", "posts");
+
+// Use the same translated paths and locale codes as the prerendered site.
+const vite = await createServer({ root: ROOT, logLevel: "error", server: { middlewareMode: true }, appType: "custom" });
+const [routing, { LocaleProvider }, { default: DatusArchitecture }] = await Promise.all([
+  vite.ssrLoadModule("/src/i18n/config.ts"),
+  vite.ssrLoadModule("/src/i18n/LocaleContext.tsx"),
+  vite.ssrLoadModule("/src/components/DatusArchitecture.tsx"),
+]).finally(() => vite.close());
+const { ZH_BLOG_SLUGS, localizePath, alternateLinks, HTML_LANG, OG_LOCALE, otherLocale, stripLocale } = routing;
 // The blog's static assets (images, favicon, logo) — the old VitePress public
 // dir, referenced from posts at the site root (e.g. /images/...). vite's
 // publicDir is src/public, so nothing else copies these into dist/.
@@ -40,10 +50,10 @@ const DOCS_URL = "https://docs.datus.ai";
 
 // Mirrors src/config/nav.ts so the static blog nav matches the React SiteNav.
 const PRODUCTS_NAV = [
-  { label: "Datus CLI", href: "/products/cli/", desc: "Run the modern data stack from your terminal." },
-  { label: "VS Code Extension", href: "/products/vscode/", desc: "Bring context and agents into your editor." },
-  { label: "Datus Studio", href: "/products/studio/", desc: "The easiest way to start — free, no setup." },
-  { label: "Enterprise", href: "/products/enterprise/", desc: "Shared context, governance, long-running agents." },
+  { key: "cli", label: "Datus CLI", href: "/products/cli/", desc: "Run the modern data stack from your terminal." },
+  { key: "vscode", label: "VS Code Extension", href: "/products/vscode/", desc: "Bring context and agents into your editor." },
+  { key: "studio", label: "Datus Studio", href: "/products/studio/", desc: "The easiest way to start — free, no setup." },
+  { key: "enterprise", label: "Enterprise", href: "/products/enterprise/", desc: "Shared context, governance, long-running agents." },
 ];
 
 const md = new MarkdownIt({ html: true, linkify: true, typographer: true });
@@ -138,24 +148,57 @@ function salesExample(name) {
 // SEO issue): drop a leading markdown H1 (the redundant title), then demote any
 // remaining body H1 -> H2 — several posts (mis)use single '#' for section
 // headings, which would otherwise emit multiple <h1>s.
-function renderBody(content) {
+function renderBody(content, locale = "en") {
   const stripped = content.replace(/^\s*#\s+.+\r?\n+/, "");
   const html = md.render(stripped)
     .replace(/<(\/?)h1\b/g, "<$1h2")
     .replace(/<div data-blog-(sales-chat|sales-model)><\/div>/g, (_, name) => salesExample(name));
   const marker = '<div data-blog-home-architecture></div>';
   if (!html.includes(marker)) return html;
-  // Snapshot of the homepage's HTML diagram. The source article remains readable
-  // Markdown, while the published page gets the same semantic, responsive figure.
-  const diagram = readFileSync(join(ROOT, 'blog', 'partials', 'home-architecture.html'), 'utf8').trim();
+  // Keep the original English snapshot. Use the homepage component for the
+  // localized labels in the Chinese article, without a second static snapshot.
+  const diagram = locale === "en"
+    ? readFileSync(join(ROOT, "blog", "partials", "home-architecture.html"), "utf8").trim()
+    : renderToStaticMarkup(createElement(LocaleProvider, { locale, path: "/blog/" }, createElement(DatusArchitecture)));
   return html.replace(marker, diagram);
 }
 
-function fmtDate(d) {
+// English owns the slug, publication date, author, category and assets.
+// Use its section IDs so switching languages also keeps the reading position.
+function translatedPost(post) {
+  const file = join(POSTS_DIR, "zh", post.slug + ".md");
+  const { data, content } = matter(readFileSync(file, "utf8"));
+  if (![data.title, data.description, content].every(text => /\p{Script=Han}/u.test(text ?? ""))) {
+    throw new Error(`Missing translated title, description or body in ${file}`);
+  }
+  const english = [...post.html.matchAll(/<h([2-6]) id="([^"]+)"[^>]*><a class="header-anchor"/g)];
+  // A legacy post can have an intro before its Markdown title, which the
+  // English renderer demotes to an h2. Keep its link without repeating the
+  // translated page title in the table of contents.
+  const firstHeading = post.html.match(/<h2 [^>]*><a class="header-anchor" [^>]*>(.*?)<\/a><\/h2>/);
+  const titleAnchor = english.length && firstHeading && decodeEntities(firstHeading[1]) === post.title
+    ? `<div class="post-title-anchor" id="${english.shift()[2]}"></div>` : "";
+  let i = 0;
+  const headingsChanged = () => new Error(`Check the section order in ${file} against the English article`);
+  const html = renderBody(content, "zh").replace(/<h([2-6]) id="([^"]+)"[^>]*><a class="header-anchor" href="#\2">/g,
+    (tag, level, id) => {
+      const heading = english[i++];
+      if (heading?.[1] !== level) throw headingsChanged();
+      return tag.replace(`id="${id}"`, `id="${heading[2]}"`).replace(`href="#${id}"`, `href="#${heading[2]}"`);
+    });
+  if (i !== english.length) throw headingsChanged();
+  return {
+    ...post, title: data.title, description: data.description, html: titleAnchor + html,
+    keywords: extractKeywords(data), breadcrumbLabel: data.breadcrumbLabel || "",
+    heroImageAlt: data.heroImageAlt || data.title, lastmod: data.lastmod || post.lastmod,
+  };
+}
+
+function fmtDate(d, locale = "en") {
   if (!d) return "";
   const date = new Date(d);
   if (isNaN(date)) return String(d);
-  return date.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" });
+  return date.toLocaleDateString(HTML_LANG[locale], { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" });
 }
 
 function readPosts() {
@@ -223,48 +266,52 @@ const SVG = {
   check: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
 };
 
-function guideMarkup(placement, topic) {
-  return renderToStaticMarkup(createElement(GuideCard, { locale: "en", href: GUIDE_PATH, placement, topic }));
+function guideMarkup(placement, topic, locale = "en") {
+  return renderToStaticMarkup(createElement(GuideCard, { locale, href: localizePath(GUIDE_PATH, locale), placement, topic }));
 }
 
-function navHtml() {
-  const products = PRODUCTS_NAV.map((p) =>
-    `<a class="nav-dd__item" href="${p.href}"><span class="nav-dd__item-title">${esc(p.label)}</span><span class="nav-dd__item-desc">${esc(p.desc)}</span></a>`).join("");
-  const community = [["GitHub", GITHUB_URL], ["Slack", SLACK_URL], ["Docs", DOCS_URL]].map(([l, h]) =>
+function navHtml(locale, switchLink) {
+  const { nav, common, theme, products: labels } = UI[locale];
+  const products = PRODUCTS_NAV.map(p => {
+    const { key } = p;
+    return `<a class="nav-dd__item" href="${p.href}"><span class="nav-dd__item-title">${esc(locale === "zh" ? labels[key] : p.label)}</span><span class="nav-dd__item-desc">${esc(locale === "zh" ? labels[key + "Desc"] : p.desc)}</span></a>`;
+  }).join("");
+  const community = [["GitHub", GITHUB_URL], ["Slack", SLACK_URL], [nav.docs, DOCS_URL]].map(([l, h]) =>
     `<a class="nav-dd__item" href="${h}" target="_blank" rel="noopener noreferrer"><span class="nav-dd__item-title">${l}</span></a>`).join("");
-  const solutions = solutionGroups(UI.en.nav, GROWTH_UI.en).map(group =>
+  const solutions = solutionGroups(nav, GROWTH_UI[locale]).map(group =>
     `<div class="nav-dd__group" role="group" aria-label="${esc(group.label)}"><div class="nav-dd__group-label">${esc(group.label)}</div>${group.links.map(link =>
       `<a class="nav-dd__item" role="menuitem" href="${link.href}"><span class="nav-dd__item-title">${esc(link.label)}</span><span class="nav-dd__item-desc">${esc(link.description)}</span></a>`).join("")}</div>`).join("");
   return `<header class="site-nav"><div class="site-nav__inner">
-  <a class="site-nav__logo" href="/" aria-label="Datus home"><img src="/logo_light.svg" alt="Datus" /></a>
-  <nav class="site-nav__links" aria-label="Primary">
-    <div class="nav-dd"><button class="nav-link" type="button">Products ${SVG.chevron}</button>
+  <a class="site-nav__logo" href="/" aria-label="Datus ${nav.home}"><img src="/logo_light.svg" alt="Datus" /></a>
+  <nav class="site-nav__links" aria-label="${locale === "zh" ? "主导航" : "Primary"}">
+    <div class="nav-dd"><button class="nav-link" type="button">${nav.products} ${SVG.chevron}</button>
       <div class="nav-dd__menu">${products}</div></div>
-    <div class="nav-dd"><button class="nav-link" type="button" aria-haspopup="menu">${esc(UI.en.nav.solutions)} ${SVG.chevron}</button><div class="nav-dd__menu nav-dd__menu--grouped" role="menu">${solutions}</div></div>
-    <a class="nav-link" href="/integrations/">Integrations</a>
-    <a class="nav-link" href="/pricing/">Pricing</a>
-    <div class="nav-dd"><button class="nav-link" type="button" aria-haspopup="menu">${esc(UI.en.nav.resources)} ${SVG.chevron}</button>
+    <div class="nav-dd"><button class="nav-link" type="button" aria-haspopup="menu">${esc(nav.solutions)} ${SVG.chevron}</button><div class="nav-dd__menu nav-dd__menu--grouped" role="menu">${solutions}</div></div>
+    <a class="nav-link" href="/integrations/">${nav.integrations}</a>
+    <a class="nav-link" href="/pricing/">${nav.pricing}</a>
+    <div class="nav-dd"><button class="nav-link" type="button" aria-haspopup="menu">${esc(nav.resources)} ${SVG.chevron}</button>
       <div class="nav-dd__menu nav-dd__menu--resources" role="menu">
-        <div>${resourceLinks("en").map(link => `<a class="nav-dd__item" role="menuitem" href="${link.href}"><span class="nav-dd__item-title">${esc(link.label)}</span><span class="nav-dd__item-desc">${esc(link.description)}</span></a>`).join("")}</div>
-        ${guideMarkup("menu")}
+        <div>${resourceLinks(locale).map(link => `<a class="nav-dd__item" role="menuitem" href="${link.href}"><span class="nav-dd__item-title">${esc(link.label)}</span><span class="nav-dd__item-desc">${esc(link.description)}</span></a>`).join("")}</div>
+        ${guideMarkup("menu", undefined, locale)}
       </div>
     </div>
-    <a class="nav-link" href="/support/">Support</a>
-    <div class="nav-dd"><button class="nav-link" type="button">Community ${SVG.chevron}</button>
+    <a class="nav-link" href="/support/">${nav.support}</a>
+    <div class="nav-dd"><button class="nav-link" type="button">${nav.community} ${SVG.chevron}</button>
       <div class="nav-dd__menu">${community}</div></div>
   </nav>
   <div class="site-nav__spacer"></div>
-  <button id="theme-toggle" class="nordic-theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">☾</button>
+  ${switchLink}
+  <button id="theme-toggle" class="nordic-theme-toggle" type="button" aria-label="${theme.toDark}" aria-pressed="false">☾</button>
   <a class="nav-ghost-btn" href="${GITHUB_URL}" target="_blank" rel="noopener noreferrer">${SVG.github}<span class="star">${SVG.star}</span><span id="gh-stars">1.2k</span></a>
-  <a class="btn btn-ghost btn-sm nav-studio-btn" href="${STUDIO_NAV_URL}">Get Started Free</a>
-  <a class="btn btn-primary btn-sm nav-demo-btn" href="/book-a-demo/">${esc(UI.en.common.bookDemo)}</a>
-  <button class="site-nav__burger" type="button" aria-label="Menu" onclick="this.closest('.site-nav').classList.toggle('open')">${SVG.burger}</button>
+  <a class="btn btn-ghost btn-sm nav-studio-btn" href="${STUDIO_NAV_URL}">${common.tryStudio}</a>
+  <a class="btn btn-primary btn-sm nav-demo-btn" href="/book-a-demo/">${esc(common.bookDemo)}</a>
+  <button class="site-nav__burger" type="button" aria-label="${nav.menu}" onclick="this.closest('.site-nav').classList.toggle('open')">${SVG.burger}</button>
 </div></header>`;
 }
 
 // Live GitHub star count (mirrors src/hooks/useGitHubStars.ts) for nav parity.
-function navScript() {
-  return `<script>(function(){var button=document.getElementById("theme-toggle");function apply(dark){document.documentElement.dataset.theme=dark?"dark":"light";button.setAttribute("aria-pressed",String(dark));button.setAttribute("aria-label",dark?"Switch to light mode":"Switch to dark mode");button.textContent=dark?"☀":"☾";document.querySelectorAll('img[src="/logo_light.svg"],img[src="/logo_dark.svg"]').forEach(function(img){img.src=dark?"/logo_dark.svg":"/logo_light.svg";});}try{apply(localStorage.getItem("datus-home-theme")==="dark");}catch(e){apply(false);}button.onclick=function(){var dark=document.documentElement.dataset.theme!=="dark";apply(dark);try{localStorage.setItem("datus-home-theme",dark?"dark":"light");}catch(e){}};})();</script><script>(function(){var K="datus:github-stars",T=216e5;function f(c){if(c<1000)return""+c;var t=c/1000;return t>=10?Math.round(t)+"k":t.toFixed(1)+"k";}
+function navScript(locale) {
+  return `<script>(function(){var language=document.querySelector("[data-lang-href]");if(language){function sync(){language.href=language.dataset.langHref+location.search+location.hash;}sync();window.addEventListener("hashchange",sync);window.addEventListener("popstate",sync);}var button=document.getElementById("theme-toggle");function apply(dark){document.documentElement.dataset.theme=dark?"dark":"light";button.setAttribute("aria-pressed",String(dark));button.setAttribute("aria-label",dark?"${UI[locale].theme.toLight}":"${UI[locale].theme.toDark}");button.textContent=dark?"☀":"☾";document.querySelectorAll('img[src="/logo_light.svg"],img[src="/logo_dark.svg"]').forEach(function(img){img.src=dark?"/logo_dark.svg":"/logo_light.svg";});}try{apply(localStorage.getItem("datus-home-theme")==="dark");}catch(e){apply(false);}button.onclick=function(){var dark=document.documentElement.dataset.theme!=="dark";apply(dark);try{localStorage.setItem("datus-home-theme",dark?"dark":"light");}catch(e){}};})();</script><script>(function(){var K="datus:github-stars",T=216e5;function f(c){if(c<1000)return""+c;var t=c/1000;return t>=10?Math.round(t)+"k":t.toFixed(1)+"k";}
 function s(c){var e=document.getElementById("gh-stars");if(e)e.textContent=f(c);}
 try{var r=JSON.parse(localStorage.getItem(K));if(r&&typeof r.count==="number"){s(r.count);if(r.ts&&Date.now()-r.ts<T)return;}}catch(e){}
 fetch("https://api.github.com/repos/Datus-ai/Datus-agent").then(function(x){return x.ok?x.json():null}).then(function(d){if(!d||typeof d.stargazers_count!=="number")return;s(d.stargazers_count);try{localStorage.setItem(K,JSON.stringify({count:d.stargazers_count,ts:Date.now()}))}catch(e){}}).catch(function(){});})();</script>`;
@@ -272,30 +319,32 @@ fetch("https://api.github.com/repos/Datus-ai/Datus-agent").then(function(x){retu
 
 cpSync(resolve(ROOT, "src/modules/newsletter/style.css"), resolve(ROOT, "dist/newsletter.css"));
 
-function footerHtml() {
+function footerHtml(locale) {
+  const { footer: t, products: p, nav, common, whitepaper, newsletter } = UI[locale];
+  const disclaimer = t.apacheDisclaimer;
   const year = new Date().getFullYear();
-  const solutions = solutionGroups(UI.en.nav, GROWTH_UI.en).map(group =>
+  const solutions = solutionGroups(nav, GROWTH_UI[locale]).map(group =>
     `<div class="footer-solutions-group"><h4>${esc(group.label)}</h4><ul>${group.links.map(link => `<li><a href="${link.href}">${esc(link.label)}</a></li>`).join("")}</ul></div>`).join("");
-  return `<footer class="site-foot"><div class="global-demo-band"><div><h2>${esc(UI.en.common.demoTitle)}</h2><p>${esc(UI.en.common.demoLead)}</p></div><a class="btn btn-primary" href="/book-a-demo/">${esc(UI.en.common.bookDemo)}</a></div><div class="container site-foot__inner">
+  return `<footer class="site-foot"><div class="global-demo-band"><div><h2>${esc(common.demoTitle)}</h2><p>${esc(common.demoLead)}</p></div><a class="btn btn-primary" href="/book-a-demo/">${esc(common.bookDemo)}</a></div><div class="container site-foot__inner">
   <div class="site-foot__brand">
-    <a href="/" aria-label="Datus home"><img src="/logo_light.svg" alt="Datus" style="height:24px"/></a>
-    <p class="site-foot__tagline">Trusted enterprise data context for AI agents. Business-aware. Agent-native. Audit-ready.</p>
+    <a href="/" aria-label="Datus ${nav.home}"><img src="/logo_light.svg" alt="Datus" style="height:24px"/></a>
+    <p class="site-foot__tagline">${esc(t.tagline)}</p>
     <div class="site-foot__social">
       <a href="https://www.linkedin.com/company/datusai/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">${SVG.linkedin}</a>
       <a href="https://x.com/Datus_AI" target="_blank" rel="noopener noreferrer" aria-label="X" title="X">${SVG.x}</a>
       <a href="https://www.youtube.com/@Datus-AI" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube">${SVG.youtube}</a>
     </div>
-    ${newsletterFooterHtml()}
+    ${newsletterFooterHtml(locale)}
   </div>
-  <nav class="site-foot__nav site-foot__nav--grouped" aria-label="Footer navigation">
-    <div class="site-foot__group"><h3>Products</h3><a href="/products/studio/">Datus Studio</a><a href="/products/cli/">Datus Agent</a><a href="https://dosi.datus.ai/" target="_blank" rel="noopener noreferrer">DOSI</a><a href="/products/vscode/">VS Code Extension</a><a href="/products/enterprise/">Enterprise</a></div>
-    <div class="site-foot__group site-foot__group--solutions"><h3>${esc(UI.en.nav.solutions)}</h3>${solutions}</div>
-    <div class="site-foot__group site-foot__group--integrations"><h3>Integrations</h3><a href="/databases/snowflake/">Snowflake</a><a href="/databases/databricks/">Databricks</a><a href="/databases/bigquery/">BigQuery</a><a href="/databases/duckdb/">DuckDB</a><a href="/integrations/superset/">Apache Superset</a><a href="/databases/">All Databases</a><a href="/integrations/">All Integrations</a></div>
-    <div class="site-foot__group"><h3>Resources</h3><a href="/pricing/">Pricing</a><a href="/blog/">Blog</a><a href="/templates/">${esc(GROWTH_UI.en.templatesNav)}</a><a href="/newsletter/">Newsletter</a><a href="/resources/semantic-layer-whitepaper/">${esc(UI.en.whitepaper)}</a><a href="/glossary/">Glossary</a><a href="/apache-ossie/">Apache Ossie Guide</a><a href="/apache-ossie-converter/">Semantic Model Converter</a><a href="/faq/">FAQ</a><a href="/support/">Support</a><a href="https://docs.datus.ai/" target="_blank" rel="noopener noreferrer">Docs</a></div>
-    <div class="site-foot__group"><h3>Company</h3><a href="/book-a-demo/">${esc(UI.en.common.bookDemo)}</a><a href="mailto:contact@datus.ai">Contact</a><a href="/security/">Security &amp; Privacy</a><a href="${GITHUB_URL}" target="_blank" rel="noopener noreferrer">GitHub</a><a href="/policies/cookies/">Cookie Policy</a><button type="button" data-cookie-settings>Cookie Settings</button></div>
+  <nav class="site-foot__nav site-foot__nav--grouped" aria-label="${t.navigation}">
+    <div class="site-foot__group"><h3>${esc(t.products)}</h3><a href="/products/studio/">Datus Studio</a><a href="/products/cli/">Datus Agent</a><a href="https://dosi.datus.ai/" target="_blank" rel="noopener noreferrer">DOSI</a><a href="/products/vscode/">${esc(p.vscode)}</a><a href="/products/enterprise/">${esc(p.enterprise)}</a></div>
+    <div class="site-foot__group site-foot__group--solutions"><h3>${esc(nav.solutions)}</h3>${solutions}</div>
+    <div class="site-foot__group site-foot__group--integrations"><h3>${esc(t.integrations)}</h3><a href="/databases/snowflake/">Snowflake</a><a href="/databases/databricks/">Databricks</a><a href="/databases/bigquery/">BigQuery</a><a href="/databases/duckdb/">DuckDB</a><a href="/integrations/superset/">Apache Superset</a><a href="/databases/">${esc(t.allDatabases)}</a><a href="/integrations/">${esc(p.allIntegrations)}</a></div>
+    <div class="site-foot__group"><h3>${esc(t.resources)}</h3><a href="/pricing/">${esc(t.pricing)}</a><a href="/blog/">${esc(t.blog)}</a><a href="/templates/">${esc(GROWTH_UI[locale].templatesNav)}</a><a href="/newsletter/">${esc(newsletter.menuLabel)}</a><a href="/resources/semantic-layer-whitepaper/">${esc(whitepaper)}</a><a href="/glossary/">${esc(t.glossary)}</a><a href="/apache-ossie/">${esc(t.apacheOssieGuide)}</a><a href="/apache-ossie-converter/">${esc(t.semanticConverter)}</a><a href="/faq/">${esc(t.faq)}</a><a href="/support/">${esc(nav.support)}</a><a href="https://docs.datus.ai/" target="_blank" rel="noopener noreferrer">${esc(t.docs)}</a></div>
+    <div class="site-foot__group"><h3>${esc(t.company)}</h3><a href="/book-a-demo/">${esc(common.bookDemo)}</a><a href="mailto:contact@datus.ai">${esc(t.contact)}</a><a href="/security/">${esc(t.security)}</a><a href="${GITHUB_URL}" target="_blank" rel="noopener noreferrer">GitHub</a><a href="/policies/cookies/">${esc(t.cookiePolicy)}</a><button type="button" data-cookie-settings>${esc(t.cookieSettings)}</button></div>
   </nav>
   <span class="site-foot__copyright">© ${year} DatusAI, Inc.</span>
-</div><div class="container" style="padding-top:24px;font-size:11px;line-height:1.8;color:var(--ink-muted)"><p><a href="https://ossie.apache.org/" style="text-decoration:underline;text-underline-offset:3px">Apache Ossie (incubating)</a> is a project in the Apache Incubator at the <a href="https://www.apache.org/" style="text-decoration:underline;text-underline-offset:3px">Apache Software Foundation (ASF)</a>. Incubation involves reviewing community and governance practices; it is not an assessment of code maturity or stability, and the project has not yet received full ASF endorsement. Apache and Apache Ossie are trademarks of the ASF. Datus is an independent product and is not endorsed by the ASF.</p></div></footer>`;
+</div><div class="container" style="padding-top:24px;font-size:11px;line-height:1.8;color:var(--ink-muted)"><p><a href="https://ossie.apache.org/" style="text-decoration:underline;text-underline-offset:3px">${esc(disclaimer.project)}</a>${esc(disclaimer.afterProject)}<a href="https://www.apache.org/" style="text-decoration:underline;text-underline-offset:3px">${esc(disclaimer.foundation)}</a>${esc(disclaimer.afterFoundation)}</p></div></footer>`;
 }
 
 function gaHtml() {
@@ -306,22 +355,39 @@ function gaHtml() {
 function shell({
   title, description, canonical, head = "", body,
   type = "website", image = `${SITE}/og/blog-post-1200x630.png`,
-  published = "", modified = "",
+  published = "", modified = "", locale = "en",
 }) {
+  const path = stripLocale(new URL(canonical, SITE).pathname);
+  const alternates = alternateLinks(path);
+  const other = otherLocale(locale);
+  const target = localizePath(path, other);
+  const switchLink = alternates
+    ? `<a class="blog-lang" data-lang-href="${target}" href="${target}" lang="${HTML_LANG[other]}" aria-label="${UI[locale].nav.switchAria} · ${UI[locale].nav.switchTo}">${UI[locale].nav.switchTo}</a>`
+    : "";
+  const alternateHead = alternates ? Object.entries(alternates)
+    .map(([code, url]) => `<link rel="alternate" hreflang="${code}" href="${url}" />`).join("\n")
+    + `\n<meta property="og:locale:alternate" content="${OG_LOCALE[other]}" />` : "";
+  // Localize only actual site links. Shared assets and the language switch
+  // must keep their original paths. English-only articles stay reachable.
+  const localized = html => locale === "en" ? html : html.replace(
+    /(<a\b(?![^>]*\bdata-lang-href)[^>]*?\shref=)(["'])(\/[^"']*)\2/gi,
+    (_, prefix, quote, href) => prefix + quote + localizePath(href, locale) + quote
+  );
   const articleMeta = type === "article"
     ? (published ? `<meta property="article:published_time" content="${published}" />` : "")
       + (modified ? `<meta property="article:modified_time" content="${modified}" />` : "")
     : "";
   return `<!DOCTYPE html>
-<html lang="en-US"><head>
+<html lang="${HTML_LANG[locale]}"><head>
 <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <link rel="canonical" href="${canonical}" />
+${alternateHead}
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="stylesheet" href="/blog/blog.css" />
-<meta property="og:type" content="${type}" /><meta property="og:site_name" content="Datus" /><meta property="og:locale" content="en_US" />
+<meta property="og:type" content="${type}" /><meta property="og:site_name" content="Datus" /><meta property="og:locale" content="${OG_LOCALE[locale]}" />
 <meta property="og:title" content="${esc(title)}" /><meta property="og:description" content="${esc(description)}" />
 <meta property="og:url" content="${canonical}" /><meta property="og:image" content="${image}" />
 <meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" />${articleMeta}
@@ -330,7 +396,7 @@ function shell({
 <meta name="twitter:image" content="${image}" />
 ${head}
 ${gaHtml()}
-</head><body><div class="site-root">${navHtml()}<main>${body}</main>${footerHtml()}</div>${navScript()}<script type="module" src="/assets/site-motion.js"></script></body></html>`.replace(/(<a\b[^>]*\bhref=)(["'])(https:\/\/studio\.datus\.ai(?:[/?#][^"']*)?)\2/gi,
+</head><body><div class="site-root">${localized(navHtml(locale, switchLink))}<main>${localized(body)}</main>${localized(footerHtml(locale))}</div>${navScript(locale)}<script type="module" src="/assets/site-motion.js"></script></body></html>`.replace(/(<a\b[^>]*\bhref=)(["'])(https:\/\/studio\.datus\.ai(?:[/?#][^"']*)?)\2/gi,
     (_, prefix, quote, href) => `${prefix}${quote}${esc(blogStudioUrl(href.replace(/&amp;/g, "&"), canonical))}${quote}`);
 }
 
@@ -361,7 +427,7 @@ function crumbJsonLd(items, currentUrl) {
 
 // Visible nav + matching JSON-LD as one block. Reuses the shared .breadcrumb
 // styles from site.css (bundled into blog.css).
-function breadcrumbHtml(items, currentUrl) {
+function breadcrumbHtml(items, currentUrl, locale = "en") {
   const lis = items.map((it, i) => {
     const isLast = i === items.length - 1;
     const inner = it.href && !isLast
@@ -370,7 +436,7 @@ function breadcrumbHtml(items, currentUrl) {
     const sep = isLast ? "" : `<span class="breadcrumb__sep" aria-hidden="true">/</span>`;
     return `<li class="breadcrumb__item">${inner}${sep}</li>`;
   }).join("");
-  return `<nav aria-label="Breadcrumb" class="breadcrumb"><ol class="breadcrumb__list">${lis}</ol></nav>`
+  return `<nav aria-label="${locale === "zh" ? "面包屑导航" : "Breadcrumb"}" class="breadcrumb"><ol class="breadcrumb__list">${lis}</ol></nav>`
     + `<script type="application/ld+json">${ldJson(crumbJsonLd(items, currentUrl))}</script>`;
 }
 
@@ -390,7 +456,7 @@ const decodeEntities = (s = "") => s
 function extractFaq(html) {
   // markdown-it-anchor wraps each heading's text in a header link, so match on
   // the visible text inside the <h2>.
-  const h2 = html.match(/<h2\b[^>]*>(?:(?!<\/h2>)[\s\S])*?frequently asked questions(?:(?!<\/h2>)[\s\S])*?<\/h2>/i);
+  const h2 = html.match(/<h2\b[^>]*>(?:(?!<\/h2>)[\s\S])*?(?:frequently asked questions|常见问题)(?:(?!<\/h2>)[\s\S])*?<\/h2>/i);
   if (!h2) return [];
   const rest = html.slice(h2.index + h2[0].length);
   const nextH2 = rest.search(/<h2\b/i);
@@ -438,24 +504,24 @@ function extractHeadings(html) {
 
 // Sticky left sidebar: section links + share row. `canonical` feeds the share
 // intents. Only rendered when a post has enough sections (see articleBody).
-function tocAside(headings, canonical) {
+function tocAside(headings, canonical, locale) {
   const links = headings.map((h) =>
     `<a class="post-toc__link" href="#${h.id}">${esc(h.text)}</a>`).join("");
   return `<aside class="post-toc"><div class="post-toc__inner">
-    <nav class="post-toc__nav" aria-label="Table of contents">${links}</nav>
-    ${shareBlock(canonical)}
+    <nav class="post-toc__nav" aria-label="${locale === "zh" ? "文章目录" : "Table of contents"}">${links}</nav>
+    ${shareBlock(canonical, locale)}
   </div></aside>`;
 }
 
-function shareBlock(canonical) {
+function shareBlock(canonical, locale) {
   const url = encodeURIComponent(canonical);
   const x = `https://twitter.com/intent/tweet?url=${url}`;
   const ln = `https://www.linkedin.com/sharing/share-offsite/?url=${url}`;
-  return `<div class="post-share"><span class="post-share__label">Share</span>
+  return `<div class="post-share"><span class="post-share__label">${locale === "zh" ? "分享" : "Share"}</span>
     <div class="post-share__row">
-      <button class="post-share__btn" type="button" data-copy aria-label="Copy link"><span class="post-share__ico">${SVG.link}</span><span class="post-share__ico post-share__ico--done">${SVG.check}</span></button>
-      <a class="post-share__btn" href="${x}" target="_blank" rel="noopener noreferrer" aria-label="Share on X"><span class="post-share__ico">${SVG.x}</span></a>
-      <a class="post-share__btn" href="${ln}" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn"><span class="post-share__ico">${SVG.linkedin}</span></a>
+      <button class="post-share__btn" type="button" data-copy aria-label="${locale === "zh" ? "复制链接" : "Copy link"}"><span class="post-share__ico">${SVG.link}</span><span class="post-share__ico post-share__ico--done">${SVG.check}</span></button>
+      <a class="post-share__btn" href="${x}" target="_blank" rel="noopener noreferrer" aria-label="${locale === "zh" ? "分享到 X" : "Share on X"}"><span class="post-share__ico">${SVG.x}</span></a>
+      <a class="post-share__btn" href="${ln}" target="_blank" rel="noopener noreferrer" aria-label="${locale === "zh" ? "分享到 LinkedIn" : "Share on LinkedIn"}"><span class="post-share__ico">${SVG.linkedin}</span></a>
     </div></div>`;
 }
 
@@ -484,7 +550,11 @@ if(cp)cp.addEventListener('click',function(){try{navigator.clipboard.writeText(l
 }
 
 // Rough read-time from the rendered body (~200 wpm), e.g. "8 min read".
-function readTime(html) {
+function readTime(html, locale) {
+  if (locale === "zh") {
+    const length = stripTags(html).match(/\p{Script=Han}|[A-Za-z0-9]+/gu)?.length || 0;
+    return `阅读约需 ${Math.max(1, Math.round(length / 350))} 分钟`;
+  }
   const words = stripTags(html).trim().split(/\s+/).filter(Boolean).length;
   return `${Math.max(1, Math.round(words / 200))} min read`;
 }
@@ -525,7 +595,7 @@ function heroHtml({ eyebrow, byline, title, lead, image, imageAlt, layout }) {
 // width breadcrumb and hero, then a two-column grid (sticky TOC + content). The
 // TOC is dropped for short posts (< 3 sections) and the layout collapses to one
 // column. `inner` is the prose/cta markup for the right column.
-function articleBody({ crumbs, hero = "", inner, html, canonical }) {
+function articleBody({ crumbs, hero = "", inner, html, canonical, locale = "en" }) {
   const headings = extractHeadings(html);
   const hasToc = headings.length >= 3;
   const cls = hasToc ? "post-layout" : "post-layout post-layout--solo";
@@ -534,7 +604,7 @@ function articleBody({ crumbs, hero = "", inner, html, canonical }) {
       ${crumbs}
       ${hero}
       <div class="${cls}">
-        ${hasToc ? tocAside(headings, canonical) : ""}
+        ${hasToc ? tocAside(headings, canonical, locale) : ""}
         <div class="post-main">${inner}</div>
       </div>
     </div></article>`;
@@ -559,16 +629,27 @@ const guideTopics = new Map([
   ["ai-native-semantic-layer", "architecture"],
 ]);
 
-function articleProse(slug, html) {
+function articleProse(slug, html, locale) {
   const topic = guideTopics.get(slug);
   if (!topic) return html;
-  const card = `<aside class="field-guide-wrap">${guideMarkup("inline", topic)}</aside>`;
+  const card = `<aside class="field-guide-wrap">${guideMarkup("inline", topic, locale)}</aside>`;
   const faq = html.indexOf('<h2 id="frequently-asked-questions"');
   return faq === -1 ? html + card : html.slice(0, faq) + card + html.slice(faq);
 }
 
-function postPage(post) {
-  const canonical = `${SITE}/blog/${post.slug}/`;
+const categoryZh = {
+  [INSIGHT_LABEL]: "产品与洞察", "More essays": "更多文章",
+  "What is Datus": "认识 Datus", "Data Engineering Agent": "数据工程 Agent",
+  "Semantic Layer": "语义层", "Agentic Analytics": "Agent 数据分析", "Glossary": "术语表",
+  "Why agents, not copilots": "Agent 的工作方式", "Architecture and pipelines": "架构与数据管道",
+  "Why context is everything": "业务上下文", "Tooling and integrations": "工具与集成",
+  "In practice": "实践案例", "Releases": "产品更新",
+};
+
+function postPage(post, locale = "en") {
+  const zh = locale === "zh";
+  const { nav, common } = UI[locale];
+  const canonical = SITE + localizePath(`/blog/${post.slug}/`, locale);
   const jsonLd = {
     "@context": "https://schema.org", "@type": "Article",
     headline: post.title, description: post.description,
@@ -576,7 +657,7 @@ function postPage(post) {
     dateModified: safeIso(post.lastmod) || undefined,
     author: post.author ? { "@type": "Person", name: post.author } : { "@type": "Organization", name: "Datus" },
     publisher: { "@type": "Organization", name: "Datus", logo: { "@type": "ImageObject", url: `${SITE}/logo_dark.svg` } },
-    mainEntityOfPage: canonical,
+    mainEntityOfPage: canonical, inLanguage: HTML_LANG[locale],
   };
   // Posts that already ship a "## Frequently asked questions" section get a
   // parity FAQPage emitted from that rendered HTML. Spec wants >= 2 questions.
@@ -586,36 +667,37 @@ function postPage(post) {
     : "";
   const head =
     (post.keywords ? `<meta name="keywords" content="${esc(post.keywords)}" />\n` : "") +
-    `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>` +
+    `<script type="application/ld+json">${ldJson(jsonLd)}</script>` +
     faqLd +
     (post.html.includes('data-sales-chat') || post.html.includes('data-sales-model')
       ? '\n<link rel="stylesheet" href="/blog/sales-examples.css" /><script type="module" src="/blog/sales-examples.js"></script>' : '') +
     (post.slug === 'datus-dosi-executable-business-context'
       ? '\n<link rel="stylesheet" href="/blog/home-architecture.css" />' : '');
-  const updated = post.lastmod && post.lastmod !== post.date ? `Updated ${fmtDate(post.lastmod)}` : "";
-  const byline = [fmtDate(post.date), updated, readTime(post.html), post.author ? `By ${post.author}` : ""]
+  const updated = post.lastmod && post.lastmod !== post.date
+    ? `${zh ? "更新于" : "Updated"} ${fmtDate(post.lastmod, locale)}` : "";
+  const byline = [fmtDate(post.date, locale), updated, readTime(post.html, locale), post.author ? `${zh ? "作者" : "By"} ${post.author}` : ""]
     .filter(Boolean).join("  ·  ");
   const crumbs = breadcrumbHtml([
-    { label: "Home", href: "/" },
-    { label: "Blog", href: "/blog/" },
+    { label: nav.home, href: localizePath("/", locale) },
+    { label: nav.blog, href: localizePath("/blog/", locale) },
     { label: post.breadcrumbLabel || post.title },
-  ], canonical);
+  ], canonical, locale);
   // Frontmatter heroImage wins; otherwise promote a leading body image to the hero.
   const cover = post.heroImage
     ? { image: post.heroImage, alt: post.heroImageAlt, html: post.html }
     : extractLeadImage(post.html);
   const hero = heroHtml({
-    eyebrow: categoryFor(post.slug), byline, title: post.title, lead: post.description,
+    eyebrow: zh ? categoryZh[categoryFor(post.slug)] : categoryFor(post.slug), byline, title: post.title, lead: post.description,
     image: cover.image, imageAlt: cover.alt, layout: post.heroLayout,
   });
-  const inner = `<div class="prose">${articleProse(post.slug, wrapTldr(cover.html))}</div>
+  const inner = `<div class="prose">${articleProse(post.slug, wrapTldr(cover.html), locale)}</div>
     <div class="post-cta">
-      <a class="btn btn-primary btn-lg" href="${STUDIO_URL}">Get Started Free</a>
-      <a class="btn btn-ghost btn-lg" href="/book-a-demo/">${esc(UI.en.common.bookDemo)}</a>
+      <a class="btn btn-primary btn-lg" href="${STUDIO_URL}">${esc(common.tryStudio)}</a>
+      <a class="btn btn-ghost btn-lg" href="/book-a-demo/">${esc(common.bookDemo)}</a>
     </div>`;
-  const body = articleBody({ crumbs, hero, inner, html: cover.html, canonical });
+  const body = articleBody({ crumbs, hero, inner, html: cover.html, canonical, locale });
   return shell({
-    title: `${post.title} | Datus Blog`, description: post.description, canonical, head, body,
+    locale, title: `${post.title} | Datus ${nav.blog}`, description: post.description, canonical, head, body,
     type: "article",
     ...(/\.(?:png|jpe?g|webp)(?:\?.*)?$/i.test(cover.image || "")
       ? { image: new URL(cover.image, SITE).href } : {}),
@@ -624,22 +706,106 @@ function postPage(post) {
   });
 }
 
-function indexPage(posts) {
-  // Published date controls the feed; edits never move older articles to the top.
+function memberships(post) {
+  const ids = CATEGORIES.filter(c => c.slugs.includes(post.slug)).map(c => slugify(c.label));
+  if (!ids.length) ids.push("more-essays");
+  if (post.tags.includes(INSIGHT_TAG)) ids.push(INSIGHT_ID);
+  return ids;
+}
+
+// Both languages use the original publication date and the same category IDs.
+// Only offer filters that have at least one article in the current language.
+function journalFeed(sorted, locale) {
+  const zh = locale === "zh";
+  const categories = [
+    { label: INSIGHT_LABEL, id: INSIGHT_ID },
+    ...CATEGORIES.map(c => ({ label: c.label, id: slugify(c.label) })),
+    { label: "More essays", id: "more-essays" },
+  ].filter(c => sorted.some(p => memberships(p).includes(c.id)));
+  const card = (p, i) => {
+    const category = categoryFor(p.slug);
+    const date = safeIso(p.date) || "";
+    // Give Chinese subtitles a natural break after the full-width colon.
+    const title = zh ? esc(p.title).replace(/：(.+)$/, "：<span>$1</span>") : esc(p.title);
+    return `<article class="journal-card" data-categories="${memberships(p).join(" ")}" data-published="${esc(date)}">
+      <a href="/blog/${p.slug}/">
+        <div class="journal-card__image"><img src="${esc(p.listImage)}" alt="" width="1200" height="750" ${zh && i < 3 ? "" : 'loading="lazy"'} decoding="async"/></div>
+        <div class="journal-card__body">
+          <div class="journal-meta"><span>${esc(zh ? categoryZh[category] || "随笔" : category || "Essay")}</span><time datetime="${esc(date.slice(0, 10))}">${fmtDate(p.date, locale)}</time></div>
+          <h3>${title}</h3><p>${esc(p.description)}</p>
+          <span class="journal-read">${zh ? "阅读全文" : "Read the story"} <span aria-hidden="true">↗</span></span>
+        </div>
+      </a>
+    </article>`;
+  };
+  return `<section class="journal-latest" id="latest" aria-labelledby="latest-heading">
+    ${zh ? '<h2 id="latest-heading" class="sr-only">文章列表</h2>' : '<div class="journal-heading"><h2 id="latest-heading">Latest stories</h2><span>Newest first · by publication date</span></div>'}
+    <nav class="journal-filters" aria-label="${zh ? "按分类筛选文章" : "Filter stories by category"}">
+      <a class="blog-tab" href="#latest" data-filter="all" aria-current="true">${zh ? "全部文章" : "All stories"}</a>
+      ${categories.map(c => `<a class="blog-tab" href="#${c.id}" data-filter="${c.id}">${esc(zh ? categoryZh[c.label] : c.label)}</a>`).join("")}
+    </nav>
+    <p class="journal-count" role="status" aria-live="polite">${sorted.length} ${zh ? "篇文章" : "stories"}</p>
+    <div class="journal-grid journal-feed">${sorted.map(card).join("")}</div>
+    <noscript><p>${zh ? "文章按发布时间倒序排列。启用 JavaScript 后可以按分类筛选。" : "All stories are shown below, newest first. Enable JavaScript to filter by category."}</p></noscript>
+  </section>
+  <script>
+    (function(){
+      const filters = Array.from(document.querySelectorAll('[data-filter]'));
+      const cards = Array.from(document.querySelectorAll('.journal-feed [data-categories]'));
+      function apply() {
+        const requested = location.hash.slice(1);
+        const active = filters.some(f => f.dataset.filter === requested) ? requested : 'all';
+        let count = 0;
+        cards.forEach(card => {
+          card.hidden = active !== 'all' && !card.dataset.categories.split(' ').includes(active);
+          if (!card.hidden) count++;
+        });
+        filters.forEach(f => {
+          if (f.dataset.filter === active) f.setAttribute('aria-current', 'true');
+          else f.removeAttribute('aria-current');
+        });
+        document.querySelector('.journal-count').textContent = count + ${zh ? "' 篇文章'" : "(count === 1 ? ' story' : ' stories')"};
+      }
+      filters.forEach(f => f.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        history.pushState(null, '', f.getAttribute('href'));
+        window.dispatchEvent(new Event('hashchange'));
+      }));
+      window.addEventListener('hashchange', apply);
+      window.addEventListener('popstate', apply);
+      apply();
+    })();
+  </script>`;
+}
+
+function indexPage(posts, locale = "en") {
   const sorted = [...posts.values()].sort((a,b) => (Date.parse(b.date)||0) - (Date.parse(a.date)||0) || a.slug.localeCompare(b.slug));
+  const feed = journalFeed(sorted, locale);
+  if (locale === "zh") {
+    const url = localizePath("/blog/", locale);
+    const lead = "来自 Datus 团队的技术文章、业务案例和产品更新。";
+    const body = `<div class="container journal journal-zh">
+      ${breadcrumbHtml([{label:UI.zh.nav.home,href:localizePath("/", locale)},{label:UI.zh.nav.blog}],url,locale)}
+      <header class="journal-intro">
+        <div><h1>Datus 博客</h1><p class="lead">${lead}</p></div>
+        <a class="link-arrow" hreflang="en" href="${SITE}/blog/">查看全部英文文章 →</a>
+      </header>
+      ${feed}
+    </div>`;
+    return shell({ locale, title: "Datus 博客｜数据工程 Agent、语义层与本体实践", description: lead,
+      canonical: SITE + url, body, image: new URL(sorted[0]?.listImage || "/og/blog-index-1200x630.png", SITE).href });
+  }
   const featured = posts.get("datus-dosi-executable-business-context") || sorted[0];
   const heroPicks = ["semantic-layer-vs-ontology", "semantic-layer-lod-ontology"].map(slug => posts.get(slug)).filter(Boolean);
-  const memberships = p => [...CATEGORIES.filter(c=>c.slugs.includes(p.slug)).map(c=>slugify(c.label)), ...(p.tags.includes(INSIGHT_TAG)?[INSIGHT_ID]:[]), ...(!categoryFor(p.slug)?['more-essays']:[])];
-  const cats = [{label:INSIGHT_LABEL,id:INSIGHT_ID}, ...CATEGORIES.map(c=>({label:c.label,id:slugify(c.label)})), {label:'More essays',id:'more-essays'}].filter(c=>sorted.some(p=>memberships(p).includes(c.id)));
   const date = p => `<time datetime="${esc(safeIso(p.date)?.slice(0,10)||'')}">${fmtDate(p.date)}</time>`;
   const image = (p,lazy=true) => `<img src="${esc(p.listImage)}" alt="" width="1200" height="750" ${lazy?'loading="lazy"':'fetchpriority="high"'} decoding="async"/>`;
-  const card = (p,feed=false) => `<article class="journal-card" ${feed?`data-categories="${memberships(p).join(' ')}" data-published="${esc(safeIso(p.date)||'')}"`:''}><a href="/blog/${p.slug}/"><div class="journal-card__image">${image(p)}</div><div class="journal-card__body"><div class="journal-meta"><span>${esc(categoryFor(p.slug)||'Essay')}</span>${date(p)}</div><h3>${esc(p.title)}</h3><p>${esc(p.description)}</p><span class="journal-read">Read the story <span aria-hidden="true">↗</span></span></div></a></article>`;
   const body = `<div class="container journal">
     ${breadcrumbHtml([{label:'Home',href:'/'},{label:'Blog'}],'/blog/')}
     <header class="journal-intro"><span class="eyebrow">Datus Blog</span><h1>Ideas for a context-aware data stack.</h1><p class="lead">Field notes, product updates, and practical guides from the team building Datus.</p></header>
     <section class="journal-highlight" aria-labelledby="highlight-heading"><h2 id="highlight-heading" class="journal-section-label">In the spotlight</h2><div class="journal-hero-grid"><a class="journal-feature" href="/blog/${featured.slug}/"><div class="journal-feature__image">${image(featured,false)}</div><div class="journal-feature__body"><div class="journal-meta"><span>Product & Insight</span>${date(featured)}</div><h2>${esc(featured.title)}</h2><p>${esc(featured.description)}</p><span class="journal-read">Explore the story <span aria-hidden="true">↗</span></span></div></a><aside class="journal-hero-picks" aria-labelledby="hero-picks-heading"><h3 id="hero-picks-heading">Editorial picks</h3>${heroPicks.map(p=>`<a class="journal-hero-pick" href="/blog/${p.slug}/"><div class="journal-meta"><span>${esc(categoryFor(p.slug))}</span>${date(p)}</div><h4>${esc(p.title)}</h4><span class="journal-hero-pick__arrow" aria-hidden="true">↗</span></a>`).join('')}</aside></div></section>
-    <section class="journal-latest" id="latest" aria-labelledby="latest-heading"><div class="journal-heading"><h2 id="latest-heading">Latest stories</h2><span>Newest first · by publication date</span></div><nav class="journal-filters" aria-label="Filter stories by category"><a class="blog-tab" href="#latest" data-filter="all" aria-current="true">All stories</a>${cats.map(c=>`<a class="blog-tab" href="#${c.id}" data-filter="${c.id}">${esc(c.label)}</a>`).join('')}</nav><p class="journal-count" role="status" aria-live="polite">${sorted.length} stories</p><div class="journal-grid journal-feed">${sorted.map(p=>card(p,true)).join('')}</div><noscript><p>All stories are shown below, newest first. Enable JavaScript to filter by category.</p></noscript></section>
-    </div><script>(function(){var filters=Array.from(document.querySelectorAll('[data-filter]')),cards=Array.from(document.querySelectorAll('.journal-feed [data-categories]'));function apply(){var requested=location.hash.slice(1),active=filters.some(function(f){return f.dataset.filter===requested})?requested:'all',count=0;cards.forEach(function(c){c.hidden=active!=='all'&&!c.dataset.categories.split(' ').includes(active);if(!c.hidden)count++});filters.forEach(function(f){if(f.dataset.filter===active)f.setAttribute('aria-current','true');else f.removeAttribute('aria-current')});document.querySelector('.journal-count').textContent=count+' '+(count===1?'story':'stories');}filters.forEach(function(f){f.addEventListener('click',function(e){e.preventDefault();history.pushState(null,'',f.getAttribute('href'));apply();})});window.addEventListener('hashchange',apply);window.addEventListener('popstate',apply);apply();})();</script>`;
+    ${feed}
+  </div>`;
   return shell({title:"Datus Blog — AI-Native Data Engineering", description:"Essays and guides on data engineering agents, semantic layers, MCP, text-to-SQL, and evolvable context — from the team building Datus.", canonical:`${SITE}/blog/`,body,image:`${SITE}/og/blog-index-1200x630.png`});
 }
 
@@ -859,8 +1025,11 @@ const BUILD_DATE = "2026-06-11";
 // Wrap {loc, lastmod} entries into a <urlset> document.
 function urlset(entries) {
   const body = entries.map((u) =>
-    `  <url><loc>${SITE}${u.loc}</loc><lastmod>${u.lastmod}</lastmod></url>`).join("\n");
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`;
+    `  <url><loc>${SITE}${u.loc}</loc><lastmod>${u.lastmod}</lastmod>${
+      Object.entries(alternateLinks(stripLocale(u.loc)) || {}).map(([lang, href]) =>
+        `<xhtml:link rel="alternate" hreflang="${lang}" href="${href}"/>`).join("")
+    }</url>`).join("\n");
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${body}\n</urlset>\n`;
 }
 
 // Marketing pages live in dist/sitemap-pages.xml, written by the prerender step
@@ -869,10 +1038,12 @@ function urlset(entries) {
 
 // Blog section — the index, every post (with its real lastmod), and the
 // standalone reference pages.
-function buildBlogSitemap(posts, refs = []) {
+function buildBlogSitemap(posts, translations, refs = []) {
   const entries = [
     { loc: "/blog/", lastmod: latestDate([BUILD_DATE, ...[...posts.values()].map(p => isoDate(p.lastmod, BUILD_DATE))]) },
     ...[...posts.values()].map((p) => ({ loc: `/blog/${p.slug}/`, lastmod: isoDate(p.lastmod, BUILD_DATE) })),
+    { loc: localizePath("/blog/", "zh"), lastmod: latestDate([...translations.values()].map(p => isoDate(p.lastmod, BUILD_DATE))) },
+    ...[...translations.values()].map(p => ({ loc: localizePath(`/blog/${p.slug}/`, "zh"), lastmod: isoDate(p.lastmod, BUILD_DATE) })),
     ...refs.map((r) => ({ loc: r.urlPath, lastmod: BUILD_DATE })),
   ];
   return urlset(entries);
@@ -943,15 +1114,24 @@ function main() {
   write(join(DIST, "blog", "posts", "index.html"), redirectStub("/blog/"));
   write(join(DIST, "blog", "index.html"), indexPage(posts));
 
+  const translations = new Map();
+  for (const slug of ZH_BLOG_SLUGS) {
+    if (!posts.has(slug)) throw new Error(`Missing English article for blog/posts/zh/${slug}.md`);
+    const translated = translatedPost(posts.get(slug));
+    translations.set(slug, translated);
+    write(join(DIST, localizePath(`/blog/${slug}/`, "zh"), "index.html"), postPage(translated, "zh"));
+  }
+  write(join(DIST, localizePath("/blog/", "zh"), "index.html"), indexPage(translations, "zh"));
+
   const refs = buildReferencePages();
 
   // Sitemaps: a top-level index + a child per section. Overwrites the static
   // fallback sitemap.xml copied from src/public. sitemap-pages.xml is already
   // on disk from the prerender step; leave it alone.
-  write(join(DIST, "blog", "sitemap.xml"), buildBlogSitemap(posts, refs));
+  write(join(DIST, "blog", "sitemap.xml"), buildBlogSitemap(posts, translations, refs));
   write(join(DIST, "sitemap.xml"), buildSitemapIndex(["/sitemap-pages.xml", "/blog/sitemap.xml"]));
 
-  console.log(`[build-blog] generated ${posts.size} posts + ${refs.length} reference pages + index + redirects + sitemap index`);
+  console.log(`[build-blog] generated ${posts.size} posts + ${translations.size} translations + ${refs.length} reference pages + index + redirects + sitemap index`);
 }
 
 main();

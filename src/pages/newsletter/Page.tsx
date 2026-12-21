@@ -1,7 +1,7 @@
 import { CalendarDays, Layers3, Sparkles } from 'lucide-react';
 import SiteLayout from '../../components/SiteLayout';
 import Breadcrumb from '../../components/Breadcrumb';
-import { useT } from '../../i18n/LocaleContext';
+import { useHref, useT } from '../../i18n/LocaleContext';
 import { UI } from '../../i18n/ui';
 import NewsletterForm from '../../modules/newsletter/NewsletterForm';
 import { NEWSLETTER_CONTENT } from './content';
@@ -9,6 +9,7 @@ import { NEWSLETTER_CONTENT } from './content';
 const TOPIC_ICONS = [Layers3, CalendarDays, Sparkles];
 
 export default function NewsletterPage() {
+  const l = useHref();
   const copy = useT(NEWSLETTER_CONTENT);
   const ui = useT(UI);
   return <SiteLayout>
@@ -37,7 +38,7 @@ export default function NewsletterPage() {
           </article>;
         })}</div>
       </section>
-      <div className="newsletter-reading"><a href="/blog/">{copy.reading}</a></div>
+      <div className="newsletter-reading"><a href={l("/blog/")}>{copy.reading}</a></div>
     </div>
   </SiteLayout>;
 }

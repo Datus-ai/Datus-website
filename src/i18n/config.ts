@@ -4,7 +4,7 @@ import { CONVERTER_PATHS } from '../modules/semantic-converter/routes';
 //
 // URL contract (see datus-i18n-spec.md §2):
 //   /{path}      ↔  /zh/{path}      — every non-blog marketing path
-//   /blog/...    →  English only, never mirrored under /zh
+//   /blog/...    ↔  /zh/blog/...     — index and published translations only
 //
 // English is the default locale and carries no prefix, so every existing URL
 // keeps its equity. Chinese lives under the `/zh` directory prefix. Slugs are
@@ -37,9 +37,8 @@ export const LOCALE_LABEL: Record<Locale, string> = { en: "English", zh: "中文
  * Every marketing path mirrored into `/zh`, in sitemap order.
  *
  * This is the single source of truth shared by the router-ish helpers below,
- * the prerenderer, the `/zh` shell generator and the sitemap. `/blog/**` is
- * deliberately absent: the blog ships English only, so it must never appear in
- * a `/zh` URL or claim a `zh-Hans` alternate. `/datafun/` is absent too — it is
+ * the prerenderer, the `/zh` shell generator and the sitemap. Blog routes are
+ * built separately from their Markdown files. `/datafun/` is absent too — it is
  * a `noindex` Chinese-only event landing page, so a mirror would be a duplicate.
  */
 export const MIRRORED_PATHS = [
@@ -97,7 +96,15 @@ export const MIRRORED_PATHS = [
 // translation in the source document is labelled as an internal review aid.
 export const ENGLISH_ONLY_PATHS = ["/policies/privacy/", "/policies/terms/"] as const;
 
-const MIRRORED = new Set<string>(MIRRORED_PATHS);
+// Vite supplies filenames only. Do not bundle Markdown into marketing pages.
+// The Vite config itself imports this module before build-time constants exist.
+declare const __ZH_BLOG_SLUGS__: string[];
+export const ZH_BLOG_SLUGS = typeof __ZH_BLOG_SLUGS__ === "undefined" ? [] : __ZH_BLOG_SLUGS__;
+const MIRRORED = new Set<string>([
+  ...MIRRORED_PATHS,
+  "/blog/",
+  ...ZH_BLOG_SLUGS.map(slug => `/blog/${slug}/`),
+]);
 
 /** True when `path` (an unprefixed, English-form path) has a `/zh` mirror. */
 export function isMirrored(path: string): boolean {
@@ -125,7 +132,7 @@ export function stripLocale(pathname: string): string {
  * Rewrite an internal href for `locale`.
  *
  * Left untouched: absolute URLs, mailto/tel, bare fragments, and any path
- * without a `/zh` mirror (the blog, most notably). Query and hash survive.
+ * without a `/zh` mirror (including untranslated articles). Query and hash survive.
  */
 export function localizePath(href: string, locale: Locale): string {
   if (locale === DEFAULT_LOCALE) return href;

@@ -48,7 +48,7 @@ function* htmlFiles(dir) {
 }
 const pages = new Map();
 let links=0, authoredTags=0;
-for (const file of htmlFiles(join(ROOT,'dist/blog'))) {
+for (const file of [...htmlFiles(join(ROOT,'dist/blog')), ...htmlFiles(join(ROOT,'dist/zh/blog'))]) {
   const html=readFileSync(file,'utf8');
   if(/name="robots" content="noindex/.test(html))continue;
   const page=html.match(/<link\s+rel="canonical"\s+href="([^"]+)"/i)?.[1];
@@ -56,7 +56,7 @@ for (const file of htmlFiles(join(ROOT,'dist/blog'))) {
   if(!matches.length)continue;
   assert(page,`No canonical at ${file}`);
   const path=new URL(page).pathname;
-  const key=path==='/blog/'?'blog_index':path.replace(/^\/+|\/+$/g,'').replace(/[/-]+/g,'_');
+  const key=path==='/blog/'?'blog_index':path==='/zh/blog/'?'zh_blog_index':path.replace(/^\/+|\/+$/g,'').replace(/[/-]+/g,'_');
   const tags=[];
   for(const m of matches) {
     const url=new URL(m[2].replace(/&amp;/g,'&'));
@@ -86,9 +86,10 @@ for(const {slug,data} of aliases) {
   assert(!pages.has(`/blog/${slug}/`),`${slug}: alias counted as an article`);
 }
 assert(pages.has('/blog/'));
+assert(pages.has('/zh/blog/'));
 const headers=new Map();
 for(const [path,tags] of pages) {
-  const key=path==='/blog/'?'blog_index':path.replace(/^\/+|\/+$/g,'').replace(/[/-]+/g,'_');
+  const key=path==='/blog/'?'blog_index':path==='/zh/blog/'?'zh_blog_index':path.replace(/^\/+|\/+$/g,'').replace(/[/-]+/g,'_');
   const tag=key+'_header';
   assert(!headers.has(tag),`Colliding generated placement: ${path} and ${headers.get(tag)}`);
   headers.set(tag,path);

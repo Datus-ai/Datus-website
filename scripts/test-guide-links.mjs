@@ -17,7 +17,7 @@ for (const prefix of ['', '/zh']) {
   const home = await html(prefix + '/');
   const spotlight = [...home.matchAll(/class="nordic-resource__link" href="([^"]+)"/g)].map(m => m[1]);
   assert.deepEqual(spotlight, [
-    '/blog/datus-dosi-executable-business-context/', prefix + GUIDE_PATH, '/blog/ontology-for-ai-agents-five-approaches/',
+    prefix + '/blog/datus-dosi-executable-business-context/', prefix + GUIDE_PATH, prefix + '/blog/ontology-for-ai-agents-five-approaches/',
   ]);
   for (const route of [...pages, '/templates/', '/newsletter/', GUIDE_PATH, GUIDE_PATH + 'check-email/']) {
     const raw = await html(prefix + route);
@@ -80,7 +80,7 @@ try {
       return img.naturalWidth > 0 && img.getBoundingClientRect().width > 0;
     },{},guide);
     const menu = await p.$$eval(panel+' a', els=>els.map(el=>el.pathname));
-    for (const link of ['/blog/',prefix+'/templates/',prefix+GUIDE_PATH]) assert(menu.includes(link),id+link);
+    for (const link of [prefix+'/blog/',prefix+'/templates/',prefix+GUIDE_PATH]) assert(menu.includes(link),id+link);
     const inView = el => {
       const r = el.getBoundingClientRect();
       return r.x >= 0 && r.right <= innerWidth+1 && r.top >= -1 && r.bottom <= innerHeight+1;

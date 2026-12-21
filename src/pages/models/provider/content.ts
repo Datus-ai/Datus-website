@@ -68,7 +68,7 @@ const zh: typeof en = {
       title: "从业务定义到 ChatGPT 分析报告。",
       body: "了解业务分析为什么需要共享定义，Datus 与 DOSI 如何提供这些定义，以及 ChatGPT Data 如何通过已授权的连接，使用查询结果生成报告与看板。这与在 Datus Agent 中使用 GPT 模型是两种不同的工作方式。",
       links: [
-        { label: "阅读：用语义层支持 ChatGPT 数据分析（英文）", href: "/blog/chatgpt-data-analysis-semantic-layer/" },
+        { label: "阅读：用语义层支持 ChatGPT 数据分析", href: "/blog/chatgpt-data-analysis-semantic-layer/" },
       ],
     },
     scenarios: [
