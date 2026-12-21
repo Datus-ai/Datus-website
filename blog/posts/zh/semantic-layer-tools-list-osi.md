@@ -5,9 +5,9 @@ lastmod: 2026-12-18
 heroImageAlt: "按架构、适用场景和 Apache Ossie 对接方式比较语义层工具。"
 ---
 
-想先了解各工具实现互操作所依据的规范，可参阅 [Apache Ossie 指南](/apache-ossie/)。
-
 # 16 款语义层工具对比：如何匹配现有技术栈、对接 Apache Ossie
+
+想先了解各工具实现互操作所依据的规范，可参阅 [Apache Ossie 指南](/apache-ossie/)。
 
 > **Apache Ossie（也称 OSI）。** 本文讨论的 **Open Semantic Interchange（OSI）** 于 2026 年 7 月进入 [Apache 孵化器](https://incubator.apache.org/clutch/ossie.html)，同时更名为 **Apache Ossie**。项目的规范、社区和宗旨均未改变。更名经过和治理机制的变化详见 [OSI 项目沿革](/blog/open-semantic-interchange-osi/)。本文交替使用 **Apache Ossie 和 OSI** 两个名称。
 
