@@ -751,6 +751,7 @@ land on the new article by design.
 
 ### ontology-for-ai-agents-five-approaches
 - Title: Ontology for AI Agents: Five Approaches to Business Context
+- Refreshed 2026-12-18: Explain what an ontology is and why agents need one. Use the Lakeshore Retail freezer diagram to compare the four related concepts after the industry discussion. Keep the Acme procurement example for the five-approach walkthrough. Link the guide from both versions of the ontology solution page.
 - Target keyword: ontology for AI agents
 - Angle: five architecture approaches differ in where business meaning lives; use a wrong-answer procurement scenario to decide which layer to fix.
 - Source direction: operator-provided Medium essay by Joanna He, repurposed for Datus with updated sourcing and brand visuals.
