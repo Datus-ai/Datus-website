@@ -163,7 +163,14 @@ function renderBody(content, locale = "en") {
   return html.replace(marker, diagram);
 }
 
-// English owns the slug, publication date, author, category and assets.
+// Prefer a localized illustration when the Chinese edition has one.
+function chineseCover(src) {
+  if (!src?.startsWith("/images/") || !src.endsWith(".svg")) return src;
+  const localized = src.slice(0, -4) + "-zh.svg";
+  return existsSync(join(PUBLIC_DIR, localized)) ? localized : src;
+}
+
+// English owns the slug, publication date, author and category.
 // Use its section IDs so switching languages also keeps the reading position.
 function translatedPost(post) {
   const file = join(POSTS_DIR, "zh", post.slug + ".md");
@@ -190,6 +197,7 @@ function translatedPost(post) {
   return {
     ...post, title: data.title, description: data.description, html: titleAnchor + html,
     keywords: extractKeywords(data), breadcrumbLabel: data.breadcrumbLabel || "",
+    listImage: chineseCover(post.listImage), heroImage: chineseCover(post.heroImage),
     heroImageAlt: data.heroImageAlt || data.title, lastmod: data.lastmod || post.lastmod,
   };
 }

@@ -1,0 +1,40 @@
+<svg xml:lang="zh-CN" xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">从 EAV 属性行到客户分析模型</title>
+  <desc id="desc">5 行属性记录描述了 3 位客户。经审核的视图为每位客户保留一行，让分析人员和 Agent 能准确统计客户数。</desc>
+  <rect width="1200" height="630" fill="#f7f7f2"/>
+  <path d="M48 54H1152" stroke="#402df3" stroke-width="3"/>
+  <g font-family="Inter,system-ui,Arial,sans-serif">
+    <text x="48" y="89" fill="#402df3" font-size="17" font-weight="700" letter-spacing="3">DATUS / 数据建模</text>
+    <text x="48" y="151" fill="#171717" font-size="40" font-weight="700" letter-spacing="-1.2">如何查询实体—属性—值模型</text>
+    <text x="48" y="187" fill="#676761" font-size="19">灵活存储属性，先确定粒度，再统计数量。</text>
+
+    <rect x="48" y="231" width="325" height="290" rx="14" fill="#ffffff" stroke="#d7d1fa" stroke-width="2"/>
+    <text x="72" y="267" fill="#402df3" font-size="14" font-weight="700" letter-spacing="2">EAV 源数据</text>
+    <text x="72" y="308" fill="#171717" font-size="24" font-weight="700">5 行属性记录</text>
+    <path d="M72 329H349" stroke="#e6e2ff" stroke-width="2"/>
+    <text x="74" y="359" fill="#77776f" font-size="14">实体</text><text x="169" y="359" fill="#77776f" font-size="14">属性</text><text x="294" y="359" fill="#77776f" font-size="14">值</text>
+    <text x="74" y="394" fill="#30302d" font-size="17">101</text><text x="169" y="394" fill="#30302d" font-size="17">套餐</text><text x="294" y="394" fill="#30302d" font-size="17">专业版</text>
+    <text x="74" y="423" fill="#30302d" font-size="17">101</text><text x="169" y="423" fill="#30302d" font-size="17">地区</text><text x="294" y="423" fill="#30302d" font-size="17">西部</text>
+    <text x="74" y="452" fill="#30302d" font-size="17">102</text><text x="169" y="452" fill="#30302d" font-size="17">套餐</text><text x="294" y="452" fill="#30302d" font-size="17">专业版</text>
+    <text x="74" y="481" fill="#30302d" font-size="17">…</text><text x="169" y="481" fill="#30302d" font-size="17">…</text><text x="294" y="481" fill="#30302d" font-size="17">…</text>
+
+    <rect x="438" y="269" width="324" height="213" rx="14" fill="#402df3"/>
+    <text x="462" y="305" fill="#dcd6ff" font-size="14" font-weight="700" letter-spacing="2">审核数据契约</text>
+    <text x="462" y="349" fill="#ffffff" font-size="24" font-weight="700">每位客户一行</text>
+    <path d="M462 369H738" stroke="#9e91f8" stroke-width="2"/>
+    <text x="462" y="402" fill="#ffffff" font-size="17">键、类型、缺失值</text>
+    <text x="462" y="432" fill="#ffffff" font-size="17">去重与时间规则</text>
+
+    <rect x="827" y="231" width="325" height="290" rx="14" fill="#ffffff" stroke="#d7d1fa" stroke-width="2"/>
+    <text x="851" y="267" fill="#402df3" font-size="14" font-weight="700" letter-spacing="2">分析模型</text>
+    <text x="851" y="308" fill="#171717" font-size="24" font-weight="700">3 行客户记录</text>
+    <path d="M851 329H1128" stroke="#e6e2ff" stroke-width="2"/>
+    <text x="852" y="359" fill="#77776f" font-size="14">ID</text><text x="924" y="359" fill="#77776f" font-size="14">套餐</text><text x="1037" y="359" fill="#77776f" font-size="14">地区</text>
+    <text x="852" y="394" fill="#30302d" font-size="17">101</text><text x="924" y="394" fill="#30302d" font-size="17">专业版</text><text x="1037" y="394" fill="#30302d" font-size="17">西部</text>
+    <text x="852" y="423" fill="#30302d" font-size="17">102</text><text x="924" y="423" fill="#30302d" font-size="17">专业版</text><text x="1037" y="423" fill="#30302d" font-size="17">东部</text>
+    <text x="852" y="452" fill="#30302d" font-size="17">103</text><text x="924" y="452" fill="#30302d" font-size="17">免费版</text><text x="1037" y="452" fill="#30302d" font-size="17">—</text>
+    <text x="852" y="491" fill="#402df3" font-size="16" font-weight="700">经核验的客户数指标</text>
+    <text x="48" y="576" fill="#6b6a65" font-size="16">灵活存储 → 核验数据粒度 → 共享定义</text>
+  </g>
+  <path d="M382 376H428M418 366L428 376L418 386M772 376H817M807 366L817 376L807 386" fill="none" stroke="#402df3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
