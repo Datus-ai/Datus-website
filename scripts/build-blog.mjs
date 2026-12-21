@@ -88,7 +88,7 @@ const CATEGORIES = [
       "dbt-semantic-layer-metricflow", "what-is-gooddata",
       "semantic-layer-tools-list-osi", "what-is-ontology", "what-is-timbr", "what-is-atscale",
       "first-native-apache-ossie-engine", "why-osi-needs-execution-engine", "dosi-mcp-semantic-layer-for-agents",
-      "dosi-vs-metricflow", "dosi-with-cube", "cube-semantic-layer-alternatives",
+      "dosi-vs-metricflow", "dosi-with-cube", "cube-semantic-layer-alternatives", "omni-vs-cube",
       "ai-native-semantic-layer", "dosi-semantic-layer-northstar-example", "apache-ossie-dosi-quickstart",
       "semantic-layer-vs-ontology", "from-semantic-layer-to-ontology",
       "open-semantic-layer-apache-doris-data-agents",
