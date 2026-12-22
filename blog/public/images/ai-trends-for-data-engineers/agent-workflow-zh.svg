@@ -6,8 +6,13 @@
     <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 6 3 0 6" stroke="#402DF3" fill="none" stroke-width="1.3"/></marker>
   </defs>
   <rect width="800" height="320" fill="#EEEBFB"/>
-  <path d="M0 0H800V188H0Z" fill="url(#dots)"/>
-  <g fill="none" stroke="#402DF3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M0 0H800V208H0Z" fill="url(#dots)"/>
+  <g fill="#402DF3">
+    <path d="M135 71V38H665V71" stroke="#8174EF" stroke-width="2" stroke-dasharray="5 5" fill="none"/>
+    <rect x="253" y="15" width="294" height="46" rx="23"/>
+    <text x="400" y="46" fill="#FFF" text-anchor="middle" font-family="Inter, Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="600">Agent 怎样参与开发</text>
+  </g>
+  <g transform="translate(0 30)" fill="none" stroke="#402DF3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
     <path d="M215 111H321M480 111H586" marker-end="url(#arrow)"/>
     <g transform="translate(135 104)">
       <path fill="#fff" d="M-62-56H26Q38-56 38-44V4Q38 16 26 16H-32L-55 35V16H-62Q-74 16-74 4V-44Q-74-56-62-56Z"/>
@@ -35,16 +40,16 @@
   </g>
   <g font-family="Inter, Arial, PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle">
     <g transform="translate(135 0)">
-      <text y="236" fill="#252624" font-size="27" font-weight="650">收集需求</text>
-      <text y="273" fill="#4935CE" font-size="22" font-weight="500">明确验收标准</text>
+      <text y="249" fill="#252624" font-size="27" font-weight="650">收集需求</text>
+      <text y="288" fill="#4935CE" font-size="24" font-weight="500">拟定验收标准</text>
     </g>
     <g transform="translate(400 0)">
-      <text y="236" fill="#252624" font-size="27" font-weight="650">开发与测试</text>
-      <text y="273" fill="#4935CE" font-size="22" font-weight="500">按标准验证变更</text>
+      <text y="249" fill="#252624" font-size="27" font-weight="650">开发与测试</text>
+      <text y="288" fill="#4935CE" font-size="24" font-weight="500">编写并测试代码</text>
     </g>
     <g transform="translate(665 0)">
-      <text y="236" fill="#252624" font-size="27" font-weight="650">合并前审阅</text>
-      <text y="273" fill="#4935CE" font-size="22" font-weight="500">对照需求看数据差异</text>
+      <text y="249" fill="#252624" font-size="27" font-weight="650">合并前审阅</text>
+      <text y="288" fill="#4935CE" font-size="24" font-weight="500">解释数据差异</text>
     </g>
   </g>
 </svg>
