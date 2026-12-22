@@ -1,7 +1,7 @@
 ---
 title: "10 AI Trends Data Engineers Can’t Ignore in 2027"
 description: "A 2026 year in review and 10 AI trends for data engineers in 2027, from self-repairing pipelines and GraphRAG to the cost of verifying an agent’s work."
-author: "Evan Paul"
+author: "Joanna He"
 date: 2026-12-21
 lastmod: 2026-12-21
 tags: insight
