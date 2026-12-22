@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320" role="img" aria-labelledby="title desc">
+<title id="title">周末值班</title>
+<desc id="desc">示意排班中，周末人手不足时，AI 可以接手一部分来电。</desc>
+<g font-family="Inter, Arial, PingFang SC, Microsoft YaHei, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<rect x="0" y="0" width="800" height="320" rx="0" fill="#F7F7F2" stroke="none" stroke-width="1.5"/>
+<rect x="600" y="26" width="181" height="264" rx="7" fill="#EEEBFB" stroke="none" stroke-width="1.5"/><text x="198" y="68" fill="#62645E" font-size="21" font-weight="560" text-anchor="middle" letter-spacing="-0.5">周一</text><g transform="translate(198 135) scale(0.73)"><circle cx="0" cy="-16" r="15" fill="#EEEBFB" stroke="#252624" stroke-width="2.5"/><path d="M-31 30C-31-8 31-8 31 30Z" fill="#DCD6FF" stroke="#252624" stroke-width="2.5"/></g><path d="M172 212v10" fill="none" stroke="#9D9FB5" stroke-width="3" opacity="1"/>
+<path d="M178.6 194.47519213167328v45.04961573665345" fill="none" stroke="#9D9FB5" stroke-width="3" opacity="1"/>
+<path d="M185.2 196.62908468618133v40.741830627637334" fill="none" stroke="#9D9FB5" stroke-width="3" opacity="1"/>
+<path d="M191.8 207.95693979816815v18.086120403663728" fill="none" stroke="#9D9FB5" stroke-width="3" opacity="1"/>
+<path d="M198.4 193.0829381927099v47.83412361458023" fill="none" stroke="#9D9FB5" stroke-width="3" opacity="1"/>
+<path d="M205 199.4510063995385v35.09798720092298" fill="none" stroke="#9D9FB5" stroke-width="3" opacity="1"/>
+<path d="M211.6 204.0895934071708v25.820813185658352" fill="none" stroke="#9D9FB5" stroke-width="3" opacity="1"/>
+<path d="M218.2 192.51283105691445v48.974337886171114" fill="none" stroke="#9D9FB5" stroke-width="3" opacity="1"/>
+<path d="M224.8 202.81831486886745v28.363370262265082" fill="none" stroke="#9D9FB5" stroke-width="3" opacity="1"/>
+<text x="288" y="68" fill="#62645E" font-size="21" font-weight="560" text-anchor="middle" letter-spacing="-0.5">周二</text><g transform="translate(288 135) scale(0.73)"><circle cx="0" cy="-16" r="15" fill="#EEEBFB" stroke="#252624" stroke-width="2.5"/><path d="M-31 30C-31-8 31-8 31 30Z" fill="#DCD6FF" stroke="#252624" stroke-width="2.5"/></g><path d="M262 194.26870017689922v45.46259964620159" fill="none" stroke="#9D9FB5" stroke-width="3" opacity="1"/>
+<path d="M268.6 211.51687920365953v10.966241592680953" fill="none" stroke="#9D9FB5" stroke-width="3" opacity="1"/>
+<path d="M275.2 194.69244284516066v44.61511430967868" fill="none" stroke="#9D9FB5" stroke-width="3" opacity="1"/>
+<path d="M281.8 196.33651332946792v41.32697334106415" fill="none" stroke="#9D9FB5" stroke-width="3" opacity="1"/>
+<path d="M288.4 208.43080328487852v17.13839343024293" fill="none" stroke="#9D9FB5" stroke-width="3" opacity="1"/>
+<path d="M295 193.20598996746028v47.58802006507943" fill="none" stroke="#9D9FB5" stroke-width="3" opacity="1"/>
+<path d="M301.6 199.08507096676837v35.82985806646326" fill="none" stroke="#9D9FB5" stroke-width="3" opacity="1"/>
+<path d="M308.2 204.53360519413357v24.932789611732865" fill="none" stroke="#9D9FB5" stroke-width="3" opacity="1"/>
+<path d="M314.8 192.53633598931228v48.927328021375445" fill="none" stroke="#9D9FB5" stroke-width="3" opacity="1"/>
+<text x="378" y="68" fill="#62645E" font-size="21" font-weight="560" text-anchor="middle" letter-spacing="-0.5">周三</text><g transform="translate(378 135) scale(0.73)"><circle cx="0" cy="-16" r="15" fill="#EEEBFB" stroke="#252624" stroke-width="2.5"/><path d="M-31 30C-31-8 31-8 31 30Z" fill="#DCD6FF" stroke="#252624" stroke-width="2.5"/></g><path d="M352 197.2423513414954v39.5152973170092" fill="none" stroke="#9D9FB5" stroke-width="3" opacity="1"/>
+<path d="M358.6 194.07309374953883v45.85381250092235" fill="none" stroke="#9D9FB5" stroke-width="3" opacity="1"/>
+<path d="M365.2 211.03405500287184v11.931889994256329" fill="none" stroke="#9D9FB5" stroke-width="3" opacity="1"/>
+<path d="M371.8 194.92031894368762v44.15936211262475" fill="none" stroke="#9D9FB5" stroke-width="3" opacity="1"/>
+<path d="M378.4 196.0535580367344v41.892883926531226" fill="none" stroke="#9D9FB5" stroke-width="3" opacity="1"/>
+<path d="M385 208.90685795830817v16.18628408338365" fill="none" stroke="#9D9FB5" stroke-width="3" opacity="1"/>
+<path d="M391.6 193.34057968435044v47.3188406312991" fill="none" stroke="#9D9FB5" stroke-width="3" opacity="1"/>
+<path d="M398.2 198.7270642146611v36.54587157067779" fill="none" stroke="#9D9FB5" stroke-width="3" opacity="1"/>
+<path d="M404.8 204.9822007198042v24.035598560391563" fill="none" stroke="#9D9FB5" stroke-width="3" opacity="1"/>
+<text x="468" y="68" fill="#62645E" font-size="21" font-weight="560" text-anchor="middle" letter-spacing="-0.5">周四</text><g transform="translate(468 135) scale(0.73)"><circle cx="0" cy="-16" r="15" fill="#EEEBFB" stroke="#252624" stroke-width="2.5"/><path d="M-31 30C-31-8 31-8 31 30Z" fill="#DCD6FF" stroke="#252624" stroke-width="2.5"/></g><path d="M442 206.55139778512094v20.89720442975811" fill="none" stroke="#9D9FB5" stroke-width="3" opacity="1"/>
+<path d="M448.6 197.56267014592726v38.8746597081455" fill="none" stroke="#9D9FB5" stroke-width="3" opacity="1"/>
+<path d="M455.2 193.88849293549382v46.22301412901238" fill="none" stroke="#9D9FB5" stroke-width="3" opacity="1"/>
+<path d="M461.8 210.551823811105v12.896352377789952" fill="none" stroke="#9D9FB5" stroke-width="3" opacity="1"/>
+<path d="M468.4 195.15868053048735v43.68263893902529" fill="none" stroke="#9D9FB5" stroke-width="3" opacity="1"/>
+<path d="M475 195.78039251874233v42.43921496251534" fill="none" stroke="#9D9FB5" stroke-width="3" opacity="1"/>
+<path d="M481.6 209.38481156090955v15.230376878180904" fill="none" stroke="#9D9FB5" stroke-width="3" opacity="1"/>
+<path d="M488.2 193.4866247166093v47.02675056678143" fill="none" stroke="#9D9FB5" stroke-width="3" opacity="1"/>
+<path d="M494.8 198.37720592926485v37.24558814147029" fill="none" stroke="#9D9FB5" stroke-width="3" opacity="1"/>
+<text x="558" y="68" fill="#62645E" font-size="21" font-weight="560" text-anchor="middle" letter-spacing="-0.5">周五</text><g transform="translate(558 135) scale(0.73)"><circle cx="0" cy="-16" r="15" fill="#EEEBFB" stroke="#252624" stroke-width="2.5"/><path d="M-31 30C-31-8 31-8 31 30Z" fill="#DCD6FF" stroke="#252624" stroke-width="2.5"/></g><path d="M532 192.70751419084405v48.58497161831189" fill="none" stroke="#9D9FB5" stroke-width="3" opacity="1"/>
+<path d="M538.6 206.0891920434588v21.82161591308239" fill="none" stroke="#9D9FB5" stroke-width="3" opacity="1"/>
+<path d="M545.2 197.89185225713723v38.21629548572555" fill="none" stroke="#9D9FB5" stroke-width="3" opacity="1"/>
+<path d="M551.8 193.71501106414453v46.56997787171092" fill="none" stroke="#9D9FB5" stroke-width="3" opacity="1"/>
+<path d="M558.4 210.07048167776935v13.859036644461293" fill="none" stroke="#9D9FB5" stroke-width="3" opacity="1"/>
+<path d="M565 195.40738127158468v43.18523745683062" fill="none" stroke="#9D9FB5" stroke-width="3" opacity="1"/>
+<path d="M571.6 195.51718447615474v42.9656310476905" fill="none" stroke="#9D9FB5" stroke-width="3" opacity="1"/>
+<path d="M578.2 209.8643706693527v14.271258661294624" fill="none" stroke="#9D9FB5" stroke-width="3" opacity="1"/>
+<path d="M584.8 193.644035404865v46.71192919026996" fill="none" stroke="#9D9FB5" stroke-width="3" opacity="1"/>
+<text x="648" y="68" fill="#402DF3" font-size="21" font-weight="560" text-anchor="middle" letter-spacing="-0.5">周六</text><g transform="translate(648 135) scale(0.49)"><path d="M-54 -28h108" fill="none" stroke="#402DF3" stroke-width="2" opacity="1"/><path d="M-28 -54v108" fill="none" stroke="#402DF3" stroke-width="2" opacity="1"/>
+<path d="M-54 -14h108" fill="none" stroke="#402DF3" stroke-width="2" opacity="1"/><path d="M-14 -54v108" fill="none" stroke="#402DF3" stroke-width="2" opacity="1"/>
+<path d="M-54 0h108" fill="none" stroke="#402DF3" stroke-width="2" opacity="1"/><path d="M0 -54v108" fill="none" stroke="#402DF3" stroke-width="2" opacity="1"/>
+<path d="M-54 14h108" fill="none" stroke="#402DF3" stroke-width="2" opacity="1"/><path d="M14 -54v108" fill="none" stroke="#402DF3" stroke-width="2" opacity="1"/>
+<path d="M-54 28h108" fill="none" stroke="#402DF3" stroke-width="2" opacity="1"/><path d="M28 -54v108" fill="none" stroke="#402DF3" stroke-width="2" opacity="1"/><rect x="-42" y="-42" width="84" height="84" rx="4" fill="#F7F7F2" stroke="#402DF3" stroke-width="2"/><rect x="-31" y="-31" width="62" height="62" rx="3" fill="#EEEBFB" stroke="#B3A4FF" stroke-width="1.5"/><circle cx="-16" cy="-16" r="3.2" fill="#402DF3" stroke="none" stroke-width="1.5"/>
+<circle cx="0" cy="-16" r="3.2" fill="#402DF3" stroke="none" stroke-width="1.5"/>
+<circle cx="16" cy="-16" r="3.2" fill="#402DF3" stroke="none" stroke-width="1.5"/>
+<circle cx="-16" cy="0" r="3.2" fill="#402DF3" stroke="none" stroke-width="1.5"/>
+<circle cx="0" cy="0" r="6" fill="#402DF3" stroke="none" stroke-width="1.5"/>
+<circle cx="16" cy="0" r="3.2" fill="#402DF3" stroke="none" stroke-width="1.5"/>
+<circle cx="-16" cy="16" r="3.2" fill="#402DF3" stroke="none" stroke-width="1.5"/>
+<circle cx="0" cy="16" r="3.2" fill="#402DF3" stroke="none" stroke-width="1.5"/>
+<circle cx="16" cy="16" r="3.2" fill="#402DF3" stroke="none" stroke-width="1.5"/></g><path d="M622 201.39158833765728v31.21682332468542" fill="none" stroke="#402DF3" stroke-width="3" opacity="1"/>
+<path d="M628.6 192.64314208082266v48.713715838354695" fill="none" stroke="#402DF3" stroke-width="3" opacity="1"/>
+<path d="M635.2 205.6306150409579v22.738769918084166" fill="none" stroke="#402DF3" stroke-width="3" opacity="1"/>
+<path d="M641.8 198.2296955849835v37.540608830033044" fill="none" stroke="#402DF3" stroke-width="3" opacity="1"/>
+<path d="M648.4 193.5527546387753v46.89449072244942" fill="none" stroke="#402DF3" stroke-width="3" opacity="1"/>
+<path d="M655 209.59032410646813v14.819351787063736" fill="none" stroke="#402DF3" stroke-width="3" opacity="1"/>
+<path d="M661.6 195.66626848563288v42.667463028734225" fill="none" stroke="#402DF3" stroke-width="3" opacity="1"/>
+<path d="M668.2 195.26409549658163v43.47180900683675" fill="none" stroke="#402DF3" stroke-width="3" opacity="1"/>
+<path d="M674.8 210.3452408746616v13.309518250676787" fill="none" stroke="#402DF3" stroke-width="3" opacity="1"/>
+<text x="738" y="68" fill="#402DF3" font-size="21" font-weight="560" text-anchor="middle" letter-spacing="-0.5">周日</text><g transform="translate(738 135) scale(0.49)"><path d="M-54 -28h108" fill="none" stroke="#402DF3" stroke-width="2" opacity="1"/><path d="M-28 -54v108" fill="none" stroke="#402DF3" stroke-width="2" opacity="1"/>
+<path d="M-54 -14h108" fill="none" stroke="#402DF3" stroke-width="2" opacity="1"/><path d="M-14 -54v108" fill="none" stroke="#402DF3" stroke-width="2" opacity="1"/>
+<path d="M-54 0h108" fill="none" stroke="#402DF3" stroke-width="2" opacity="1"/><path d="M0 -54v108" fill="none" stroke="#402DF3" stroke-width="2" opacity="1"/>
+<path d="M-54 14h108" fill="none" stroke="#402DF3" stroke-width="2" opacity="1"/><path d="M14 -54v108" fill="none" stroke="#402DF3" stroke-width="2" opacity="1"/>
+<path d="M-54 28h108" fill="none" stroke="#402DF3" stroke-width="2" opacity="1"/><path d="M28 -54v108" fill="none" stroke="#402DF3" stroke-width="2" opacity="1"/><rect x="-42" y="-42" width="84" height="84" rx="4" fill="#F7F7F2" stroke="#402DF3" stroke-width="2"/><rect x="-31" y="-31" width="62" height="62" rx="3" fill="#EEEBFB" stroke="#B3A4FF" stroke-width="1.5"/><circle cx="-16" cy="-16" r="3.2" fill="#402DF3" stroke="none" stroke-width="1.5"/>
+<circle cx="0" cy="-16" r="3.2" fill="#402DF3" stroke="none" stroke-width="1.5"/>
+<circle cx="16" cy="-16" r="3.2" fill="#402DF3" stroke="none" stroke-width="1.5"/>
+<circle cx="-16" cy="0" r="3.2" fill="#402DF3" stroke="none" stroke-width="1.5"/>
+<circle cx="0" cy="0" r="6" fill="#402DF3" stroke="none" stroke-width="1.5"/>
+<circle cx="16" cy="0" r="3.2" fill="#402DF3" stroke="none" stroke-width="1.5"/>
+<circle cx="-16" cy="16" r="3.2" fill="#402DF3" stroke="none" stroke-width="1.5"/>
+<circle cx="0" cy="16" r="3.2" fill="#402DF3" stroke="none" stroke-width="1.5"/>
+<circle cx="16" cy="16" r="3.2" fill="#402DF3" stroke="none" stroke-width="1.5"/></g><path d="M712 201.53682809899152v30.926343802016962" fill="none" stroke="#402DF3" stroke-width="3" opacity="1"/>
+<path d="M718.6 201.80021757942492v30.39956484115016" fill="none" stroke="#402DF3" stroke-width="3" opacity="1"/>
+<path d="M725.2 192.5906534542246v48.818693091550806" fill="none" stroke="#402DF3" stroke-width="3" opacity="1"/>
+<path d="M731.8 205.1759483053451v23.648103389309824" fill="none" stroke="#402DF3" stroke-width="3" opacity="1"/>
+<path d="M738.4 198.57599272206542v36.84801455586914" fill="none" stroke="#402DF3" stroke-width="3" opacity="1"/>
+<path d="M745 193.4018232711903v47.1963534576194" fill="none" stroke="#402DF3" stroke-width="3" opacity="1"/>
+<path d="M751.6 209.11164587358323v15.776708252833544" fill="none" stroke="#402DF3" stroke-width="3" opacity="1"/>
+<path d="M758.2 195.93518323764744v42.12963352470515" fill="none" stroke="#402DF3" stroke-width="3" opacity="1"/>
+<path d="M764.8 195.0212809553792v43.957438089241606" fill="none" stroke="#402DF3" stroke-width="3" opacity="1"/><text x="49" y="68" fill="#62645E" font-size="20" font-weight="500" text-anchor="start" letter-spacing="-0.5">来电</text><path d="M45 81H752" fill="none" stroke="#DCDED4" stroke-width="1.5" opacity="1"/><path d="M61 143V133A27 27 0 0 1 115 133V157Q115 174 94 174" fill="none" stroke="#402DF3" stroke-width="3" opacity="1"/><rect x="56" y="133" width="12" height="24" rx="4" fill="#DCD6FF" stroke="#402DF3" stroke-width="1.5"/><rect x="108" y="133" width="12" height="24" rx="4" fill="#DCD6FF" stroke="#402DF3" stroke-width="1.5"/><circle cx="94" cy="174" r="3" fill="#402DF3" stroke="none" stroke-width="1.5"/><text x="370" y="281" fill="#252624" font-size="24" font-weight="610" text-anchor="middle" letter-spacing="-0.5">人工接听</text><text x="692" y="281" fill="#402DF3" font-size="24" font-weight="610" text-anchor="middle" letter-spacing="-0.5">AI 补位</text>
+</g>
+</svg>

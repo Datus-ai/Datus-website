@@ -1,21 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320" role="img" aria-labelledby="title desc">
-<title id="title">Who spends the extra time?</title>
-<desc id="desc">An illustrative email saves the writer five minutes and costs ten readers a minute each, adding five minutes overall.</desc>
-<g font-family="Inter, Arial, sans-serif" stroke-linejoin="round" stroke-linecap="round">
-<rect x="0" y="0" width="800" height="320" rx="0" fill="#F7F7F2" stroke="none" stroke-width="1.5"/>
-<text x="40" y="57" fill="#252624" font-size="29" font-weight="640" text-anchor="start" letter-spacing="-0.5">The cost of one long email</text><text x="760" y="55" fill="#62645E" font-size="17" font-weight="560" text-anchor="end" letter-spacing="0.9">ILLUSTRATIVE</text><path d="M40 81h720" fill="none" stroke="#DCDED4" stroke-width="1.5" opacity="1"/><text x="45" y="145" fill="#252624" font-size="23" font-weight="580" text-anchor="start" letter-spacing="-0.5">Writer</text><text x="45" y="221" fill="#252624" font-size="23" font-weight="580" text-anchor="start" letter-spacing="-0.5">Readers</text><rect x="215" y="120" width="30" height="33" rx="2" fill="#B3A4FF" stroke="none" stroke-width="1.5"/>
-<rect x="251" y="120" width="30" height="33" rx="2" fill="#B3A4FF" stroke="none" stroke-width="1.5"/>
-<rect x="287" y="120" width="30" height="33" rx="2" fill="#B3A4FF" stroke="none" stroke-width="1.5"/>
-<rect x="323" y="120" width="30" height="33" rx="2" fill="#B3A4FF" stroke="none" stroke-width="1.5"/>
-<rect x="359" y="120" width="30" height="33" rx="2" fill="#B3A4FF" stroke="none" stroke-width="1.5"/><rect x="215" y="196" width="30" height="33" rx="2" fill="#402DF3" stroke="none" stroke-width="1.5"/>
-<rect x="251" y="196" width="30" height="33" rx="2" fill="#402DF3" stroke="none" stroke-width="1.5"/>
-<rect x="287" y="196" width="30" height="33" rx="2" fill="#402DF3" stroke="none" stroke-width="1.5"/>
-<rect x="323" y="196" width="30" height="33" rx="2" fill="#402DF3" stroke="none" stroke-width="1.5"/>
-<rect x="359" y="196" width="30" height="33" rx="2" fill="#402DF3" stroke="none" stroke-width="1.5"/>
-<rect x="395" y="196" width="30" height="33" rx="2" fill="#402DF3" stroke="none" stroke-width="1.5"/>
-<rect x="431" y="196" width="30" height="33" rx="2" fill="#402DF3" stroke="none" stroke-width="1.5"/>
-<rect x="467" y="196" width="30" height="33" rx="2" fill="#402DF3" stroke="none" stroke-width="1.5"/>
-<rect x="503" y="196" width="30" height="33" rx="2" fill="#402DF3" stroke="none" stroke-width="1.5"/>
-<rect x="539" y="196" width="30" height="33" rx="2" fill="#402DF3" stroke="none" stroke-width="1.5"/><text x="600" y="146" fill="#252624" font-size="22" font-weight="500" text-anchor="start" letter-spacing="-0.5">5 min saved</text><text x="600" y="222" fill="#402DF3" font-size="22" font-weight="600" text-anchor="start" letter-spacing="-0.5">10 min spent</text><path d="M40 257h720" fill="none" stroke="#DCDED4" stroke-width="1.5" opacity="1"/><text x="44" y="295" fill="#62645E" font-size="22" font-weight="500" text-anchor="start" letter-spacing="-0.5">Total extra time</text><text x="760" y="295" fill="#402DF3" font-size="23" font-weight="650" text-anchor="end" letter-spacing="-0.5">+5 minutes</text>
+<title id="title">One writer, ten readers</title>
+<desc id="desc">An example email saves one writer five minutes and adds a minute for each of ten readers, costing five extra minutes overall.</desc>
+<g font-family="Inter, Arial, PingFang SC, Microsoft YaHei, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<rect x="0" y="0" width="800" height="320" rx="0" fill="#EEEBFB" stroke="none" stroke-width="1.5"/>
+<g transform="translate(103 129) scale(0.78)"><path d="M-57-26L51-52 21 55 -10 16 -30 35 -31 3Z" fill="#DCD6FF" stroke="#402DF3" stroke-width="2"/><path d="M-31 3L51-52 -10 16 -30 35Z" fill="#F7F7F2" stroke="#402DF3" stroke-width="2"/></g><path d="M158 129C276 129 276 41 394 41" fill="none" stroke="#B3A4FF" stroke-width="1.4" opacity="1"/>
+<path d="M158 129C288 129 288 60 418 60" fill="none" stroke="#B3A4FF" stroke-width="1.4" opacity="1"/>
+<path d="M158 129C276 129 276 79 394 79" fill="none" stroke="#B3A4FF" stroke-width="1.4" opacity="1"/>
+<path d="M158 129C288 129 288 98 418 98" fill="none" stroke="#B3A4FF" stroke-width="1.4" opacity="1"/>
+<path d="M158 129C276 129 276 117 394 117" fill="none" stroke="#B3A4FF" stroke-width="1.4" opacity="1"/>
+<path d="M158 129C288 129 288 136 418 136" fill="none" stroke="#B3A4FF" stroke-width="1.4" opacity="1"/>
+<path d="M158 129C276 129 276 155 394 155" fill="none" stroke="#B3A4FF" stroke-width="1.4" opacity="1"/>
+<path d="M158 129C288 129 288 174 418 174" fill="none" stroke="#B3A4FF" stroke-width="1.4" opacity="1"/>
+<path d="M158 129C276 129 276 193 394 193" fill="none" stroke="#B3A4FF" stroke-width="1.4" opacity="1"/>
+<path d="M158 129C288 129 288 212 418 212" fill="none" stroke="#B3A4FF" stroke-width="1.4" opacity="1"/><g transform="translate(466 85) scale(0.66)"><circle cx="0" cy="-16" r="15" fill="#EEEBFB" stroke="#402DF3" stroke-width="2.5"/><path d="M-31 30C-31-8 31-8 31 30Z" fill="#DCD6FF" stroke="#402DF3" stroke-width="2.5"/></g>
+<g transform="translate(527 85) scale(0.66)"><circle cx="0" cy="-16" r="15" fill="#EEEBFB" stroke="#402DF3" stroke-width="2.5"/><path d="M-31 30C-31-8 31-8 31 30Z" fill="#DCD6FF" stroke="#402DF3" stroke-width="2.5"/></g>
+<g transform="translate(588 85) scale(0.66)"><circle cx="0" cy="-16" r="15" fill="#EEEBFB" stroke="#402DF3" stroke-width="2.5"/><path d="M-31 30C-31-8 31-8 31 30Z" fill="#DCD6FF" stroke="#402DF3" stroke-width="2.5"/></g>
+<g transform="translate(649 85) scale(0.66)"><circle cx="0" cy="-16" r="15" fill="#EEEBFB" stroke="#402DF3" stroke-width="2.5"/><path d="M-31 30C-31-8 31-8 31 30Z" fill="#DCD6FF" stroke="#402DF3" stroke-width="2.5"/></g>
+<g transform="translate(710 85) scale(0.66)"><circle cx="0" cy="-16" r="15" fill="#EEEBFB" stroke="#402DF3" stroke-width="2.5"/><path d="M-31 30C-31-8 31-8 31 30Z" fill="#DCD6FF" stroke="#402DF3" stroke-width="2.5"/></g>
+<g transform="translate(466 170) scale(0.66)"><circle cx="0" cy="-16" r="15" fill="#EEEBFB" stroke="#252624" stroke-width="2.5"/><path d="M-31 30C-31-8 31-8 31 30Z" fill="#DCD6FF" stroke="#252624" stroke-width="2.5"/></g>
+<g transform="translate(527 170) scale(0.66)"><circle cx="0" cy="-16" r="15" fill="#EEEBFB" stroke="#252624" stroke-width="2.5"/><path d="M-31 30C-31-8 31-8 31 30Z" fill="#DCD6FF" stroke="#252624" stroke-width="2.5"/></g>
+<g transform="translate(588 170) scale(0.66)"><circle cx="0" cy="-16" r="15" fill="#EEEBFB" stroke="#252624" stroke-width="2.5"/><path d="M-31 30C-31-8 31-8 31 30Z" fill="#DCD6FF" stroke="#252624" stroke-width="2.5"/></g>
+<g transform="translate(649 170) scale(0.66)"><circle cx="0" cy="-16" r="15" fill="#EEEBFB" stroke="#252624" stroke-width="2.5"/><path d="M-31 30C-31-8 31-8 31 30Z" fill="#DCD6FF" stroke="#252624" stroke-width="2.5"/></g>
+<g transform="translate(710 170) scale(0.66)"><circle cx="0" cy="-16" r="15" fill="#EEEBFB" stroke="#252624" stroke-width="2.5"/><path d="M-31 30C-31-8 31-8 31 30Z" fill="#DCD6FF" stroke="#252624" stroke-width="2.5"/></g><text x="113" y="238" fill="#402DF3" font-size="22" font-weight="560" text-anchor="middle" letter-spacing="-0.5">5 min saved</text><text x="586" y="238" fill="#252624" font-size="22" font-weight="560" text-anchor="middle" letter-spacing="-0.5">10 × 1 min spent</text><path d="M48 259h704" fill="none" stroke="#CBC8E4" stroke-width="1.5" opacity="1"/><text x="400" y="295" fill="#402DF3" font-size="24" font-weight="640" text-anchor="middle" letter-spacing="-0.5">Team total   +5 min</text>
 </g>
 </svg>

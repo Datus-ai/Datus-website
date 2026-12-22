@@ -1,8 +1,47 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320" role="img" aria-labelledby="title desc">
-<title id="title">A stopping rule for revisions</title>
-<desc id="desc">A new draft is useful if more information could change the decision. Otherwise close the file.</desc>
-<g font-family="Inter, Arial, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<title id="title">Deciding when to stop</title>
+<desc id="desc">Drafts multiply with each revision. Ask whether another one would change the decision before requesting more.</desc>
+<g font-family="Inter, Arial, PingFang SC, Microsoft YaHei, sans-serif" stroke-linejoin="round" stroke-linecap="round">
 <rect x="0" y="0" width="800" height="320" rx="0" fill="#F7F7F2" stroke="none" stroke-width="1.5"/>
-<text x="40" y="57" fill="#252624" font-size="29" font-weight="640" text-anchor="start" letter-spacing="-0.5">Would another draft change the choice?</text><text x="760" y="55" fill="#62645E" font-size="17" font-weight="560" text-anchor="end" letter-spacing="0.9"></text><path d="M40 81h720" fill="none" stroke="#DCDED4" stroke-width="1.5" opacity="1"/><path d="M400 82V115Q400 142 373 142H205V193M400 115Q400 142 427 142H595V193" fill="none" stroke="#402DF3" stroke-width="2" opacity="1"/><circle cx="400" cy="112" r="8" fill="#F7F7F2" stroke="#402DF3" stroke-width="2"/><circle cx="400" cy="112" r="3.76" fill="#402DF3" stroke="none" stroke-width="1.5"/><text x="205" y="127" fill="#402DF3" font-size="22" font-weight="560" text-anchor="middle" letter-spacing="-0.5">Yes</text><text x="595" y="127" fill="#402DF3" font-size="22" font-weight="560" text-anchor="middle" letter-spacing="-0.5">No</text><path d="M198 186l7 7 7-7M588 186l7 7 7-7" fill="none" stroke="#402DF3" stroke-width="2" opacity="1"/><rect x="61" y="206" width="288" height="64" rx="4" fill="#fff" stroke="#DCDED4" stroke-width="1.5"/><text x="205" y="245.48" fill="#252624" font-size="22" font-weight="550" text-anchor="middle" letter-spacing="-0.5">Test the open question</text><rect x="451" y="206" width="288" height="64" rx="4" fill="#402DF3" stroke="#402DF3" stroke-width="1.5"/><text x="595" y="245.48" fill="#F7F7F2" font-size="22" font-weight="550" text-anchor="middle" letter-spacing="-0.5">Close the file</text>
+<g transform="translate(54 88)"><rect x="0" y="0" width="126" height="145" rx="3" fill="#DCD6FF" stroke="#402DF3" stroke-width="1.5"/><rect x="16" y="22" width="43" height="8" rx="0" fill="#402DF3" stroke="none" stroke-width="1.5"/><path d="M16 53h95" fill="none" stroke="#B3A4FF" stroke-width="3" opacity="1"/>
+<path d="M16 68h60" fill="none" stroke="#B3A4FF" stroke-width="3" opacity="1"/>
+<path d="M16 83h85" fill="none" stroke="#B3A4FF" stroke-width="3" opacity="1"/>
+<path d="M16 98h95" fill="none" stroke="#B3A4FF" stroke-width="3" opacity="1"/>
+<path d="M16 113h54" fill="none" stroke="#B3A4FF" stroke-width="3" opacity="1"/></g>
+<g transform="translate(90 81)"><rect x="0" y="0" width="126" height="145" rx="3" fill="#DCD6FF" stroke="#402DF3" stroke-width="1.5"/><rect x="16" y="22" width="43" height="8" rx="0" fill="#402DF3" stroke="none" stroke-width="1.5"/><path d="M16 53h95" fill="none" stroke="#B3A4FF" stroke-width="3" opacity="1"/>
+<path d="M16 68h60" fill="none" stroke="#B3A4FF" stroke-width="3" opacity="1"/>
+<path d="M16 83h85" fill="none" stroke="#B3A4FF" stroke-width="3" opacity="1"/>
+<path d="M16 98h95" fill="none" stroke="#B3A4FF" stroke-width="3" opacity="1"/>
+<path d="M16 113h54" fill="none" stroke="#B3A4FF" stroke-width="3" opacity="1"/></g>
+<g transform="translate(126 74)"><rect x="0" y="0" width="126" height="145" rx="3" fill="#DCD6FF" stroke="#402DF3" stroke-width="1.5"/><rect x="16" y="22" width="43" height="8" rx="0" fill="#402DF3" stroke="none" stroke-width="1.5"/><path d="M16 53h95" fill="none" stroke="#B3A4FF" stroke-width="3" opacity="1"/>
+<path d="M16 68h60" fill="none" stroke="#B3A4FF" stroke-width="3" opacity="1"/>
+<path d="M16 83h85" fill="none" stroke="#B3A4FF" stroke-width="3" opacity="1"/>
+<path d="M16 98h95" fill="none" stroke="#B3A4FF" stroke-width="3" opacity="1"/>
+<path d="M16 113h54" fill="none" stroke="#B3A4FF" stroke-width="3" opacity="1"/></g>
+<g transform="translate(162 67)"><rect x="0" y="0" width="126" height="145" rx="3" fill="#DCD6FF" stroke="#402DF3" stroke-width="1.5"/><rect x="16" y="22" width="43" height="8" rx="0" fill="#402DF3" stroke="none" stroke-width="1.5"/><path d="M16 53h95" fill="none" stroke="#B3A4FF" stroke-width="3" opacity="1"/>
+<path d="M16 68h60" fill="none" stroke="#B3A4FF" stroke-width="3" opacity="1"/>
+<path d="M16 83h85" fill="none" stroke="#B3A4FF" stroke-width="3" opacity="1"/>
+<path d="M16 98h95" fill="none" stroke="#B3A4FF" stroke-width="3" opacity="1"/>
+<path d="M16 113h54" fill="none" stroke="#B3A4FF" stroke-width="3" opacity="1"/></g>
+<g transform="translate(198 60)"><rect x="0" y="0" width="126" height="145" rx="3" fill="#DCD6FF" stroke="#402DF3" stroke-width="1.5"/><rect x="16" y="22" width="43" height="8" rx="0" fill="#402DF3" stroke="none" stroke-width="1.5"/><path d="M16 53h95" fill="none" stroke="#B3A4FF" stroke-width="3" opacity="1"/>
+<path d="M16 68h60" fill="none" stroke="#B3A4FF" stroke-width="3" opacity="1"/>
+<path d="M16 83h85" fill="none" stroke="#B3A4FF" stroke-width="3" opacity="1"/>
+<path d="M16 98h95" fill="none" stroke="#B3A4FF" stroke-width="3" opacity="1"/>
+<path d="M16 113h54" fill="none" stroke="#B3A4FF" stroke-width="3" opacity="1"/></g>
+<g transform="translate(234 53)"><rect x="0" y="0" width="126" height="145" rx="3" fill="#F7F7F2" stroke="#402DF3" stroke-width="1.5"/><rect x="16" y="22" width="43" height="8" rx="0" fill="#402DF3" stroke="none" stroke-width="1.5"/><path d="M16 53h95" fill="none" stroke="#B3A4FF" stroke-width="3" opacity="1"/>
+<path d="M16 68h60" fill="none" stroke="#B3A4FF" stroke-width="3" opacity="1"/>
+<path d="M16 83h85" fill="none" stroke="#B3A4FF" stroke-width="3" opacity="1"/>
+<path d="M16 98h95" fill="none" stroke="#B3A4FF" stroke-width="3" opacity="1"/>
+<path d="M16 113h54" fill="none" stroke="#B3A4FF" stroke-width="3" opacity="1"/></g><path d="M361 115C459 115 459 118 557 118" fill="none" stroke="#402DF3" stroke-width="1.2" opacity="0.28"/>
+<path d="M361 122C459 122 459 124 557 124" fill="none" stroke="#402DF3" stroke-width="1.2" opacity="0.28"/>
+<path d="M361 129C459 129 459 130 557 130" fill="none" stroke="#402DF3" stroke-width="1.2" opacity="0.28"/>
+<path d="M361 136C459 136 459 136 557 136" fill="none" stroke="#402DF3" stroke-width="2.8" opacity="1"/>
+<path d="M361 143C459 143 459 142 557 142" fill="none" stroke="#402DF3" stroke-width="1.2" opacity="0.28"/>
+<path d="M361 150C459 150 459 148 557 148" fill="none" stroke="#402DF3" stroke-width="1.2" opacity="0.28"/>
+<path d="M361 157C459 157 459 154 557 154" fill="none" stroke="#402DF3" stroke-width="1.2" opacity="0.28"/><circle cx="630" cy="136" r="68" fill="none" stroke="#DCD6FF" stroke-width="1.5"/>
+<circle cx="630" cy="136" r="77" fill="none" stroke="#DCD6FF" stroke-width="1.5"/>
+<circle cx="630" cy="136" r="86" fill="none" stroke="#DCD6FF" stroke-width="1.5"/>
+<circle cx="630" cy="136" r="95" fill="none" stroke="#DCD6FF" stroke-width="1.5"/>
+<circle cx="630" cy="136" r="104" fill="none" stroke="#DCD6FF" stroke-width="1.5"/><circle cx="630" cy="136" r="65" fill="#402DF3" stroke="none" stroke-width="1.5"/><rect x="608" y="107" width="13" height="58" rx="0" fill="#F7F7F2" stroke="none" stroke-width="1.5"/><rect x="638" y="107" width="13" height="58" rx="0" fill="#F7F7F2" stroke="none" stroke-width="1.5"/><text x="201" y="281" fill="#252624" font-size="24" font-weight="610" text-anchor="middle" letter-spacing="-0.5">Another draft?</text><text x="608" y="281" fill="#402DF3" font-size="24" font-weight="610" text-anchor="middle" letter-spacing="-0.5">Would it matter?</text>
 </g>
 </svg>

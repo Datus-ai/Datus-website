@@ -270,6 +270,7 @@ GraphRAG 本身就可以把向量检索作为第一步。关键在于，沿关�
 
 ## 相关阅读
 
+- [2027 年，业务团队值得关注的 10 个 AI 趋势](/blog/ai-trends-for-business-professionals/)
 - [不同数据平台内置的数据工程 Agent 有何差异](/blog/platform-native-data-agents-compared/)
 - [Agent 参与 ETL 后，哪些工作变了](/blog/agentic-etl-what-changes-beyond-traditional-etl/)
 - [数据团队如何与 Agent 分工](/blog/the-operating-model-of-an-agentic-data-team/)
