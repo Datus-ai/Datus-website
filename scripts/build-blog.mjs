@@ -165,8 +165,8 @@ function renderBody(content, locale = "en") {
 
 // Prefer a localized illustration when the Chinese edition has one.
 function chineseCover(src) {
-  if (!src?.startsWith("/images/") || !src.endsWith(".svg")) return src;
-  const localized = src.slice(0, -4) + "-zh.svg";
+  if (!src?.startsWith("/images/") || !/\.(svg|png)$/i.test(src)) return src;
+  const localized = src.replace(/\.(svg|png)$/i, "-zh.$1");
   return existsSync(join(PUBLIC_DIR, localized)) ? localized : src;
 }
 

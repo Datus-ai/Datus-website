@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320" role="img" aria-labelledby="title desc">
+<title id="title">独立的权限检查</title>
+<desc id="desc">独立的权限检查放行授权范围内的查询，在执行前拦截越权操作。</desc>
+<g font-family="Inter, Arial, PingFang SC, Microsoft YaHei, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<rect x="0" y="0" width="800" height="320" rx="0" fill="#F7F7F2" stroke="none" stroke-width="1.5"/>
+<g transform="translate(119 141) scale(1.08)"><rect x="-71" y="-52" width="142" height="104" rx="5" fill="#F7F7F2" stroke="#402DF3" stroke-width="2"/><path d="M-71 -27h142" fill="none" stroke="#402DF3" stroke-width="1.5" opacity="1"/><circle cx="-57" cy="-39" r="3" fill="#402DF3" stroke="none" stroke-width="1.5"/>
+<circle cx="-45" cy="-39" r="3" fill="#B3A4FF" stroke="none" stroke-width="1.5"/>
+<circle cx="-33" cy="-39" r="3" fill="#B3A4FF" stroke="none" stroke-width="1.5"/><path d="M-47-4l18 16-18 16M-14 30H29" fill="none" stroke="#402DF3" stroke-width="4" opacity="1"/></g><text x="119" y="263" fill="#252624" font-size="24" font-weight="610" text-anchor="middle" letter-spacing="-0.5">请求</text><path d="M199 88H380" fill="none" stroke="#B3A4FF" stroke-width="1.15" opacity="1"/>
+<path d="M199 102H380" fill="none" stroke="#B3A4FF" stroke-width="1.15" opacity="1"/>
+<path d="M199 116H380" fill="none" stroke="#402DF3" stroke-width="3" opacity="1"/>
+<path d="M199 130H380" fill="none" stroke="#B3A4FF" stroke-width="1.15" opacity="1"/>
+<path d="M199 144H380" fill="none" stroke="#B3A4FF" stroke-width="1.15" opacity="1"/>
+<path d="M199 158H380" fill="none" stroke="#B3A4FF" stroke-width="1.15" opacity="1"/>
+<path d="M199 172H380" fill="none" stroke="#402DF3" stroke-width="3" opacity="1"/>
+<path d="M199 186H380" fill="none" stroke="#B3A4FF" stroke-width="1.15" opacity="1"/>
+<path d="M199 200H380" fill="none" stroke="#B3A4FF" stroke-width="1.15" opacity="1"/><path d="M343 74l49-30V209l-49 30Z" fill="none" stroke="#402DF3" stroke-width="1.4" opacity="0.32"/>
+<path d="M356 74l49-30V209l-49 30Z" fill="none" stroke="#402DF3" stroke-width="1.4" opacity="0.32"/>
+<path d="M369 74l49-30V209l-49 30Z" fill="none" stroke="#402DF3" stroke-width="1.4" opacity="0.32"/>
+<path d="M382 74l49-30V209l-49 30Z" fill="none" stroke="#402DF3" stroke-width="1.4" opacity="0.32"/>
+<path d="M395 74l49-30V209l-49 30Z" fill="none" stroke="#402DF3" stroke-width="1.4" opacity="0.32"/>
+<path d="M408 74l49-30V209l-49 30Z" fill="none" stroke="#402DF3" stroke-width="1.4" opacity="0.32"/><path d="M378 113L418 97 458 113V144Q458 180 418 201Q378 180 378 144Z" fill="#402DF3" stroke="#402DF3" stroke-width="2"/><path d="M405 136V126A13 13 0 0 1 431 126V136" fill="none" stroke="#F7F7F2" stroke-width="3" opacity="1"/><rect x="398" y="136" width="40" height="29" rx="3" fill="#F7F7F2" stroke="none" stroke-width="1.5"/><circle cx="418" cy="150" r="4" fill="#402DF3" stroke="none" stroke-width="1.5"/><path d="M418 151v6" fill="none" stroke="#402DF3" stroke-width="3" opacity="1"/><text x="413" y="274" fill="#252624" font-size="24" font-weight="610" text-anchor="middle" letter-spacing="-0.5">权限策略</text><path d="M465 97h142" fill="none" stroke="#402DF3" stroke-width="2" opacity="1"/><path d="M600 90l7 7 -7 7" fill="none" stroke="#402DF3" stroke-width="2" opacity="1"/><path d="M465 190H572" fill="none" stroke="#62645E" stroke-width="2" opacity="1" stroke-dasharray="5 7"/><circle cx="571" cy="190" r="14" fill="#252624" stroke="none" stroke-width="1.5"/><g transform="translate(571 190) scale(0.9333333333333333)"><path d="M-5-5L5 5M-5 5L5-5" fill="none" stroke="#F7F7F2" stroke-width="2.6" opacity="1"/></g><circle cx="625" cy="97" r="15" fill="#402DF3" stroke="none" stroke-width="1.5"/><g transform="translate(625 97) scale(0.75)"><path d="M-9 0l6 6L10-7" fill="none" stroke="#F7F7F2" stroke-width="3" opacity="1"/></g><text x="657" y="104" fill="#402DF3" font-size="23" font-weight="630" text-anchor="start" letter-spacing="-0.5">放行</text><text x="657" y="198" fill="#252624" font-size="23" font-weight="610" text-anchor="start" letter-spacing="-0.5">拦截</text>
+</g>
+</svg>
