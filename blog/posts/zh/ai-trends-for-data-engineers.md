@@ -49,7 +49,7 @@ lastmod: 2026-12-21
 
 各家平台对 Agent 的分工各有取舍。<a href="https://docs.snowflake.com/en/user-guide/cortex-code/code-mode" rel="nofollow noopener">Snowflake 的 Cortex Code</a> 将编程任务与操作数仓数据的工具分开。微软在 <a href="https://learn.microsoft.com/en-us/fabric/data-engineering/data-engineering-agent-best-practices" rel="nofollow noopener">Project Osmos 预览版指南</a>里建议，工程师要写清楚 Agent 如何证明任务完成，具体到重复键、被拒收的记录，以及汇总数能否对上。
 
-最近，有客户向我们 Datus 团队提出，希望 Agent 从收集需求时就参与进来，接着帮忙开发、测试，最后在合并前和工程师一起审阅代码。我觉得，这会改变我们这些做工具的人设计产品的方式。**最初的需求应该跟着代码一起送审。** 比如，看到上图里多出来的那一行，我想知道，这是不是当初提需求的人希望算进去的那一行？
+最近，有客户问我，Datus 能不能让 Agent 从收集需求开始，一路参与开发、测试，直到合并前的代码审阅？这让我重新思考，做开发工具的厂商该怎么设计这个流程。**我会把原始需求和验收标准直接放在数据差异旁边。** 就拿上图来说，多出来的那一行，正是客户当初希望算进去的那一行吗？
 
 <img id="agent-workflow" class="trend-plate" src="/images/ai-trends-for-data-engineers/agent-workflow-zh.svg" alt="客户希望 Agent 参与需求收集、开发测试和合并前的代码审阅，让审核人能对照最初的验收标准检查数据差异。" width="800" height="320" loading="lazy" decoding="async">
 
