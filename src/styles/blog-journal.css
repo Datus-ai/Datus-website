@@ -54,6 +54,7 @@
 .journal-feature .journal-read { padding-top:8px; }
 
 /* Two text-only picks share the spotlight block; no second featured section. */
+#highlight-heading { scroll-margin-top:100px; }
 .journal-hero-grid { display:grid; grid-template-columns:minmax(0,2fr) minmax(260px,1fr); gap:24px; }
 .journal-hero-grid .journal-feature { grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr); }
 .journal-hero-grid .journal-feature__body { padding:18px 22px; }
@@ -67,7 +68,7 @@
 .journal-hero-pick__arrow { position:absolute; right:0; bottom:16px; color:var(--brand-bright); }
 .journal-hero-pick:hover h4 { color:var(--brand-bright); }
 @media(max-width:800px) { .journal-hero-grid { grid-template-columns:1fr; gap:18px; } .journal-hero-picks { display:grid; grid-template-columns:1fr 1fr; gap:0 20px; border-left:0; padding-left:0; } .journal-hero-picks > h3 { grid-column:1 / -1; margin-bottom:6px; } .journal-hero-pick h4 { font-size:17px; } }
-@media(max-width:480px) { .journal-hero-grid .journal-feature { grid-template-columns:86px minmax(0,1fr); } .journal-hero-grid .journal-feature__body { padding:14px; } .journal-hero-grid .journal-feature h2 { font-size:20px; } .journal-hero-picks { gap:0 14px; } .journal-hero-pick { padding-right:16px; } .journal-hero-pick .journal-meta time { display:none; } .journal-hero-pick h4 { font-size:16px; } }
+@media(max-width:480px) { .journal-hero-grid .journal-feature { grid-template-columns:86px minmax(0,1fr); } .journal-hero-grid .journal-feature__body { padding:14px; } .journal-hero-grid .journal-feature h2 { font-size:20px; } .journal-hero-picks { gap:0 14px; } .journal-hero-pick { justify-content:flex-start; padding-right:16px; } .journal-hero-pick .journal-meta time { display:none; } .journal-hero-pick h4 { font-size:16px; } }
 
 /* The Chinese feed grows with the set of published translations. */
 .blog-lang { flex-shrink:0; white-space:nowrap; font-size:13px; font-weight:550; color:var(--ink); padding:8px 4px; }
@@ -145,4 +146,57 @@ html:lang(zh) .prose a[href^="/blog/"]::after { content:"（英文）"; font-siz
   margin:20px 0;
   border:0;
   border-radius:8px;
+}
+
+/* Link to the Northstar decision demo from the business outlook. */
+.prose .decision-promo { margin:22px 0 32px; scroll-margin-top:105px; }
+.prose .decision-promo > a {
+  display:grid;
+  grid-template-columns:1fr minmax(224px, 44%);
+  align-items:center;
+  gap:24px;
+  padding:clamp(20px, 3vw, 32px);
+  background:
+    repeating-radial-gradient(circle at 78% 50%, transparent 0 12px, #ffffff20 12px 13px),
+    linear-gradient(110deg, #261296, #4932e8 62%, #7055fc);
+  border-radius:12px;
+  color:white;
+  line-height:1.35;
+  text-decoration:none;
+}
+.decision-promo__copy { display:grid; justify-items:start; gap:14px; }
+.decision-promo__label { font-size:14px; font-weight:600; }
+.decision-promo__title { font-size:clamp(25px, 2.25vw, 34px); font-weight:650; line-height:1.12; text-wrap:balance; }
+.decision-promo__cta {
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:9px 14px;
+  background:white;
+  border-radius:6px;
+  color:#3421bd;
+  font-size:14px;
+  font-weight:650;
+}
+.decision-promo__case {
+  display:grid;
+  background:#fff;
+  color:#252624;
+  border-radius:9px;
+  padding:18px;
+  font-size:18px;
+  font-weight:650;
+  font-variant-numeric:tabular-nums;
+  box-shadow:0 6px 20px #14066644;
+}
+.decision-promo__margin { font-size:13px; font-weight:500; color:#585862; margin:2px 0 12px; }
+.decision-promo__row { display:flex; justify-content:space-between; align-items:center; gap:4px; padding:9px 0; border-top:1px solid #e5e4ee; font-size:15px; }
+.decision-promo__row:last-child { padding-bottom:0; }
+.decision-promo__row span { color:#056145; background:#ddf7eb; padding:3px 7px; border-radius:4px; font-size:13px; }
+.decision-promo__row:last-child span { color:#893809; background:#ffeadb; }
+.prose .decision-promo > a:is(:hover,:focus-visible) .decision-promo__cta { background:#eae7ff; }
+.prose .decision-promo > a:focus-visible { outline:3px solid var(--brand-bright); outline-offset:4px; }
+@media(max-width:660px) {
+  .prose .decision-promo > a { grid-template-columns:1fr; gap:18px; }
+  .decision-promo__case { padding:14px; }
 }

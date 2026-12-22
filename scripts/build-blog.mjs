@@ -805,7 +805,7 @@ function indexPage(posts, locale = "en") {
       canonical: SITE + url, body, image: new URL(sorted[0]?.listImage || "/og/blog-index-1200x630.png", SITE).href });
   }
   const featured = posts.get("datus-dosi-executable-business-context") || sorted[0];
-  const heroPicks = ["semantic-layer-vs-ontology", "semantic-layer-lod-ontology"].map(slug => posts.get(slug)).filter(Boolean);
+  const heroPicks = ["ai-trends-for-data-engineers", "ai-trends-for-business-professionals"].map(slug => posts.get(slug)).filter(Boolean);
   const date = p => `<time datetime="${esc(safeIso(p.date)?.slice(0,10)||'')}">${fmtDate(p.date)}</time>`;
   const image = (p,lazy=true) => `<img src="${esc(p.listImage)}" alt="" width="1200" height="750" ${lazy?'loading="lazy"':'fetchpriority="high"'} decoding="async"/>`;
   const body = `<div class="container journal">

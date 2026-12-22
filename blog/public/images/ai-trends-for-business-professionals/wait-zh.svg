@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320" role="img" aria-labelledby="title desc">
+<title id="title">时间去哪了？</title>
+<desc id="desc">周四交稿变成了周二交稿，但依然等到周五才拍板，多出来的两天花在等待上。</desc>
+<g font-family="Inter, Arial, PingFang SC, Microsoft YaHei, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<rect x="0" y="0" width="800" height="320" rx="0" fill="#F7F7F2" stroke="none" stroke-width="1.5"/>
+<text x="248" y="50" fill="#62645E" font-size="23" font-weight="560" text-anchor="middle" letter-spacing="-0.5">周二</text><path d="M248 70V277" fill="none" stroke="#DCDED4" stroke-width="1.5" opacity="1" stroke-dasharray="5 7"/>
+<text x="403" y="50" fill="#62645E" font-size="23" font-weight="560" text-anchor="middle" letter-spacing="-0.5">周三</text><path d="M403 70V277" fill="none" stroke="#DCDED4" stroke-width="1.5" opacity="1" stroke-dasharray="5 7"/>
+<text x="558" y="50" fill="#62645E" font-size="23" font-weight="560" text-anchor="middle" letter-spacing="-0.5">周四</text><path d="M558 70V277" fill="none" stroke="#DCDED4" stroke-width="1.5" opacity="1" stroke-dasharray="5 7"/>
+<text x="713" y="50" fill="#402DF3" font-size="23" font-weight="560" text-anchor="middle" letter-spacing="-0.5">周五</text><path d="M713 70V277" fill="none" stroke="#B3A4FF" stroke-width="1.5" opacity="1" stroke-dasharray="5 7"/><text x="96" y="127" fill="#252624" font-size="23" font-weight="560" text-anchor="middle" letter-spacing="-0.5">原来</text><text x="96" y="240" fill="#402DF3" font-size="23" font-weight="560" text-anchor="middle" letter-spacing="-0.5">使用 AI 后</text><path d="M189 119h524" fill="none" stroke="#DCDED4" stroke-width="5" opacity="1"/><path d="M189 232h524" fill="none" stroke="#DCDED4" stroke-width="5" opacity="1"/><path d="M558 119h155" fill="none" stroke="#402DF3" stroke-width="3" opacity="1"/><path d="M248 232h465" fill="none" stroke="#402DF3" stroke-width="3" opacity="1"/><g transform="translate(558 119) scale(0.38)"><rect x="-40" y="-70" width="103" height="123" rx="3" fill="#DCD6FF" stroke="#402DF3" stroke-width="1.5"/><rect x="-51" y="-59" width="103" height="123" rx="3" fill="#F7F7F2" stroke="#402DF3" stroke-width="1.5"/><rect x="-62" y="-48" width="103" height="123" rx="3" fill="#F7F7F2" stroke="#402DF3" stroke-width="1.5"/><path d="M-45 -24h71" fill="none" stroke="#402DF3" stroke-width="5" opacity="1"/>
+<path d="M-45 -5h71" fill="none" stroke="#CBC8E4" stroke-width="3" opacity="1"/>
+<path d="M-45 14h71" fill="none" stroke="#CBC8E4" stroke-width="3" opacity="1"/>
+<path d="M-45 33h47" fill="none" stroke="#CBC8E4" stroke-width="3" opacity="1"/></g><g transform="translate(248 232) scale(0.38)"><rect x="-40" y="-70" width="103" height="123" rx="3" fill="#DCD6FF" stroke="#402DF3" stroke-width="1.5"/><rect x="-51" y="-59" width="103" height="123" rx="3" fill="#F7F7F2" stroke="#402DF3" stroke-width="1.5"/><rect x="-62" y="-48" width="103" height="123" rx="3" fill="#F7F7F2" stroke="#402DF3" stroke-width="1.5"/><path d="M-45 -24h71" fill="none" stroke="#402DF3" stroke-width="5" opacity="1"/>
+<path d="M-45 -5h71" fill="none" stroke="#CBC8E4" stroke-width="3" opacity="1"/>
+<path d="M-45 14h71" fill="none" stroke="#CBC8E4" stroke-width="3" opacity="1"/>
+<path d="M-45 33h47" fill="none" stroke="#CBC8E4" stroke-width="3" opacity="1"/></g><circle cx="713" cy="119" r="19" fill="#402DF3" stroke="none" stroke-width="1.5"/><g transform="translate(713 119) scale(0.95)"><path d="M-9 0l6 6L10-7" fill="none" stroke="#F7F7F2" stroke-width="3" opacity="1"/></g><circle cx="713" cy="232" r="19" fill="#402DF3" stroke="none" stroke-width="1.5"/><g transform="translate(713 232) scale(0.95)"><path d="M-9 0l6 6L10-7" fill="none" stroke="#F7F7F2" stroke-width="3" opacity="1"/></g><g transform="translate(407 232) scale(0.67)"><circle cx="0" cy="0" r="44" fill="#F7F7F2" stroke="#402DF3" stroke-width="2"/><g transform="rotate(0)"><path d="M0 -39v7" fill="none" stroke="#402DF3" stroke-width="1.8" opacity="1"/></g>
+<g transform="rotate(30)"><path d="M0 -39v3" fill="none" stroke="#402DF3" stroke-width="1.8" opacity="1"/></g>
+<g transform="rotate(60)"><path d="M0 -39v3" fill="none" stroke="#402DF3" stroke-width="1.8" opacity="1"/></g>
+<g transform="rotate(90)"><path d="M0 -39v7" fill="none" stroke="#402DF3" stroke-width="1.8" opacity="1"/></g>
+<g transform="rotate(120)"><path d="M0 -39v3" fill="none" stroke="#402DF3" stroke-width="1.8" opacity="1"/></g>
+<g transform="rotate(150)"><path d="M0 -39v3" fill="none" stroke="#402DF3" stroke-width="1.8" opacity="1"/></g>
+<g transform="rotate(180)"><path d="M0 -39v7" fill="none" stroke="#402DF3" stroke-width="1.8" opacity="1"/></g>
+<g transform="rotate(210)"><path d="M0 -39v3" fill="none" stroke="#402DF3" stroke-width="1.8" opacity="1"/></g>
+<g transform="rotate(240)"><path d="M0 -39v3" fill="none" stroke="#402DF3" stroke-width="1.8" opacity="1"/></g>
+<g transform="rotate(270)"><path d="M0 -39v7" fill="none" stroke="#402DF3" stroke-width="1.8" opacity="1"/></g>
+<g transform="rotate(300)"><path d="M0 -39v3" fill="none" stroke="#402DF3" stroke-width="1.8" opacity="1"/></g>
+<g transform="rotate(330)"><path d="M0 -39v3" fill="none" stroke="#402DF3" stroke-width="1.8" opacity="1"/></g><path d="M0-25V0L19 12" fill="none" stroke="#402DF3" stroke-width="3" opacity="1"/><circle cx="0" cy="0" r="4" fill="#402DF3" stroke="none" stroke-width="1.5"/></g><text x="536" y="210" fill="#402DF3" font-size="21" font-weight="560" text-anchor="middle" letter-spacing="-0.5">等待拍板</text><text x="710" y="295" fill="#62645E" font-size="19" font-weight="510" text-anchor="middle" letter-spacing="-0.5">拍板</text>
+</g>
+</svg>
