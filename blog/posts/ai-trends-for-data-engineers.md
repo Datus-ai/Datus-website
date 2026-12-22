@@ -6,7 +6,7 @@ date: 2026-12-21
 lastmod: 2026-12-21
 tags: insight
 heroImage: /images/ai-trends-for-data-engineers/cover.png
-heroImageAlt: "2027 AI trends for data engineers. A highlighted path through a pipeline connects a change, a check and a result."
+heroImageAlt: "10 AI Trends for Data Engineers in 2027. A hand aligns a violet elbow fitting with a gap in a pipeline."
 head:
   - - meta
     - name: keywords
