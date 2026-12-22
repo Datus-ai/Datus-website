@@ -37,6 +37,24 @@ lastmod: 2026-12-21
 
 > 团队可以提前两天交稿，客户却连一分钟都没能少等。
 
+假设团队打算在周五开会，讨论是否把 Premier 会员的客户利润门槛从 3,000 美元提高到 4,000 美元。在 Datus 里，你可以让 DOSI 对同一批客户试跑两套规则，提前看清谁会失去资格、原因是什么。等到周五，真正要拍板的就剩一个问题。我们愿意把这些客户排除在外吗？
+
+<aside id="datus-decision" class="decision-promo" aria-label="Datus 决策分析演示">
+<a href="/solutions/retail-analytics/#retail-decision-title">
+<span class="decision-promo__copy">
+<span class="decision-promo__label">Datus · 决策分析</span>
+<span class="decision-promo__title">门槛提高，谁会失去会员资格？</span>
+<span class="decision-promo__cta">试试 Northstar 演示 <span aria-hidden="true">→</span></span>
+</span>
+<span class="decision-promo__case">
+<span>Daniel Brooks</span>
+<span class="decision-promo__margin">客户利润 · $3,308.16</span>
+<span class="decision-promo__row">$3,000 <span>符合条件</span></span>
+<span class="decision-promo__row">$4,000 <span>低于门槛</span></span>
+</span>
+</a>
+</aside>
+
 ## **2. 写信的人省了事，读信的人接了活**
 
 办公室里有一种神奇的 AI 用法。先让它把三条要点扩成一整页，群发给八个人，再指望这八个人手头都有工具，能把那一页重新压缩成三条。

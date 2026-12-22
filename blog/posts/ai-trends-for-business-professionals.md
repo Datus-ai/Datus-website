@@ -1,7 +1,7 @@
 ---
 title: "10 AI Trends Business Professionals Can’t Ignore in 2027"
 description: "A 2026 recap and 10 AI trends for business professionals in 2027. See where faster work pays off, who picks up the extra work, and what managers can change."
-author: "Evan Paul"
+author: "Joanna He"
 date: 2026-12-21
 lastmod: 2026-12-21
 tags: insight
@@ -56,6 +56,24 @@ For a better measure of [what AI is worth to the team](/blog/ai-analytics-roi/),
 </aside>
 
 > Your team can get two days faster without your customer getting an answer one minute sooner.
+
+Say Friday’s meeting is about raising the minimum customer margin for Premier membership from $3,000 to $4,000. With Datus, you can run both rules through DOSI on the same customer data and see who would lose eligibility and why. By Friday, you’re ready to ask the harder question. Are we comfortable leaving those customers out?
+
+<aside id="datus-decision" class="decision-promo" aria-label="Datus decision intelligence demo">
+<a href="/solutions/retail-analytics/#retail-decision-title">
+<span class="decision-promo__copy">
+<span class="decision-promo__label">Datus · Decision Intelligence</span>
+<span class="decision-promo__title">Who drops off the list at $4,000?</span>
+<span class="decision-promo__cta">Try the Northstar demo <span aria-hidden="true">→</span></span>
+</span>
+<span class="decision-promo__case">
+<span>Daniel Brooks</span>
+<span class="decision-promo__margin">Customer margin · $3,308.16</span>
+<span class="decision-promo__row">$3,000 <span>Eligible</span></span>
+<span class="decision-promo__row">$4,000 <span>Below threshold</span></span>
+</span>
+</a>
+</aside>
 
 ## **2. The reader inherits the work**
 
