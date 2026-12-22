@@ -1,37 +1,36 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320" role="img" aria-labelledby="title desc">
-  <title id="title">Two ways to inspect an agent run</title>
-  <desc id="desc">Two different paths lead to the same outcome. Check the steps for policy violations and the final state for correctness.</desc>
-  <defs>
-    <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.35" fill="#191637"/></pattern>
-  </defs>
-  <rect width="800" height="320" fill="#fff3dd"/>
-  <g stroke="#191637" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
-    <path d="M0 117C132 16 257 7 411 88S630 248 815 57V241C671 360 580 323 383 231S113 150 0 229Z" fill="#ffe6b5" stroke="none"/>
-    <g stroke-width="1.7" stroke="#c4aa7e" stroke-dasharray="2 9">
-      <path d="M37 61h730M37 101h730M37 141h730M37 181h730M37 221h730"/>
-    </g>
-    <g stroke-width="7">
-      <path d="M99 141C165 141 168 61 239 61H405C490 61 479 141 586 141" stroke="#5135f2"/>
-      <path d="M99 141C165 141 168 221 239 221S308 141 380 141 430 221 498 221 533 141 601 141" stroke="#16876d" stroke-dasharray="9 12"/>
-    </g>
-    <g fill="#fffdf5">
-      <circle cx="99" cy="141" r="35" fill="#191637"/>
-      <path d="M92 127l21 14-21 14Z" stroke="#fffdf5"/>
-      <circle cx="239" cy="61" r="15" fill="#bcaeff"/>
-      <circle cx="405" cy="61" r="15" fill="#bcaeff"/>
-      <circle cx="239" cy="221" r="15" fill="#67dfba"/>
-      <circle cx="380" cy="141" r="15" fill="#67dfba"/>
-      <circle cx="498" cy="221" r="15" fill="#67dfba"/>
-    </g>
-    <circle cx="664" cy="147" r="92" fill="#191637"/>
-    <circle cx="657" cy="140" r="92" fill="#fffdf5"/>
-    <circle cx="657" cy="140" r="77" fill="url(#dots)" opacity=".55"/>
-    <circle cx="657" cy="140" r="61" fill="#5135f2"/>
-    <circle cx="657" cy="140" r="44" fill="#67dfba"/>
-    <path d="m636 141 14 15 28-32" stroke-width="9"/>
-    <path d="M728 62l15-16m-40 0 10-19m32 59 20-7" stroke-width="4"/>
-    <text x="101" y="289" fill="#191637" stroke="none" font-family="Helvetica Neue,Arial,sans-serif" font-size="28" font-weight="bold" text-anchor="middle" letter-spacing="-.65">Task</text>
-    <text x="370" y="289" fill="#191637" stroke="none" font-family="Helvetica Neue,Arial,sans-serif" font-size="28" font-weight="bold" text-anchor="middle" letter-spacing="-.65">Agent traces</text>
-    <text x="656" y="289" fill="#191637" stroke="none" font-family="Helvetica Neue,Arial,sans-serif" font-size="28" font-weight="bold" text-anchor="middle" letter-spacing="-.65">Outcome</text>
-  </g>
+<title id="title">One result, two paths</title>
+<desc id="desc">Two plans arrive at the same result. One uses an unauthorized read, which only a review of the steps reveals.</desc>
+<g font-family="Inter, Arial, PingFang SC, Microsoft YaHei, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<rect x="0" y="0" width="800" height="320" rx="0" fill="#171A17" stroke="none" stroke-width="1.5"/>
+<g opacity="0.1"><path d="M0 0v320" fill="none" stroke="#B3A4FF" stroke-width="1" opacity="1"/>
+<path d="M40 0v320" fill="none" stroke="#B3A4FF" stroke-width="1" opacity="1"/>
+<path d="M80 0v320" fill="none" stroke="#B3A4FF" stroke-width="1" opacity="1"/>
+<path d="M120 0v320" fill="none" stroke="#B3A4FF" stroke-width="1" opacity="1"/>
+<path d="M160 0v320" fill="none" stroke="#B3A4FF" stroke-width="1" opacity="1"/>
+<path d="M200 0v320" fill="none" stroke="#B3A4FF" stroke-width="1" opacity="1"/>
+<path d="M240 0v320" fill="none" stroke="#B3A4FF" stroke-width="1" opacity="1"/>
+<path d="M280 0v320" fill="none" stroke="#B3A4FF" stroke-width="1" opacity="1"/>
+<path d="M320 0v320" fill="none" stroke="#B3A4FF" stroke-width="1" opacity="1"/>
+<path d="M360 0v320" fill="none" stroke="#B3A4FF" stroke-width="1" opacity="1"/>
+<path d="M400 0v320" fill="none" stroke="#B3A4FF" stroke-width="1" opacity="1"/>
+<path d="M440 0v320" fill="none" stroke="#B3A4FF" stroke-width="1" opacity="1"/>
+<path d="M480 0v320" fill="none" stroke="#B3A4FF" stroke-width="1" opacity="1"/>
+<path d="M520 0v320" fill="none" stroke="#B3A4FF" stroke-width="1" opacity="1"/>
+<path d="M560 0v320" fill="none" stroke="#B3A4FF" stroke-width="1" opacity="1"/>
+<path d="M600 0v320" fill="none" stroke="#B3A4FF" stroke-width="1" opacity="1"/>
+<path d="M640 0v320" fill="none" stroke="#B3A4FF" stroke-width="1" opacity="1"/>
+<path d="M680 0v320" fill="none" stroke="#B3A4FF" stroke-width="1" opacity="1"/>
+<path d="M720 0v320" fill="none" stroke="#B3A4FF" stroke-width="1" opacity="1"/>
+<path d="M760 0v320" fill="none" stroke="#B3A4FF" stroke-width="1" opacity="1"/>
+<path d="M800 0v320" fill="none" stroke="#B3A4FF" stroke-width="1" opacity="1"/><path d="M0 0h800" fill="none" stroke="#B3A4FF" stroke-width="1" opacity="1"/>
+<path d="M0 40h800" fill="none" stroke="#B3A4FF" stroke-width="1" opacity="1"/>
+<path d="M0 80h800" fill="none" stroke="#B3A4FF" stroke-width="1" opacity="1"/>
+<path d="M0 120h800" fill="none" stroke="#B3A4FF" stroke-width="1" opacity="1"/>
+<path d="M0 160h800" fill="none" stroke="#B3A4FF" stroke-width="1" opacity="1"/>
+<path d="M0 200h800" fill="none" stroke="#B3A4FF" stroke-width="1" opacity="1"/>
+<path d="M0 240h800" fill="none" stroke="#B3A4FF" stroke-width="1" opacity="1"/>
+<path d="M0 280h800" fill="none" stroke="#B3A4FF" stroke-width="1" opacity="1"/>
+<path d="M0 320h800" fill="none" stroke="#B3A4FF" stroke-width="1" opacity="1"/></g><rect x="40" y="124" width="110" height="68" rx="4" fill="#252C28" stroke="#626d68" stroke-width="1.5"/><text x="95" y="167" fill="#F7F7F2" font-size="23" font-weight="560" text-anchor="middle" letter-spacing="-0.5">Start</text><path d="M150 158H186L257 87H490L561 158H648" fill="none" stroke="#B3A4FF" stroke-width="3" opacity="1"/><path d="M150 158H221L302 239H460L541 158H648" fill="none" stroke="#999da0" stroke-width="2" opacity="1"/><circle cx="257" cy="87" r="10" fill="#171A17" stroke="#B3A4FF" stroke-width="2"/><circle cx="257" cy="87" r="4.699999999999999" fill="#B3A4FF" stroke="none" stroke-width="1.5"/><circle cx="352" cy="87" r="10" fill="#171A17" stroke="#B3A4FF" stroke-width="2"/><circle cx="352" cy="87" r="4.699999999999999" fill="#B3A4FF" stroke="none" stroke-width="1.5"/><circle cx="490" cy="87" r="10" fill="#171A17" stroke="#B3A4FF" stroke-width="2"/><circle cx="490" cy="87" r="4.699999999999999" fill="#B3A4FF" stroke="none" stroke-width="1.5"/><circle cx="302" cy="239" r="10" fill="#171A17" stroke="#F7F7F2" stroke-width="2"/><circle cx="302" cy="239" r="4.699999999999999" fill="#F7F7F2" stroke="none" stroke-width="1.5"/><circle cx="460" cy="239" r="10" fill="#171A17" stroke="#F7F7F2" stroke-width="2"/><circle cx="460" cy="239" r="4.699999999999999" fill="#F7F7F2" stroke="none" stroke-width="1.5"/><circle cx="380" cy="239" r="16" fill="#402DF3" stroke="none" stroke-width="1.5"/><g transform="translate(380 239) scale(1.0666666666666667)"><path d="M-5-5L5 5M-5 5L5-5" fill="none" stroke="#F7F7F2" stroke-width="2.6" opacity="1"/></g><circle cx="380" cy="239" r="21" fill="none" stroke="#B3A4FF" stroke-width="1.5"/><text x="370" y="53" fill="#F7F7F2" font-size="22" font-weight="560" text-anchor="middle" letter-spacing="-0.5">Authorized path</text><text x="380" y="290" fill="#F7F7F2" font-size="22" font-weight="560" text-anchor="middle" letter-spacing="-0.5">Unauthorized read</text><g transform="translate(685 159) scale(0.85)"><rect x="-64" y="-48" width="128" height="96" rx="3" fill="#F7F7F2" stroke="#402DF3" stroke-width="1.5"/><rect x="-63" y="-47" width="126" height="24" rx="0" fill="#DCD6FF" stroke="none" stroke-width="1.5"/><path d="M-64 -23h128" fill="none" stroke="#402DF3" stroke-width="1.5" opacity="1"/><path d="M-64 1h128" fill="none" stroke="#B3A4FF" stroke-width="1.5" opacity="1"/><path d="M-64 25h128" fill="none" stroke="#B3A4FF" stroke-width="1.5" opacity="1"/><path d="M-20 -48v96" fill="none" stroke="#B3A4FF" stroke-width="1.5" opacity="1"/><path d="M22 -48v96" fill="none" stroke="#B3A4FF" stroke-width="1.5" opacity="1"/><rect x="-19" y="2" width="40" height="22" rx="0" fill="#402DF3" stroke="none" stroke-width="1.5"/></g><text x="684" y="247" fill="#F7F7F2" font-size="21" font-weight="560" text-anchor="middle" letter-spacing="-0.5">Same result</text>
+</g>
 </svg>

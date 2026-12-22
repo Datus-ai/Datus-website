@@ -1,7 +1,7 @@
 {
   "ai-trends-for-data-engineers": {
-    "image": "/images/ai-trends-for-data-engineers/editorial-cover.svg",
-    "source": "generated-flat-svg"
+    "image": "/images/ai-trends-for-data-engineers/resource-cover.png",
+    "source": "reused"
   },
   "build-ai-context-layer": {
     "image": "/images/build-ai-context-layer/cover.jpg",

@@ -1,38 +1,36 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320" role="img" aria-labelledby="title desc">
-  <title id="title">The second test of portability</title>
-  <desc id="desc">Two engines can read one snapshot. Comparing their outputs tests whether the same metric definition survived the move.</desc>
-  <defs>
-    <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.35" fill="#191637"/></pattern>
-  </defs>
-  <rect width="800" height="320" fill="#dcf4eb"/>
-  <g stroke="#191637" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
-    <path d="M-5 267Q82 205 216 266T510 256T810 263V322H-5Z" fill="#b2ead7" stroke="none"/>
-    <g stroke-width="2" stroke="#72bda9">
-      <path d="M0 115h800m-800 29h800m-800 29h800m-800 29h800" stroke-dasharray="1 9"/>
-    </g>
-    <g stroke-width="4">
-      <path d="M307 63Q202 55 178 90m-4-19 4 19 19-4M493 63q105-8 129 27m4-19-4 19-19-4"/>
-    </g>
-    <g transform="translate(321 24)">
-      <path d="M0 42v16l79 41 79-41V42Z" fill="#191637"/>
-      <path d="M0 42 79 1l79 41-79 41Z" fill="#fffdf5"/>
-      <path d="M39 22l79 41M79 2l79 40M20 32l78 41M60 12l78 41M27 56l79-41m-54 55 79-41" stroke-width="2"/>
-      <path d="M27 56 106 15l25 14-79 41Z" fill="#67dfba"/>
-    </g>
-    <g id="engine" transform="translate(95 104)">
-      <path d="M0 40V77c0 43 166 43 166 0V40" fill="#5135f2"/>
-      <path d="M0 23V54c0 43 166 43 166 0V23" fill="#bcaeff"/>
-      <ellipse cx="83" cy="25" rx="83" ry="32" fill="#fffdf5"/>
-      <ellipse cx="83" cy="25" rx="59" ry="19" fill="url(#dots)" opacity=".55" stroke="none"/>
-      <path d="M121 71l15-4m-15 27 15-4" stroke="#fffdf5" stroke-width="5"/>
-    </g>
-    <use href="#engine" x="444"/>
-    <g fill="#fffdf5" stroke-width="3">
-      <circle cx="400" cy="211" r="44" fill="#ffda66"/>
-      <path d="M189 221q0 32 47 32H284q20 0 42-19l8-7-16-1m16 1-2 16M611 221q0 32-47 32H516q-20 0-42-19l-8-7 16-1m-16 1 2 16" fill="none"/>
-    </g>
-    <text x="400" y="230" fill="#191637" stroke="none" font-family="Helvetica Neue,Arial,sans-serif" font-size="56" font-weight="bold" text-anchor="middle" letter-spacing="-.65">?</text>
-    <text x="400" y="151" fill="#191637" stroke="none" font-family="Helvetica Neue,Arial,sans-serif" font-size="28" font-weight="bold" text-anchor="middle" letter-spacing="-.65">One snapshot</text>
-    <text x="402" y="295" fill="#191637" stroke="none" font-family="Helvetica Neue,Arial,sans-serif" font-size="28" font-weight="bold" text-anchor="middle" letter-spacing="-.65">Same result?</text>
-  </g>
+<title id="title">One snapshot, two engines</title>
+<desc id="desc">Two engines read the same snapshot. Compare their outputs to test whether the metric calculation travels with the data.</desc>
+<g font-family="Inter, Arial, PingFang SC, Microsoft YaHei, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<rect x="0" y="0" width="800" height="320" rx="0" fill="#EEEBFB" stroke="none" stroke-width="1.5"/>
+<g transform="translate(107 151) scale(1.12)"><path d="M-51-36V34A51 16 0 0 0 51 34V-36Z" fill="#EEEBFB" stroke="#402DF3" stroke-width="1.8"/><path d="M-51 -14a51 16 0 0 0 102 0" fill="none" stroke="#402DF3" stroke-width="1.7" opacity="1"/>
+<path d="M-51 9a51 16 0 0 0 102 0" fill="none" stroke="#402DF3" stroke-width="1.7" opacity="1"/>
+<path d="M-51 32a51 16 0 0 0 102 0" fill="none" stroke="#402DF3" stroke-width="1.7" opacity="1"/><ellipse cx="0" cy="-36" rx="51" ry="16" fill="#F7F7F2" stroke="#402DF3" stroke-width="2"/><ellipse cx="0" cy="-36" rx="25" ry="7" fill="#DCD6FF" stroke="none" stroke-width="2"/><circle cx="-36" cy="-12" r="3" fill="#402DF3" stroke="none" stroke-width="1.5"/>
+<circle cx="-36" cy="12" r="3" fill="#402DF3" stroke="none" stroke-width="1.5"/>
+<circle cx="-36" cy="36" r="3" fill="#402DF3" stroke="none" stroke-width="1.5"/></g><path d="M166 151C252.5 151 252.5 84 339 84" fill="none" stroke="#402DF3" stroke-width="2" opacity="1"/><path d="M166 151C252.5 151 252.5 237 339 237" fill="none" stroke="#402DF3" stroke-width="2" opacity="1"/><g transform="translate(385 84) scale(0.83)"><path d="M-54 -28h108" fill="none" stroke="#402DF3" stroke-width="2" opacity="1"/><path d="M-28 -54v108" fill="none" stroke="#402DF3" stroke-width="2" opacity="1"/>
+<path d="M-54 -14h108" fill="none" stroke="#402DF3" stroke-width="2" opacity="1"/><path d="M-14 -54v108" fill="none" stroke="#402DF3" stroke-width="2" opacity="1"/>
+<path d="M-54 0h108" fill="none" stroke="#402DF3" stroke-width="2" opacity="1"/><path d="M0 -54v108" fill="none" stroke="#402DF3" stroke-width="2" opacity="1"/>
+<path d="M-54 14h108" fill="none" stroke="#402DF3" stroke-width="2" opacity="1"/><path d="M14 -54v108" fill="none" stroke="#402DF3" stroke-width="2" opacity="1"/>
+<path d="M-54 28h108" fill="none" stroke="#402DF3" stroke-width="2" opacity="1"/><path d="M28 -54v108" fill="none" stroke="#402DF3" stroke-width="2" opacity="1"/><rect x="-42" y="-42" width="84" height="84" rx="4" fill="#F7F7F2" stroke="#402DF3" stroke-width="2"/><rect x="-31" y="-31" width="62" height="62" rx="3" fill="#EEEBFB" stroke="#B3A4FF" stroke-width="1.5"/><circle cx="-16" cy="-16" r="3.2" fill="#402DF3" stroke="none" stroke-width="1.5"/>
+<circle cx="0" cy="-16" r="3.2" fill="#402DF3" stroke="none" stroke-width="1.5"/>
+<circle cx="16" cy="-16" r="3.2" fill="#402DF3" stroke="none" stroke-width="1.5"/>
+<circle cx="-16" cy="0" r="3.2" fill="#402DF3" stroke="none" stroke-width="1.5"/>
+<circle cx="0" cy="0" r="6" fill="#402DF3" stroke="none" stroke-width="1.5"/>
+<circle cx="16" cy="0" r="3.2" fill="#402DF3" stroke="none" stroke-width="1.5"/>
+<circle cx="-16" cy="16" r="3.2" fill="#402DF3" stroke="none" stroke-width="1.5"/>
+<circle cx="0" cy="16" r="3.2" fill="#402DF3" stroke="none" stroke-width="1.5"/>
+<circle cx="16" cy="16" r="3.2" fill="#402DF3" stroke="none" stroke-width="1.5"/></g><g transform="translate(385 237) scale(0.83)"><path d="M-54 -28h108" fill="none" stroke="#402DF3" stroke-width="2" opacity="1"/><path d="M-28 -54v108" fill="none" stroke="#402DF3" stroke-width="2" opacity="1"/>
+<path d="M-54 -14h108" fill="none" stroke="#402DF3" stroke-width="2" opacity="1"/><path d="M-14 -54v108" fill="none" stroke="#402DF3" stroke-width="2" opacity="1"/>
+<path d="M-54 0h108" fill="none" stroke="#402DF3" stroke-width="2" opacity="1"/><path d="M0 -54v108" fill="none" stroke="#402DF3" stroke-width="2" opacity="1"/>
+<path d="M-54 14h108" fill="none" stroke="#402DF3" stroke-width="2" opacity="1"/><path d="M14 -54v108" fill="none" stroke="#402DF3" stroke-width="2" opacity="1"/>
+<path d="M-54 28h108" fill="none" stroke="#402DF3" stroke-width="2" opacity="1"/><path d="M28 -54v108" fill="none" stroke="#402DF3" stroke-width="2" opacity="1"/><rect x="-42" y="-42" width="84" height="84" rx="4" fill="#F7F7F2" stroke="#402DF3" stroke-width="2"/><rect x="-31" y="-31" width="62" height="62" rx="3" fill="#EEEBFB" stroke="#B3A4FF" stroke-width="1.5"/><circle cx="-16" cy="-16" r="3.2" fill="#402DF3" stroke="none" stroke-width="1.5"/>
+<circle cx="0" cy="-16" r="3.2" fill="#402DF3" stroke="none" stroke-width="1.5"/>
+<circle cx="16" cy="-16" r="3.2" fill="#402DF3" stroke="none" stroke-width="1.5"/>
+<circle cx="-16" cy="0" r="3.2" fill="#402DF3" stroke="none" stroke-width="1.5"/>
+<circle cx="0" cy="0" r="6" fill="#402DF3" stroke="none" stroke-width="1.5"/>
+<circle cx="16" cy="0" r="3.2" fill="#402DF3" stroke="none" stroke-width="1.5"/>
+<circle cx="-16" cy="16" r="3.2" fill="#402DF3" stroke="none" stroke-width="1.5"/>
+<circle cx="0" cy="16" r="3.2" fill="#402DF3" stroke="none" stroke-width="1.5"/>
+<circle cx="16" cy="16" r="3.2" fill="#402DF3" stroke="none" stroke-width="1.5"/></g><path d="M433 84C527.5 84 527.5 151 622 151" fill="none" stroke="#402DF3" stroke-width="2" opacity="1"/><path d="M433 237C527.5 237 527.5 151 622 151" fill="none" stroke="#402DF3" stroke-width="2" opacity="1"/><text x="277" y="67" fill="#252624" font-size="21" font-weight="560" text-anchor="middle" letter-spacing="-0.5">Engine A</text><text x="277" y="263" fill="#252624" font-size="21" font-weight="560" text-anchor="middle" letter-spacing="-0.5">Engine B</text><g transform="translate(659 147) scale(1.02)"><rect x="-64" y="-48" width="128" height="96" rx="3" fill="#F7F7F2" stroke="#402DF3" stroke-width="1.5"/><rect x="-63" y="-47" width="126" height="24" rx="0" fill="#DCD6FF" stroke="none" stroke-width="1.5"/><path d="M-64 -23h128" fill="none" stroke="#402DF3" stroke-width="1.5" opacity="1"/><path d="M-64 1h128" fill="none" stroke="#B3A4FF" stroke-width="1.5" opacity="1"/><path d="M-64 25h128" fill="none" stroke="#B3A4FF" stroke-width="1.5" opacity="1"/><path d="M-20 -48v96" fill="none" stroke="#B3A4FF" stroke-width="1.5" opacity="1"/><path d="M22 -48v96" fill="none" stroke="#B3A4FF" stroke-width="1.5" opacity="1"/><rect x="-19" y="2" width="40" height="22" rx="0" fill="#402DF3" stroke="none" stroke-width="1.5"/></g><circle cx="688" cy="148" r="36" fill="#EEEBFB" stroke="#402DF3" stroke-width="3"/><path d="M712 175L747 210" fill="none" stroke="#402DF3" stroke-width="6" opacity="1"/><text x="688" y="159" fill="#402DF3" font-size="35" font-weight="620" text-anchor="middle" letter-spacing="-0.5">=</text><text x="110" y="263" fill="#252624" font-size="24" font-weight="610" text-anchor="middle" letter-spacing="-0.5">Snapshot</text><text x="670" y="263" fill="#402DF3" font-size="24" font-weight="610" text-anchor="middle" letter-spacing="-0.5">Compare</text>
+</g>
 </svg>

@@ -72,7 +72,7 @@ const CATEGORIES = [
   { label: "What is Datus", description: "Start here — the problem, the product, and the thesis behind it.",
     slugs: ["cursor-for-data-engineering", "meet-the-general-chat-agent", "meet_datus", "agentic-data-stack", "welcome"] },
   { label: "Data Engineering Agent", description: "The category, the comparisons, and how to build with one — our core cluster.",
-    slugs: ["ai-trends-for-data-engineers", "sql-was-never-the-hard-part", "what-is-data-engineering-agent-2026", "what-is-data-engineering-agent",
+    slugs: ["sql-was-never-the-hard-part", "what-is-data-engineering-agent-2026", "what-is-data-engineering-agent",
       "contextual-data-engineering", "best-data-engineering-agents-2026", "open-source-data-engineering-agents",
       "build-your-first-data-engineering-agent", "data-engineering-agent-vs-claude-code",
       "data-engineering-agent-vs-sql-copilot", "one-person-data-team", "context-engine-data-engineering-agent-accuracy",
@@ -165,8 +165,8 @@ function renderBody(content, locale = "en") {
 
 // Prefer a localized illustration when the Chinese edition has one.
 function chineseCover(src) {
-  if (!src?.startsWith("/images/") || !src.endsWith(".svg")) return src;
-  const localized = src.slice(0, -4) + "-zh.svg";
+  if (!src?.startsWith("/images/") || !/\.(svg|png)$/i.test(src)) return src;
+  const localized = src.replace(/\.(svg|png)$/i, "-zh.$1");
   return existsSync(join(PUBLIC_DIR, localized)) ? localized : src;
 }
 
@@ -716,8 +716,8 @@ function postPage(post, locale = "en") {
 
 function memberships(post) {
   const ids = CATEGORIES.filter(c => c.slugs.includes(post.slug)).map(c => slugify(c.label));
-  if (!ids.length) ids.push("more-essays");
   if (post.tags.includes(INSIGHT_TAG)) ids.push(INSIGHT_ID);
+  if (!ids.length) ids.push("more-essays");
   return ids;
 }
 
@@ -1070,6 +1070,10 @@ function main() {
     process.exit(1);
   }
   const { posts, aliases } = readPosts();
+  // An insight without a separate topic uses its editorial category on cards and article headers.
+  for (const post of posts.values()) {
+    if (post.tags.includes(INSIGHT_TAG) && !SLUG_CATEGORY.has(post.slug)) SLUG_CATEGORY.set(post.slug, INSIGHT_LABEL);
+  }
   const covers = prepareCovers(posts, PUBLIC_DIR, categoryFor);
   write(join(ROOT, "blog", "cover-manifest.json"), JSON.stringify(covers, null, 2) + "\n");
 
