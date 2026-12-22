@@ -49,6 +49,10 @@ lastmod: 2026-12-21
 
 各家平台对 Agent 的分工各有取舍。<a href="https://docs.snowflake.com/en/user-guide/cortex-code/code-mode" rel="nofollow noopener">Snowflake 的 Cortex Code</a> 将编程任务与操作数仓数据的工具分开。微软在 <a href="https://learn.microsoft.com/en-us/fabric/data-engineering/data-engineering-agent-best-practices" rel="nofollow noopener">Project Osmos 预览版指南</a>里建议，工程师要写清楚 Agent 如何证明任务完成，具体到重复键、被拒收的记录，以及汇总数能否对上。
 
+最近，有客户向我们 Datus 团队提出，希望 Agent 从收集需求时就参与进来，接着帮忙开发、测试，最后在合并前和工程师一起审阅代码。我觉得，这会改变我们这些做工具的人设计产品的方式。**最初的需求应该跟着代码一起送审。** 比如，看到上图里多出来的那一行，我想知道，这是不是当初提需求的人希望算进去的那一行？
+
+<img id="agent-workflow" class="trend-plate" src="/images/ai-trends-for-data-engineers/agent-workflow-zh.svg" alt="客户希望 Agent 参与需求收集、开发测试和合并前的代码审阅，让审核人能对照最初的验收标准检查数据差异。" width="800" height="320" loading="lazy" decoding="async">
+
 这里容易踩一个坑。把模糊的需求交给 Agent，再让它自己写测试，同一个误解可能贯穿代码和所有检查项。测试全绿，需求却理解错了。
 
 我预计，到 2027 年，**独立审核验收标准**会占据更多工作时间。Agent 可以在隔离环境里跑测试，带回差异。审核人还应当能看出，哪些检查在提出这次变更之前就已经存在。

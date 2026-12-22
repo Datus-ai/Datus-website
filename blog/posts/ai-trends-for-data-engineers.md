@@ -69,6 +69,10 @@ In October, the dbt team <a href="https://docs.getdbt.com/blog/wizard-agent-harn
 
 Other platforms draw the boundary in different places. <a href="https://docs.snowflake.com/en/user-guide/cortex-code/code-mode" rel="nofollow noopener">Snowflake’s Cortex Code</a> separates coding tasks from tools that operate on warehouse data. Microsoft’s <a href="https://learn.microsoft.com/en-us/fabric/data-engineering/data-engineering-agent-best-practices" rel="nofollow noopener">Project Osmos preview guidance</a> asks engineers to specify how the agent should demonstrate success, down to duplicate keys, rejected records and reconciled totals.
 
+Some of our customers at Datus have started asking us to bring agents into the whole development process. They want an agent to help gather requirements, write and test the change, then review the code with an engineer before the merge. I think that changes how we design the tools themselves. **The original request needs to travel with the code.** When I see that extra row in the diff, I want to know whether it’s the very row someone asked us to include.
+
+<img id="agent-workflow" class="trend-plate" src="/images/ai-trends-for-data-engineers/agent-workflow.svg" alt="Customers want agents to help gather requirements, develop and test the change, then show reviewers how the data diff compares with the original request before a merge." width="800" height="320" loading="lazy" decoding="async">
+
 There’s a subtle trap here. Give the same agent a vague requirement and responsibility for writing the tests, and it can turn one misunderstanding into a beautifully consistent set of checks.
 
 In 2027, I expect **independent review of acceptance criteria** to become a bigger part of the job. The agent can run them in an isolated environment and bring back the differences. A reviewer should be able to tell which checks existed before the proposed change.
