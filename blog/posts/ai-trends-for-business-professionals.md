@@ -6,7 +6,7 @@ date: 2026-12-21
 lastmod: 2026-12-21
 tags: insight
 heroImage: /images/ai-trends-for-business-professionals/cover.png
-heroImageAlt: "AI Trends 2027 for business teams. A human profile emerges from pixels and halftone dots against a violet background."
+heroImageAlt: "10 AI Trends for Business Teams in 2027. A human profile emerges from pixels and halftone dots against a violet background."
 head:
   - - meta
     - name: keywords
