@@ -1,6 +1,6 @@
 ---
 title: "Before You Create a Metric, Check What Already Exists"
-description: "Decide whether to filter, derive or create a metric. Follow a sale and its refund across month-end to see when two net sales definitions deserve separate names."
+description: "Decide when to reuse, filter, derive or create a metric. Compare the Datus authoring workflow with practices at Uber and Airbnb, then test a month-end refund."
 showHeroDescription: false
 author: "Evan Paul"
 date: 2026-12-24
@@ -16,41 +16,44 @@ head:
 
 # Before You Create a Metric, Check What Already Exists
 
-A new dashboard often needs a new view of a familiar number. The hard part is recognizing the request that sounds familiar but changes what the number means. Before adding a metric, ask its future reader one question: **“What would the current number lead you to do wrong?”**
+A metric is a promise about what a number means. Anyone who uses it should be able to change the reporting period, audience or dashboard and still rely on the same counting rule. That promise is what makes a metric worth reusing. It also tells you when reuse would be a mistake: two teams may legitimately need different rules for the decisions they make.
 
-Suppose the European sales lead asks for net sales by month. Finance already reports net sales. If she wants Finance’s number for her customers, a regional filter will do. If she needs to explain why the refund team was busy in April, Finance’s perfectly accurate figure could send her looking in March. Here’s how to tell which request is sitting in front of you.
+When a request comes in, the first job is to compare its meaning with what the team already measures. A name search gives you candidates. To decide among them, you need the definition, the business decision it serves and an owner who can explain where its rules stop applying.
 
-## What does the team already count?
+## How do you decide whether two metrics mean the same thing?
 
-Start with the report someone actually uses. Ask Finance to show where its net sales figure comes from. A catalog search for “net sales” is useful, but the chart might be labeled “sales after refunds,” and another analyst might already have a change in review. Follow the report back to its definition and read the rule with its owner.
+First establish **what gets counted**. Identify the unit, the event that makes it eligible, the date it belongs to and the way it rolls up. Then establish **which records the reader wants to see**. A change in audience, time window or grouping can often be expressed in the query. A change in eligibility, attribution date or denominator can change the answer even when both teams look at exactly the same records.
 
-In this example Finance counts a sale on the order date and deducts any later refund from that same order month. The model already includes the customer’s billing country. That gives the sales lead a precise offer: “I can show you Finance’s monthly number for customers billed in Europe. When an April refund comes in for a March order, March will change. Is that what you expect?”
-
-## Find the order that makes the difference visible
-
-Give both teams the same receipt. A customer billed in France paid €100 on March 31. On April 2 the company refunded €20. The sales lead wants to see what the March order ultimately earned. The refund team wants to see when the money went back.
-
-![The same €20 refund reduces March under Finance’s order-date rule and April under the settlement-date rule. Both policies leave €80 across the two months.](/images/reuse-or-create-a-metric/refund-month.svg)
-
-A reconciliation across both months gives €80 either way. Even a reviewer with the correct grand total could approve the wrong dashboard. **The useful test is the March close.** After the refund, Finance expects €80 in March. For a report organized by settlement date, the original €100 stays in March and the €20 deduction falls in April. The two answers describe the same transaction for different decisions.
-
-## What should you save in the model?
-
-| What the requester actually needs | What to save | How to check it |
+| What differs from the approved definition? | Decision | What the team maintains |
 | --- | --- | --- |
-| Finance’s monthly net sales for Europe | A view of the existing metric filtered by billing country | The French order contributes €80 to March after its refund. The same report can still show all regions when the filter is cleared. |
-| The share of gross sales refunded for an order cohort | A derived rate referencing approved refund and gross sales amounts for that same cohort | With this order alone, €20 refunded on €100 sold gives 20%. When combining cohorts, divide the summed amounts. |
-| Net sales with refunds deducted in the settlement month as well as Finance’s order-month figure | A separately named settlement-date definition with an owner | The refund team sees a €20 deduction in April. Finance can still reproduce its €80 March figure. |
+| Only the name or wording | Reuse the existing metric and record the business alias. | One calculation people can find using either term. |
+| The audience, reporting window or breakdown | Apply a supported filter or dimension. Check that the metric can be evaluated at the requested grain. | The shared calculation and a report configuration. |
+| A new calculation can be expressed using approved measures | Derive a measure from those inputs. Specify how the result should aggregate. | A new formula with explicit dependencies. |
+| A different business rule must coexist with the original | Give it a distinct definition and owner. Document where the two rules diverge. | Two deliberately different measures. |
 
-One more possibility is worth catching in review. If Finance says **everyone** should use settlement date because the published model used the wrong field, the team has found a correction. Identify the reports that would change, agree on what happens to closed months, and revise the shared definition. Keeping both rules permanently only makes sense if someone still needs both answers.
+There is a fifth outcome worth catching. Sometimes the request exposes a mistake in the approved definition. If everyone agrees that the old rule should be retired, review a correction and identify the reports and historical periods it changes. Publishing another metric leaves future readers to discover for themselves which one to trust.
 
-## What would you ask the agent before it writes a metric?
+## How Datus puts the reuse decision before the edit
 
-In Datus Semantic Hub, the DOSI plugin guides the agent to search business terms, inspect candidate definitions and check pending additions before asking the author which approach to take. Give it the disagreement you need to resolve. <a href="https://github.com/Datus-ai/dosi-plugins/pull/32" rel="nofollow noopener">Metric reuse in the authoring workflow</a>
+The DOSI plugin’s Semantic Hub authoring workflow gives an agent a useful job before it writes anything. The agent searches by business terms, inspects the definitions behind close matches and checks pending additions. It then presents the choices to the author. A helpful comparison names the precise difference in the rule and explains who would get a different answer. Merely presenting two similar metric names leaves the hard work with the requester.
 
-> Find published or proposed definitions for net sales after refunds. For each close match, show which month gets the €20 refund on our March 31 order. Can I answer the European sales lead with one of these and a billing-country filter?
+The business owner decides whether that difference matters. The author can choose reuse, a query-time filter, a derivation or an independent definition, or stop there. If the choice requires a model change, it can go through merge-request review. Choosing an option in the conversation and approving a shared model change are separate decisions. This behavior is documented in the plugin’s authoring guidance. <a href="https://github.com/Datus-ai/dosi-plugins/pull/32" rel="nofollow noopener">DOSI metric reuse workflow</a>
 
-If the owner confirms the Finance rule, put the approved metric and filter in the dashboard. Leave the March receipt and its expected €80 beside the review decision. The next analyst who asks “Can I reuse this?” will have both a definition to inspect and an order that can prove it.
+## How other data teams keep definitions reusable
+
+**Uber moved common variations into the query.** Its engineering team describes finding many versions of completed trips split by city and reporting interval. In uMetric, consumers can supply dimensions and filters at query time. The lesson for a smaller catalog is practical: if a regional dashboard needs its own copy of a metric just to choose a city, improve how people can slice the existing measure. <a href="https://www.uber.com/us/en/blog/umetric/" rel="nofollow noopener">Uber Engineering’s account of metric standardization</a>
+
+**Airbnb made the same definitions available where people consume them.** Its Minerva platform takes facts and dimensions and serves aggregates to downstream applications through a shared interface. That addresses a different failure: an approved definition can exist in the catalog while reports and experiments still calculate their own versions. When reviewing a reuse request, check whether the requester’s actual tool can consume the approved measure. A catalog link alone cannot make that happen. <a href="https://medium.com/airbnb-engineering/how-airbnb-achieved-metric-consistency-at-scale-f23cc53dea70" rel="nofollow noopener">Airbnb Engineering on metric consistency</a>
+
+## Test the decision on one refund
+
+Suppose Sales asks for European net sales. Finance already deducts refunds from the month of the original order and its model includes billing country. On those terms, Sales can reuse Finance’s metric with a regional filter. Now Operations adds a requirement: its monthly report needs to show deductions when the money was actually refunded. Would that change be visible on the same transaction?
+
+![A €100 March sale with a €20 April refund yields €80 over both months under either rule. Only the month that absorbs the refund changes.](/images/reuse-or-create-a-metric/refund-month.svg)
+
+Yes. For a French order paid on March 31 and partially refunded on April 2, Finance reports €80 in March and zero in April. Operations needs €100 in March and −€20 in April. Both rules reconcile to €80 across the period. Comparing only the total would conceal the very reason Operations asked for another definition.
+
+Take that test into the review. Ask each owner which month they expect to change, record the expected monthly amounts and link the decision to the definition. The next person who asks for “European net sales” can see which report to reuse and why the other one exists.
 
 ## Related articles
 
