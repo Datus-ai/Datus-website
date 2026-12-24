@@ -1234,3 +1234,7 @@ land on the new article by design.
 - Related reading: platform-native-data-agents-compared, what-is-semantic-layer, agentic-etl-what-changes-beyond-traditional-etl, the-operating-model-of-an-agentic-data-team.
 - Validation: production build, SEO, article links and responsive card interaction checks passed.
 - PR: https://github.com/Datus-ai/Datus-website/pull/225. Status: merged.
+### ai-assisted-decision-making
+- Title: AI-Assisted Decision Making With a Human Review Trail
+- Article: /blog/ai-assisted-decision-making/
+- Category: Agentic Analytics. Date: 2026-12-24.

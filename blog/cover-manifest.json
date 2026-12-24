@@ -1,4 +1,8 @@
 {
+  "ai-assisted-decision-making": {
+    "image": "/images/ai-assisted-decision-making/editorial-cover.svg",
+    "source": "generated-flat-svg"
+  },
   "ai-trends-for-data-engineers": {
     "image": "/images/ai-trends-for-data-engineers/resource-cover.png",
     "source": "reused"
