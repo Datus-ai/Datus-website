@@ -67,6 +67,10 @@
     "image": "/images/sql-to-business-metrics/cover.svg",
     "source": "reused"
   },
+  "reuse-or-create-a-metric": {
+    "image": "/images/reuse-or-create-a-metric/editorial-cover.svg",
+    "source": "generated-flat-svg"
+  },
   "row-level-security-ai-analytics": {
     "image": "/images/row-level-security-ai-analytics/cover.svg",
     "source": "reused"

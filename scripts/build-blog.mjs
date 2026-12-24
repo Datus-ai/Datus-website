@@ -81,7 +81,7 @@ const CATEGORIES = [
       "what-is-databricks-genie", "what-is-cortex-analyst", "what-is-claude-data-plugin",
       "from-chatbi-to-data-agent-what-changes"] },
   { label: "Semantic Layer", description: "What a semantic layer is, and how it differs from a metric layer, model, ontology, or catalog.",
-    slugs: ["chatgpt-data-analysis-semantic-layer", "build-ai-context-layer", "operationalize-semantic-model-ontology", "data-ontology-example", "semantic-layer-requirements", "snowflake-business-ontology-vs-databricks-genie-ontology", "sql-to-business-metrics", "what-is-semantic-layer", "business-glossary-vs-semantic-layer", "what-is-headless-bi", "semantic-model-examples", "what-is-entity-attribute-value-model", "what-is-metric-layer", "what-is-semantic-model", "semantic-layer-vs-ontology-difference",
+    slugs: ["reuse-or-create-a-metric", "chatgpt-data-analysis-semantic-layer", "build-ai-context-layer", "operationalize-semantic-model-ontology", "data-ontology-example", "semantic-layer-requirements", "snowflake-business-ontology-vs-databricks-genie-ontology", "sql-to-business-metrics", "what-is-semantic-layer", "business-glossary-vs-semantic-layer", "what-is-headless-bi", "semantic-model-examples", "what-is-entity-attribute-value-model", "what-is-metric-layer", "what-is-semantic-model", "semantic-layer-vs-ontology-difference",
       "open-semantic-interchange-osi", "apache-ossie-converters",
       "convert-semantic-models-to-ossie", "what-is-snowflake-osi", "osi-vs-metricflow", "osi-vs-dbt-metricflow", "osi-vs-lookml",
       "osi-vs-warehouse-native-semantics", "osi-vs-rdf-owl", "osi-vs-cube", "semantic-vs-syntactic-interoperability",
@@ -239,6 +239,7 @@ function readPosts() {
       date: data.date || "",
       lastmod: data.lastmod || data.date || "",
       breadcrumbLabel: data.breadcrumbLabel || "",
+      showHeroDescription: data.showHeroDescription !== false,
       heroImage: data.heroImage || data.cover || "",
       heroImageAlt: data.heroImageAlt || "",
       heroLayout: data.heroLayout === "stacked" ? "stacked" : "",
@@ -596,7 +597,7 @@ function heroHtml({ eyebrow, byline, title, lead, image, imageAlt, layout }) {
   if (image) {
     return `<header class="post-hero post-hero--media${layout === "stacked" ? " post-hero--stacked" : ""}">${text}<div class="post-hero__media"><img class="post-hero__img" src="${esc(image)}" alt="${esc(imageAlt || title)}" /></div></header>`;
   }
-  return `<header class="post-hero">${text}</header>`;
+  return `<header class="post-hero${lead ? "" : " post-hero--compact"}">${text}</header>`;
 }
 
 // Shared article shell for both blog posts and the reference hub pages: a full-
@@ -695,7 +696,8 @@ function postPage(post, locale = "en") {
     ? { image: post.heroImage, alt: post.heroImageAlt, html: post.html }
     : extractLeadImage(post.html);
   const hero = heroHtml({
-    eyebrow: zh ? categoryZh[categoryFor(post.slug)] : categoryFor(post.slug), byline, title: post.title, lead: post.description,
+    eyebrow: zh ? categoryZh[categoryFor(post.slug)] : categoryFor(post.slug), byline, title: post.title,
+    lead: post.showHeroDescription ? post.description : "",
     image: cover.image, imageAlt: cover.alt, layout: post.heroLayout,
   });
   const inner = `<div class="prose">${articleProse(post.slug, wrapTldr(cover.html), locale)}</div>
@@ -896,6 +898,8 @@ html{scroll-behavior:smooth}
 .post-main{min-width:0}
 /* hero — full-width title region above the TOC/content grid */
 .post-hero{margin:10px 0 44px}
+.post-hero--compact{margin-bottom:20px}
+.post-hero--compact + .post-layout .prose{margin-top:0}
 .post-hero--media{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:center}
 .post-hero--stacked{grid-template-columns:1fr;gap:30px}
 .post-hero--stacked .post-hero__text{max-width:880px}

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 570 290" role="img" aria-labelledby="title desc">
+  <title id="title">Where does one refund land?</title>
+  <desc id="desc">Finance assigns the refund to the original order in March. The settlement view assigns it to April. Each pair of monthly amounts sums to eighty euros.</desc>
+  <rect width="570" height="290" rx="14" fill="#f7f6f2"/>
+  <g font-family="Arial,sans-serif" fill="#232030">
+    <text x="24" y="41" font-size="24" font-weight="bold">One sale, two monthly histories</text>
+    <text x="258" y="83" font-size="19">March</text><text x="420" y="83" font-size="19">April</text>
+    <path d="M26 99h518M26 173h518" stroke="#c7c4cf"/>
+    <text x="24" y="142" font-size="21">Order month</text>
+    <rect x="225" y="111" width="137" height="46" rx="7" fill="#e7e1ff"/>
+    <text x="240" y="142" font-size="23">€100 − €20</text><text x="420" y="142" font-size="23">€0</text>
+    <text x="24" y="219" font-size="21">Settlement month</text>
+    <text x="258" y="219" font-size="23">€100</text>
+    <rect x="397" y="187" width="105" height="46" rx="7" fill="#e7e1ff"/>
+    <text x="414" y="219" font-size="23">−€20</text>
+    <text x="24" y="267" font-size="19" fill="#55458d">Shading marks the month that absorbs the refund.</text>
+  </g>
+</svg>
