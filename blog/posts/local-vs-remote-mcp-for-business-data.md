@@ -1,6 +1,7 @@
 ---
 title: "How Do AI Coding Agents Access Business Data?"
 description: "Compare local and remote MCP for business data. Follow a metric from discovery to execution in Codex or Claude Code, with a Datus Studio and DOSI example."
+showHeroDescription: false
 author: "Evan Paul"
 date: 2026-12-24
 lastmod: 2026-12-24
