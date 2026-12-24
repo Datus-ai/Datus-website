@@ -56,7 +56,7 @@ Suppose a store had $1,000 in completed orders and $120 in refunds last week. Fi
 
 ## Databricks Genie Ontology vs. Snowflake Cortex Sense
 
-**Cortex Sense is closest to the learned part of Genie Ontology.** Both can draw on existing analytics work. Unity Ontology also includes deliberately modeled knowledge, such as a Page documenting Finance's rule. Snowflake uses <a href="https://docs.snowflake.com/en/user-guide/snowflake-horizon/business-ontology" rel="nofollow noopener">Business Ontology</a> to record approved concepts and link them to the assets that implement them.
+**Cortex Sense is closest to the learned part of Unity Ontology.** Both can draw on existing analytics work. Unity Ontology also includes deliberately modeled knowledge, such as a Page documenting Finance's rule. Snowflake uses <a href="https://docs.snowflake.com/en/user-guide/snowflake-horizon/business-ontology" rel="nofollow noopener">Business Ontology</a> to record approved concepts and link them to the assets that implement them.
 
 Imagine that most dashboards call the $1,000 figure “sales.” Ask the agent for “sales after refunds” and inspect the source it used. An old dashboard can explain the team's shorthand. Finance's rule determines which figure belongs in the close.
 
@@ -78,7 +78,7 @@ These are evaluation questions for any implementation. A definition can be appro
 
 ## How the two approaches organize business knowledge
 
-Databricks' documentation distinguishes **modeled knowledge** from **learned snippets**. Modeled knowledge includes metric views, Pages, domains, and certified assets. Snippets capture context from existing work. The documentation says modeled knowledge generally takes precedence when sources conflict, and unresolved conflicts may prompt clarification. It also documents how users inspect the snippets and sources behind answers. <a href="https://docs.databricks.com/aws/en/genie/genie-ontology" rel="nofollow noopener">The Genie Ontology documentation</a> is the source for these behaviors.
+Databricks' documentation distinguishes **modeled knowledge** from **learned snippets**. Modeled knowledge includes metric views, Pages, domains, and certified assets. Snippets capture context from existing work. The documentation says modeled knowledge generally takes precedence when sources conflict, and unresolved conflicts may prompt clarification. It also documents how users inspect the snippets and sources behind answers. <a href="https://docs.databricks.com/aws/en/unity-ontology/" rel="nofollow noopener">The Unity Ontology documentation</a> is the source for these behaviors.
 
 Snowflake assigns inferred context to Cortex Sense, business meaning to Business Ontology, and calculation to Semantic Views. Its product article says owners review proposed definitions, approved meaning takes precedence over inference, and intentional domain differences can remain explicit. <a href="https://www.snowflake.com/en/blog/business-ontology-context/" rel="nofollow noopener">Snowflake's Business Ontology overview</a> describes this separation.
 
@@ -135,7 +135,7 @@ Unity Ontology organizes learned context and modeled knowledge through the Datab
 
 The distinction becomes useful to evaluate when a team also has data on other supported engines or wants to serve the same modeled business logic through several tools without making a Databricks-native metric object the required execution contract everywhere. In the retail example, the team could maintain the net-sales definition in an Ossie model, query its Databricks-backed dataset, and evaluate that definition against an equivalent dataset on another supported engine. Source mappings, dialect behavior, and results still need checking in each environment.
 
-This workflow does not establish automatic reuse of Unity Ontology snippets, Pages, authority rankings, or approvals. Those remain separate platform artifacts unless an explicit integration demonstrates otherwise. The <a href="https://dosi.datus.ai/connectors/databricks/" rel="nofollow noopener">DOSI Databricks connector reference</a> confirms SQL connectivity, not a Genie Ontology synchronization service. Likewise, Datus model validation and knowledge-base synchronization do not amount to the steward approval process described in the native offerings.
+This workflow does not establish automatic reuse of Unity Ontology snippets, Pages, authority rankings, or approvals. Those remain separate platform artifacts unless an explicit integration demonstrates otherwise. The <a href="https://dosi.datus.ai/connectors/databricks/" rel="nofollow noopener">DOSI Databricks connector reference</a> confirms SQL connectivity, not a Unity Ontology synchronization service. Likewise, Datus model validation and knowledge-base synchronization do not amount to the steward approval process described in the native offerings.
 
 ### For other warehouse users: build shared context around the stack you have
 
@@ -169,7 +169,7 @@ Snowflake lists Business Ontology as an open preview rolling out in phases. Conf
 
 ### What happened to Databricks Genie Ontology?
 
-Databricks renamed it Unity Ontology in December 2026. Genie continues to use the knowledge your team has curated. If you are following an older guide, look for the same domains, Pages, snippets, and Metric Views in Unity Catalog.
+Databricks <a href="https://docs.databricks.com/aws/en/release-notes/product/2026/december#genie-ontology-is-now-unity-ontology" rel="nofollow noopener">announced the name Unity Ontology on December 17, 2026</a>. Genie continues to use the knowledge your team has curated. If you are following an older guide, look for the same domains, Pages, snippets, and Metric Views in Unity Catalog.
 
 ### Does a business ontology replace a semantic layer?
 

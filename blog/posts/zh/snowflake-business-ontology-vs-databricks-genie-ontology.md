@@ -27,7 +27,7 @@ heroImageAlt: "两条业务知识处理路径从源文档和查询出发，连�
 
 ## Databricks Genie Ontology 与 Snowflake Cortex Sense 如何比较？
 
-**Cortex Sense 最接近 Genie Ontology 中从既有工作学习知识的部分。** 两者都能利用已有分析成果。Unity Ontology 还包含团队主动建模的知识，例如记录财务口径的 Page。Snowflake 则使用 <a href="https://docs.snowflake.com/en/user-guide/snowflake-horizon/business-ontology" rel="nofollow noopener">Business Ontology</a> 记录已批准的概念，并把概念关联到实现它们的数据资产。
+**Cortex Sense 最接近 Unity Ontology 中从既有工作学习知识的部分。** 两者都能利用已有分析成果。Unity Ontology 还包含团队主动建模的知识，例如记录财务口径的 Page。Snowflake 则使用 <a href="https://docs.snowflake.com/en/user-guide/snowflake-horizon/business-ontology" rel="nofollow noopener">Business Ontology</a> 记录已批准的概念，并把概念关联到实现它们的数据资产。
 
 假设多数仪表盘都把 1,000 美元标为“销售额”。问 Agent “扣除退款后的销售额是多少”，再看它引用了哪个来源。旧仪表盘可以解释团队平时所说的“销售额”指什么，而结账时该用哪个数字，要依据财务规则决定。
 
@@ -49,7 +49,7 @@ Agent 接下来要选对时段、地区和计算方式。即使这三项都正�
 
 ## 两种方案如何组织业务知识
 
-Databricks 文档区分了**主动建模的知识**和**从既有工作中学到的知识片段**。前者包括指标视图、Pages、业务域和经过认证的资产，后者从已有工作中提取上下文。按文档说明，来源冲突时通常优先采用主动建模的知识；冲突无法消解时，系统可能会要求澄清。用户还可以查看答案依据的知识片段及其来源。具体行为见 <a href="https://docs.databricks.com/aws/en/genie/genie-ontology" rel="nofollow noopener">Genie Ontology 文档</a>。
+Databricks 文档区分了**主动建模的知识**和**从既有工作中学到的知识片段**。前者包括指标视图、Pages、业务域和经过认证的资产，后者从已有工作中提取上下文。按文档说明，来源冲突时通常优先采用主动建模的知识；冲突无法消解时，系统可能会要求澄清。用户还可以查看答案依据的知识片段及其来源。具体行为见 <a href="https://docs.databricks.com/aws/en/unity-ontology/" rel="nofollow noopener">Unity Ontology 文档</a>。
 
 Snowflake 由 Cortex Sense 推断上下文，Business Ontology 记录业务含义，Semantic Views 执行计算。按照产品介绍，负责人审核拟议定义，批准后的业务含义优先于推断结果；不同业务域有意采用的口径差异可以明确保留。详见 <a href="https://www.snowflake.com/en/blog/business-ontology-context/" rel="nofollow noopener">Snowflake 的 Business Ontology 概览</a>。
 
@@ -106,7 +106,7 @@ Unity Ontology 通过 Databricks 平台组织学到的上下文和主动建模�
 
 当团队在其他受支持的引擎上也有数据，或希望通过多种工具共用一套业务逻辑，又不希望每个环境都必须依赖 Databricks 原生指标对象来执行时，就值得评估两种方式的差异。在零售案例中，团队可以在 Ossie 模型中维护净销售额定义，查询以 Databricks 为后端的数据集，再到另一个受支持的引擎上，用等价数据集检验同一定义。每个环境的数据源映射、方言行为和结果都要单独核查。
 
-采用这套流程，并不意味着 Unity Ontology 的知识片段、Pages、来源优先级或审批结果会自动复用。除非有明确的集成证明这些内容可以互通，否则它们仍是平台内独立管理的对象。<a href="https://dosi.datus.ai/connectors/databricks/" rel="nofollow noopener">DOSI 的 Databricks 连接参考文档</a>确认了 SQL 连接能力，并未描述 Genie Ontology 同步服务。同样，Datus 的模型验证和知识库同步也不等同于原生平台所述的数据管理员审批流程。
+采用这套流程，并不意味着 Unity Ontology 的知识片段、Pages、来源优先级或审批结果会自动复用。除非有明确的集成证明这些内容可以互通，否则它们仍是平台内独立管理的对象。<a href="https://dosi.datus.ai/connectors/databricks/" rel="nofollow noopener">DOSI 的 Databricks 连接参考文档</a>确认了 SQL 连接能力，并未描述 Unity Ontology 同步服务。同样，Datus 的模型验证和知识库同步也不等同于原生平台所述的数据管理员审批流程。
 
 ### 其他数仓用户：围绕现有技术栈建立共享上下文
 
@@ -140,7 +140,7 @@ Snowflake 将 Business Ontology 列为分阶段开放的公开预览功能。概
 
 ### Databricks Genie Ontology 后来改成了什么？
 
-Databricks 于 2026 年 12 月将其更名为 Unity Ontology。Genie 仍会使用团队已经整理好的知识。如果你在参照旧版指南，可以在 Unity Catalog 中找到原有的业务域、Pages、知识片段和 Metric Views。
+Databricks 于 <a href="https://docs.databricks.com/aws/en/release-notes/product/2026/december#genie-ontology-is-now-unity-ontology" rel="nofollow noopener">2026 年 12 月 17 日宣布更名为 Unity Ontology</a>。Genie 仍会使用团队已经整理好的知识。如果你在参照旧版指南，可以在 Unity Catalog 中找到原有的业务域、Pages、知识片段和 Metric Views。
 
 ### 业务本体能取代语义层吗？
 
