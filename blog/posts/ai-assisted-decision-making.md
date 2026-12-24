@@ -1,6 +1,6 @@
 ---
-title: "The AI Picked Harbor. Why Did the Regional Lead Pick Pine?"
-description: "An AI agent flags one store and a regional lead picks another. Use a four-column decision log to preserve the evidence, the human override and the outcome."
+title: "AI-Assisted Decision Making With a Human Review Trail"
+description: "Use a decision log for AI-assisted decision making. Follow three store reviews from the initial evidence and agent recommendation to the human choice and outcome."
 author: "Evan Paul"
 date: 2026-12-24
 lastmod: 2026-12-24
@@ -13,19 +13,13 @@ head:
       href: https://datus.ai/blog/ai-assisted-decision-making/
 ---
 
-# The AI Picked Harbor. Why Did the Regional Lead Pick Pine?
+# AI-Assisted Decision Making With a Human Review Trail
 
 On Monday morning, the returns report puts Harbor at the top of the list. There’s one analyst available. The regional lead sends her to Pine.
 
 By Friday, the spreadsheet still says Harbor. The ticket says Pine. The reason for the switch is somewhere in Monday’s chat. Next month, when someone asks whether the team should trust the agent’s rankings, everyone remembers a different version of the story.
 
-A team can reconstruct that choice with a short decision log. The trick is knowing what to write down *before* anyone knows how the investigation turns out. Consider three fictional calls a retail operations team might make.
-
-## What is decision intelligence?
-
-**Decision intelligence connects the evidence behind a recommendation, the judgment of the person who acts on it and the outcome the team can later measure.** In a retail region, that means following one decision all the way from “these stores have unusual returns” to “this is where we sent the analyst, and here’s what they found.”
-
-A dashboard can tell you that returns rose. A closed ticket can tell you that someone investigated. Neither record on its own tells the next regional lead whether the team spent its one available day well. The link between them is the decision. [A guide to decision intelligence](/blog/decision-intelligence/)
+For this team, the practical question in [decision intelligence](/blog/decision-intelligence/) is what the regional lead should write down when she assigns the work. She can capture the agent’s recommendation and her reason for changing it in the same ticket. When the analyst returns, the team can add what the investigation found. Three fictional store reviews show how that short record holds up a week later.
 
 ## A good ranking can still send someone to the wrong store
 
