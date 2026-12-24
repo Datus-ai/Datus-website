@@ -21,6 +21,16 @@ head:
 
 Decision intelligence connects a business choice to evidence, policy and outcome review. Semantic models and ontology establish business meaning; agents assemble context. When a choice becomes automated, tested decision logic and explicit action permissions belong in the design.
 
+## Watch the hotel team weigh a cancellation fee
+
+A hotel manager wants to add a late-cancellation fee to every corporate contract after a guest cancels a nine-night stay. In this fictional example, see how the team uses Datus and DOSI to trace the booking and check whether the proposed rule would have applied.
+
+<div class="post-video">
+  <iframe src="https://www.youtube-nocookie.com/embed/62q7WoLN2fs?rel=0" title="Room for Doubt: Who Pays for Nine Canceled Nights?" loading="lazy" allow="encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>
+
+English · 4:42 · [Watch on YouTube](https://www.youtube.com/watch?v=62q7WoLN2fs)
+
 ## What is decision intelligence?
 
 **Decision intelligence (DI) is a discipline for designing and improving business decisions by connecting objectives, evidence, models, available actions and feedback.** It combines business expertise with analytics and, where useful, AI. Its central unit is a decision with an owner and measurable outcomes: which customers to invite, which inventory to replenish, or which account needs investigation.
@@ -207,16 +217,6 @@ Datus provides trusted enterprise data context for AI agents. It helps teams tur
 Northstar demonstrates this foundation: DOSI produces the sample classifications and mapped record queries, while an agent explains their relevance to a membership review. The <a href="https://docs.datus.ai/dev/subagent/ontology_analyst/">OntologyAnalyst documentation</a> describes concept-oriented analysis, and the <a href="https://dosi.datus.ai/reference/ontology/">DOSI ontology reference</a> documents the supported mappings as experimental. Teams can pass this evidence to a manager or a separately implemented decision service. Policy releases, approvals and operational changes need their own tested integration; this example stops at analytical review.
 
 For teams seeking reusable business meaning across supported warehouses and agent interfaces, start with the [Datus ontology solution](/solutions/ontology/) or explore it in <a href="https://studio.datus.ai/">Datus Studio</a>. Existing decision services can remain responsible for formal approvals and operational changes. Datus Agent is open source under Apache 2.0; DOSI is source-available under Elastic License 2.0, and Studio is commercial. Apache Ossie provides the open modeling standard; portability depends on the constructs supported by each consumer.
-
-### Watch the hotel team weigh a cancellation fee
-
-A hotel manager wants to add a late-cancellation fee to every corporate contract after a guest cancels a nine-night stay. In this fictional example, see how the team uses Datus and DOSI to trace the booking and check whether the proposed rule would have applied.
-
-<div class="post-video">
-  <iframe src="https://www.youtube-nocookie.com/embed/62q7WoLN2fs?rel=0" title="Room for Doubt: Who Pays for Nine Canceled Nights?" loading="lazy" allow="encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-</div>
-
-English · 4:42 · [Watch on YouTube](https://www.youtube.com/watch?v=62q7WoLN2fs)
 
 ## Conclusion
 
