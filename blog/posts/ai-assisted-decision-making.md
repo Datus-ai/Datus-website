@@ -1,6 +1,7 @@
 ---
 title: "AI-Assisted Decision Making With a Human Review Trail"
 description: "Learn how to review an AI recommendation, record a human override and check the outcome. Adapt a decision log with three examples from a retail operations team."
+showHeroDescription: false
 author: "Evan Paul"
 date: 2026-12-24
 lastmod: 2026-12-24
