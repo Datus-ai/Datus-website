@@ -1220,6 +1220,11 @@ land on the new article by design.
 - Refreshed 2026-12-17: Moved five role-based checks ahead of the product comparison and clarified how to run the pilot.
 
 
+### reuse-or-create-a-metric
+- Title: Before You Create a Metric, Check What Already Exists
+- Article: /blog/reuse-or-create-a-metric/
+- Category: Semantic Layer. Date: 2026-12-24.
+
 ### build-ai-context-layer
 - Title: Building an AI Context Layer from SQL, Docs and Data Models
 - Category: Semantic Layer
