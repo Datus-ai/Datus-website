@@ -1,6 +1,6 @@
 ---
 title: "How Do AI Coding Agents Access Business Data?"
-description: "Compare local and remote MCP for business data. Follow a metric from discovery to execution in Codex or Claude Code, with a Datus Studio and DOSI example."
+description: "Ask Claude Code or Codex a sales question, check its answer with DuckDB, and learn when to bring in an approved business metric through Datus Studio MCP."
 showHeroDescription: false
 author: "Evan Paul"
 date: 2026-12-24
@@ -16,53 +16,54 @@ head:
 
 # How Do AI Coding Agents Access Business Data?
 
-An AI coding agent can answer a business question when it can find the definition your team uses and ask an authorized tool to run it against the right data. Those are separate capabilities. An analyst may be able to read Finance’s definition of refunds while having access to only a sample of the transactions.
+You have Claude Code or Codex open. Someone asks, “What were April sales in the North?” Before you let the agent loose on a warehouse, try a smaller question: **Can it get one number right when you already know how to check it?** You can do that with a sample file on your laptop. If Finance already maintains a sales metric, you can also ask for its definition through your team’s workspace.
 
-## TL;DR
+The choice depends on what you need today. To learn whether your agent can query data, start with the file. To explain a number from a company report, start with whoever owns its definition. Here’s how the same sales question plays out both ways.
 
-Start by deciding what the agent should be able to do. A developer testing a metric change needs a model they can edit and a dataset with known answers. A team using the approved version needs a shared place to find it. Codex and Claude Code can use MCP tools for either task. Where the tool runs, where the definition lives and which account can read the rows are three separate choices.
+## I have a data file. How do I get my first answer?
 
-## What does the agent need to answer one question?
+Download the [sample orders database](https://dosi.datus.ai/orders-200k.duckdb) into an empty folder. It contains orders, customers and products. You can work through this example without company credentials or a Studio account. Install the DOSI plugin for your client using the <a href="https://github.com/Datus-ai/dosi-plugins#install" rel="nofollow noopener">Claude Code or Codex setup instructions</a>, then open the agent in that folder.
 
-Take “How much did we refund in April?” The agent needs to learn whether Finance assigns a refund to the month of purchase or the month the money goes back. Then it needs a tool that can apply that rule to transactions and return the result. A list of table names settles neither question.
+Start with a request whose answer you can recognize: **“Connect to the DuckDB file in this folder. Tell me which file you opened and which tables contain orders and customer regions.”** Check the filename before going further. Now ask the agent to build a semantic model for the sample. One decision belongs to you: should a cancelled order count as a sale? For this exercise, count completed orders only, use the order date and take the region from the customer record.
 
-Model Context Protocol gives a client a way to discover and call the tools a server exposes. One tool might retrieve a model. Another might generate SQL or run a query. The capabilities available to a particular user depend on the configured server and its permissions. <a href="https://modelcontextprotocol.io/docs/learn/architecture" rel="nofollow noopener">MCP architecture</a>
+> Using that definition, give me sales for North in April 2024. Show the number of orders behind the amount and the SQL you used.
 
-![The same coding agent can request an approved model from a remote Studio workspace and ask local DOSI to run that model against a configured data source.](/images/local-vs-remote-mcp-for-business-data/model-and-query.svg)
+An answer you can check is **783,050.67 across 7,956 completed orders**. The sample records an amount without specifying a reporting currency, so keep the number in its original units. The count is useful: if the amount looks unfamiliar, you can tell whether you and the agent even started with the same set of orders.
 
-## When should the tool run locally?
+## The agent gave me a different total. Where do I look?
 
-Choose a local runtime when you need to inspect a change before it reaches the team. Imagine a $100 order placed in March with a $20 refund settled in April. Under a settlement-date policy, the expected April refund is **$20**. Change the date field to order date and April refunds for that order drop to **$0**. Either version produces $20 across the two months combined. A test that asks only for the total will miss the error.
+In this sample, including cancelled orders adds **63,922.66**. An answer of **846,973.33** is a clue that the query may have summed every order status. Ask the agent to break the result down by status before changing the prompt or rebuilding the model.
 
-With a local DOSI model and a small DuckDB fixture, ask the coding agent to show the refund definition, preview its SQL and run it for April. Inspect the date used in the query and compare the returned amount with the expected one. Keep the model revision and fixture together so a colleague can repeat the check. A local runtime can also query a remote warehouse through its configured connection. Where the server starts tells you little about where the underlying rows live. <a href="https://dosi.datus.ai/mcp/" rel="nofollow noopener">DOSI MCP tools</a>
+Here’s the independent DuckDB check. Run it against the same file, or compare it with the SQL the agent returned.
 
-## What does a shared Studio connection add?
+~~~sql
+SELECT o.status, COUNT(*) AS orders, ROUND(SUM(o.amount), 2) AS amount
+FROM orders AS o
+JOIN customers AS c ON c.customer_id = o.customer_id
+WHERE c.region = 'north'
+  AND o.order_date >= DATE '2024-04-01'
+  AND o.order_date < DATE '2024-05-01'
+GROUP BY o.status
+ORDER BY o.status;
+~~~
 
-A local test tells you how the file in front of you behaves. When two analysts disagree about April, the next question is which file Finance actually approved. With Studio MCP enabled and the appropriate workspace access, an analyst can ask their coding agent to locate that shared definition and retrieve the model for review. A teammate using a different client can refer to the same revision. <a href="https://github.com/Datus-ai/dosi-plugins#connect-datus-studio-optional" rel="nofollow noopener">Datus Studio connection guide</a>
+The completed row gives the answer to the original question. The cancelled row contains 658 orders. If both rows match your query, the connection works and you have narrowed the disagreement to a business rule. If the counts differ, check the file, join and reporting dates before debating what “sales” ought to mean.
 
-The two connections have different owners. The Studio identity determines which project and definition the analyst can retrieve. If the analyst then runs the downloaded model locally, the local DOSI connection determines which database the query reaches. Downloading the approved definition gives a developer enough information to test the policy on a fixture. Answering for all of Finance’s transactions also requires access to that data source.
+## Finance already has this metric. How do I use their version?
 
-## How can two analysts verify they got the same answer?
+When the number is going into a company report, asking an agent to invent a reasonable sales definition creates work for the next person who has to reconcile it. Ask Finance which workspace and model the report uses. If that Datus Studio site has MCP enabled, connect your coding client to the site and sign in with your own account. The <a href="https://github.com/Datus-ai/dosi-plugins/blob/main/docs/studio-mcp.md" rel="nofollow noopener">Studio connection guide</a> covers hosted and self-hosted setups.
 
-Give one analyst Codex and the other Claude Code. Give them access to the same approved model and the one-order fixture. Ask each to return the following evidence with their answer.
+Your first question here is different: **“Which Studio account and workspace am I using? Find the sales definition in Finance’s model and show me how it treats cancellations and which date it groups by.”** Read that answer before asking for April’s total. Finance might recognize sales on shipment rather than order date. Your local exercise can be correct and still answer a different question from the monthly report.
 
-| Ask for | What to compare |
-| --- | --- |
-| “Find Finance’s refund definition.” | The workspace, model revision and rule for assigning a refund to a month. |
-| “Show me the query for April.” | The settlement date in the query and the intended data source. |
-| “Run it on the sample order.” | April refunds of $20 under the settlement-date rule. A missing connection or missing permission should be visible before anyone relies on a number. |
+![A coding agent can ask Studio for Finance’s sales definition and ask local DOSI to run a model against the sample database. Workspace access and database access are separate.](/images/local-vs-remote-mcp-for-business-data/model-and-query.svg)
 
-If the answers differ, compare the revisions first, the generated queries second and the data sources third. If they agree, change the date rule in a local copy and rerun April. Seeing the expected change gives the team a stronger test of the connection than two agents repeating the same number.
+MCP is how the coding client calls these tools. Studio can give you an authorized model to inspect or download. Running that model locally also needs a configured data source with the tables it references. A sales definition from your workspace may point to warehouse tables that do not exist in the sample file. To reproduce Finance’s actual result, use the approved model revision and an authorized connection to the same reporting data.
 
-## Frequently asked questions
+## What should I bring back to the person who asked?
 
-### Can a developer review a metric without production credentials?
+For the sample, you can now say: “North had 783,050.67 in completed orders in April, by order date. That covers 7,956 orders and excludes 658 cancellations.” For a company figure, add the model revision and data source, and keep the SQL available for the person reviewing it.
 
-Yes. A developer can inspect an authorized model and test it on a local sample. Verifying a live production total requires access to the intended production data.
-
-### Does connecting a remote MCP server grant the agent warehouse access?
-
-Check what the service exposes. A server that returns model files can support discovery and review. A server that executes queries also needs a database connection with the appropriate permissions. For a production workflow, check which credentials it uses and which result fields your AI client receives.
+Try one follow-up in the same conversation: **“Keep the dates and region fixed. How much did excluding cancellations change the answer?”** On the sample, you already have the check: 63,922.66. When the agent can account for that difference, you have a much better basis for trusting the next question you ask it.
 
 ## Related articles
 

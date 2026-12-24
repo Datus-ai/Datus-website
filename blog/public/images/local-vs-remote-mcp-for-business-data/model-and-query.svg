@@ -11,7 +11,7 @@
     <rect x="316" y="136" width="268" height="194" rx="12" fill="#dcefe8"/>
     <text x="150" y="176" font-size="25" font-weight="bold">Remote Studio</text>
     <text x="450" y="176" font-size="25" font-weight="bold">Local DOSI</text>
-    <text x="150" y="220" font-size="23">Find the approved</text><text x="150" y="248" font-size="23">refund definition</text>
+    <text x="150" y="220" font-size="23">Find the approved</text><text x="150" y="248" font-size="23">sales definition</text>
     <text x="450" y="220" font-size="23">Run the model on</text><text x="450" y="248" font-size="23">the sample database</text>
     <text x="150" y="301" font-size="20" fill="#473781">Workspace access</text><text x="450" y="301" font-size="20" fill="#15594c">Database access</text>
   </g>
