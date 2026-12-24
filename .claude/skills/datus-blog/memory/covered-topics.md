@@ -1235,6 +1235,6 @@ land on the new article by design.
 - Validation: production build, SEO, article links and responsive card interaction checks passed.
 - PR: https://github.com/Datus-ai/Datus-website/pull/225. Status: merged.
 ### ai-assisted-decision-making
-- Title: AI-Assisted Decision Making With a Human Review Trail
+- Title: The AI Picked Harbor. Why Did the Regional Lead Pick Pine?
 - Article: /blog/ai-assisted-decision-making/
 - Category: Agentic Analytics. Date: 2026-12-24.

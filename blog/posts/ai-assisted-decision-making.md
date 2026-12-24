@@ -1,6 +1,6 @@
 ---
-title: "AI-Assisted Decision Making With a Human Review Trail"
-description: "Follow three stores through an AI-assisted review. Keep the metric, advice, human override and outcome together in a decision record your team can reuse."
+title: "The AI Picked Harbor. Why Did the Regional Lead Pick Pine?"
+description: "An AI agent flags one store and a regional lead picks another. Use a four-column decision log to preserve the evidence, the human override and the outcome."
 author: "Evan Paul"
 date: 2026-12-24
 lastmod: 2026-12-24
@@ -13,83 +13,60 @@ head:
       href: https://datus.ai/blog/ai-assisted-decision-making/
 ---
 
-# AI-Assisted Decision Making With a Human Review Trail
+# The AI Picked Harbor. Why Did the Regional Lead Pick Pine?
 
-An AI assistant can rank stores for investigation. The operations manager still needs to know which data the ranking used, why a store made the list and what happened after the team acted. A **decision record** keeps the recommendation, the human choice and the observed outcome together. It lets someone review the decision even after the source data changes.
+On Monday morning, the returns report puts Harbor at the top of the list. There’s one analyst available. The regional lead sends her to Pine.
 
-Consider a retailer with one analyst available to investigate returns this week. Three stores qualify for an initial screen. Which store should get that analyst's time? The numbers below are a fictional exercise you can use in a team review.
+By Friday, the spreadsheet still says Harbor. The ticket says Pine. The reason for the switch is somewhere in Monday’s chat. Next month, when someone asks whether the team should trust the agent’s rankings, everyone remembers a different version of the story.
 
-## TL;DR
+A team can reconstruct that choice with a short decision log. The trick is knowing what to write down *before* anyone knows how the investigation turns out. Consider three fictional calls a retail operations team might make.
 
-Define the decision and the rule before running the analysis. Save the evidence and eligible alternatives when the agent makes its recommendation. Give the reviewer space to accept, override or defer it with a reason. Record the action and the later outcome separately so that a correct calculation and a good operational decision can each be evaluated.
+## What is decision intelligence?
 
-## Start with a decision someone can actually make
+**Decision intelligence connects the evidence behind a recommendation, the judgment of the person who acts on it and the outcome the team can later measure.** In a retail region, that means following one decision all the way from “these stores have unusual returns” to “this is where we sent the analyst, and here’s what they found.”
 
-The regional manager can assign one investigation. The team defines a return as an item received back during the reporting period and restricts the denominator to the same purchase cohort, observed for a full 30 days. That last condition matters if some stores shipped their orders later. Comparing an immature cohort with a mature one would give the manager an unreliable ranking.
+A dashboard can tell you that returns rose. A closed ticket can tell you that someone investigated. Neither record on its own tells the next regional lead whether the team spent its one available day well. The link between them is the decision. [A guide to decision intelligence](/blog/decision-intelligence/)
 
-For this exercise the policy requires at least 100 eligible items per store. Eligible stores are ranked by how many returns exceed the reference rate of 10%. The reference rate is a screening convention set by this fictional team. It does not establish how many returns a store could have prevented.
+## A good ranking can still send someone to the wrong store
 
-| Store | Eligible items | Returns | Return rate | Returns above the reference count | Eligible for investigation? |
-| --- | ---: | ---: | ---: | ---: | --- |
-| Harbor | 400 | 60 | 15% | 20 | Yes |
-| Pine | 200 | 38 | 19% | 18 | Yes |
-| Elm | 30 | 9 | 30% | 6 | Below the 100-item minimum |
+This team’s agent ranks stores by the *number* of returns above a 10% reference rate. It compares purchase cohorts with a full 30 days for returns and requires at least 100 items sold. The aim is to put a scarce analyst where there are enough unusual returns to investigate.
 
-For Harbor, the calculation is 60 minus 10% of 400, which gives 20. Elm has the highest rate. Pine has the highest rate among stores that qualify. **Harbor leads on the team's stated decision rule.** All three rankings can be calculated correctly. Only one answers the manager's question.
+Harbor had 60 returns on 400 items. At the reference rate, the team would expect 40, leaving **20 above reference**. Pine had 38 returns on 200 items, or **18 above reference**. Elm had the highest return rate, 9 out of 30, but fell below the sample minimum. The agent had a sound reason for choosing Harbor.
 
-## Capture what the assistant knew at recommendation time
+The regional lead knew something the ranking omitted. A supplier investigator was already at Harbor, working on the same orders under ticket OPS-41. Sending the analyst there would buy a second look at those boxes. Sending her to Pine would buy a first look at 18 unexplained returns. The lead kept Harbor at number one in the report and changed the assignment.
 
-Save the cohort dates, the data cutoff and the metric revision. Keep a reference to the query and a snapshot of the three result rows. If late returns arrive tomorrow, rerunning the same SQL may produce different counts. The snapshot tells the next reviewer what the assistant could actually see when it ranked the stores.
+> Record the fact that changed the assignment. Someone reading “manager override” next month will still need to know about OPS-41.
 
-Datus teams can model a shared measure in Apache Ossie and use DOSI to inspect generated SQL and query results. The [Northstar walkthrough](/blog/dosi-semantic-layer-northstar-example/) shows how to publish the model, test data and execution evidence for a reproducible calculation. For a decision, attach that evidence to the record in the team's existing ticket or operations system. The manager who assigns the work and the system that records completion remain explicit parts of the workflow.
+## Give the next reviewer the evidence you had on Monday
 
-## Let the reviewer change the action without changing the numbers
+Returns arrive late. Tickets change owners. A dashboard opened on Friday may show different counts from the screen the lead saw on Monday. Save the small piece that affected the decision: the reporting cutoff, metric revision, candidate stores, counts and ranking rule. Keep the original recommendation beside the lead’s choice.
 
-Suppose the manager knows Harbor's packaging returns are already covered by investigation OPS-41. A second investigation there is unlikely to add useful information. The manager assigns the analyst to Pine. Preserve the original ranking and record the operational reason for the override. Otherwise someone looking back may conclude the agent recommended Pine or that the calculation was wrong.
+This matters for both people involved. The analyst can explain how the agent arrived at Harbor. The regional lead can show what she knew when she picked Pine. Neither has to reconstruct Monday’s reasoning using Friday’s data.
 
-| Decision record field | Example entry |
-| --- | --- |
-| Question and owner | Select one store for a returns investigation. Regional operations manager. |
-| Evidence | Completed 30-day cohort, metric revision R3, three stored result rows and a link to the query |
-| Recommendation | Investigate Harbor. It has 20 returns above the reference count. |
-| Reviewer decision | Investigate Pine. Harbor already has an active investigation, OPS-41. |
-| Action | Assign an analyst to inspect Pine's return reasons and packaging records. |
-| Follow-up | Review findings in two weeks and reassess the next mature cohort. |
+For a team using Datus, the reviewed metric definition, generated SQL and result rows can supply the analytical part of that record. Link them to the investigation ticket where the lead records the assignment. The [DOSI worked example](/blog/dosi-semantic-layer-northstar-example/) shows what reproducible query evidence looks like.
 
-The existing investigation is new information from a human. It belongs in the decision record with its source. If this kind of override repeats, the team can decide whether to add “already under investigation” to the eligibility rule. Version that rule prospectively. Keep the policy used for the earlier decision intact.
+> Save the result you acted on. A link to a changing dashboard asks tomorrow’s reader to reconstruct yesterday’s evidence.
 
-## Check what happened after the review
+## An override gives you something to test
 
-Two weeks later, the investigation might identify a packing defect, find no defect, or still be waiting for supplier records. Enter the observed result and the date. A recommendation accepted by a manager is not evidence that a defect existed. Likewise, a lower return rate in the next cohort could reflect a different product mix.
+A lead may know that a supplier is on site. She may also *believe* an unusual batch of returns was already explained by a promotion. Those two reasons deserve different follow-ups. You can verify the first by opening a ticket. For the second, set a date and ask whether the returned items actually belonged to the promotion.
 
-For a pilot, track three questions separately. **Was the ranking correct under the approved policy?** Recompute the saved rows. **Did the review lead to a useful action?** Inspect the assigned investigation and its disposition. **Did the intervention improve results?** Compare suitable cohorts and document alternative explanations before attributing a change to the intervention.
+When the review closes, add what the analyst observed and what the team will try next time. Finding a defect supports the investigation. Estimating how many returns the fix prevented takes a later, comparable cohort. Keeping those claims separate lets the team learn from a good call without overstating its impact.
 
-A useful dry run asks a colleague to reconstruct the decision a week later with just the record. Can they explain why Elm was excluded, why Harbor ranked first and why Pine received the analyst? If any answer depends on finding the original chat, add the missing evidence to the record.
+> A reason written before the outcome is something the team can test. Written afterward, it is much harder to tell what anyone actually knew.
+
+## A decision log for store reviews
+
+Copy these four columns into the ticket or sheet your regional leads already use. Each row below is a separate weekly decision in the same illustrative pilot. Fill in the first three columns at assignment time. Give the last column an owner and a review date, then return to it with the finding.
+
+| Evidence / Context | Options / Agent Recommendation | Human Override & Rationale | Follow-up Outcome |
+| --- | --- | --- | --- |
+| **Week 1 · Harbor.** 60 returns on 400 items, 20 above reference. Pine was 18 above. Both cohorts had matured. | Investigate Harbor first. Pine was the next eligible store. | **Override.** Rosa, the regional lead, chose Pine after checking that OPS-41 already covered Harbor’s flagged orders. | The Pine analyst found a picking label shared by two sizes. Operations split the labels. The team added active ticket and order coverage to the weekly review. |
+| **Week 2 · Maple.** 36 returns on 200 items, 16 above reference. Nine return notes mentioned torn packaging. | Investigate Maple. Cedar was 11 above reference and had no common complaint. | **Accepted.** Rosa confirmed Maple had no open case and assigned the analyst to inspect the affected shipment. | Inspection found crushed corners on one carton size. The supplier changed the insert. The analyst scheduled a check of the next mature cohort to see whether damage reports fell. |
+| **Week 3 · Cedar.** 40 returns on 200 items, 20 above reference. A promotion had ended the previous week. | Investigate Cedar first. Lake was 12 above reference. | **Override.** Rosa attributed Cedar’s spike to the promotion and sent the analyst to Lake. She scheduled a Cedar spot check for Thursday. | Lake’s check found no common fault. At Cedar, the analyst traced 11 returns to mislabeled full-price items outside the promotion. The original flag warranted review. Future promotion overrides require checking the flagged SKUs against the promotion list. |
+
+The third row may be the most valuable one to keep. The lead had a reasonable explanation and left a way to disprove it. The team can now ask for a SKU check whenever that explanation comes up. It can also revisit the rule if those checks repeatedly show that the promotion *does* explain the spike. That is a more useful lesson than keeping score of how often the manager agreed with the agent.
 
 ## Conclusion
 
-Preserve the information available at the time, the person who authorized the action and a place to record the outcome. A team can then learn from a human override without losing the original recommendation or retrospectively changing the evidence.
-
-## Frequently asked questions
-
-### Who should own an AI-assisted decision?
-
-Name someone with authority over the action, such as the regional manager who can assign an investigation. A data owner can validate the measure while the manager decides what to do.
-
-### Which information should be retained when a reviewer overrides the agent?
-
-Save the recommendation, the reviewer, the chosen action, the reason and any evidence the assistant did not have. Link the record to the operational task.
-
-### How can we tell whether the assistant improved decisions?
-
-First check calculation accuracy and review completion. Then evaluate outcomes against a suitable comparison and account for changes in case mix, demand and policy.
-
-### How can we adapt the record to a higher-impact decision?
-
-Use your organization's risk review to determine which evidence, reviewer authority and ongoing monitoring the decision requires. The <a href="https://www.nist.gov/itl/ai-risk-management-framework/nist-ai-rmf-playbook" rel="nofollow noopener">NIST AI RMF Playbook</a> provides suggested actions across governance, mapping, measurement and management. Keep links to the evidence a reviewer actually used, such as a result and its SQL from the <a href="https://dosi.datus.ai/mcp/" rel="nofollow noopener">DOSI query tools</a>.
-
-## Related articles
-
-- [Decision intelligence and business context](/blog/decision-intelligence/)
-- [Validating business rules for AI agents](/blog/validate-business-rules-ai-agents/)
-- [Metrics for AI analytics ROI](/blog/ai-analytics-roi/)
+At the next regional review, open one accepted flag and one override. Ask a colleague who missed the meeting to explain what the team knew, why it acted and what it learned. If your regional lead moved on tomorrow, could her successor explain why Pine got the visit that Monday?

@@ -242,7 +242,7 @@ This example demonstrates business-context construction, semantic execution and 
 
 ## Related articles
 
-- [AI-Assisted Decision Making With a Human Review Trail](/blog/ai-assisted-decision-making/)
+- [The AI Picked Harbor. Why Did the Regional Lead Pick Pine?](/blog/ai-assisted-decision-making/)
 
 - [Data Ontology Example: A Retail Model for AI Agents](/blog/data-ontology-example/)
 - [How Should AI Agents Validate Business Rules Before Reusing Them?](/blog/validate-business-rules-ai-agents/)
