@@ -21,16 +21,6 @@ head:
 
 Decision intelligence connects a business choice to evidence, policy and outcome review. Semantic models and ontology establish business meaning; agents assemble context. When a choice becomes automated, tested decision logic and explicit action permissions belong in the design.
 
-## Watch the hotel team weigh a cancellation fee
-
-A hotel manager wants to add a late-cancellation fee to every corporate contract after a guest cancels a nine-night stay. In this fictional example, see how the team uses Datus and DOSI to trace the booking and check whether the proposed rule would have applied.
-
-<div class="post-video">
-  <iframe src="https://www.youtube-nocookie.com/embed/62q7WoLN2fs?rel=0" title="Room for Doubt: Who Pays for Nine Canceled Nights?" loading="lazy" allow="encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-</div>
-
-English · 4:42 · [Watch on YouTube](https://www.youtube.com/watch?v=62q7WoLN2fs)
-
 ## What is decision intelligence?
 
 **Decision intelligence (DI) is a discipline for designing and improving business decisions by connecting objectives, evidence, models, available actions and feedback.** It combines business expertise with analytics and, where useful, AI. Its central unit is a decision with an owner and measurable outcomes: which customers to invite, which inventory to replenish, or which account needs investigation.
@@ -44,6 +34,16 @@ For example, Northstar Living, a fictional retailer, wants to review customers f
 This article uses Northstar's existing synthetic data example. The customer classifications were rechecked through DOSI against a rebuilt sample database. The proposed decision workflow is illustrative; the example does not execute membership changes or measure their business impact.
 
 <figure><picture><source media="(max-width: 600px)" srcset="/images/decision-intelligence/decision-brief-mobile.svg"><img src="/images/decision-intelligence/decision-brief.svg" alt="A decision brief connects the goal, supporting evidence and accountable owner" loading="lazy" decoding="async"></picture></figure>
+
+## Watch the hotel team weigh a cancellation fee
+
+A hotel manager wants to add a late-cancellation fee to every corporate contract after a guest cancels a nine-night stay. In this fictional example, see how the team uses Datus and DOSI to trace the booking and check whether the proposed rule would have applied.
+
+<div class="post-video">
+  <iframe src="https://www.youtube-nocookie.com/embed/62q7WoLN2fs?rel=0" title="Room for Doubt: Who Pays for Nine Canceled Nights?" loading="lazy" allow="encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>
+
+English · 4:42 · [Watch on YouTube](https://www.youtube.com/watch?v=62q7WoLN2fs)
 
 ## Business intelligence vs. decision intelligence
 
