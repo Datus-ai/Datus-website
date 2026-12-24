@@ -542,5 +542,9 @@
   "open-semantic-layer-apache-doris-data-agents": {
     "image": "/images/open-semantic-layer-apache-doris-data-agents/architecture.svg",
     "source": "reused"
+  },
+  "local-vs-remote-mcp-for-business-data": {
+    "image": "/images/local-vs-remote-mcp-for-business-data/editorial-cover.svg",
+    "source": "generated-flat-svg"
   }
 }

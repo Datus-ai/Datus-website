@@ -167,6 +167,8 @@ MetricFlow and Cube remain strong authoring and serving stacks in many estates. 
 
 ## Related articles
 
+- [How Do AI Coding Agents Access Business Data?](/blog/local-vs-remote-mcp-for-business-data/)
+
 - [DOSI MCP server setup](https://dosi.datus.ai/agents/mcp-server/) — configure a local server and control access to execution.
 - [MCP and data engineering](/blog/mcp-data-engineering/) — agent-as-client and agent-as-server patterns.
 - [What is a data agent?](/blog/what-is-data-agent/) — the category context for these agents.

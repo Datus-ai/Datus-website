@@ -1231,6 +1231,11 @@ land on the new article by design.
 - Article: /blog/build-ai-context-layer/
 - PR: https://github.com/Datus-ai/Datus-website/pull/155 — awaiting review; not published.
 
+### local-vs-remote-mcp-for-business-data
+- Title: How Do AI Coding Agents Access Business Data?
+- Article: /blog/local-vs-remote-mcp-for-business-data/
+- Category: Data Engineering Agent. Date: 2026-12-24.
+
 ### ai-trends-for-data-engineers
 - Title: 10 AI Trends Data Engineers Can’t Ignore in 2027
 - Scope: 2026 retrospective and 2027 outlook for data engineers, with ten trends and seven linked community discussions.
