@@ -1,6 +1,7 @@
 ---
 title: "Before You Create a Metric, Check What Already Exists"
 description: "Learn when to reuse a metric, filter it, derive a new measure or define a separate one. Test the choice with orders, refunds and an example teams can review."
+showHeroDescription: false
 author: "Evan Paul"
 date: 2026-12-24
 lastmod: 2026-12-24
