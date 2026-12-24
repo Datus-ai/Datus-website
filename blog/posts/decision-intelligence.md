@@ -3,7 +3,7 @@ title: "What Is Decision Intelligence? BI, Ontology and AI Agents"
 description: "Learn what decision intelligence is, how it differs from BI, and how semantic models, ontology and AI agents support a practical decision intelligence platform."
 author: "Evan Paul"
 date: "2026-11-30"
-lastmod: "2026-12-08"
+lastmod: "2026-12-24"
 heroImage: "/images/decision-intelligence/cover-editorial.jpg"
 heroImageAlt: "From Insight to Decision: evidence branches to parallel Review, Hold and Investigate options"
 head:
@@ -34,6 +34,16 @@ For example, Northstar Living, a fictional retailer, wants to review customers f
 This article uses Northstar's existing synthetic data example. The customer classifications were rechecked through DOSI against a rebuilt sample database. The proposed decision workflow is illustrative; the example does not execute membership changes or measure their business impact.
 
 <figure><picture><source media="(max-width: 600px)" srcset="/images/decision-intelligence/decision-brief-mobile.svg"><img src="/images/decision-intelligence/decision-brief.svg" alt="A decision brief connects the goal, supporting evidence and accountable owner" loading="lazy" decoding="async"></picture></figure>
+
+## Watch the hotel team weigh a cancellation fee
+
+A hotel manager wants to add a late-cancellation fee to every corporate contract after a guest cancels a nine-night stay. In this fictional example, see how the team uses Datus and DOSI to trace the booking and check whether the proposed rule would have applied.
+
+<div class="post-video">
+  <iframe src="https://www.youtube-nocookie.com/embed/62q7WoLN2fs?rel=0" title="Room for Doubt: Who Pays for Nine Canceled Nights?" loading="lazy" allow="encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>
+
+English · 4:42 · [Watch on YouTube](https://www.youtube.com/watch?v=62q7WoLN2fs)
 
 ## Business intelligence vs. decision intelligence
 
