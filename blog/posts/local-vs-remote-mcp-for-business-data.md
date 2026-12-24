@@ -15,20 +15,25 @@ head:
 
 # How Do AI Coding Agents Access Business Data?
 
-A coding agent can answer a business question when it can find an approved definition, run the corresponding query with the right identity and return evidence for the result. **Local and remote MCP servers put those steps in different places.** A local server can open a sample database on your laptop. A remote service can expose your team's reviewed models to authorized users. Some workflows use both.
-
-Suppose an analyst asks Codex or Claude Code, “How much did we refund in March?” Installing a plugin is only the start. Can the agent find the same refund policy Finance uses? Which database will receive the query? Which account can read the result?
+A coding agent can write valid SQL and still answer the wrong business question. The database knows which rows it can return. Someone in the business knows which rows belong in the measure. To give an agent useful access, a team has to connect those two pieces and decide under whose authority the query will run.
 
 ## TL;DR
 
-| Decision | Local MCP | Remote MCP |
-| --- | --- | --- |
-| Where does the tool run? | Usually a process started on the user's machine | At a service endpoint reachable by the client |
-| Where do permissions come from? | The process, files and database credentials configured locally | The identity and scopes accepted by the service, plus its data access rules |
-| What can the team share? | A model file and reproducible test data | A catalog of reviewed definitions and workflows exposed by the service |
-| What proves it works? | Reproduce a known result from the intended model and source | Discover the expected resources as the intended user and inspect what each tool can do |
+Give the agent a reviewed definition, a tool that can execute it and credentials for the intended data source. Use a local MCP server when a developer needs to test changes against a known model and dataset. Use a remote MCP server when several people need access to centrally maintained tools or definitions. A team can use both in the same investigation.
 
-MCP defines how a client discovers and calls tools. Each server determines which capabilities it exposes. A remote server might run queries, serve metadata, or do both. Check its documented tools before picking an architecture. <a href="https://modelcontextprotocol.io/docs/learn/architecture" rel="nofollow noopener">MCP architecture</a>
+## What happens between a question and a number?
+
+Think through the path an analyst would follow. First they look up what the business means by a term. Then they choose the version of that definition that applies to the reporting period. Finally they run the calculation against data they are allowed to read. An agent needs a way to take each of those steps and show which definition and source it used.
+
+Model Context Protocol (MCP) gives a client such as Codex or Claude Code a way to discover and call tools. A server can offer a tool to look up a measure, another to preview SQL, and another to execute a query. Look at the tools the server actually offers. Being able to read a definition establishes its meaning. Running it also requires a reachable database and an identity with permission to read the underlying data. <a href="https://modelcontextprotocol.io/docs/learn/architecture" rel="nofollow noopener">MCP architecture</a>
+
+## When should the connection be local or remote?
+
+**Start locally when the work depends on files a developer is changing.** The client can start a server on the developer's machine, where the server can read a model from a working directory and query a small test database. The developer can change one rule, rerun the same inputs and inspect the difference. That local server can also connect to a remote warehouse if configured to do so. “Local” describes where the tool runs.
+
+**Use a remote service when several people need the same maintained definition.** Each client connects to a service endpoint. The service owner manages the tools and their versions, and the service determines what the authenticated caller may access. Confirm separately which identity reaches the warehouse if a tool executes SQL. Depending on the deployment, it may use a service credential or a user-specific credential.
+
+These choices fit together when a team reviews a model change. An analyst can retrieve the approved model from a shared service, test a revision on a laptop and submit the change for review. The following refund example shows how to tell whether each step worked.
 
 ## Follow one refund through a local connection
 
@@ -36,7 +41,7 @@ Start with a small, shareable fixture. An order for $100 ships on March 29 and r
 
 With local DOSI, keep the reviewed model and sample database in a workspace the local runtime can access. Ask the client to inspect the measure, identify the date field, preview the SQL and execute the two months separately. Look for the settlement timestamp in the SQL. A plausible $20 total for the two months combined would hide an incorrect date choice.
 
-If discovery works and execution fails, check which connection profile the local process is using. If execution succeeds with an unexpected total, check the model revision, source and time window. A second developer needs all three to reproduce what you saw. Local tool execution also has a narrower meaning than local-only processing. Review what your chosen AI client sends to its model provider when it receives a tool result.
+If discovery works and execution fails, check which connection profile the local process is using. If execution succeeds with an unexpected total, check the model revision, source and time window. A second developer needs all three to reproduce what you saw. Review the result fields your AI client will send to its model provider before connecting a production source.
 
 ## What changes when a team connects to a remote service?
 
@@ -57,8 +62,6 @@ Start a new conversation in each client after configuring its MCP connections. T
 | “Show the query for March and April before you run it.” | Settlement date in the filter or grouping and the intended data source |
 | “Run it on the one-order fixture.” | March $0 and April $20, or an explicit account of missing access |
 | “Which result would change if Finance switched to order date?” | The $20 moves to March. The two-month total stays $20. |
-
-Choose the setup by the task. For a developer checking a proposed formula, a local model and a small database make errors easy to reproduce. For an analyst finding the definition Finance approved, a shared service gives the team one place to manage identity and versions. For a proposed change, retrieve the approved model, test the revision against the fixture and use the team's review workflow before making it available to others.
 
 ## Conclusion
 
