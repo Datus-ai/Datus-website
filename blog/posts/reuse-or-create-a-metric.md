@@ -15,18 +15,21 @@ head:
 
 # Before You Create a Metric, Check What Already Exists
 
-Finance already has a net sales metric. On Monday, someone asks for European net sales. On Tuesday, someone else asks for net sales after returns *processed this week*. Both requests sound like variations on the same number. One can be a filter on the existing metric. The other can move revenue between reporting periods.
-
-Before adding a metric, find the closest approved definition and ask what would have to change to answer the new question. A single order that crosses a month boundary often tells you more than two pages of metric descriptions.
+Every new metric gives a team another definition to maintain. If two dashboards calculate the same thing independently, a policy change reaches only the dashboards someone remembers to update. Reuse has a cost, too. If two teams need different answers and share one definition, correcting the number for one team can quietly change it for the other.
 
 ## TL;DR
 
-| What changed? | What to do | Example |
-| --- | --- | --- |
-| Only the label | Reuse the approved metric | “Net turnover” means exactly what Finance calls net sales |
-| Only the slice | Apply a filter or grouping | European net sales by sales channel |
-| A new calculation uses existing measures | Define a derived metric | Refund amount divided by gross sales |
-| The business event, population or reporting date changes | Review a distinct definition | Refunds recognized on settlement date |
+Ask the requester what the existing metric would get wrong. If they want to see the same measure for a different group, reuse it with a filter or breakdown. If they need a different calculation, find out whether the approved measures already give you its ingredients. Create a separate definition when the business needs to preserve a distinct rule.
+
+## How do you tell whether two requests mean the same thing?
+
+Start with the decision the reader will make. Then ask the owner of the closest approved metric to finish this sentence in ordinary language: “We count ___ once per ___, include it when ___, and assign it to the period in which ___.” Compare that answer with the request. Two teams can use different words for the same calculation, or the same words for different events.
+
+**A change in who you want to see usually belongs in the query.** If the calculation stays the same when you switch regions or group by sales channel, the metric can serve all those views. Check that the grouping field has the meaning the requester expects. A territory assigned to a salesperson can differ from the country where the customer received the order.
+
+**A change in what counts belongs in the definition.** Ask whether both rules need to remain valid. If Finance has corrected a mistake in its only approved rule, review a revision and check the reports that depend on it. If Finance and Operations each have a legitimate use for a different rule, give each measure a clear name and owner. If the new request combines existing measures, as a rate does, reference those measures so future corrections flow through.
+
+The quickest way to settle a disagreement is to ask both owners for one transaction they would report differently. Write down the expected answer before comparing SQL. Here is what that test looks like for a refund.
 
 ## Compare the definitions on one order
 
