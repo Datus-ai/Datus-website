@@ -169,3 +169,4 @@ An ontology is worth adding once your questions cross objects and relationships,
 - [What Is an Ontology? Definition, Three Productizations & AI Agents](/blog/what-is-ontology/) — the bounded business world an agent is allowed to explore.
 - [Semantic Layer vs Ontology: Why AI Agents Need Both](/blog/semantic-layer-vs-ontology/) — how the metric plane and the entity plane fit together.
 - [What Is a Data Engineering Agent? (2026)](/blog/what-is-data-engineering-agent-2026/) — the category these releases build toward.
+- [How to Build an AI-Native Semantic Layer](/blog/ai-native-semantic-layer-runtime/) — the QCon talk adaptation: an analysis chain, an executable runtime and agent tools.
