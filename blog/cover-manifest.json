@@ -546,5 +546,9 @@
   "local-vs-remote-mcp-for-business-data": {
     "image": "/images/local-vs-remote-mcp-for-business-data/editorial-cover.svg",
     "source": "generated-flat-svg"
+  },
+  "ontology-on-starrocks": {
+    "image": "/images/ontology-on-starrocks/editorial-cover.svg",
+    "source": "reused"
   }
 }

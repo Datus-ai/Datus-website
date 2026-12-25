@@ -1244,3 +1244,11 @@ land on the new article by design.
 - Related reading: platform-native-data-agents-compared, what-is-semantic-layer, agentic-etl-what-changes-beyond-traditional-etl, the-operating-model-of-an-agentic-data-team.
 - Validation: production build, SEO, article links and responsive card interaction checks passed.
 - PR: https://github.com/Datus-ai/Datus-website/pull/225. Status: merged.
+
+### ontology-on-starrocks
+- Title: How to Build an Ontology on StarRocks for AI Agents
+- Article: /blog/ontology-on-starrocks/
+- Category: Semantic Layer. Date: 2026-12-25.
+- Scope: field-guide adaptation of Harrison Zhao's NEXT QUERY 2026 talk; concepts, mappings, value rules, role equivalences and StarRocks execution.
+- Validation: blog check 14 pass / 0 warn / 0 fail; build, prerender, blog build, SEO and browser checks passed.
+- PR: pending.
