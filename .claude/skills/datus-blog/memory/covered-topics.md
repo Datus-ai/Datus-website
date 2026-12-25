@@ -1253,3 +1253,4 @@ land on the new article by design.
 - Angle: the analysis chain behind a metric query, four semantic-layer breakpoints, an executable semantic runtime, and tools for an agent reasoning loop.
 - Validation: blog check 14 pass / 0 warn / 0 fail; build, prerender, blog build, SEO and browser checks passed.
 - PR: https://github.com/Datus-ai/Datus-website/pull/236 — draft.
+- Added 29 translated English slide figures and a Chinese translation adapted from the team WeChat write-up.
