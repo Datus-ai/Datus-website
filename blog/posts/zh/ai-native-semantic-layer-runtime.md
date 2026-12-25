@@ -1,11 +1,11 @@
 ---
-title: "如何构建 AI Native 的数据语义层：为 Agent 打造可执行的 Semantic Runtime"
+title: "我们为什么从 MetricFlow 转向 Apache Ossie"
 description: "传统语义层为 BI 的单次查询而生，Agent 需要的却是一套支持连续分析、可组合、可验证的语义计算。本文从四个断点出发，介绍 Apache Ossie、Dosi 编译器、推理循环工具与 Ontology。"
 lastmod: 2026-12-25
 heroImageAlt: "层层嵌套的圆角方框围绕中央加号，示意同一个语义运行时在 Agent 的每一步分析中沿用同一份业务定义。"
 ---
 
-# 如何构建 AI Native 的数据语义层：为 Agent 打造可执行的 Semantic Runtime
+# 我们为什么从 MetricFlow 转向 Apache Ossie
 
 > 传统语义层为 BI 的单次查询而生，Agent 需要的却是一套支持连续分析、可组合、可验证的语义计算。
 >

@@ -1,5 +1,5 @@
 ---
-title: "AI-Native Semantic Layer: How to Build a Runtime for Agents"
+title: "How to Build an AI-Native Semantic Layer for AI Agents"
 description: "An AI-native semantic layer is an executable semantic runtime, not just YAML. See how a compiler, typed metrics and tools keep multi-step analysis reliable."
 showHeroDescription: false
 author: "Evan Paul"
@@ -16,11 +16,11 @@ head:
       href: https://datus.ai/blog/ai-native-semantic-layer-runtime/
 ---
 
-# AI-Native Semantic Layer: How to Build a Runtime for Agents
+# How to Build an AI-Native Semantic Layer for AI Agents
 
 An agent can use a semantic layer to retrieve a correct revenue number. A harder question changes the shape of the work. Answering “why did revenue fall?” means checking a trend, comparing dimensions, inspecting orders, attributing the change and reconciling the result. At every step the agent asks for a different number or a different grain. If the semantic layer disappears after the first query, the reasoning loop has to improvise the rest.
 
-This article adapts the engineering account Harrison Zhao, founder of Datus AI, gave at QCon Shanghai 2026: <a href="https://qcon.infoq.cn/2026/shanghai/speaker/10813" rel="nofollow noopener">如何构建 AI Native 的数据语义层</a>. The <a href="https://www.bilibili.com/video/BV1atC7zFEFi/" rel="nofollow noopener">recorded talk</a> is in Chinese. For the requirements themselves, see [What Makes a Semantic Layer Truly AI-Native?](/blog/ai-native-semantic-layer/); this is about how to build the runtime that meets them. The slide figures below are from the talk deck, translated into English.
+This article adapts the engineering account Harrison Zhao, founder of Datus AI, gave at QCon Shanghai 2026: <a href="https://qcon.infoq.cn/2026/shanghai/speaker/10813" rel="nofollow noopener">How to Build an AI-Native Data Semantic Layer: From Data Agent Practice to an Executable Semantic Runtime</a>. The <a href="https://www.bilibili.com/video/BV1atC7zFEFi/" rel="nofollow noopener">recorded talk</a> is in Chinese. For the requirements themselves, see [What Makes a Semantic Layer Truly AI-Native?](/blog/ai-native-semantic-layer/); this is about how to build the runtime that meets them. The slide figures below are from the talk deck, translated into English.
 
 ## TL;DR
 
