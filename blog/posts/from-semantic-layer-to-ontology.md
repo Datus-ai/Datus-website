@@ -286,3 +286,4 @@ No. The first version is virtual: Apache Ossie semantic metadata feeds a semanti
 - [Open Semantic Interchange (OSI)](/apache-ossie/) — the portable spec behind Apache Ossie
 - [The first native Apache Ossie engine](/blog/first-native-apache-ossie-engine/) — validate, compile and plan in practice
 - [Dosi MCP: a semantic layer for agents](/blog/dosi-mcp-semantic-layer-for-agents/) — how these surfaces reach an agent
+- [How to Build an Ontology on StarRocks for AI Agents](/blog/ontology-on-starrocks/) — the same layers on a concrete warehouse, with nine concepts and eleven relationships
