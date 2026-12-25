@@ -89,7 +89,7 @@ const CATEGORIES = [
       "semantic-layer-tools-list-osi", "what-is-ontology", "what-is-timbr", "what-is-atscale",
       "first-native-apache-ossie-engine", "why-osi-needs-execution-engine", "dosi-mcp-semantic-layer-for-agents",
       "dosi-vs-metricflow", "dosi-with-cube", "cube-semantic-layer-alternatives",
-      "ai-native-semantic-layer", "dosi-semantic-layer-northstar-example", "apache-ossie-dosi-quickstart",
+      "ai-native-semantic-layer", "ai-native-semantic-layer-runtime", "dosi-semantic-layer-northstar-example", "apache-ossie-dosi-quickstart",
       "semantic-layer-vs-ontology", "from-semantic-layer-to-ontology",
       "open-semantic-layer-apache-doris-data-agents",
       "semantic-layer-based-ontology", "ontology-for-ai-agents-five-approaches", "why-text-to-sql-fails-without-a-semantic-layer"] },
@@ -636,6 +636,7 @@ const guideTopics = new Map([
   ["operationalize-semantic-model-ontology", "pilot"],
   ["datus-dosi-executable-business-context", "trust"],
   ["ai-native-semantic-layer", "architecture"],
+  ["ai-native-semantic-layer-runtime", "architecture"],
 ]);
 
 function articleProse(slug, html, locale) {
