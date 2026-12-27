@@ -22,9 +22,9 @@ Ask an agent the same business question twice and it can return two different nu
 
 At NEXT QUERY 2026, Datus AI co-founder Harrison Zhao described how a semantic layer and an ontology on top of it change that picture for agents running on StarRocks. This article follows the engineering ideas behind that <a href="https://youtu.be/fZBGHgwJQWw" rel="nofollow noopener">recorded talk</a>: what the semantic layer fixes, where an ontology adds another kind of control, and how the pieces execute on StarRocks.
 
-![Harrison Zhao, founder of Datus AI, introduces Building an Ontology on StarRocks in the recorded NEXT QUERY 2026 talk. A speaker card on the left shows his name and session title.](/images/ontology-on-starrocks/talk/harrison-zhao-opening-frame.webp)
+![Title slide for Harrison Zhao’s NEXT QUERY 2026 talk, Building an Ontology on StarRocks. It names Harrison Zhao, co-founder of Datus AI.](/images/ontology-on-starrocks/slides/01-building-an-ontology-on-starrocks.webp)
 
-> Screenshot from the recorded talk: Harrison Zhao introduces “Building an Ontology on StarRocks”.
+> NEXT QUERY 2026 slide 1. Building an Ontology on StarRocks
 
 For the general architecture of a semantic-layer-based ontology, see [Semantic-Layer-Based Ontology: Agent Context on Apache Ossie](/blog/semantic-layer-based-ontology/). This article focuses on the concrete controls and the warehouse runtime.
 
@@ -40,6 +40,10 @@ For the general architecture of a semantic-layer-based ontology, see [Semantic-L
 
 The talk starts with the same problem most data teams see in an agent demo. For a simple question, the model writes a query. The query returns a number in seconds. Ask again in another session and the number changes, because the model chose another join or a different aggregation order. The SQL ran; the result was not the same metric.
 
+![Slide: Models got smarter. We still don’t trust the SQL. It contrasts saturated text-to-SQL benchmarks and agents creating most new databases with two different answers to the same question: $1.24M and $1.31M.](/images/ontology-on-starrocks/slides/02-models-got-smarter.webp)
+
+> NEXT QUERY 2026 slide 2. Models got smarter. We still don’t trust the SQL.
+
 A useful analogy is a compiler. Mathematics has Lean, which turns a proof into a checkable form. Programming languages have compilers and tests that turn a set of instructions into a deterministic result. A [semantic layer](/blog/what-is-semantic-layer/) plays a related role for business data: a model declares the dataset grain, the relationships, and the calculation of each metric, and a runtime compiles that model into SQL for the target database.
 
 A semantic layer reduces the room for error, but a model can still generate SQL in four familiar ways. The talk groups them explicitly:
@@ -53,13 +57,33 @@ A semantic layer reduces the room for error, but a model can still generate SQL 
 
 A semantic layer is well suited to the first two: the relationships tell the planner about joins, and metric definitions preserve operations such as ratios, rolling windows and year-over-year calculations. The last two need something more. A business term has to be mapped to entities and rules, and the runtime has to know which of several relationship paths answers the question a person actually asked. That is where an ontology enters.
 
+![Slide: four places where an LLM’s SQL goes wrong — join and fan-out, complex metric calculation, business concept mapping, and grain alignment.](/images/ontology-on-starrocks/slides/03-four-places-where-sql-goes-wrong.webp)
+
+> NEXT QUERY 2026 slide 3. Four places where an LLM’s SQL goes wrong
+
 The examples matter because none of them looks like a syntax error. Join 2,102 passenger rows to three delay records for the same flight and each passenger can appear three times; a sum of passengers is now over-counted. An average of averages gives a small region the same weight as a large one. A year-over-year ratio has to define both periods on the same grain before the two can be compared. The result looks ordinary, which is why an agent cannot catch the error by checking whether SQL executed.
 
 The same examples also show why one layer should not own every rule. Relationship cardinality and aggregation order belong in the semantic model. The meaning of “active customer”, a role such as departure airport, and the set of valid statuses belong in the ontology. A team can review those contracts separately: finance and analytics own the metric definition; the domain owner owns the concept and its allowed relationships.
 
+![Slide: what a semantic layer gives you. One definition for every consumer, metrics chosen instead of SQL, additivity and attribution, and forecasts derived from the model.](/images/ontology-on-starrocks/slides/04-what-a-semantic-layer-gives-you.webp)
+
+> NEXT QUERY 2026 slide 4. What a semantic layer gives you
+
+![Slide: From OSI to Apache Ossie. Open Semantic Interchange began with Snowflake, dbt, Salesforce and others; Apache Ossie adds open governance, and converters connect existing tools.](/images/ontology-on-starrocks/slides/05-from-osi-to-apache-ossie.webp)
+
+> NEXT QUERY 2026 slide 5. From OSI to Apache Ossie
+
+![Slide: Iceberg made tables portable; Ossie makes metrics portable. A table format is separate from an engine, and a metric definition is separate from the engine that compiles it.](/images/ontology-on-starrocks/slides/06-iceberg-for-tables-ossie-for-metrics.webp)
+
+> NEXT QUERY 2026 slide 6. Iceberg made tables portable. Ossie makes metrics portable.
+
 ## What an ontology adds above the semantic layer
 
 An ontology is not a second set of metrics and it is not a graph drawn on a whiteboard. In this architecture it is a small, executable layer above the semantic model. It names the business concepts, maps those concepts to datasets, specifies roles for relationships, and adds rules that a query must respect.
+
+![Slide: ontology modeling on top of dimensional modeling. Concepts, relationships, measures and value domains map to the dimensional model; rules add constraints and relationships beyond joins.](/images/ontology-on-starrocks/slides/07-ontology-modeling-on-dimensional-modeling.webp)
+
+> NEXT QUERY 2026 slide 7. Ontology modeling on top of dimensional modeling
 
 The talk describes three building blocks:
 
@@ -67,9 +91,21 @@ The talk describes three building blocks:
 - **Concept mapping.** The link from that concept to the underlying datasets and keys. It lets one business concept reuse the semantic model instead of rebuilding the tables.
 - **Relationship.** A connection between concepts with role meaning. A Flight departs from an Airport; it may also arrive at one, or pass through another in the route data.
 
+![Slide: Apache Ossie ontology — concepts, mappings and relationships. Flight and Airport are concepts with properties and value domains; mappings bind them to datasets; relationships have direction and role.](/images/ontology-on-starrocks/slides/15-apache-ossie-ontology-concepts-mappings-relationships.webp)
+
+> NEXT QUERY 2026 slide 15. Apache Ossie ontology: concepts, mappings, relationships
+
 There is also a rules layer. It describes the [value domain](https://dosi.datus.ai/reference/ontology/) a field accepts and constraints on a valid question. The semantic model can say that `delay_minutes` is a number. The ontology can say that a flight status has two allowed values, or that a count needs a filter before it means anything.
 
+![Slide: rules — value domains and requires. A select query using an undefined FlightAlert status is refused with value_not_in_domain; another panel shows a requires rule.](/images/ontology-on-starrocks/slides/17-rules-value-domains-and-requires.webp)
+
+> NEXT QUERY 2026 slide 17. Rules — value domains and requires
+
 The practical gain is how these pieces load. In the talk's implementation the Apache Ossie YAML is split into a semantic-model file, an ontology file and a mapping file. At load time, a concept becomes a dataset mapping and a relationship becomes join logic. The planner then works through its ordinary validate → compile → plan path. The ontology does not start a second query engine. It gives the same runtime more context for the plan.
+
+![Slide: mapping — concepts bound to the dimensional model. The YAML names the ontology and semantic model, and maps Flight to the flights dataset and its identify_by keys.](/images/ontology-on-starrocks/slides/16-mapping-concepts-to-dimensional-model.webp)
+
+> NEXT QUERY 2026 slide 16. Mapping — concepts bound to the dimensional model
 
 This separation also allows one ontology to connect several semantic models from different domains. The mapping file is what makes that possible. It is one of the team's contributions to Apache Ossie, and it is why the design can start from the data definitions a company already has.
 
@@ -84,11 +120,23 @@ The lowest-risk way to adopt this architecture is not a greenfield ontology proj
 
 This order keeps the project testable. A semantic model can already answer a metric correctly; an ontology should make a previously ambiguous or misunderstood question safely rejectable or resolvable. If a change cannot change a query plan, an error or a result, it is documentation rather than executable context. Keep it in the model only when it does one of those things.
 
+![Slide: ten minutes to a semantic layer on StarRocks. It shows five shell commands and the compiled StarRocks SQL.](/images/ontology-on-starrocks/slides/13-ten-minutes-to-starrocks-semantic-layer.webp)
+
+> NEXT QUERY 2026 slide 13. Ten minutes to a semantic layer on StarRocks
+
 ## The aviation example: nine concepts and eleven relationships
 
 The ontology example in the talk is an aviation model, based on the Flight example that appears in Palantir and Apache Ossie material. It has nine concepts and eleven relationships, with Flight at the centre. The size is deliberately modest. The point is not to build a large graph; it is to show the few extra statements that prevent a plausible wrong query.
 
+![Slide: The semantic layer is the territory. The ontology is the map. The aviation diagram shows nine concepts and eleven relationships, with Flight at the centre.](/images/ontology-on-starrocks/slides/14-semantic-layer-territory-ontology-map.webp)
+
+> NEXT QUERY 2026 slide 14. The semantic layer is the territory. The ontology is the map.
+
 One statement is relational. A Flight can connect to an Airport through more than one join path: a departure airport, an arrival airport, an origin or destination recorded through a route. Four paths may all be valid in the underlying schema. The ontology declares `depart_from` equivalent to the route origin and `arrive_at` equivalent to the route destination. That cuts the four possibilities to two. The agent can look up the meaning instead of learning it by writing failed SQL and retrying.
+
+![Slide: relationships — four paths, two meanings. departs_from and arrives_at are equivalent to follows_route.origin and follows_route.destination, collapsing four Flight–Airport paths to two.](/images/ontology-on-starrocks/slides/18-relationships-four-paths-two-meanings.webp)
+
+> NEXT QUERY 2026 slide 18. Relationships — four paths, two meanings
 
 Another statement is a rule about values. If the semantic model declares a flight status domain containing only `open` and `resolved`, a request for a status outside that set is not sent to the warehouse. The runtime rejects it and returns the valid candidates. The next tool call can use a real value. The same idea applies to required filters: a rule can say that an aggregate is meaningful only when a field is constrained, and the error can tell the agent the constraint it missed.
 
@@ -104,6 +152,10 @@ The follow-up question — “show me the flights in that airport's delay spike�
 
 The ontology tells the runtime which relationships and grains a question needs. StarRocks is where the resulting plan actually runs. The talk connects the two layers through four properties.
 
+![Slide: Why StarRocks is the best query engine for semantic layers and ontologies. It cites low-latency star joins, unified lake and real-time tables, hybrid search and materialized views.](/images/ontology-on-starrocks/slides/19-why-starrocks-query-engine-for-semantics-and-ontologies.webp)
+
+> NEXT QUERY 2026 slide 19. Why StarRocks is the best query engine for semantic layers and ontologies
+
 **The optimizer handles the joins the model describes.** A semantic query can join several tables and compute a ratio over a window, while a detail query can ask for the rows behind one group. StarRocks can execute both shapes on the same engine, using its cost-based optimizer, runtime filters and colocated joins. A metric plan can therefore stay a normal SQL query instead of requiring a warehouse-specific workaround.
 
 **One catalog covers different data locations.** An agent can query a lakehouse table and a real-time engine through the same StarRocks deployment. Its semantic model does not need a separate serving copy for each location. That makes the warehouse a practical base for one catalog across different storage engines.
@@ -112,23 +164,43 @@ The ontology tells the runtime which relationships and grains a question needs. 
 
 **Materialized views do not need a new store.** The runtime emits stable select-project-join-group-by SQL that can be turned into a `CREATE MATERIALIZED VIEW` statement on StarRocks. That lets the warehouse's own materialized-view capability hold any precomputation. The semantic layer does not introduce a Cube-like store, duplicate aggregates or an embedded RAG index. The query engine remains the place where data is shaped and optimized.
 
-![A talk slide titled “AI-native #4 — No cube, no pre-aggregation, no embedded RAG”. Its three panels say there is no pre-aggregation store, a catalog beats a vector search, and retrieval stays upstairs.](/images/ontology-on-starrocks/talk/no-cube-no-rag-slide.webp)
+![Slide: AI-native #4 — no cube, no pre-aggregation, no embedded RAG. Dosi emits stable SQL that can become a materialized view; a metric catalog beats vector search, and retrieval stays above the semantic layer.](/images/ontology-on-starrocks/slides/12-ai-native-4-no-cube-no-rag.webp)
 
-> A talk slide making the same point as the paragraph above: no extra pre-aggregation store and no embedded RAG.
+> NEXT QUERY 2026 slide 12. AI-native #4 — No cube, no pre-aggregation, no embedded RAG
 
 The plan shapes benefit from this. A rolling window over a ratio may become a window clause; nested metrics may become nested CTEs. Those are ordinary constructs for StarRocks's cost-based optimizer to rewrite. The talk notes that a pre-aggregation layer with its own storage can add `DISTINCT` clauses that block those optimizations. Keeping the plan in plain SQL avoids that cost.
 
 These properties also matter for a second reason: an agent calls a semantic layer several times in one loop. A warehouse that executes common joins in sub-second time sets a high bar for the compiler. The talk contrasts earlier Python implementations — where compiling a complex YAML model could take seconds — with a small Rust runtime. Dosi, the semantic runtime described in the talk, is distributed as a single static Rust binary with no runtime dependencies. The talk slide puts it at 60 MB and 16 SQL dialects; the current connector list covers 20. The same engine is exposed through CLI, REST/Arrow, MCP and Python. The form factor shortens the path from a validated model to generated SQL for an agent.
 
-![A talk slide titled “A spec is not enough. So we built Dosi.” It lists a 60 MB Rust static binary, 16 SQL dialects and four interfaces: CLI, REST/Arrow, MCP and Python.](/images/ontology-on-starrocks/talk/a-spec-is-not-enough-dosi-slide.webp)
+![Slide: A spec is not enough. So we built Dosi. It lists a 60 MB Rust single binary, 16 SQL dialects, and four doors: CLI, REST/Arrow, MCP and Python.](/images/ontology-on-starrocks/slides/08-a-spec-is-not-enough-dosi.webp)
 
-> The talk's Dosi slide: the runtime is a single Rust binary, and the geometry of the interface is the point.
+> NEXT QUERY 2026 slide 8. A spec is not enough. So we built Dosi.
+
+![Slide: AI-native #1 — performance matters because every reasoning step is a compile. It compares Dosi, MetricFlow and Cube on warm compile, cold start and throughput.](/images/ontology-on-starrocks/slides/09-ai-native-1-performance.webp)
+
+> NEXT QUERY 2026 slide 9. AI-native #1 — Performance matters: every reasoning step is a compile
+
+![Slide: AI-native #2 — fewer metrics, more expressive, easier to search. It contrasts metric explosion with semantic compression and shows a parameterized retention example.](/images/ontology-on-starrocks/slides/10-ai-native-2-fewer-metrics.webp)
+
+> NEXT QUERY 2026 slide 10. AI-native #2 — Fewer metrics, more expressive, easier for an agent to search
+
+![Slide: AI-native #3 — structured errors, a well-designed MCP and fully local. It shows a fan_out_risk error with code, candidates and a suggested_retry field.](/images/ontology-on-starrocks/slides/11-ai-native-3-structured-errors.webp)
+
+> NEXT QUERY 2026 slide 11. AI-native #3 — Structured errors, a well-designed MCP, and fully local
 
 ## Where the ontology sits in the data stack
 
 A common picture of the modern data stack has four layers: a catalog service, a query engine, a table format and a file format. The talk adds a fifth layer between the catalog and the query engine: the semantic layer and the ontology. This is the part that knows what a number means to the business, rather than which column stores it or which engine scans it.
 
+![Slide: an open ontology layer for the data stack. A semantic layer and ontology sit above the query engine, table format and file format, and below the catalog.](/images/ontology-on-starrocks/slides/20-open-ontology-layer-data-stack.webp)
+
+> NEXT QUERY 2026 slide 20. An open ontology layer for the data stack
+
 Apache Ossie itself has several interface levels. The lowest expresses measures, filters and derived fields. Above it is a relational query interface of the kind a BI tool uses. A wide-table interface exposes metrics and dimensions to an agent without making the agent write joins. At the top, the ontology maps business concepts onto those metrics and datasets.
+
+![Slide: four layers of Apache Ossie and four layers of Datus. Ontology, wide-table query, relational query and expression language map to Studio, Agent, Dosi and Ossie.](/images/ontology-on-starrocks/slides/21-four-layers-of-apache-ossie-and-datus.webp)
+
+> NEXT QUERY 2026 slide 21. Four layers of Apache Ossie · four layers of Datus
 
 That arrangement keeps responsibilities clear. The semantic model is executable and reviewable. The ontology supplies the business vocabulary, role definitions and rules around it. StarRocks executes the compiled query. An agent can move between a metric, its detailed rows and a related business object without leaving the governed stack.
 
