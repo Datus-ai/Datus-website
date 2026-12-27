@@ -11,8 +11,6 @@ heroImageAlt: "层层嵌套的圆角方框围绕中央加号，示意同一个�
 >
 > —— QCon 上海 2026
 
-中文正文完整复用<a href="https://mp.weixin.qq.com/s/2ctiOqaF5Apo7rpbe2aT9A" rel="nofollow noopener">数据杂货铺原文</a>；图表来自演讲的英文幻灯片。
-
 前两周在 QCon 做了一场关于<strong>《如何构建 AI Native 的数据语义层》</strong>的分享。这里做一个简单的总结。
 从一年多前开始做 Datus Agent，我们就<strong>把语义层作为核心上下文之一</strong>，最初使用 MetricFlow，后来自己维护了一个增强版本，直到今年初开始<strong>基于 Apache Ossie 构建 Dosi</strong>。这个过程中，随着模型能力提升和客户场景的深入，我们对语义层的理解也发生了很大的变化。
 这次分享主要讨论四个问题：传统语义层在 Agent 场景下遇到了什么挑战？为什么我们选择 Apache Ossie 并重新实现了一个 <strong>Semantic Runtime</strong>？如何让语义层进入 Agent 的 <strong>Reasoning Loop</strong>？以及如何在语义层之上构建 <strong>Ontology</strong>，让 Agent 能够进一步理解业务？
@@ -31,7 +29,7 @@ heroImageAlt: "层层嵌套的圆角方框围绕中央加号，示意同一个�
 
 Semantic Layer 已经不是一个新概念，从早期的 Kylin、Cube 通过<strong>预计算加速 BI</strong>，到 MetricFlow、Airbnb Minerva 这样的<strong>统一指标平台</strong>，再到现在几乎所有的数据平台都在尝试<strong>把 Semantic Layer 作为 AI 的核心上下文</strong>，语义层已经经历了几代产品形态的变化。
 
-![三种消费者各写各的 SQL：BI 看板的收入为 124 万美元，分析师排除取消订单得到 119 万，AI Agent 乘汇率得到 131 万；语义层让三方共享同一份定义并得到 119 万。](/images/ai-native-semantic-layer-runtime/slides/05-redefining-revenue.webp)
+![三种消费者各写各的 SQL：BI 看板的收入为 124 万美元，分析师排除取消订单得到 119 万，AI Agent 乘汇率得到 131 万；语义层让三方共享同一份定义并得到 119 万。](/images/ai-native-semantic-layer-runtime/slides-zh/05-redefining-revenue.webp)
 
 > QCon 2026 幻灯片 5. 语义层解决了什么：每个人都在重新定义 revenue
 
@@ -39,11 +37,11 @@ Semantic Layer 已经不是一个新概念，从早期的 Kylin、Cube 通过<st
 
 举个例子，用户问「为什么这个季度的收入下降了 18%？」Agent 需要先查询指标趋势，然后按照区域、渠道、商品等维度拆解，进一步查询异常订单明细，完成归因，最后验证分析结论。一个简单的问题往往需要 <strong>6～11 次工具调用</strong>，而<strong>每一步都可能产生新的 SQL</strong>。
 
-![“收入为什么下降？”的五步分析地图：趋势查询、维度拆解、明细检查、归因和验证，一个问题约 6–9 次工具调用；四个断点分布在链路各步。](/images/ai-native-semantic-layer-runtime/slides/06-analysis-chain-map.webp)
+![“收入为什么下降？”的五步分析地图：趋势查询、维度拆解、明细检查、归因和验证，一个问题约 6–9 次工具调用；四个断点分布在链路各步。](/images/ai-native-semantic-layer-runtime/slides-zh/06-analysis-chain-map.webp)
 
 > QCon 2026 幻灯片 6. 拆解一个分析任务：「收入为什么下降？」
 
-![QCon 2026 幻灯片：一年 data engineering agent 实践。Day 1 就接入语义层，任务从查指标升级为解释变化，随后从 MetricFlow 转向 Ossie + Dosi。](/images/ai-native-semantic-layer-runtime/slides/04-a-year-of-data-engineering-agents.webp)
+![QCon 2026 幻灯片：一年 data engineering agent 实践。Day 1 就接入语义层，任务从查指标升级为解释变化，随后从 MetricFlow 转向 Ossie + Dosi。](/images/ai-native-semantic-layer-runtime/slides-zh/04-a-year-of-data-engineering-agents.webp)
 
 > QCon 2026 幻灯片 4. 一年 Data Engineering Agent 实践：Day 1 就有语义层
 
@@ -55,7 +53,7 @@ Semantic Layer 已经不是一个新概念，从早期的 Kylin、Cube 通过<st
 
 首先是<strong>指标和明细查询之间的口径漂移</strong>。比如 revenue 定义中排除了 cancelled 订单，但是 Agent 在下钻明细时重新写了一条 SQL，<strong>忘记了这个过滤条件</strong>。两个查询单独看起来都没有问题，最终却<strong>无法对账</strong>。
 
-![断点一：语义层编译的 revenue SQL 带 cancelled 过滤；Agent 手写的明细 SQL 丢失了这个过滤，粒度也从订单变成订单行。](/images/ai-native-semantic-layer-runtime/slides/07-breakpoint-metric-detail-gap.webp)
+![断点一：语义层编译的 revenue SQL 带 cancelled 过滤；Agent 手写的明细 SQL 丢失了这个过滤，粒度也从订单变成订单行。](/images/ai-native-semantic-layer-runtime/slides-zh/07-breakpoint-metric-detail-gap.webp)
 
 > QCon 2026 幻灯片 7. 断点一：指标查对了，下钻就错了
 
@@ -63,7 +61,7 @@ Semantic Layer 已经不是一个新概念，从早期的 Kylin、Cube 通过<st
 
 其次是 <strong>SQL 能执行，但结果不正确</strong>。尤其是复杂 JOIN 带来的 fan-out、不同事实表的粒度错配，以及 AVG、COUNT DISTINCT 这类不可简单相加的指标。对于这些问题，大模型即使能够理解，也很难保证每次生成的 SQL 都正确。<strong>SQL 的执行成功并不意味着业务计算正确</strong>。
 
-![断点二：三种能跑但算错的 SQL——join 扇出把延误分钟数从 120 放大到 360，AVG(AOV) 不等于总 AOV，收入与成本处于不同粒度。](/images/ai-native-semantic-layer-runtime/slides/08-breakpoint-query-can-be-wrong.webp)
+![断点二：三种能跑但算错的 SQL——join 扇出把延误分钟数从 120 放大到 360，AVG(AOV) 不等于总 AOV，收入与成本处于不同粒度。](/images/ai-native-semantic-layer-runtime/slides-zh/08-breakpoint-query-can-be-wrong.webp)
 
 > QCon 2026 幻灯片 8. 断点二：SQL 跑通了，数字错了
 
@@ -71,7 +69,7 @@ Semantic Layer 已经不是一个新概念，从早期的 Kylin、Cube 通过<st
 
 还有一个普遍的问题是<strong>指标膨胀</strong>。我们在客户那里见过成千上万甚至几万个指标，其中很多只是 GMV 加上不同的国家、平台、用户类型过滤，或者 retention_7d、retention_14d、retention_30d 这样的不同窗口。指标越多，Agent 就越依赖 RAG 在一堆相似名字里寻找正确的定义，最终甚至可能<strong>比直接写 SQL 更困难</strong>。
 
-![断点三：指标膨胀。US GMV、US iOS GMV、US iOS 新用户 GMV 和多个留存窗口不断组合出几千个指标，造成选不准、口径冲突、无法组合和难维护。](/images/ai-native-semantic-layer-runtime/slides/09-breakpoint-metric-sprawl.webp)
+![断点三：指标膨胀。US GMV、US iOS GMV、US iOS 新用户 GMV 和多个留存窗口不断组合出几千个指标，造成选不准、口径冲突、无法组合和难维护。](/images/ai-native-semantic-layer-runtime/slides-zh/09-breakpoint-metric-sprawl.webp)
 
 > QCon 2026 幻灯片 9. 断点三：衍生指标膨胀
 
@@ -79,7 +77,7 @@ Semantic Layer 已经不是一个新概念，从早期的 Kylin、Cube 通过<st
 
 最后是<strong>错误处理</strong>。早期 MetricFlow 返回的 Python Traceback 对开发者可能还有用，但是对 Agent 并不友好。一个拼写错误可能返回几十行堆栈，模型只能猜测错误原因，然后反复重试，<strong>浪费大量 Token</strong>。
 
-![断点四：MetricFlow 的堆栈报错和 Agent 的原样重试循环——生成 SQL、执行失败、猜原因、重复 3–5 轮，每次都要重新编译和执行。](/images/ai-native-semantic-layer-runtime/slides/10-breakpoint-retry-loop.webp)
+![断点四：MetricFlow 的堆栈报错和 Agent 的原样重试循环——生成 SQL、执行失败、猜原因、重复 3–5 轮，每次都要重新编译和执行。](/images/ai-native-semantic-layer-runtime/slides-zh/10-breakpoint-retry-loop.webp)
 
 > QCon 2026 幻灯片 10. 断点四：失败之后反复试 SQL
 
@@ -101,7 +99,7 @@ Dosi 的架构其实<strong>跟数据库的 Planner 非常相似</strong>，从 
 
 — 从语义模型到 SQL：一条稳定的 SQL 生成旅程
 
-![从 MetricFlow 到 Apache Ossie：实现限制、表达限制和开放标准需求，以及 SQL 标准 : 数据库引擎 ≈ Apache Ossie : Dosi 的类比。](/images/ai-native-semantic-layer-runtime/slides/11-metricflow-to-ossie.webp)
+![从 MetricFlow 到 Apache Ossie：实现限制、表达限制和开放标准需求，以及 SQL 标准 : 数据库引擎 ≈ Apache Ossie : Dosi 的类比。](/images/ai-native-semantic-layer-runtime/slides-zh/11-metricflow-to-ossie.webp)
 
 > QCon 2026 幻灯片 11. 从 MetricFlow 到 Apache Ossie：为什么换指标定义规范
 
@@ -109,11 +107,11 @@ Dosi 的架构其实<strong>跟数据库的 Planner 非常相似</strong>，从 
 
 这里面有几个我认为比较重要的工程设计。
 
-![编译链路：OSI YAML → Semantic IR → Logical Plan → SQL AST → 方言 SQL；下方是 DOSI 命令和生成的 TiDB SELECT 语句。](/images/ai-native-semantic-layer-runtime/slides/13-compiler-pipeline.webp)
+![编译链路：OSI YAML → Semantic IR → Logical Plan → SQL AST → 方言 SQL；下方是 DOSI 命令和生成的 TiDB SELECT 语句。](/images/ai-native-semantic-layer-runtime/slides-zh/13-compiler-pipeline.webp)
 
 > QCon 2026 幻灯片 13. 从语义模型到 SQL：一条稳定的 SQL 生成旅程
 
-![语义模型校验：主键决定粒度，关系基数决定 join 安全性，表达式类型决定上卷能力，时间维度提供粒度和窗口语义。](/images/ai-native-semantic-layer-runtime/slides/14-semantic-model-validation.webp)
+![语义模型校验：主键决定粒度，关系基数决定 join 安全性，表达式类型决定上卷能力，时间维度提供粒度和窗口语义。](/images/ai-native-semantic-layer-runtime/slides-zh/14-semantic-model-validation.webp)
 
 > QCon 2026 幻灯片 14. 语义模型解析与校验：错误尽量在编译期暴露
 
@@ -121,7 +119,7 @@ Dosi 的架构其实<strong>跟数据库的 Planner 非常相似</strong>，从 
 
 Semantic Model 中定义了 dataset 的<strong>主键、关联关系和基数</strong>，Planner 可以根据这些信息决定如何安全地生成 SQL。如果两个对象之间存在多条关联路径，比如 Flight 到 Airport 可以通过出发机场、到达机场或者 Route 关联，系统会<strong>明确返回所有候选路径</strong>，而不是猜测其中一条。
 
-![关联路径选择：Flight 到 Airport 有四条路径——departs_from、arrives_at、follows_route.origin 和 follows_route.destination；规划器返回 ambiguous_join_path 和四个候选。](/images/ai-native-semantic-layer-runtime/slides/15-join-path-selection.webp)
+![关联路径选择：Flight 到 Airport 有四条路径——departs_from、arrives_at、follows_route.origin 和 follows_route.destination；规划器返回 ambiguous_join_path 和四个候选。](/images/ai-native-semantic-layer-runtime/slides-zh/15-join-path-selection.webp)
 
 > QCon 2026 幻灯片 15. 关联路径选择：歧义是错误，不是猜测
 
@@ -129,7 +127,7 @@ Semantic Model 中定义了 dataset 的<strong>主键、关联关系和基数</s
 
 对于多个事实表的指标组合，Planner 会<strong>先在各自的粒度上完成聚合</strong>，再对齐粒度进行 JOIN，从而避免 fan-out。<strong>无法保证正确性的查询就直接拒绝</strong>，返回结构化错误。
 
-![聚合规划的三种做法：单粒度直接聚合，按各自粒度拆成 CTE 对齐后再合并，或用 fan_out_risk 拒绝；右侧是 delay 与 passengers 的示例 SQL。](/images/ai-native-semantic-layer-runtime/slides/16-grain-fanout-planning.webp)
+![聚合规划的三种做法：单粒度直接聚合，按各自粒度拆成 CTE 对齐后再合并，或用 fan_out_risk 拒绝；右侧是 delay 与 passengers 的示例 SQL。](/images/ai-native-semantic-layer-runtime/slides-zh/16-grain-fanout-planning.webp)
 
 > QCon 2026 幻灯片 16. 聚合规划：粒度与 fan-out 的三条出路
 
@@ -137,7 +135,7 @@ Semantic Model 中定义了 dataset 的<strong>主键、关联关系和基数</s
 
 不同的指标有不同的数学性质，SUM、COUNT 是可加的，AVG 可以通过 SUM/COUNT 重构，COUNT DISTINCT 则通常需要回到原始数据重新计算。这些能力<strong>可以从指标表达式中推导出来</strong>，让 Agent 在上卷、下钻、归因之前就<strong>知道哪些操作是合法的</strong>。
 
-![指标代数：additive、rollupable、reconstructible、opaque 四种指标类型，以及由语义 IR 推导的 summable、rollup-safe、attributable、forecastable 能力。](/images/ai-native-semantic-layer-runtime/slides/17-metric-algebra.webp)
+![指标代数：additive、rollupable、reconstructible、opaque 四种指标类型，以及由语义 IR 推导的 summable、rollup-safe、attributable、forecastable 能力。](/images/ai-native-semantic-layer-runtime/slides-zh/17-metric-algebra.webp)
 
 > QCon 2026 幻灯片 17. 指标代数：这个指标能不能这样用？
 
@@ -147,7 +145,7 @@ Semantic Model 中定义了 dataset 的<strong>主键、关联关系和基数</s
 
 这样不仅能<strong>降低维护成本</strong>，也能让 Agent 更容易找到正确的指标，并<strong>通过血缘完成多层次的分析</strong>。
 
-![紧凑的参数化指标树与指标膨胀对比；五个窗口一次请求的耗时对比：Dosi 12ms、MetricFlow 220ms、Cube 1,920ms。](/images/ai-native-semantic-layer-runtime/slides/18-compact-metrics.webp)
+![紧凑的参数化指标树与指标膨胀对比；五个窗口一次请求的耗时对比：Dosi 12ms、MetricFlow 220ms、Cube 1,920ms。](/images/ai-native-semantic-layer-runtime/slides-zh/18-compact-metrics.webp)
 
 > QCon 2026 幻灯片 18. 我们不需要几千个指标
 
@@ -162,7 +160,7 @@ Semantic Model 中定义了 dataset 的<strong>主键、关联关系和基数</s
 - <strong>1920ms</strong> — Cube
 
 
-![Agent 高频调用的工程取舍：Dosi、MetricFlow、Cube 的 benchmark 表，以及语义层和数据库的职责划分。](/images/ai-native-semantic-layer-runtime/slides/19-agent-call-tradeoffs.webp)
+![Agent 高频调用的工程取舍：Dosi、MetricFlow、Cube 的 benchmark 表，以及语义层和数据库的职责划分。](/images/ai-native-semantic-layer-runtime/slides-zh/19-agent-call-tradeoffs.webp)
 
 > QCon 2026 幻灯片 19. 面向 Agent 高频调用的工程取舍
 
@@ -176,15 +174,15 @@ Semantic Model 中定义了 dataset 的<strong>主键、关联关系和基数</s
 
 我们为 Dosi 提供了 <strong>CLI、MCP、Python 和 API</strong> 接口，核心工具主要包括指标发现（list/describe）、SQL 编译、指标查询（query）、明细查询（select）、归因（attribute）和校验。
 
-![一个问题 = 6–11 次调用：discover、compile、execute、validate 四组工具覆盖趋势、拆解、明细、归因和验证，共 14 个工具。](/images/ai-native-semantic-layer-runtime/slides/21-tool-map.webp)
+![一个问题 = 6–11 次调用：discover、compile、execute、validate 四组工具覆盖趋势、拆解、明细、归因和验证，共 14 个工具。](/images/ai-native-semantic-layer-runtime/slides-zh/21-tool-map.webp)
 
 > QCon 2026 幻灯片 21. 一个问题 = 6–11 次调用：工具如何覆盖完整分析过程
 
-![工具接口：输入指标、维度、过滤和时间范围，输出行、SQL、定义与错误；语义模型之外的场景，Agent 仍然可以写 SQL。](/images/ai-native-semantic-layer-runtime/slides/22-tool-interface.webp)
+![工具接口：输入指标、维度、过滤和时间范围，输出行、SQL、定义与错误；语义模型之外的场景，Agent 仍然可以写 SQL。](/images/ai-native-semantic-layer-runtime/slides-zh/22-tool-interface.webp)
 
 > QCon 2026 幻灯片 22. 工具接口：输入是语义，输出带证据，边界是特性
 
-![为什么在 Metrics Query 和 Detail Select 之间切换：聚合平面与明细平面共用同一语义模型，口径继承、粒度明确，字段名可以贴回下一次查询。](/images/ai-native-semantic-layer-runtime/slides/23-query-select-planes.webp)
+![为什么在 Metrics Query 和 Detail Select 之间切换：聚合平面与明细平面共用同一语义模型，口径继承、粒度明确，字段名可以贴回下一次查询。](/images/ai-native-semantic-layer-runtime/slides-zh/23-query-select-planes.webp)
 
 > QCon 2026 幻灯片 23. 为什么要在 Metrics Query 与 Detail Select 之间切换
 
@@ -208,25 +206,25 @@ Semantic Model 中定义了 dataset 的<strong>主键、关联关系和基数</s
 
 在我们的实现中，<strong>Ontology 最终仍然会映射到已有的 Semantic Model</strong>，由 Dosi 的 Planner 生成 SQL。这样可以<strong>最大程度复用已经构建好的指标体系</strong>，而不需要重新建立一个庞大且独立的本体系统。
 
-![连续分析：revenue → 归因 → 明细 → Customer 对象 → acquired_via Channel 关系 → 取消率指标；以及有无本体时的差别。](/images/ai-native-semantic-layer-runtime/slides/24-continuous-analysis.webp)
+![连续分析：revenue → 归因 → 明细 → Customer 对象 → acquired_via Channel 关系 → 取消率指标；以及有无本体时的差别。](/images/ai-native-semantic-layer-runtime/slides-zh/24-continuous-analysis.webp)
 
 > QCon 2026 幻灯片 24. 从指标到业务对象的连续分析
 
-![本体在加载期 lowering 到语义模型：对象→数据集，属性→维度，关系→角色名，值域→编译期校验，规则→路径等价表。](/images/ai-native-semantic-layer-runtime/slides/25-ontology-lowering.webp)
+![本体在加载期 lowering 到语义模型：对象→数据集，属性→维度，关系→角色名，值域→编译期校验，规则→路径等价表。](/images/ai-native-semantic-layer-runtime/slides-zh/25-ontology-lowering.webp)
 
 > QCon 2026 幻灯片 25. Ontology 如何参与查询执行：lowering 到语义模型
 
-![describe、explain 和概念路径三个新增的本体工具面：约 300–500 token 的概念视图、两个概念之间的所有命名路径，以及可在 select/query 中使用的概念路径。](/images/ai-native-semantic-layer-runtime/slides/26-describe-explain-paths.webp)
+![describe、explain 和概念路径三个新增的本体工具面：约 300–500 token 的概念视图、两个概念之间的所有命名路径，以及可在 select/query 中使用的概念路径。](/images/ai-native-semantic-layer-runtime/slides-zh/26-describe-explain-paths.webp)
 
 > QCon 2026 幻灯片 26. describe / explain / 概念路径：三个新增的工具面
 
 — Ontology：构建在语义层之上，提升确定性
 
-![结构化错误合同：code、candidates、suggested_retry，以及 unknown_metric 和 fan_out_risk 两个示例；四类错误码包括 value_not_in_domain。](/images/ai-native-semantic-layer-runtime/slides/27-error-contract.webp)
+![结构化错误合同：code、candidates、suggested_retry，以及 unknown_metric 和 fan_out_risk 两个示例；四类错误码包括 value_not_in_domain。](/images/ai-native-semantic-layer-runtime/slides-zh/27-error-contract.webp)
 
 > QCon 2026 幻灯片 27. 从失败中恢复：结构化错误合同
 
-![归因作为工具：term_wise、mix_shift、factor_shapley 三种方法；West 贡献了 71.5% 的收入下降，取消率从 8.2% 升到 27.9%。](/images/ai-native-semantic-layer-runtime/slides/28-attribution-tool.webp)
+![归因作为工具：term_wise、mix_shift、factor_shapley 三种方法；West 贡献了 71.5% 的收入下降，取消率从 8.2% 升到 27.9%。](/images/ai-native-semantic-layer-runtime/slides-zh/28-attribution-tool.webp)
 
 > QCon 2026 幻灯片 28. 归因作为一个工具：方法随指标类型，结果对总量对账
 
@@ -238,15 +236,15 @@ Semantic Model 中定义了 dataset 的<strong>主键、关联关系和基数</s
 
 Agent 首先查询 revenue，发现收入从 Q1 的 972 万美元下降到 Q2 的 797 万美元，<strong>降幅 18%</strong>。接着按照 Region 和 Category 拆分，通过归因工具发现 <strong>West 区域贡献了 71.5% 的下降</strong>。进一步查询明细后，发现这个区域的<strong>订单取消率从 8.2% 上升到了 27.9%</strong>，最后通过 SQL 和归因结果对账，验证了整个分析链路。
 
-![构建案例所需的语义上下文：Schema、历史 SQL、指标平台和业务文档；抽取→校验→合并，再由人确认业务口径。](/images/ai-native-semantic-layer-runtime/slides/30-building-semantic-context.webp)
+![构建案例所需的语义上下文：Schema、历史 SQL、指标平台和业务文档；抽取→校验→合并，再由人确认业务口径。](/images/ai-native-semantic-layer-runtime/slides-zh/30-building-semantic-context.webp)
 
 > QCon 2026 幻灯片 30. 构建案例所需的语义上下文
 
-![完整分析链：7 次工具调用、0 条手写 SQL、0 次原样重试，归因分段对账通过。](/images/ai-native-semantic-layer-runtime/slides/31-full-analysis-chain.webp)
+![完整分析链：7 次工具调用、0 条手写 SQL、0 次原样重试，归因分段对账通过。](/images/ai-native-semantic-layer-runtime/slides-zh/31-full-analysis-chain.webp)
 
 > QCon 2026 幻灯片 31. 完整分析链路：「收入为什么下降？」
 
-![三条实现路径对比：直接生成 SQL、仅指标查询接口、完整 Semantic Runtime；同一个五步任务上的错误发现时机不同。](/images/ai-native-semantic-layer-runtime/slides/32-three-paths-compared.webp)
+![三条实现路径对比：直接生成 SQL、仅指标查询接口、完整 Semantic Runtime；同一个五步任务上的错误发现时机不同。](/images/ai-native-semantic-layer-runtime/slides-zh/32-three-paths-compared.webp)
 
 > QCon 2026 幻灯片 32. 三条实现路径对照：看不见的错误，更少的 Token 和更快的速度
 
@@ -262,11 +260,11 @@ Agent 首先查询 revenue，发现收入从 Q1 的 972 万美元下降到 Q2 �
 
 我越来越这样觉得。相比把成千上万条 SQL 全部交给模型理解，通过<strong>少量原子指标、组合规则和业务关系</strong>构建出来的语义体系，<strong>更容易被 Agent 消费，也更容易维护和验证</strong>。
 
-![ethereum_chain_health 的指标血缘图：4 张物理表 → 5 个数据集 → 15 个原子指标 → 50 个派生指标，74 个节点、89 条边。](/images/ai-native-semantic-layer-runtime/slides/33-metric-lineage-compression.webp)
+![ethereum_chain_health 的指标血缘图：4 张物理表 → 5 个数据集 → 15 个原子指标 → 50 个派生指标，74 个节点、89 条边。](/images/ai-native-semantic-layer-runtime/slides-zh/33-metric-lineage-compression.webp)
 
 > QCon 2026 幻灯片 33. 指标体系是数据的压缩：少量原子指标，组合出深度归因
 
-![语义层之上的 Ontology：概念映射、派生规则与命名的 Flight–Airport 关系；flight 示例有 9 个概念和 11 条关系。](/images/ai-native-semantic-layer-runtime/slides/34-ontology-on-semantic-layer.webp)
+![语义层之上的 Ontology：概念映射、派生规则与命名的 Flight–Airport 关系；flight 示例有 9 个概念和 11 条关系。](/images/ai-native-semantic-layer-runtime/slides-zh/34-ontology-on-semantic-layer.webp)
 
 > QCon 2026 幻灯片 34. Ontology：构建在语义层之上，提升确定性
 
@@ -294,7 +292,7 @@ Agent 首先查询 revenue，发现收入从 Q1 的 972 万美元下降到 Q2 �
 - <strong>[Dosi](https://dosi.datus.ai/)</strong>
 - <strong>[Apache Ossie](https://ossie.apache.org/)</strong>
 
-![三句总结：语义层是 Data Agent 的共识，Semantic Runtime 编译正确的 SQL，Ontology 是语义层之上的业务导航。](/images/ai-native-semantic-layer-runtime/slides/35-closing-statements.webp)
+![三句总结：语义层是 Data Agent 的共识，Semantic Runtime 编译正确的 SQL，Ontology 是语义层之上的业务导航。](/images/ai-native-semantic-layer-runtime/slides-zh/35-closing-statements.webp)
 
 > QCon 2026 幻灯片 35. 总结：AI Native Semantic Layer 的三句话
 
