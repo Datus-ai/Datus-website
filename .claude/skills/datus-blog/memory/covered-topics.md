@@ -1252,3 +1252,4 @@ land on the new article by design.
 - Scope: field-guide adaptation of Harrison Zhao's NEXT QUERY 2026 talk; concepts, mappings, value rules, role equivalences and StarRocks execution.
 - Validation: blog check 14 pass / 0 warn / 0 fail; build, prerender, blog build, SEO and browser checks passed.
 - PR: https://github.com/Datus-ai/Datus-website/pull/237 — draft.
+- Added three screenshots from the recorded NEXT QUERY 2026 talk and aligned the Dosi metrics with the slide (60 MB, 16 dialects at recording; current list 20).

@@ -22,6 +22,10 @@ Ask an agent the same business question twice and it can return two different nu
 
 At NEXT QUERY 2026, Datus AI co-founder Harrison Zhao described how a semantic layer and an ontology on top of it change that picture for agents running on StarRocks. This article follows the engineering ideas behind that <a href="https://youtu.be/fZBGHgwJQWw" rel="nofollow noopener">recorded talk</a>: what the semantic layer fixes, where an ontology adds another kind of control, and how the pieces execute on StarRocks.
 
+![Harrison Zhao, founder of Datus AI, introduces Building an Ontology on StarRocks in the recorded NEXT QUERY 2026 talk. A speaker card on the left shows his name and session title.](/images/ontology-on-starrocks/talk/harrison-zhao-opening-frame.webp)
+
+> Screenshot from the recorded talk: Harrison Zhao introduces “Building an Ontology on StarRocks”.
+
 For the general architecture of a semantic-layer-based ontology, see [Semantic-Layer-Based Ontology: Agent Context on Apache Ossie](/blog/semantic-layer-based-ontology/). This article focuses on the concrete controls and the warehouse runtime.
 
 ## TL;DR
@@ -108,9 +112,17 @@ The ontology tells the runtime which relationships and grains a question needs. 
 
 **Materialized views do not need a new store.** The runtime emits stable select-project-join-group-by SQL that can be turned into a `CREATE MATERIALIZED VIEW` statement on StarRocks. That lets the warehouse's own materialized-view capability hold any precomputation. The semantic layer does not introduce a Cube-like store, duplicate aggregates or an embedded RAG index. The query engine remains the place where data is shaped and optimized.
 
+![A talk slide titled “AI-native #4 — No cube, no pre-aggregation, no embedded RAG”. Its three panels say there is no pre-aggregation store, a catalog beats a vector search, and retrieval stays upstairs.](/images/ontology-on-starrocks/talk/no-cube-no-rag-slide.webp)
+
+> A talk slide making the same point as the paragraph above: no extra pre-aggregation store and no embedded RAG.
+
 The plan shapes benefit from this. A rolling window over a ratio may become a window clause; nested metrics may become nested CTEs. Those are ordinary constructs for StarRocks's cost-based optimizer to rewrite. The talk notes that a pre-aggregation layer with its own storage can add `DISTINCT` clauses that block those optimizations. Keeping the plan in plain SQL avoids that cost.
 
-These properties also matter for a second reason: an agent calls a semantic layer several times in one loop. A warehouse that executes common joins in sub-second time sets a high bar for the compiler. The talk contrasts earlier Python implementations — where compiling a complex YAML model could take seconds — with a small Rust runtime. Dosi, the semantic runtime described in the talk, is distributed as a single static binary of about 16 MB with no runtime dependencies, supports 20 SQL dialects, and exposes the same engine through CLI, REST, MCP and Python. The form factor shortens the path from a validated model to generated SQL for an agent.
+These properties also matter for a second reason: an agent calls a semantic layer several times in one loop. A warehouse that executes common joins in sub-second time sets a high bar for the compiler. The talk contrasts earlier Python implementations — where compiling a complex YAML model could take seconds — with a small Rust runtime. Dosi, the semantic runtime described in the talk, is distributed as a single static Rust binary with no runtime dependencies. The talk slide puts it at 60 MB and 16 SQL dialects; the current connector list covers 20. The same engine is exposed through CLI, REST/Arrow, MCP and Python. The form factor shortens the path from a validated model to generated SQL for an agent.
+
+![A talk slide titled “A spec is not enough. So we built Dosi.” It lists a 60 MB Rust static binary, 16 SQL dialects and four interfaces: CLI, REST/Arrow, MCP and Python.](/images/ontology-on-starrocks/talk/a-spec-is-not-enough-dosi-slide.webp)
+
+> The talk's Dosi slide: the runtime is a single Rust binary, and the geometry of the interface is the point.
 
 ## Where the ontology sits in the data stack
 
