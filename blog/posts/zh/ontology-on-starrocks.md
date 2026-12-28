@@ -2,7 +2,7 @@
 title: "如何在 StarRocks 上为 AI Agent 构建本体"
 description: "StarRocks 上的本体为 AI Agent 把指标变成业务概念、规则和关系路径。了解其中的模型、查询与物化视图。"
 lastmod: 2026-12-25
-heroImageAlt: "中央加号周围环绕着层层嵌套的圆角图层，一幅为在 StarRocks 上构建本体而作的编辑插画。"
+heroImageAlt: "深炭色背景上，象牙白与紫色概念节点从层叠的语义层数据块上升起，构成一幅象征在 StarRocks 上构建本体的编辑插画。"
 ---
 
 # 如何在 StarRocks 上为 AI Agent 构建本体
