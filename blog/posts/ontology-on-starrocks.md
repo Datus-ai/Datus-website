@@ -22,9 +22,7 @@ Ask an agent the same business question twice and it can return two different nu
 
 At NEXT QUERY 2026, Datus AI co-founder Harrison Zhao described how a semantic layer and an ontology on top of it change that picture for agents running on StarRocks. This article follows the engineering ideas behind that <a href="https://youtu.be/fZBGHgwJQWw" rel="nofollow noopener">recorded talk</a>: what the semantic layer fixes, where an ontology adds another kind of control, and how the pieces execute on StarRocks.
 
-![Title slide for Harrison Zhao’s NEXT QUERY 2026 talk, Building an Ontology on StarRocks. It names Harrison Zhao, co-founder of Datus AI.](/images/ontology-on-starrocks/slides/01-building-an-ontology-on-starrocks.webp)
-
-> NEXT QUERY 2026 slide 1. Building an Ontology on StarRocks
+<div style="position:relative;aspect-ratio:16/9;margin:1.5rem 0"><iframe src="https://www.youtube.com/embed/fZBGHgwJQWw" title="Harrison Zhao: Building an Ontology on StarRocks at NEXT QUERY 2026" loading="lazy" style="position:absolute;width:100%;height:100%;border:0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
 
 For the general architecture of a semantic-layer-based ontology, see [Semantic-Layer-Based Ontology: Agent Context on Apache Ossie](/blog/semantic-layer-based-ontology/). This article focuses on the concrete controls and the warehouse runtime.
 
