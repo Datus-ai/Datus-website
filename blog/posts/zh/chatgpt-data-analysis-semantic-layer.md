@@ -73,7 +73,9 @@ ChatGPT 所在的工作区需要能够连接语义查询工具，用户也要有
 <p>下载 <a href="/examples/data-ontology-example/northstar-ontology-example.zip" download>Northstar 示例包（ZIP）</a>，解压到新文件夹。先为 Python 3 安装 <code>duckdb</code> 包，再按<a href="https://dosi.datus.ai/install/">安装指南</a>配置 <a href="https://github.com/Datus-ai/dosi-dist/releases/tag/v0.2.2">DOSI CLI 0.2.2</a>，确保能在终端运行 <code>dosi</code>。</p>
 
 ```northstar-prompt
-@Data 请用 Northstar 的模拟数据查出符合 Premier A 条件的客户。示例包：
+@Data 如果当前会话可以使用 Data，请直接开始下面的分析。如果还没安装，请先指导我打开插件目录（Plugins），找到 Data，点击「安装插件」（Install plugin），再提醒我回到会话选择 Data。如果工作区限制安装，请告诉我需要向管理员申请什么权限。等 Data 可用后再开始。
+
+请用 Northstar 的模拟数据查出符合 Premier A 条件的客户。示例包：
 https://datus.ai/examples/data-ontology-example/northstar-ontology-example.zip
 
 如果当前工作区已获准访问我的本地终端和示例目录，请直接在本地开始。进入刚解压的 northstar-ontology-example 文件夹（内含 README.txt），用 DOSI CLI 0.2.2 和已安装 duckdb 包的 Python 3 依次运行：
@@ -83,7 +85,8 @@ python3 verify.py --db northstar.duckdb
 如果没有这些权限，请指导我在本地终端完成上述步骤，等脚本显示 PASS 后，提醒我上传刚生成的 verification.json。请根据其中的 eligible_query 结果列出每位入选客户的姓名、贡献利润、合格订单数和订单退货率，并注明查询依据。
 ```
 
-<p>如果链接打不开，请在自己的 ChatGPT Work 或 Codex 工作区新建会话。从会话的可用工具中选择 Data。如果输入框为空，可以复制上面的提示词，也可以手动选取整段文字，粘贴后再发送。仅粘贴 <code>@Data</code> 不会启用插件。<a href="https://help.openai.com/en/articles/20001518-using-the-data-plugin-in-chatgpt-work-and-codex" rel="nofollow noopener">查看工作区 Data 配置指南</a>。</p>
+<p>第一次使用 Data？打开插件目录（Plugins），选择 Data，点击<strong>「安装插件」（Install plugin）</strong>。如果工作区限制安装，请联系管理员为你的角色开放 Data。<a href="https://help.openai.com/en/articles/20001518-using-the-data-plugin-in-chatgpt-work-and-codex" rel="nofollow noopener">查看 OpenAI 安装指南</a>。</p>
+<p>如果链接打不开，请在 ChatGPT Work 或 Codex 中新建会话，选择 Data。若输入框为空，复制上面的提示词并粘贴即可。</p>
 </section>
 
 DOSI 的 <a href="https://dosi.datus.ai/mcp/" rel="nofollow noopener">MCP 参考文档</a>列出了查找、预览和执行查询的工具。Agent 可以先找到指标或数据集，读懂定义，再发起支持的查询。如果配置了本体，概念描述和关系路径还可以帮助 Agent 判断问题涉及哪种关联。审阅者可以分别核对模型、查询和返回结果。
