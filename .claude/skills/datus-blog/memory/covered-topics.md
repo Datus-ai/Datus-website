@@ -1268,3 +1268,35 @@ land on the new article by design.
 - Validation: blog check 14 pass / 0 warn / 0 fail; build, prerender, blog build, SEO and browser checks passed.
 - PR: https://github.com/Datus-ai/Datus-website/pull/237 — draft.
 - Inserted 20 content slides from the official NEXT QUERY 2026 deck (slides 2–21; thank-you omitted), replacing the title slide image with an embedded YouTube video; aligned the Dosi metrics with the slide (60 MB, 16 dialects at recording; current list 20).
+
+### semantic-model-validation
+- Title: Semantic Model Validation: Does the Warehouse Agree?
+- Article: /blog/semantic-model-validation/
+- Category: Semantic Layer. Date: 2026-12-28.
+- Type: Tutorial. PR: https://github.com/Datus-ai/Datus-website/pull/239 — draft.
+- Scope: Dosi 0.2.3 fact probe; model key claims (unique, NOT NULL, foreign key) checked against the warehouse; evidence labels, facts file, validate --facts, narrow --apply, limits and CI.
+- Validation: blog check 14 pass / 0 warn / 0 fail; build, prerender, blog build, SEO and browser checks passed. Reciprocal link from semantic-layer-requirements.
+
+### semantic-layer-query-planner
+- Title: Semantic Layer Query Planner: How Dosi Writes Native SQL
+- Article: /blog/semantic-layer-query-planner/
+- Category: Semantic Layer. Date: 2026-12-28.
+- Type: Research. PR: https://github.com/Datus-ai/Datus-website/pull/240 — draft.
+- Scope: Dosi 0.2.3 new default query planner; warehouse-native planning, relationship graph and fan-out protection, grain/filter/window rules, stable errors, explain, legacy coverage and upgrade checks.
+- Validation: blog check 14 pass / 0 warn / 0 fail; build, prerender, blog build, SEO and browser checks passed. Reciprocal link from first-native-apache-ossie-engine.
+
+### ossie-expression-sql
+- Title: Apache Ossie 0.3: expression.sql for Portable Metrics
+- Article: /blog/ossie-expression-sql/
+- Category: Semantic Layer. Date: 2026-12-28.
+- Type: Research. PR: https://github.com/Datus-ai/Datus-website/pull/241 — draft.
+- Scope: Apache Ossie 0.3.0.dev0 read by Dosi 0.2.3; expression.sql, nonportable_dialects, dataset-scoped metrics and AGG(dataset.metric), parser limits, authoring contract, in-place upgrade.
+- Validation: blog check 14 pass / 0 warn / 0 fail; build, prerender, blog build, SEO and browser checks passed. Reciprocal link from what-is-semantic-model. 0.3 sample model validated with local dosi.
+
+### dosi-workload-check
+- Title: Dosi Workload Check: Can Your Semantic Model Match Your SQL?
+- Article: /blog/dosi-workload-check/
+- Category: Semantic Layer. Date: 2026-12-28.
+- Type: Tutorial. PR: https://github.com/Datus-ai/Datus-website/pull/242 — draft.
+- Scope: Dosi 0.2.3 workload check; four verdicts, generated YAML, equivalence fields, --execute and --facts, reader limits, migration workflow.
+- Validation: blog check 14 pass / 0 warn / 0 fail; build, prerender, blog build, SEO and browser checks passed. Reciprocal link from sql-was-never-the-hard-part.
