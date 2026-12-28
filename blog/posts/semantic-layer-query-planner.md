@@ -5,6 +5,8 @@ showHeroDescription: false
 author: "Evan Paul"
 date: 2026-12-28
 lastmod: 2026-12-28
+heroImage: "/images/semantic-layer-query-planner/cover-generated.webp"
+heroImageAlt: "Editorial illustration: a purple query node branches into four SQL dialect panels on a charcoal background, representing Dosi's query planner."
 head:
   - - meta
     - name: keywords

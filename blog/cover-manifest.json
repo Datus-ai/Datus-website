@@ -556,7 +556,7 @@
     "source": "reused"
   },
   "semantic-layer-query-planner": {
-    "image": "/images/semantic-layer-query-planner/editorial-cover.svg",
-    "source": "generated-flat-svg"
+    "image": "/images/semantic-layer-query-planner/cover-generated.webp",
+    "source": "reused"
   }
 }
