@@ -554,5 +554,9 @@
   "ontology-on-starrocks": {
     "image": "/images/ontology-on-starrocks/editorial-cover.svg",
     "source": "reused"
+  },
+  "semantic-layer-query-planner": {
+    "image": "/images/semantic-layer-query-planner/editorial-cover.svg",
+    "source": "generated-flat-svg"
   }
 }
