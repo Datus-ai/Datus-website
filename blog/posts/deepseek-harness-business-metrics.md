@@ -2,6 +2,9 @@
 title: "How to Use DeepSeek Harness With Your Team’s Metrics"
 description: "Connect DeepSeek Harness to Datus Studio to find a shared metric, check its business rules and test how a change in policy affects a result in a local example."
 showHeroDescription: false
+heroImage: "/images/deepseek-harness-business-metrics/cover.jpg"
+heroImageAlt: "A blue whale holds a violet lens over a ledger, bringing one row of business metrics into focus."
+heroLayout: stacked
 author: "Evan Paul"
 date: 2026-12-28
 lastmod: 2026-12-28
