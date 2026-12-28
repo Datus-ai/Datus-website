@@ -68,7 +68,7 @@ md.renderer.rules.fence = (tokens, index, options, env, renderer) => {
   const zh = env.locale === "zh";
   const copyButton = `<button type="button" hidden data-copy-prompt>${zh ? "复制提示词" : "Copy prompt"}</button>`;
   const actions = harness
-    ? `${copyButton}<a href="dsh://open">Open DeepSeek Harness on Mac</a>`
+    ? `${copyButton}<a data-harness-launch href="https://dosi.datus.ai/agents/deepseek-harness/">DeepSeek Harness setup guide</a>`
     : `<a href="https://chatgpt.com/?q=${encodeURIComponent(prompt)}" target="_blank" rel="noopener noreferrer">${zh ? "打开 ChatGPT" : "Open ChatGPT"} ↗</a>${copyButton}`;
   return `<div class="northstar-actions">
   ${actions}

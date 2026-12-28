@@ -34,7 +34,7 @@ For a definition maintained by your team, open **Dosi → Datus Studio** in Harn
 
 <section id="try-harness" class="northstar-cta" aria-labelledby="harness-prompt-title">
 <h3 id="harness-prompt-title">Find the metric your team already uses</h3>
-<p>Copy this into a session in the connected Harness profile. Replace “net sales” with the name from your own report. On macOS, the open button brings the installed desktop app forward. If you use Harness in a browser, paste it in your existing tab.</p>
+<p>Copy this into a session in the connected Harness profile. Replace “net sales” with the name from your own report. Paste the prompt into your installed desktop app or an existing Harness browser tab. New to Harness? Follow the <a href="https://dosi.datus.ai/agents/deepseek-harness/">plugin setup guide</a> first.</p>
 
 ```harness-prompt
 Using my Datus Studio connection, call get_current_user to confirm the Studio server. Ask me which workspace or project to use if there is more than one. Find the published metric my team calls “net sales.” Show its exact name, reporting date, treatment of refunds and exclusions, and where you found the definition. Mark any rule the model does not specify. If there are multiple matches, show the difference and let me choose. Stop after reading the definition.
