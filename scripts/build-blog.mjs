@@ -62,12 +62,16 @@ md.use(anchor, { permalink: anchor.permalink.headerLink() });
 const defaultFence = md.renderer.rules.fence;
 md.renderer.rules.fence = (tokens, index, options, env, renderer) => {
   const token = tokens[index];
-  if (token.info !== "northstar-prompt") return defaultFence(tokens, index, options, env, renderer);
+  const harness = token.info === "harness-prompt";
+  if (!harness && token.info !== "northstar-prompt") return defaultFence(tokens, index, options, env, renderer);
   const prompt = token.content.trim();
   const zh = env.locale === "zh";
+  const copyButton = `<button type="button" hidden data-copy-prompt>${zh ? "复制提示词" : "Copy prompt"}</button>`;
+  const actions = harness
+    ? `${copyButton}<a data-harness-launch hidden href="dsh://open">Open DeepSeek Harness</a>`
+    : `<a href="https://chatgpt.com/?q=${encodeURIComponent(prompt)}" target="_blank" rel="noopener noreferrer">${zh ? "打开 ChatGPT" : "Open ChatGPT"} ↗</a>${copyButton}`;
   return `<div class="northstar-actions">
-  <a href="https://chatgpt.com/?q=${encodeURIComponent(prompt)}" target="_blank" rel="noopener noreferrer">${zh ? "打开 ChatGPT" : "Open ChatGPT"} ↗</a>
-  <button type="button" hidden data-copy-prompt>${zh ? "复制提示词" : "Copy prompt"}</button>
+  ${actions}
   <span role="status" data-copied="${zh ? "已复制" : "Copied"}" data-selected="${zh ? "已选中提示词，请手动复制。" : "Prompt selected. Copy it manually."}"></span>
 </div>
 <pre class="northstar-prompt">${esc(prompt)}</pre>`;
@@ -87,7 +91,7 @@ const CATEGORIES = [
   { label: "What is Datus", description: "Start here — the problem, the product, and the thesis behind it.",
     slugs: ["cursor-for-data-engineering", "meet-the-general-chat-agent", "meet_datus", "agentic-data-stack", "welcome"] },
   { label: "Data Engineering Agent", description: "The category, the comparisons, and how to build with one — our core cluster.",
-    slugs: ["local-vs-remote-mcp-for-business-data", "sql-was-never-the-hard-part", "what-is-data-engineering-agent-2026", "what-is-data-engineering-agent",
+    slugs: ["deepseek-harness-business-metrics", "local-vs-remote-mcp-for-business-data", "sql-was-never-the-hard-part", "what-is-data-engineering-agent-2026", "what-is-data-engineering-agent",
       "contextual-data-engineering", "best-data-engineering-agents-2026", "open-source-data-engineering-agents",
       "build-your-first-data-engineering-agent", "data-engineering-agent-vs-claude-code",
       "data-engineering-agent-vs-sql-copilot", "one-person-data-team", "context-engine-data-engineering-agent-accuracy",

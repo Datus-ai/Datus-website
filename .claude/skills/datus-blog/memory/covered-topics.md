@@ -1275,3 +1275,8 @@ land on the new article by design.
 - Category: Agentic Analytics. Date: 2026-12-28.
 - Scope: Return a workbook from Excel or Google Sheets to Perplexity Computer, compare versions and reconcile a January renewal forecast.
 - PR: https://github.com/Datus-ai/Datus-website/pull/244 — draft.
+
+### deepseek-harness-business-metrics
+- Article: /blog/deepseek-harness-business-metrics/
+- Scope: Find a shared metric from DeepSeek Harness using Studio sign-in and reproduce a local policy comparison.
+- Category: Data Engineering Agent. Date: 2026-12-28.
