@@ -59,6 +59,7 @@ Try this with a number your team already publishes. Pick one closed month. Have 
 
 ## Related articles
 
+- [Find your team’s metrics in DeepSeek Harness](/blog/deepseek-harness-business-metrics/)
 - [DOSI as a semantic layer for agents over MCP](/blog/dosi-mcp-semantic-layer-for-agents/)
 - [ChatGPT data analysis with a semantic layer](/blog/chatgpt-data-analysis-semantic-layer/)
 - [Claude Code integration](/integrations/claude-code/)
