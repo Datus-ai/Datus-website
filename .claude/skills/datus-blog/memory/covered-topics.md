@@ -1259,3 +1259,12 @@ land on the new article by design.
 - Category: Product & Insight
 - PR: https://github.com/Datus-ai/Datus-website/pull/229   Status: open draft, based on #228
 - Date: 2026-12-21
+
+### ontology-on-starrocks
+- Title: How to Build an Ontology on StarRocks for AI Agents
+- Article: /blog/ontology-on-starrocks/
+- Category: Semantic Layer. Date: 2026-12-25.
+- Scope: field-guide adaptation of Harrison Zhao's NEXT QUERY 2026 talk; concepts, mappings, value rules, role equivalences and StarRocks execution.
+- Validation: blog check 14 pass / 0 warn / 0 fail; build, prerender, blog build, SEO and browser checks passed.
+- PR: https://github.com/Datus-ai/Datus-website/pull/237 — draft.
+- Inserted 20 content slides from the official NEXT QUERY 2026 deck (slides 2–21; thank-you omitted), replacing the title slide image with an embedded YouTube video; aligned the Dosi metrics with the slide (60 MB, 16 dialects at recording; current list 20).
