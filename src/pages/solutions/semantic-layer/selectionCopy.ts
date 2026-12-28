@@ -14,7 +14,7 @@ const sources = [
 ];
 const en = {
  title:'When to choose DOSI',
- lead:'Choose DOSI when you want an independently usable runtime for compatible Apache Ossie definitions, inspectable SQL, and interfaces your agents can call. Evaluate the model, connector, and integration path together.',
+ lead:'DOSI is the semantic layer engine from Datus. It compiles metric requests from compatible Apache Ossie models into SQL you can inspect. Evaluate the model, connector and client together.',
  caption:'Selection criteria', products:['DOSI','Cube Core / Cube','MetricFlow / dbt Semantic Layer'],
  scope:'Reviewed 6 December 2026 against primary documentation. This compares runtimes and distinguishes their hosted services; it is not a performance benchmark.',
  rows:[
@@ -45,7 +45,7 @@ const en = {
  sourceLabel:'Primary documentation',sources,
 };
 export const SELECTION_COPY:Record<Locale,typeof en>={en,zh:{
- title:'什么情况下选择 DOSI',lead:'如果你希望独立运行兼容 Apache Ossie 定义的 Runtime、检查生成的 SQL，并让 Agent 通过接口调用语义执行能力，可以考虑 DOSI。评估时，应同时确认模型、数据源连接与下游接入方式。',
+ title:'什么情况下选择 DOSI',lead:'DOSI 是 Datus 的语义层引擎，能基于兼容的 Apache Ossie 模型，将指标请求编译为可检查的 SQL。选型时，请一起验证模型、数据源连接和客户端。',
  caption:'选型维度',products:en.products,scope:'依据官方资料核验于 2026 年 12 月 6 日。以下区分执行引擎与配套托管服务，不属于性能基准测试。',
  rows:[
  ['模型格式','兼容的 Apache Ossie YAML / JSON，以及已文档化的 DATUS 扩展。','Cube 语义模型：度量、维度、关联与访问规则。','通过 dbt YAML 定义语义模型与指标。'],

@@ -54,17 +54,17 @@ const databricks: EnginePageData = {
       setupLink: 'See the connection steps',
       facts: ['Apache Ossie definitions', 'Databricks SQL warehouse', 'MCP · API · CLI'],
       diagram: { label: 'How the pieces connect', input: 'Existing SQL + business rules', review: 'Team review', model: 'Apache Ossie model', access: 'Agents + apps · MCP / API / CLI', engine: 'DOSI', target: 'Databricks SQL warehouse', sql: 'Native SQL via Statement Execution API', result: 'Results return through DOSI to your tools', caption: 'Definitions live outside the warehouse; the configured Databricks SQL warehouse executes the query.' },
-      value: { eyebrow: 'Where Datus fits', heading: 'Two ways to give agents business context.', lead: 'Genie Ontology brings governed Unity Catalog semantics together with context inferred from Databricks assets. DOSI takes a different route: a team-reviewed Apache Ossie model sits outside the warehouse, and DOSI compiles metric requests into Databricks SQL.', items: [
+      value: { eyebrow: 'Where Datus fits', heading: 'Two ways to give agents business context.', lead: 'Unity Ontology (formerly Genie Ontology) helps agents find business definitions in Databricks. With Datus, your team can review metric definitions in Apache Ossie and use DOSI to compile compatible requests into Databricks SQL.', items: [
         { title: 'Review the metric once', body: 'Describe the dataset, metric expression, dimensions and relationships in an Apache Ossie model. Your team can review the definition before publishing it to agents or applications.' },
         { title: 'Use the tools your team already has', body: 'DOSI exposes compatible definitions through MCP, API and CLI interfaces. It does not require you to move the underlying Databricks tables into a new warehouse.' },
         { title: 'See the warehouse query', body: 'DOSI compiles the selected metric request to Databricks SQL and sends it to the SQL warehouse. Inspect the model, generated SQL and results in your workflow.' },
       ] },
       comparison: {
-        label: 'Databricks Genie Ontology and Datus/DOSI architecture comparison',
-        native: { title: 'Databricks + Genie Ontology', inputs: 'Unity Catalog Semantics + inferred context from queries, dashboards and agents', context: 'Genie Ontology', consumers: 'Genie One / Code / Agents · external agents via MCP', warehouse: 'Databricks SQL warehouse', note: 'Context is curated and inferred within the Databricks platform.' },
+        label: 'Databricks Unity Ontology and Datus/DOSI architecture comparison',
+        native: { title: 'Databricks + Unity Ontology', inputs: 'Metric views, Pages and context learned from queries and dashboards', context: 'Unity Ontology', consumers: 'Genie One / Code / Agents · external agents via MCP', warehouse: 'Databricks SQL warehouse', note: 'Agents retrieve context within Unity Catalog permissions.' },
         datus: { title: 'Databricks + Datus / DOSI', inputs: 'Team-reviewed Apache Ossie model', context: 'DOSI semantic layer', consumers: 'Agents and apps · MCP / API / CLI', warehouse: 'Databricks SQL warehouse', note: 'The semantic model is managed separately and can be reused with supported SQL backends.' },
-        caption: 'DOSI is a semantic layer, not an ontology product. Both paths use Databricks for query execution.',
-        sources: [{ label: 'DOSI Databricks connector docs', href: 'https://dosi.datus.ai/connectors/databricks/' }],
+        caption: 'For net revenue, check which refund rule the agent found and how the SQL applied it. Both paths shown here run queries on Databricks.',
+        sources: [{ label: 'Unity Ontology docs', href: 'https://docs.databricks.com/aws/en/unity-ontology/' }, { label: 'DOSI Databricks connector docs', href: 'https://dosi.datus.ai/connectors/databricks/' }],
       },
       example: { eyebrow: 'A concrete workflow', heading: 'From a reviewed metric to a warehouse query.', lead: 'Configure a SQL warehouse, validate your Apache Ossie model, then request a metric such as revenue by order status.', profile: 'dosi-connections.yaml', command: 'DOSI CLI · example request', note: 'The command requires your own validated model.yaml and a running SQL warehouse. This page does not execute a Databricks query or present fabricated results.' },
       steps: { eyebrow: 'Connect Databricks SQL', heading: 'Use a SQL warehouse as the execution endpoint.', lead: 'DOSI connects through the Databricks Statement Execution API. The connection needs a workspace host, SQL warehouse ID, token and appropriate catalog access.', items: [
@@ -78,7 +78,7 @@ const databricks: EnginePageData = {
       ] },
       faq: { heading: 'Databricks semantic layer FAQ', lead: 'The scope and setup details that matter before you connect.', items: [
         { q: 'Does DOSI replace Databricks SQL?', a: 'No. DOSI reads a compatible semantic model, compiles a metric request and sends SQL to the Databricks SQL warehouse you configure. Databricks executes the query.' },
-        { q: 'How does DOSI differ from Genie Ontology?', a: 'Genie Ontology combines governed Unity Catalog semantics with inferred context for Genie experiences and external agents via MCP. DOSI uses a separately managed, team-reviewed Apache Ossie semantic model to plan metric queries across supported SQL backends. DOSI is not an ontology product; on this page, Databricks remains the query engine.' },
+        { q: 'How does DOSI differ from Unity Ontology?', a: 'Unity Ontology brings together curated definitions and knowledge learned from Databricks assets. External agents can retrieve that context over MCP. DOSI plans metric queries from a reviewed Apache Ossie model and sends SQL to your Databricks warehouse. The SQL connection does not automatically import Unity Ontology Pages or snippets.' },
         { q: 'Can I reuse existing Databricks metric definitions?', a: 'Yes—start with exported definitions. Metric View YAML contains sources, dimensions or fields, measures, filters and joins. DESCRIBE TABLE EXTENDED <catalog.schema.metric_view> AS JSON exposes the YAML in view_text. SQL files and exported dashboard .lvdash.json files can also supply calculation evidence. Give these files and the relevant source schema to Datus Agent as context for drafting an Apache Ossie semantic model. Supported Metric View definitions can also use the Apache Ossie Databricks converter. Review mappings, calculation grain and unsupported features, then validate the model with DOSI and compare representative results in Databricks. This is a file-based conversion workflow, not automatic live synchronization.' },
       ] },
       resources: { heading: 'Explore the workflow', items: [
@@ -94,17 +94,17 @@ const databricks: EnginePageData = {
       setupLink: '查看连接步骤',
       facts: ['Apache Ossie 定义', 'Databricks SQL Warehouse', 'MCP · API · CLI'],
       diagram: { label: '各部分如何协作', input: '已有 SQL 与业务规则', review: '团队审核', model: 'Apache Ossie 模型', access: 'Agent 与应用 · MCP / API / CLI', engine: 'DOSI', target: 'Databricks SQL Warehouse', sql: '通过 Statement Execution API 发送原生 SQL', result: '结果经 DOSI 返回给工具', caption: '定义独立于数仓；由配置的 Databricks SQL Warehouse 执行查询。' },
-      value: { eyebrow: 'Datus 的作用', heading: '为 Agent 提供业务上下文的两种架构。', lead: 'Genie Ontology 结合 Unity Catalog 中治理过的语义，以及从 Databricks 资产推断的上下文。DOSI 则使用独立于数仓、由团队审核的 Apache Ossie 模型，并把指标请求编译为 Databricks SQL。', items: [
+      value: { eyebrow: 'Datus 的作用', heading: '为 Agent 提供业务上下文的两种架构。', lead: 'Unity Ontology（原名 Genie Ontology）帮助 Agent 在 Databricks 中查找业务定义。使用 Datus 时，团队可以在 Apache Ossie 模型中审核指标定义，再由 DOSI 将兼容的指标请求编译成 Databricks SQL。', items: [
         { title: '先审核指标定义', body: '在 Apache Ossie 模型中描述数据集、指标表达式、维度和关系。团队审核后，再供 Agent 或应用使用。' },
         { title: '沿用现有工具', body: 'DOSI 通过 MCP、API 和 CLI 提供兼容模型的访问方式。底层 Databricks 表无需迁入另一个数仓。' },
         { title: '看清执行过程', body: 'DOSI 将指标请求编译成 Databricks SQL，并发送给 SQL Warehouse。你可以在工作流中核查模型、SQL 和结果。' },
       ] },
       comparison: {
-        label: 'Databricks Genie Ontology 与 Datus/DOSI 架构对比',
-        native: { title: 'Databricks + Genie Ontology', inputs: 'Unity Catalog Semantics + 从查询、仪表板和 Agent 推断的上下文', context: 'Genie Ontology', consumers: 'Genie One / Code / Agents · 外部 Agent 可通过 MCP 访问', warehouse: 'Databricks SQL Warehouse', note: '在 Databricks 平台内治理并推断上下文。' },
+        label: 'Databricks Unity Ontology 与 Datus/DOSI 架构对比',
+        native: { title: 'Databricks + Unity Ontology', inputs: '指标视图、Pages 以及从查询和仪表板中学到的上下文', context: 'Unity Ontology', consumers: 'Genie One / Code / Agents · 外部 Agent 可通过 MCP 访问', warehouse: 'Databricks SQL Warehouse', note: 'Agent 在 Unity Catalog 的权限范围内获取上下文。' },
         datus: { title: 'Databricks + Datus / DOSI', inputs: '团队审核的 Apache Ossie 模型', context: 'DOSI 语义层', consumers: 'Agent 与应用 · MCP / API / CLI', warehouse: 'Databricks SQL Warehouse', note: '语义模型独立管理，并可在受支持的 SQL 后端复用。' },
-        caption: 'DOSI 是语义层，而不是本体产品；两条路径都由 Databricks 执行查询。',
-        sources: [{ label: 'DOSI Databricks 连接器文档', href: 'https://dosi.datus.ai/connectors/databricks/' }],
+        caption: '以净收入为例，先看 Agent 找到了哪条退款规则，再核对 SQL 如何扣除退款。图中两条路径都由 Databricks 执行查询。',
+        sources: [{ label: 'Unity Ontology 文档', href: 'https://docs.databricks.com/aws/en/unity-ontology/' }, { label: 'DOSI Databricks 连接器文档', href: 'https://dosi.datus.ai/connectors/databricks/' }],
       },
       example: { eyebrow: '具体流程', heading: '从审核过的指标到数仓查询。', lead: '配置 SQL Warehouse、验证 Apache Ossie 模型，再请求“按订单状态统计收入”等指标。', profile: 'dosi-connections.yaml', command: 'DOSI CLI · 示例请求', note: '命令需要你自己的、已验证的 model.yaml，以及正在运行的 SQL Warehouse。本页面没有执行 Databricks 查询，也没有展示虚构结果。' },
       steps: { eyebrow: '连接 Databricks SQL', heading: '由 SQL Warehouse 执行查询。', lead: 'DOSI 通过 Databricks Statement Execution API 连接。需要工作空间主机名、SQL Warehouse ID、令牌及相应的数据访问权限。', items: [
@@ -118,7 +118,7 @@ const databricks: EnginePageData = {
       ] },
       faq: { heading: 'Databricks 语义层常见问题', lead: '连接前需要了解的范围与配置。', items: [
         { q: 'DOSI 会取代 Databricks SQL 吗？', a: '不会。DOSI 读取兼容的语义模型、编译指标请求，并将 SQL 发送到你配置的 Databricks SQL Warehouse；查询仍由 Databricks 执行。' },
-        { q: 'DOSI 与 Genie Ontology 有什么区别？', a: 'Genie Ontology 结合 Unity Catalog 中治理过的语义和推断的上下文，供 Genie 体验及通过 MCP 接入的外部 Agent 使用。DOSI 则使用独立管理、由团队审核的 Apache Ossie 语义模型，在受支持的 SQL 后端规划指标查询。DOSI 不是本体产品；在本页面的架构中，Databricks 仍负责执行查询。' },
+        { q: 'DOSI 与 Unity Ontology 有什么区别？', a: 'Unity Ontology 汇集团队维护的定义和从 Databricks 资产中学到的知识。外部 Agent 可以通过 MCP 获取这些上下文。DOSI 根据团队审核过的 Apache Ossie 模型规划指标查询，再把 SQL 发送给 Databricks 数仓。连接数仓不会自动导入 Unity Ontology 的 Pages 或知识片段。' },
         { q: '可以复用现有 Databricks 指标定义吗？', a: '可以，从导出的定义文件开始。Metric View YAML 包含数据源、维度或字段、度量、筛选条件和关联；DESCRIBE TABLE EXTENDED <catalog.schema.metric_view> AS JSON 可在 view_text 中返回 YAML。SQL 文件和导出的仪表板 .lvdash.json 文件也能提供计算依据。将这些文件与相关源数据表结构交给 Datus Agent，作为起草 Apache Ossie 语义模型的上下文。受支持的 Metric View 定义还可使用 Apache Ossie Databricks 转换器。审核映射、计算粒度和未支持的功能后，用 DOSI 验证模型，并在 Databricks 中核对代表性查询结果。这是基于文件的转换流程，不是自动实时同步。' },
       ] },
       resources: { heading: '继续了解', items: [

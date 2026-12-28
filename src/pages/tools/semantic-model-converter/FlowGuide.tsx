@@ -52,6 +52,7 @@ export function FlowGuide({ flow }: { flow: ConverterFlow }) {
           <h2>{t.resources}</h2>
           <ul className="converter-links">
             <li><a href={l(CONVERTER_PATH)}>{t.all}</a></li>
+            {flow.platformSlug === 'dbt' && <li><a href={l('/integrations/dbt/')}>{t.compareDbt}</a></li>}
             <li><a href={resource.guide}>{t.guide}</a></li>
             <li><a href={studioCtaUrl('https://studio.datus.ai/', `apache_ossie_converter_${flow.slug.replaceAll('-', '_')}_resources`, locale)}>{UI[locale].common.tryStudio}</a></li>
           </ul>

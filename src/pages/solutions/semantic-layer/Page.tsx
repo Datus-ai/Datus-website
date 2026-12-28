@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import SiteLayout from '../../../components/SiteLayout';
+import LakeshoreDemo from '../../../modules/lakeshore-demo/LakeshoreDemo';
 import Breadcrumb from '../../../components/Breadcrumb';
 import GuideCallout from '../../../modules/whitepaper/GuideCallout';
 import FAQ from '../../../components/FAQ';
@@ -33,6 +34,7 @@ export default function SemanticLayerSolution() {
   </section>
   <section id="shared-definition" className="container solution-section" aria-labelledby="solution-shared-title">
    <h2 id="solution-shared-title">{x.sharedTitle}</h2><p className="lead">{x.sharedLead}</p>
+   <p>{x.sharedExample}</p>
    <SemanticModelPreview/><p className="solution-preview-caption">{x.modelPreview}</p>
   </section>
   <section id="open-foundation" className="solution-band" aria-labelledby="solution-neutral-title"><div className="container solution-section">
@@ -50,6 +52,7 @@ export default function SemanticLayerSolution() {
    <SemanticReuse/>
   </section>
   <div className="container" style={{paddingBlock:24}}><a className="solution-link" href={l("/apache-ossie/")}>{t.ossieGuide}</a></div>
+  <LakeshoreDemo video="walkthrough" />
   <SelectionGuide/>
   <GuideCallout topic="architecture" />
   <FAQ items={x.faqs} heading={x.faqTitle} currentUrl="/solutions/semantic-layer/"/>

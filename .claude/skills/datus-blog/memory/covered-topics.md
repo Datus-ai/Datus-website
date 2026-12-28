@@ -134,6 +134,7 @@ Data Contract, Medallion Architecture, Change Data Capture.
 
 ### what-is-headless-bi
 - Title: What Is Headless BI? Shared Metrics Beyond Dashboards
+- Refreshed 2026-12-18: Distinguished a headless dashboard from an embedded report using a customer portal.
 - Target keyword: headless BI
 - Angle: shared metric definitions beyond dashboards, including apps and AI agents; practical evaluation criteria and the role of a vendor-neutral semantic layer.
 - Article type: GlossaryTerm
@@ -232,6 +233,7 @@ Data Contract, Medallion Architecture, Change Data Capture.
 
 ### osi-vs-dbt-metricflow
 - Title: OSI vs dbt MetricFlow: Key Differences & Why It Matters for AI Agents
+- Refreshed 2026-12-18: Link the dbt manifest step to the practical walkthrough and show how to check the converted metric at the same grain.
 - Target keyword: OSI vs dbt MetricFlow (OSI vs MetricFlow, Apache Ossie, dbt MetricFlow, MetricFlow to OSI converter, semantic layer standard)
 - Angle: definition (interchange format) vs execution (metric runtime); 6-dimension key-differences table; author→convert→interchange→consume converter flow; when-to-use-which/both decision; AI-agent angle (OSI prevents mis-recognition, MetricFlow prevents mis-execution); 5 misconceptions. Distinct from existing osi-vs-metricflow (concept-level standard-vs-engine) — now reciprocally cross-linked + differentiated to avoid split ranking
 - Source direction: operator draft 34-osi-vs-dbt-metricflow.md
@@ -732,6 +734,7 @@ land on the new article by design.
 
 ### what-is-conversational-bi
 - Refreshed 2026-11-04: front-loaded BI/call-analytics distinction; added checked illustrative quarter/region/channel totals and explicit filter-reset case; acceptance checklist; updated DOSI execution boundaries and removed stale dialect count; linked semantic-model-examples. Original URL/date, diagram and approved shorter style retained. Validation: build:all and SEO checks pass; desktop/mobile checked; article check 14 PASS / 1 inherited short-form WARN / 0 FAIL. Sources: IBM Research, current Looker query documentation and DOSI agent guide. Approved in preview before submission. PR https://github.com/Datus-ai/Datus-website/pull/134 (open).
+- Refreshed 2026-12-21: Illustrated Datus Agent follow-ups with sample sales, a channel breakdown, a quarter comparison and a return to all regions.
 - Title: What Is Conversational BI? From Questions to Trusted Metrics
 - Target keyword: conversational BI (conversational business intelligence, conversational analytics)
 - Angle: user-directed follow-ups preserve reviewed business meaning; Dosi shares Apache Ossie definitions across interfaces and supported sources. Retail walkthrough and native SVG diagram; distinct from autonomous agentic analytics.
@@ -750,6 +753,7 @@ land on the new article by design.
 
 ### ontology-for-ai-agents-five-approaches
 - Title: Ontology for AI Agents: Five Approaches to Business Context
+- Refreshed 2026-12-18: Explain what an ontology is and why agents need one. Use the Lakeshore Retail freezer diagram to compare the four related concepts after the industry discussion. Keep the Acme procurement example for the five-approach walkthrough. Link the guide from both versions of the ontology solution page.
 - Target keyword: ontology for AI agents
 - Angle: five architecture approaches differ in where business meaning lives; use a wrong-answer procurement scenario to decide which layer to fix.
 - Source direction: operator-provided Medium essay by Joanna He, repurposed for Datus with updated sourcing and brand visuals.
@@ -767,6 +771,7 @@ land on the new article by design.
 
 ### apache-ossie-converters
 - Title: Apache Ossie Converters: YAML to dbt, Cube and More
+- Refreshed 2026-12-21: Added the full Omni Sales YAML, a model diagram and links to the matching Converter example and separate Playground workflow.
 - Target keyword: Apache Ossie converters (Ossie YAML converter, semantic model converter, Ossie to dbt, Ossie to Cube, Ossie to Snowflake)
 - Angle: choose exports by their artifact contract; reproduce three pinned Apache fixtures, distinguish offline conversion checks from destination import/execution, and retain source/options/results for upgrades. Conversion workflow spoke, distinct from the OSI definition hub and semantic-model-examples.
 - Source direction: operator-specified; title and slug selected by Arno; added to the existing converter PR.
@@ -783,6 +788,7 @@ land on the new article by design.
 
 ### business-glossary-vs-semantic-layer
 - Title: Business Glossary vs Semantic Layer: From Terms to SQL
+- Refreshed 2026-12-18: Clarified the difference between defining a customer and counting distinct customer IDs.
 - Target keyword: business glossary vs semantic layer (business glossary, glossary to metric, semantic model)
 - Angle: an approved active-paying-customer term becomes a query contract with source mapping, population, time window, distinct grain, illustrative SQL, and a hand-checked answer. Distinct from the semantic-layer definition and runnable Ossie model tutorial.
 - Source direction: operator-approved next topic from the Datus.ai / Dosi content strategy, following the DOSI 0.1.13 and Datus Agent 0.4.3 release post.
@@ -833,6 +839,7 @@ land on the new article by design.
 
 ### what-is-entity-attribute-value-model
 - Title: Entity-Attribute-Value (EAV) Model: Examples and Tradeoffs
+- Refreshed 2026-12-18. Moved the five-row EAV example to the introduction and paired row and customer counts.
 - Target keyword: entity-attribute-value model (EAV pattern, EAV database design, EAV analytics)
 - Angle: distinguish flexible attribute-row storage from analytical entity grain with a verified five-rows/three-customers SQL fixture, then show the typed, tested handoff into a semantic model.
 - Source direction: saved Cube keyword plan; distinct Semantic Layer spoke following business-glossary-vs-semantic-layer.
@@ -879,6 +886,7 @@ land on the new article by design.
 
 ### row-level-security-ai-analytics
 - Title: Row-Level Security for AI Analytics: A Practical Guide
+- Refreshed 2026-12-18. Compared per-user policy enforcement and added a two-account test.
 - Target keyword: row-level security for AI analytics
 - Angle: a reviewed metric can serve several roles, but each read must use the authenticated caller's row scope before aggregation; Studio SQL and DOSI metric paths require separate checks.
 - Source direction: operator-specified security topic and retailer example.
@@ -895,7 +903,8 @@ land on the new article by design.
 - Refreshed: 2026-12-06 — updated Studio SQL Policy coverage, shared SQL/metric row rules, column masking, publication policy modes, and live-versus-snapshot sharing. Replaced the implementation diagram with desktop and mobile versions; original URL, title, author, and publication date retained.
 
 ### validate-business-rules-ai-agents
-- Title: How Should AI Agents Validate Business Rules Before Reusing Them?
+- Title: How AI Agents Validate Business Rules Before Acting
+- Refreshed 2026-12-18: Added three pre-action checks for a delivery credit, covering eligibility, duplicates and missing evidence.
 - Target keyword: AI agent business rule validation
 - Angle: distinguish metric definitions, observed patterns, and action rules; use a fictional Northstar example to explain Datus-assisted modeling, reference comparisons, investigation, and human approval.
 - Source direction: operator-specified topic and LinkedIn discussion; operator-approved concise overview without detailed UI or CLI instructions.
@@ -911,6 +920,7 @@ land on the new article by design.
 
 ### data-lineage-ai-analytics
 - Title: Data Lineage for AI Analytics: From Answers to Sources
+- Refreshed 2026-12-21: Showed how Datus maps metric dependencies and how to check a returning-customer calculation against order history.
 - Target keyword: data lineage for AI analytics (data lineage, AI data lineage, metric lineage)
 - Angle: distinguish a model's source dependencies from pipeline history and the record of a particular query; show how to review a completed-revenue answer against its definition and six source orders.
 - Source direction: operator-selected from Nov 10 OpenSEO shortlist; applied overview for readers evaluating Datus, without detailed UI or CLI instructions.
@@ -926,6 +936,7 @@ land on the new article by design.
 
 ### sql-to-business-metrics
 - Title: From Existing SQL to Reusable Business Metrics
+- Refreshed 2026-12-18. Added three reusable SQL patterns and a two-month revenue check.
 - Target keyword: SQL to semantic model; reusable business metrics. Exact-query demand unconfirmed; product education, no volume claim.
 - Angle: preserve a chosen SQL calculation, distinguish metric meaning from report scope, compare full reference results, reuse saved metrics.
 - Article type: Product educational overview; operator-selected; Gate A KEEP, distinct from semantic-model syntax examples and business-policy validation.
@@ -938,6 +949,7 @@ land on the new article by design.
 
 ### snowflake-business-ontology-vs-databricks-genie-ontology
 - Title: Snowflake Business Ontology vs. Databricks Genie Ontology
+- Refreshed 2026-12-18: Clarify the Genie Ontology name change and compare the data model and context used for net sales. Update release notes, FAQ, and diagram labels.
 - Target: Snowflake Business Ontology; Databricks Genie Ontology. Exact query demand unconfirmed; timely product evaluation.
 - Angle: Nov3/Nov11 announcements through authority, calculation, permissions, external access and portable artifacts; compare handoffs rather than generic ontology definitions.
 - Type: Comparison, concise buyer overview (operator readability preference); Gate A KEEP, different from five-approach landscape and warehouse integration pages.
@@ -965,6 +977,7 @@ land on the new article by design.
 
 ### html-dashboard-data-permissions
 - Title: HTML Dashboards: Who Owns the Data and Permissions?
+- Refreshed 2026-12-18: Show what changes when the same sales dashboard is delivered as a file or served to a signed-in viewer. Preserve the existing permissions example.
 - Target keyword: HTML dashboard; AI dashboard security; dashboard permissions. Exact keyword demand not newly measured.
 - Angle: IT centrally governs supported live SQL/metric reads while business users generate HTML interfaces; separate authenticated iframe/viewer policy from static snapshot distribution.
 - Source direction: operator-provided Reddit discussions and explicit request to inspect built-in Datus row/column policies.
@@ -979,7 +992,8 @@ land on the new article by design.
 - Date: 2026-11-13
 
 ### ai-analytics-roi
-- Title: AI Analytics ROI: How to Measure Value Beyond Speed
+- Title: AI Analytics ROI: Metrics and Two Worked Examples
+- Refreshed 2026-12-18: Added a decision-rate example and a product analytics calculation that isolates the benefit of finding a problem earlier.
 - Target keyword: AI analytics ROI; how to measure AI ROI; AI return on investment; AI productivity metrics. OpenSEO US-English checked 2026-11-16: primary volume unknown (no row); broad AI ROI 590/KD27, not a traffic forecast.
 - Angle: measure the complete path from first answer to usable finding, including verification, rework, unsuccessful attempts and setup; distinguish investigative leads from decisions. Fictional Northstar sales-decline example and explicitly hypothetical ROI calculation, not a timed benchmark. SEO revision moves formula, cost scope, worked example and pilot measures before product details.
 - Source direction: operator-selected, based on the supplied r/analytics discussion.
@@ -999,6 +1013,7 @@ land on the new article by design.
 
 ### data-context-layer-evaluation
 - Title: Data Context Layer: Five Checks Before You Buy
+- Refreshed 2026-12-18: Turned the five evaluation checks into questions a buyer can ask using the six-customer example.
 - Target keyword: data context layer; evaluation intent. Exact-query demand unknown; broader context layer and context layer for AI estimates are not a buyer-traffic forecast.
 - Angle: An inspectable buyer demo using two legitimate customer definitions, an independently checked synthetic fixture, a controlled rule change and explicit access/export boundaries.
 - Source direction: operator-requested next post from social-listening backlog; Jessica Talisman's inspectability questions.
@@ -1026,7 +1041,8 @@ land on the new article by design.
 - Date: 2026-11-17
 
 ### agentic-analytics-platforms
-- Title: Agentic Analytics Platforms Compared: What to Evaluate
+- Title: 5 Agentic Analytics Platforms Compared by Use Case
+- Refreshed 2026-12-18: Added a five-platform shortlist by team workflow with one concrete trial task per platform.
 - Target keyword: agentic analytics platforms; agentic analytics tools; agentic analytics software
 - Angle: compare the complete lifecycle of a fictional net-sales investigation across definitions, permissions, evidence and outputs; platform profiles distinguish documented behavior from proposed trial checks. No measured cross-vendor rankings.
 - Source direction: operator-approved Cube SEMrush keyword clustering, 2026-11-20. Platform 140/KD30, tools 110/KD29, software 70/KD29; variants not summed; pasted source market/date unspecified.
@@ -1204,8 +1220,95 @@ land on the new article by design.
 - Refreshed 2026-12-17: Moved five role-based checks ahead of the product comparison and clarified how to run the pilot.
 
 
+### reuse-or-create-a-metric
+- Title: Before You Create a Metric, Check What Already Exists
+- Article: /blog/reuse-or-create-a-metric/
+- Category: Semantic Layer. Date: 2026-12-24.
+
 ### build-ai-context-layer
 - Title: Building an AI Context Layer from SQL, Docs and Data Models
 - Category: Semantic Layer
 - Article: /blog/build-ai-context-layer/
 - PR: https://github.com/Datus-ai/Datus-website/pull/155 — awaiting review; not published.
+
+### local-vs-remote-mcp-for-business-data
+- Title: How Do AI Coding Agents Access Business Data?
+- Article: /blog/local-vs-remote-mcp-for-business-data/
+- Category: Data Engineering Agent. Date: 2026-12-24.
+
+### ai-trends-for-data-engineers
+- Title: 10 AI Trends Data Engineers Can’t Ignore in 2027
+- Scope: 2026 retrospective and 2027 outlook for data engineers, with ten trends and seven linked community discussions.
+- Category: Product & Insight. Date: 2026-12-21.
+- Article: /blog/ai-trends-for-data-engineers/
+- Related reading: platform-native-data-agents-compared, what-is-semantic-layer, agentic-etl-what-changes-beyond-traditional-etl, the-operating-model-of-an-agentic-data-team.
+- Validation: production build, SEO, article links and responsive card interaction checks passed.
+- PR: https://github.com/Datus-ai/Datus-website/pull/225. Status: merged.
+
+### ai-trends-for-business-professionals
+- Title: 10 AI Trends Business Professionals Can’t Ignore in 2027
+- Target keyword: AI trends for business professionals
+- Angle: Follow an hour saved with AI through the 2026 workday to see where managers, marketers and operators can invest it in 2027. The engineering companion addresses technical reliability.
+- Source direction: operator-specified
+- Article type: Research
+- Investment Score: 4.4/5   Gate A: KEEP — separate audience, intent and workplace evidence.
+- Audit: 88.8/100, grade A (editorial self-assessment). P0 pass. Source links retained for verification. The insight tag drives the category.
+- Key sources: https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai , https://academic.oup.com/pnasnexus/article/5/12/pgag371/9231789 , https://supermetrics.com/marketing-data-report-2027 , https://hbr.org/2026/02/ai-doesnt-reduce-work-it-intensifies-it
+- Internal links added: ai-analytics-roi, agent-memory-approved-metrics, ai-trends-for-data-engineers (reciprocal), /solutions/semantic-layer/
+- Glossary updated: no — a year-end research article.
+- Category: Product & Insight
+- PR: https://github.com/Datus-ai/Datus-website/pull/229   Status: open draft, based on #228
+- Date: 2026-12-21
+
+### ontology-on-starrocks
+- Title: How to Build an Ontology on StarRocks for AI Agents
+- Article: /blog/ontology-on-starrocks/
+- Category: Semantic Layer. Date: 2026-12-25.
+- Scope: field-guide adaptation of Harrison Zhao's NEXT QUERY 2026 talk; concepts, mappings, value rules, role equivalences and StarRocks execution.
+- Validation: blog check 14 pass / 0 warn / 0 fail; build, prerender, blog build, SEO and browser checks passed.
+- PR: https://github.com/Datus-ai/Datus-website/pull/237 — draft.
+- Inserted 20 content slides from the official NEXT QUERY 2026 deck (slides 2–21; thank-you omitted), replacing the title slide image with an embedded YouTube video; aligned the Dosi metrics with the slide (60 MB, 16 dialects at recording; current list 20).
+
+### perplexity-computer-forecast-workbook
+- Title: Edit a Forecast in Excel and Resume Analysis in Perplexity
+- Article: /blog/perplexity-computer-forecast-workbook/
+- Category: Agentic Analytics. Date: 2026-12-28.
+- Scope: Return a workbook from Excel or Google Sheets to Perplexity Computer, compare versions and reconcile a January renewal forecast.
+- PR: https://github.com/Datus-ai/Datus-website/pull/244 — draft.
+
+### deepseek-harness-business-metrics
+- Article: /blog/deepseek-harness-business-metrics/
+- Scope: Find a shared metric from DeepSeek Harness using Studio sign-in and reproduce a local policy comparison.
+- Category: Data Engineering Agent. Date: 2026-12-28.
+
+### semantic-model-validation
+- Title: Semantic Model Validation: Does the Warehouse Agree?
+- Article: /blog/semantic-model-validation/
+- Category: Semantic Layer. Date: 2026-12-28.
+- Type: Tutorial. PR: https://github.com/Datus-ai/Datus-website/pull/239 — draft.
+- Scope: Dosi 0.2.3 fact probe; model key claims (unique, NOT NULL, foreign key) checked against the warehouse; evidence labels, facts file, validate --facts, narrow --apply, limits and CI.
+- Validation: blog check 14 pass / 0 warn / 0 fail; build, prerender, blog build, SEO and browser checks passed. Reciprocal link from semantic-layer-requirements.
+
+### semantic-layer-query-planner
+- Title: Semantic Layer Query Planner: How Dosi Writes Native SQL
+- Article: /blog/semantic-layer-query-planner/
+- Category: Semantic Layer. Date: 2026-12-28.
+- Type: Research. PR: https://github.com/Datus-ai/Datus-website/pull/240 — draft.
+- Scope: Dosi 0.2.3 new default query planner; warehouse-native planning, relationship graph and fan-out protection, grain/filter/window rules, stable errors, explain, legacy coverage and upgrade checks.
+- Validation: blog check 14 pass / 0 warn / 0 fail; build, prerender, blog build, SEO and browser checks passed. Reciprocal link from first-native-apache-ossie-engine.
+
+### ossie-expression-sql
+- Title: Apache Ossie 0.3: expression.sql for Portable Metrics
+- Article: /blog/ossie-expression-sql/
+- Category: Semantic Layer. Date: 2026-12-28.
+- Type: Research. PR: https://github.com/Datus-ai/Datus-website/pull/241 — draft.
+- Scope: Apache Ossie 0.3.0.dev0 read by Dosi 0.2.3; expression.sql, nonportable_dialects, dataset-scoped metrics and AGG(dataset.metric), parser limits, authoring contract, in-place upgrade.
+- Validation: blog check 14 pass / 0 warn / 0 fail; build, prerender, blog build, SEO and browser checks passed. Reciprocal link from what-is-semantic-model. 0.3 sample model validated with local dosi.
+
+### dosi-workload-check
+- Title: Dosi Workload Check: Can Your Semantic Model Match Your SQL?
+- Article: /blog/dosi-workload-check/
+- Category: Semantic Layer. Date: 2026-12-28.
+- Type: Tutorial. PR: https://github.com/Datus-ai/Datus-website/pull/242 — draft.
+- Scope: Dosi 0.2.3 workload check; four verdicts, generated YAML, equivalence fields, --execute and --facts, reader limits, migration workflow.
+- Validation: blog check 14 pass / 0 warn / 0 fail; build, prerender, blog build, SEO and browser checks passed. Reciprocal link from sql-was-never-the-hard-part.

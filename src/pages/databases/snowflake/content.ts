@@ -60,9 +60,9 @@ export const SNOWFLAKE_PAGE:Record<Locale,Copy> = {
    datus:{tag:'Portable definition',title:'Snowflake + Datus',consumers:'AI agents + apps · MCP / API / CLI',outside:'Outside Snowflake',boundary:'Inside Snowflake',model:'Apache Ossie model',modelDetail:'Reviewed by your team',engine:'DOSI',engineDetail:'Compiles native SQL',warehouse:'Tables + warehouse',summary:'DOSI uses a separate model; Snowflake executes the SQL.'},
    note:'Two valid paths. Datus does not automatically import, query, or replace Snowflake Semantic Views.',source:'How Snowflake Semantic Views work',explainer:'Learn about Snowflake’s Ossie bridge',
   },items:[
-   {title:'Start with knowledge you already have',body:'Datus Agent helps gather candidate definitions from existing SQL, business documents, and warehouse structure. Your team reviews the model before agents reuse it.'},
-   {title:'Keep the model usable across tools',body:'Apache Ossie (incubating) is an open specification. DOSI can execute compatible models for Snowflake and other supported SQL dialects, without binding every agent to one warehouse-native semantic object.'},
-   {title:'Inspect native execution',body:'DOSI turns a supported metric request into Snowflake SQL. Review the definition, generated SQL, and lineage; the configured Snowflake warehouse executes the query.'},
+   {title:'Stay with a Semantic View',body:'If your reports and agent query the same Snowflake data, start by checking that both can use the existing Semantic View and the appropriate Snowflake role.'},
+   {title:'Add a second warehouse',body:'Record how Finance treats refunds, map sales and refund fields in each source, and align currencies and posting dates. Review the separate DOSI model before exposing it to other tools.'},
+   {title:'Reconcile one store-week',body:'Query net sales for a closed week on equivalent records. Compare each result with the finance report, inspect the generated SQL and repeat with a store-scoped identity before enabling an external agent.'},
   ]},
   proof:{eyebrow:'From business meaning to SQL',heading:'One definition. A query you can inspect.',lead:'A compact example of the execution path: an Apache Ossie definition, SQL produced by DOSI, and a Snowflake connection profile.',tabs:['The definition','The SQL','The connection'],titles:['Define business meaning in Apache Ossie.','See what will run in Snowflake.','Use your Snowflake execution context.'],descriptions:[
    'Name a metric and map it to source fields. The example uses an orders model; your team owns the business logic and reviews changes before reuse.',
@@ -105,9 +105,9 @@ export const SNOWFLAKE_PAGE:Record<Locale,Copy> = {
    datus:{tag:'可复用的模型定义',title:'Snowflake + Datus',consumers:'AI Agent 与应用 · MCP / API / CLI',outside:'Snowflake 外部',boundary:'Snowflake 内部',model:'Apache Ossie 模型',modelDetail:'经过团队审核',engine:'DOSI',engineDetail:'编译原生 SQL',warehouse:'数据表与数仓',summary:'DOSI 使用独立模型，由 Snowflake 执行 SQL。'},
    note:'两种方式可以并行。Datus 当前不会自动导入、查询或替代 Snowflake Semantic Views。',source:'了解 Snowflake Semantic Views',explainer:'了解 Snowflake 的 Ossie 转换方式',
   },items:[
-   {title:'从已有知识开始',body:'Datus Agent 辅助从已有 SQL、业务文档和数仓表结构中整理候选定义。团队审核模型后，再供 Agent 复用。'},
-   {title:'让模型跨工具使用',body:'Apache Ossie（孵化中）是开放规范。DOSI 可以在 Snowflake 和其他受支持的 SQL 方言中执行兼容的模型，Agent 无需依赖同一个数仓原生语义对象。'},
-   {title:'核查原生 SQL 执行',body:'DOSI 将受支持的指标请求转为 Snowflake SQL。你可以核查定义、生成的 SQL 与血缘；查询由配置好的 Snowflake 数仓执行。'},
+   {title:'先看现有语义视图能否满足需求',body:'如果报表和 Agent 查询的都是 Snowflake 中的数据，先确认两个入口能否使用同一张语义视图，以及各自应使用哪个 Snowflake 角色。'},
+   {title:'接入第二个数仓时',body:'记录财务如何处理退款，在两个数据源中分别映射收款和退款字段，并统一币种与入账日期。审核独立的 DOSI 模型后，再提供给其他工具。'},
+   {title:'选一家门店对账',body:'选取已结算的一周，在两端对同一批业务记录查询净销售额，与财务报表核对。检查生成的 SQL，再用仅有单店权限的身份复查，最后接入外部 Agent。'},
   ]},
   proof:{eyebrow:'从业务含义到 SQL',heading:'一份定义，一条可以核查的查询。',lead:'通过一个简短示例，查看 Apache Ossie 定义、DOSI 生成的 SQL，以及 Snowflake 连接配置。',tabs:['业务定义','生成的 SQL','连接配置'],titles:['用 Apache Ossie 定义业务含义。','查看将在 Snowflake 中执行的 SQL。','明确 Snowflake 的执行环境。'],descriptions:[
    '为指标命名，并映射到源数据字段。示例使用订单模型；团队维护业务逻辑，并在复用前审核变更。',

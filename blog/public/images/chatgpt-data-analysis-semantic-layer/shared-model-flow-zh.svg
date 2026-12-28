@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="810" viewBox="0 0 1120 810" role="img" aria-labelledby="title desc">
+<title id="title">复用业务定义开展分析</title><desc id="desc">Datus Agent 根据业务文档、已有 SQL 和表结构起草模型。经人工审阅后，DOSI 按模型查询数仓，ChatGPT Data 通过授权的 MCP 连接使用结果，生成报告或看板。</desc>
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto-start-reverse"><path d="M0 0 8 4 0 8" fill="none" stroke="#8273B5" stroke-width="1.6"/></marker></defs>
+<rect width="1120" height="810" rx="26" fill="#F8F7F2"/>
+<g font-family="Inter,Arial,PingFang SC,Microsoft YaHei,sans-serif" fill="#20251F">
+<text x="38" y="49" font-size="18" font-weight="700" fill="#6B57A4" letter-spacing="2">01 · 明确业务口径</text>
+<rect x="38" y="78" width="284" height="174" rx="16" fill="#fff" stroke="#DFDDD4"/>
+<text x="60" y="118" font-size="26" font-weight="650">已有业务知识</text><text x="60" y="158" font-size="22" fill="#5E635E">文档、SQL</text><text x="60" y="191" font-size="22" fill="#5E635E">表结构、业务规则</text><path d="M60 215h230" stroke="#E6E3D9"/>
+<path d="M334 165h46" stroke="#8273B5" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="395" y="78" width="298" height="174" rx="16" fill="#EFEAFD" stroke="#C7B9F1"/>
+<text x="418" y="118" font-size="27" font-weight="650">Datus Agent</text><text x="418" y="158" font-size="22" fill="#514864">起草业务模型</text><rect x="418" y="182" width="250" height="43" rx="21" fill="#fff"/><text x="543" y="210" text-anchor="middle" font-size="21" fill="#55408A">由业务专家审阅确认</text>
+<path d="M705 165h46" stroke="#8273B5" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="766" y="78" width="316" height="174" rx="16" fill="#20251F"/>
+<text x="789" y="118" font-size="24" font-weight="650" fill="#fff">共享语义模型</text><text x="789" y="158" font-size="20" fill="#E4DCF4">指标、范围与关系</text><text x="789" y="199" font-size="21" fill="#BBA8F5">已审阅，支持版本管理</text>
+<path d="M38 293h1044" stroke="#DCD8CD"/>
+<text x="38" y="341" font-size="18" font-weight="700" fill="#6B57A4" letter-spacing="2">02 · 一次查询，多种展示形式</text>
+<rect x="38" y="386" width="322" height="183" rx="16" fill="#EFEAFD" stroke="#C7B9F1"/>
+<text x="62" y="428" font-size="29" font-weight="650">DOSI</text><text x="62" y="469" font-size="22" fill="#514864">使用已审阅的模型</text><text x="62" y="504" font-size="22" fill="#514864">编译并执行查询</text><text x="62" y="542" font-size="20" fill="#6B57A4">定义、SQL 与结果</text>
+<path d="M376 464h75" stroke="#8273B5" stroke-width="2.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<text x="414" y="399" text-anchor="middle" font-size="18" fill="#655A78">授权</text><text x="414" y="424" text-anchor="middle" font-size="18" fill="#655A78">连接</text>
+<rect x="470" y="386" width="272" height="183" rx="16" fill="#fff" stroke="#DFDDD4"/>
+<text x="494" y="428" font-size="29" font-weight="650">ChatGPT Data</text><text x="494" y="469" font-size="22" fill="#5E635E">提问并探索</text><text x="494" y="504" font-size="22" fill="#5E635E">说明分析依据</text><text x="494" y="542" font-size="20" fill="#6B57A4">分享前核对结果</text>
+<path d="M754 477h35M789 477V419h40M789 477v64h40" fill="none" stroke="#8273B5" stroke-width="2.5"/><path d="M815 419h14" stroke="#8273B5" stroke-width="2.5" marker-end="url(#arrow)"/><path d="M815 541h14" stroke="#8273B5" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="845" y="378" width="237" height="88" rx="14" fill="#fff" stroke="#DFDDD4"/><path d="M864 399h25v37h-25zm5 9h15m-15 8h15m-15 8h10" fill="none" stroke="#7152C5" stroke-width="2"/><text x="907" y="431" font-size="25" font-weight="600">报告</text>
+<rect x="845" y="497" width="237" height="88" rx="14" fill="#fff" stroke="#DFDDD4"/><path d="M864 557v-22h6v22zm11 0v-33h6v33zm11 0v-15h6v15z" fill="#9374DB"/><text x="907" y="549" font-size="25" font-weight="600">看板</text>
+<path d="M199 584v45" stroke="#8273B5" stroke-width="2.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<rect x="38" y="645" width="322" height="101" rx="16" fill="#fff" stroke="#DFDDD4"/><text x="62" y="684" font-size="25" font-weight="650">已连接的数仓</text><text x="62" y="718" font-size="21" fill="#5E635E">数据源访问与权限</text>
+<text x="470" y="665" font-size="22" font-weight="600">多个入口复用同一个模型</text><text x="470" y="702" font-size="21" fill="#5E635E">每个入口都需要受支持的连接。</text><text x="470" y="734" font-size="21" fill="#5E635E">分别管理查询权限和结果分享权限。</text>
+</g></svg>

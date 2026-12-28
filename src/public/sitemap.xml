@@ -4,7 +4,7 @@
   The production sitemap is regenerated during `build:all`: the prerender step
   writes sitemap-pages.xml (both locales + hreflang) and scripts/build-blog.mjs
   writes the blog sitemap and the top-level index. Keep only stable,
-  non-drifting URLs here. `/blog/` is English only and has no /zh mirror.
+  non-drifting URLs here. The blog generator owns article translations.
 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>

@@ -24,11 +24,7 @@ export interface IntegrationsCopy {
     eyebrow: string;
     title: string;
     lead: string;
-    metricFlowNotes: string;
-    coreInterface: string;
-    methods: { method: string; desc: string }[];
-    registerBefore: string;
-    registerAfter: string;
+    paths: { name: string; body: string; action: string; href: string }[];
   };
   bi: { eyebrow: string; heading: string; lead: string; tags: string[]; roadmap: string; detailLink: string };
   mcp: {
@@ -150,18 +146,12 @@ const EN: IntegrationsCopy = {
   },
   semantic: {
     eyebrow: "Semantic layer",
-    title: "Semantic Layer adapters",
-    lead: "Bring your metric definitions into the agent's context. MetricFlow ships today; more adapters can be registered through Python entry points.",
-    metricFlowNotes: "MetricFlow-compatible YAML; joins into subject trees.",
-    coreInterface: "Core interface",
-    methods: [
-      { method: "list_metrics(path, limit, offset)", desc: "Enumerate metrics available in the semantic project." },
-      { method: "get_dimensions(metric_name, path)", desc: "List every dimension a metric can slice by." },
-      { method: "query_metrics(metrics, dimensions, ...)", desc: "Run metric queries with filters, time range and where clauses." },
-      { method: "validate_semantic()", desc: "Validate the semantic configuration end-to-end." },
+    title: "Bring reviewed metrics into Datus Agent",
+    lead: "Datus Agent uses DOSI to query metrics defined in compatible Apache Ossie models.",
+    paths: [
+      { name: "DOSI", body: "Define a measure and its dimensions once. Check the generated SQL before reusing that definition in reports or AI answers.", action: "Explore the semantic layer", href: "/solutions/semantic-layer/" },
+      { name: "dbt MetricFlow", body: "Keep your dbt project. Convert a compiled semantic manifest and check one DOSI result against MetricFlow on the same data.", action: "Compare a dbt metric", href: "/integrations/dbt/" },
     ],
-    registerBefore: "Register your own adapter via ",
-    registerAfter: ".",
   },
   bi: {
     eyebrow: "BI copilot",
@@ -215,7 +205,7 @@ const EN: IntegrationsCopy = {
   faqLead: "Storage, embeddings, semantic layers, MCP, BI copilot, and how databases and models fit in.",
   closing: {
     heading: "Bring Your Stack, We Plug In",
-    lead: "Databases, models, semantic layers, BI copilots and observability — every layer is a plugin.",
+    lead: "Explore how Datus works with your databases, models and BI tools.",
     startCta: UI.en.common.tryStudio,
     docsCta: "Read the docs",
     githubCta: "Browse adapters on GitHub",
@@ -281,18 +271,12 @@ const ZH: IntegrationsCopy = {
   },
   semantic: {
     eyebrow: "语义层",
-    title: "语义层适配器",
-    lead: "把你的指标定义带进 Agent 的上下文。目前随包提供 MetricFlow；更多适配器可以通过 Python entry points 注册。",
-    metricFlowNotes: "兼容 MetricFlow 的 YAML；可并入主题树。",
-    coreInterface: "核心接口",
-    methods: [
-      { method: "list_metrics(path, limit, offset)", desc: "列出语义项目中可用的指标。" },
-      { method: "get_dimensions(metric_name, path)", desc: "列出某个指标可以按哪些维度切分。" },
-      { method: "query_metrics(metrics, dimensions, ...)", desc: "带过滤条件、时间范围和 where 子句执行指标查询。" },
-      { method: "validate_semantic()", desc: "端到端校验语义配置。" },
+    title: "让 Datus Agent 使用团队审阅过的指标",
+    lead: "Datus Agent 通过 DOSI 查询兼容 Apache Ossie 的语义模型中定义的指标。",
+    paths: [
+      { name: "DOSI", body: "定义指标和可用维度，核对生成的 SQL，再让报表和 AI 问答共用同一套业务口径。", action: "了解语义层", href: "/solutions/semantic-layer/" },
+      { name: "dbt MetricFlow", body: "保留现有 dbt 项目。将编译后的语义文件转换成模型，用同一批数据核对 DOSI 和 MetricFlow 的结果。", action: "核对 dbt 指标", href: "/integrations/dbt/" },
     ],
-    registerBefore: "通过 ",
-    registerAfter: " 注册你自己的适配器。",
   },
   bi: {
     eyebrow: "BI Copilot",
@@ -346,7 +330,7 @@ const ZH: IntegrationsCopy = {
   faqLead: "存储、Embedding、语义层、MCP、BI Copilot，以及数据库和模型在其中的位置。",
   closing: {
     heading: "把你的技术栈带来，我们负责接上",
-    lead: "数据库、模型、语义层、BI Copilot 与可观测性——每一层都是插件。",
+    lead: "了解 Datus 如何配合现有数据库、模型和 BI 工具。",
     startCta: UI.zh.common.tryStudio,
     docsCta: "阅读文档",
     githubCta: "在 GitHub 上浏览适配器",

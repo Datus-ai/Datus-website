@@ -88,6 +88,7 @@
     "test:blog-studio-attribution": "node scripts/test-blog-studio-attribution.mjs",
     "test:support": "node scripts/test-support.mjs",
     "test:site-theme": "node scripts/test-site-theme.mjs",
+    "test:dbt-metric-check": "node --test scripts/test-dbt-metric-check.mjs",
     "test:semantic-evaluation": "node scripts/test-semantic-evaluation.mjs",
     "test:semantic-converter": "node scripts/test-semantic-converter.mjs",
     "test:semantic-converter-theme": "node scripts/test-semantic-converter-theme.mjs",

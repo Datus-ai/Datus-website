@@ -5,7 +5,7 @@ const escapeHtml = value => String(value).replace(/[&<>"']/g, character => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 })[character]);
 
-/** Shared by React pages and the static English blog. Works without JavaScript. */
+/** Shared by React pages and the static blog. Works without JavaScript. */
 export function newsletterFormHtml({ locale = 'en', placement = 'footer', privacyHref = '/policies/privacy/', compact = false } = {}) {
   const copy = UI[locale].newsletter;
   const id = `newsletter-email-${placement}-${locale}`;
@@ -32,7 +32,7 @@ export function newsletterFormHtml({ locale = 'en', placement = 'footer', privac
   </form>`;
 }
 
-export function newsletterFooterHtml() {
-  const copy = UI.en.newsletter;
-  return `<div class="newsletter-footer" id="footer-newsletter"><h3>${escapeHtml(copy.name)}</h3>${newsletterFormHtml({ compact: true })}</div>`;
+export function newsletterFooterHtml(locale = "en") {
+  const copy = UI[locale].newsletter;
+  return `<div class="newsletter-footer" id="footer-newsletter"><h3>${escapeHtml(copy.name)}</h3>${newsletterFormHtml({ locale, compact: true })}</div>`;
 }

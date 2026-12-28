@@ -3,7 +3,7 @@ title: "Building an AI Context Layer from SQL, Docs and Data Models"
 description: "Build an AI context layer from SQL, docs and data models. Follow a revenue example to compare sources, resolve definitions and verify reusable metric results."
 author: "Evan Paul"
 date: "2026-11-26"
-lastmod: "2026-11-26"
+lastmod: 2026-12-18
 heroImage: "/images/build-ai-context-layer/cover.jpg"
 heroImageAlt: "An analyst reviews SQL, policy documents and a data model as sources of shared business context"
 head:
@@ -145,6 +145,14 @@ Descriptive context helps select that metric and explain its assumptions. The se
 Changes require the same discipline. If the owner later chooses refund-posting date, record a new scope or version, identify the affected consumers and update the checks. Keep the earlier definition available where historical reporting requires it. Remembering a correction is different from establishing which definition a particular answer should use.
 
 For a broader look at what should remain inspectable across agents and tools, see [Data Context Layer: Five Checks Before You Buy](/blog/data-context-layer-evaluation/). For objects and relationship roles, the [retail data ontology example](/blog/data-ontology-example/) shows the related mapping problem. Those complement the source-reconciliation process rather than replace it.
+
+### Will a second analyst get the reviewed definition?
+
+Use the same fictional October 2026 [orders](/examples/build-ai-context-layer/orders.csv), [legacy SQL](/examples/build-ai-context-layer/legacy-report.sql) and [reviewed model](/examples/build-ai-context-layer/reviewed-model.yaml). Have a second analyst open a fresh session and ask, “What were sales?” The answer should first clarify whether they want completed sales before refunds ($250) or net sales ($230).
+
+Then ask for operational net sales over the same period. Check for the three completed orders, exclusion of the cancelled $200 order and the $20 refund applied to the original completion date. The answer should show **$120 + $80 + $50 − $20 = $230** and cite the [reviewed rule](/examples/build-ai-context-layer/review-decision.json).
+
+If the definition is unavailable, flag it for review. Substituting the original $450 measure would include cancelled orders. This is a test you can run with another user, separate from the numerical checks in the downloadable example. [See how teams review a definition](/solutions/semantic-layer/).
 
 ## Start with one metric and a visible evidence trail
 

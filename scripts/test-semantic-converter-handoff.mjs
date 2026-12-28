@@ -63,7 +63,7 @@ async function open({ locale = '', direction = 'import', status = 'success', acc
     return {
       target: mode === 'invalid' ? 'wrong-target' : request.url().endsWith('/import') ? 'ossie' : body.target,
       status,
-      issues: status === 'success' ? [] : [{ code: 'PRIVATE_DIAGNOSTIC', message: 'PRIVATE_SQL_AND_MODEL_NAME', severity: status === 'blocked' ? 'error' : 'warning' }],
+      issues: status === 'success' ? [] : [{ code: 'unknown_dataset', stage: 'input', remedy: status === 'partial' ? 'PRIVATE_API_REMEDY' : null, message: 'PRIVATE_SQL_AND_MODEL_NAME', severity: status === 'blocked' ? 'error' : 'warning' }],
       artifacts: status === 'blocked' || mode === 'empty' ? [] : [{ path: 'PRIVATE_CUSTOMER/model.yml', content: '# PRIVATE_FINANCE_DEFINITION\nname: example\n', format: 'yaml' }],
     };
   };
@@ -196,6 +196,10 @@ try {
     } else {
       await click(page, '.sc-next-actions button');
       await page.waitForSelector('.sc-diagnostics');
+      const diagnostics = await page.$eval('.sc-diagnostics', el => el.textContent);
+      const hint = locale ? '请核对这条关联' : 'Check the relationship';
+      assert.equal(diagnostics.includes(hint), direction === 'export' && status === 'blocked');
+      assert.equal(diagnostics.includes('PRIVATE_API_REMEDY'), status === 'partial');
       if (status === 'blocked') {
         assert.equal(await page.$eval('.sc-result-toolbar .sc-button:not(.sc-danger)', (el) => el.disabled), true);
         assert.equal((await events(page)).filter((r) => r[1] === 'semantic_converter_download').length, 0);

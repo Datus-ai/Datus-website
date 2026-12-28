@@ -16,14 +16,14 @@ contract does not change because the framework does.**
 
 | | Rule |
 |---|---|
-| **Included** | Every marketing / product / landing path except `/blog/**` |
-| **Excluded** | `/blog/**` (English only), `/datafun/` (a `noindex` Chinese-only event page — a mirror would just be a duplicate), docs.datus.ai, studio.datus.ai |
+| **Included** | Marketing, product and landing pages, plus the blog index and articles with translations |
+| **Excluded** | untranslated legacy blog posts, `/datafun/` (a `noindex` Chinese-only event page — a mirror would just be a duplicate), docs.datus.ai, studio.datus.ai |
 | **Path** | Chinese = `/zh` + the English path; **the slug is never translated** |
 | **Default** | A new marketing page ships its `/zh` mirror in the same PR |
 
 ```
 /{path}      ↔  /zh/{path}
-/blog/...    →  English only. Never a /zh/blog URL, never a zh-Hans alternate.
+/blog/...    ↔  /zh/blog/...   for the index and articles with a Chinese translation
 ```
 
 English stays unprefixed so existing URLs keep their equity. Locale is decided
@@ -32,8 +32,10 @@ automatic redirect. A crawler or a shared link always gets the language the path
 declares.
 
 `MIRRORED_PATHS` in `src/i18n/config.ts` is the single source of truth for the
-route list, shared by the routing helpers, the prerenderer, the `/zh` shell
-generator and the sitemap.
+marketing route list. The blog generator shares the same routing helpers.
+For each new blog article, finalize `blog/posts/<slug>.md` in English first.
+Then translate it into `blog/posts/zh/<slug>.md` in the same PR. Follow
+[the bilingual blog workflow](./DEVELOPMENT.md#adding-a-blog-post).
 
 ## 1.2 Where copy lives
 
@@ -60,9 +62,8 @@ const l = useHref();
 ```
 
 - **Never hard-code `/zh/…`.**
-- `localizePath()` only prefixes paths in `MIRRORED_PATHS`, so `/blog/...`,
-  external URLs, `mailto:` and bare fragments pass through untouched. That is
-  intended behaviour, not an oversight.
+- `localizePath()` prefixes mirrored marketing paths, the blog index and
+  articles with translations. Leave other blog URLs in English.
 - The language switcher is the only link on an English page allowed to point at
   `/zh`, and vice versa.
 
@@ -226,8 +227,8 @@ Reuse verbatim where the page calls for it:
   absolute URLs.
 - hreflang cluster = `en` + `zh-Hans` + `x-default` (→ English), declared
   **bidirectionally and including self**.
-- Blog pages must **not** declare a `zh-Hans` alternate, and `/zh/blog/**` must
-  not exist.
+- Only the blog index and translated articles have Chinese alternates. Each
+  translation is self-canonical and English remains `x-default`.
 - `<html lang>` is `en-US` / `zh-CN`, with `og:locale` and
   `og:locale:alternate` following.
 - JSON-LD URLs (breadcrumb, FAQ, HowTo) carry the correct locale prefix. The
@@ -251,7 +252,7 @@ preview` and verify:
 - [ ] `/{path}` and `/zh/{path}` are both reachable **directly**, with no
       language negotiation or redirect
 - [ ] `curl` returns the full body copy — nothing depends on JS to render
-- [ ] no indexable `/zh/blog/**`; blog pages carry no `zh-Hans` hreflang
+- [ ] both blog indexes and each translated article pair link to each other
 - [ ] `/en` and `/en/*` land on the unprefixed page (GitHub Pages can't 301, so
       these are `noindex` redirect stubs)
 - [ ] marketing pages declare hreflang bidirectionally, including self and
@@ -262,7 +263,7 @@ preview` and verify:
 - [ ] the language switcher keeps the same path, swaps the prefix, and
       **preserves `?query`**
 - [ ] on a `/zh` page every internal link stays inside `/zh` except the language
-      switcher (blog links stay English)
+      switcher and links to pages only available in English
 - [ ] no leftover hard-coded English in body copy or shared components
 - [ ] terminology matches §2
 - [ ] headless-load a few `/zh` pages: no console errors, no hydration mismatch

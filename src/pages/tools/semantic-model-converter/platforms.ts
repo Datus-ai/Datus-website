@@ -9,14 +9,16 @@ interface PlatformCopy {
 
 export const platformUi: Record<Locale, {
   directory: string; intro: string; format: string; input: string; output: string;
-  checks: string; steps: string; resources: string; guide: string; all: string;
+  checks: string; steps: string; resources: string; guide: string; all: string; compareDbt: string;
 }> = {
   en: {
+    compareDbt: 'Compare MetricFlow and DOSI results',
     directory: 'Choose a Conversion', intro: 'Open a source-to-target converter with the right direction, format and editable example already selected.',
     format: 'What This Converter Does', input: 'Source Format', output: 'Generated Output',
     checks: 'Review Before Using the Output', steps: 'Conversion Steps', resources: 'Continue Exploring', guide: 'Read the conversion guide', all: 'All Apache Ossie converters',
   },
   zh: {
+    compareDbt: '核对 MetricFlow 与 DOSI 的结果',
     directory: '按转换方向选择工具', intro: '直接打开对应转换器，预选方向与格式，并加载可编辑样例。',
     format: '此转换器的用途', input: '来源格式', output: '生成产物',
     checks: '使用产物前需要检查的事项', steps: '转换步骤', resources: '继续探索', guide: '阅读转换指南（英文）', all: '全部 Apache Ossie 转换器',

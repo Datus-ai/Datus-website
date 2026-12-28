@@ -128,7 +128,7 @@ export function SemanticConverterWorkbench({initialDirection = 'export'}: {initi
             </div>
           )}
           {hasDiagnostics && session.view === 'diagnostics' ? (
-            <Diagnostics issues={result.issues} />
+            <Diagnostics issues={result.issues} datasetHint={importing ? undefined : t.relationship_dataset_hint} />
           ) : (
             <ResultFiles
               key={`${direction}/${session.generation}`}

@@ -129,7 +129,7 @@ export const ZH_PAGE_META: Record<string, PageMeta> = {
   },
   "/solutions/semantic-layer/": {
     title: "面向团队与 AI Agent 的语义层解决方案 — Datus",
-    description: "将业务关系、指标与源数据映射连接为可审核的语义层。Apache Ossie 提供开放规范，DOSI 将兼容的定义转为原生 SQL 执行。",
+    description: "DOSI 是 Datus 的语义层引擎。团队可以在兼容的 Apache Ossie 模型中审阅指标定义，由 DOSI 将 AI Agent 和 BI 工具的指标请求编译为数仓 SQL。",
     ogTitle: "语义层解决方案 — Datus",
     ogDescription: "团队与 AI Agent 共享业务定义，通过 DOSI 执行兼容的 Apache Ossie 模型，并核查 SQL 与结果来源。",
   },
@@ -209,10 +209,16 @@ export const ZH_PAGE_META: Record<string, PageMeta> = {
   "/integrations/": {
     title: "集成 — Datus 接入你现有的数据栈",
     description:
-      "Datus 可对接存储后端、Embedding 模型、语义层、BI 平台、MCP Server、Skill 市场与 LLM 链路追踪工具。每一层都是插件。",
+      "Datus 可对接存储后端、Embedding 模型、语义层、BI 平台、MCP Server、Skill 市场与 LLM 链路追踪工具。",
     ogTitle: "集成 — Datus 接入你现有的数据栈",
     ogDescription:
       "存储、Embedding、语义层、BI Copilot、MCP、Skills 与可观测性——数据库和模型之外，Datus 还能接入这些。",
+  },
+  "/integrations/dbt/": {
+    title: "在 Datus Agent 中复用 dbt MetricFlow 指标 | Datus",
+    description: "保留 dbt 语义层，用同一批订单核对 MetricFlow 与 DOSI 的净销售额。下载可本地运行的 DuckDB 项目，查清总额相同、地区金额却不同的原因。",
+    ogTitle: "在 Datus Agent 中复用 dbt 指标",
+    ogDescription: "用可复现的订单样例核对 MetricFlow 与 DOSI 的指标定义、分组和 SQL。",
   },
   "/integrations/claude-code/": {
     title: "Claude Code 数据库分析：复用 Datus 与 DOSI 业务模型",

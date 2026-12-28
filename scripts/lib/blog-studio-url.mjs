@@ -10,8 +10,9 @@ export function blogStudioUrl(href, canonical) {
     let page;
     try { page = new URL(canonical); } catch { return studioUrl(href); }
     // Derive tags only from the site's public canonical path, never its query.
-    if (page.origin === "https://datus.ai" && /^\/blog\/(?:[a-z0-9_-]+\/)*$/.test(page.pathname)) {
+    if (page.origin === "https://datus.ai" && /^\/(?:zh\/)?blog\/(?:[a-z0-9_-]+\/)*$/.test(page.pathname)) {
       const key = page.pathname === "/blog/" ? "blog_index"
+        : page.pathname === "/zh/blog/" ? "zh_blog_index"
         : page.pathname.replace(/^\/+|\/+$/g, "").replace(/[/-]+/g, "_");
       const placement = content === "blog_header" ? "header" : content === "blog_cta" ? "cta" : "body";
       destination.searchParams.set("utm_content", `${key}_${placement}`);

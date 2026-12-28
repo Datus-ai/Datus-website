@@ -1,59 +1,57 @@
 import type { FaqItem } from "../../components/FAQ";
 import type { Locale } from "../../i18n/config";
 
-// Page-specific FAQ for /pricing/ — free tier, Enterprise quote, OSS license,
-// BYOK billing, cancellation. Owned by this URL only; see datus-faq-spec.md.
 const EN: FaqItem[] = [
   {
     q: "Is Datus really free to use?",
-    a: "The core Datus agent is free and open source under Apache 2.0, including CLI, Context Engine, Subagents, and multi-model support. Cloud Personal is also free for hosted exploration. You still pay your own LLM and warehouse costs. Enterprise adds team governance, SSO, audit logs, and SLA-backed support through a custom quote.",
+    a: "Yes. You can run the open-source Datus Agent locally for free, or use Cloud Personal in your browser for free during early access. If you connect a paid model or warehouse, check your provider’s rates for the queries you run.",
   },
   {
     q: "What is included in Cloud Personal versus Enterprise?",
-    a: "Cloud Personal lets you try Datus in the browser without installing the CLI—ideal for demos and light exploration. Enterprise adds shared context stores, access control, audit trails, dedicated support, and deployment options for regulated teams. LinkedIn, Expedia, and Coinbase-class requirements map to Enterprise, not the free tiers.",
+    a: "Cloud Personal gives you a hosted workspace to ask questions and explore data on your own. Consider Enterprise when your team needs to share definitions, manage access through SSO, or deploy Datus in your environment. Confirm the specific controls and support you need when requesting a quote.",
   },
   {
     q: "How do I get Enterprise pricing?",
-    a: "Enterprise pricing is not listed publicly. Contact the Datus team through the site form or sales email with your team size, warehouses, and compliance needs. Typical buyers need SSO, audit logs, shared context across engineers, and an SLA. POC engagements often start on open source before upgrading.",
+    a: "Choose “Request a quote” on the Enterprise plan. Tell us how many people will use Datus, which warehouse and model you plan to connect, and where you want to run it. Include any access, network, or support requirements that could affect the deployment.",
   },
   {
     q: "Do I need to pay for LLM usage separately?",
-    a: "Yes, for CLI and most self-hosted setups. Datus does not bundle model tokens; you connect your OpenAI, Anthropic, or other provider keys. That keeps inference costs transparent and lets you choose models per Subagent. Cloud Personal may include limited managed usage—check the current pricing page for quotas.",
+    a: "If you use your own model API key, your provider bills usage under your agreement. To estimate costs, try a typical task with your preferred model and check its usage in your provider’s account. Check warehouse charges separately if the task runs queries.",
   },
   {
     q: "Can I cancel or downgrade at any time?",
-    a: "Open-source CLI has no subscription—you simply stop using it. Cloud Personal can be abandoned without a contract. Enterprise terms depend on your agreement; standard POCs convert to annual contracts with negotiated exit clauses. There is no lock-in on your data context exports from the CLI.",
+    a: "The open-source CLI has no subscription to cancel. If you use Cloud Personal, check any connected paid services before you stop using the workspace. For Enterprise, confirm renewal dates, changes to the deployment, and cancellation terms in your agreement with Datus.",
   },
   {
     q: "Does the open-source license allow commercial use?",
-    a: "Yes. Apache 2.0 permits commercial use, modification, and distribution with attribution. You can run Datus internally or embed derived Subagent APIs in your products, subject to Apache terms. Enterprise is optional unless you need vendor support, SSO, or a managed context store.",
+    a: "Yes. The Datus Agent repository uses the Apache 2.0 license, which allows commercial use subject to its terms. If you distribute the software or a modified version, review the license and notice requirements in the repository. Enterprise deployment and support are covered separately.",
   },
 ];
 
 const ZH: FaqItem[] = [
   {
-    q: "Datus 真的可以免费用吗？",
-    a: "Datus 的核心 Agent 基于 Apache 2.0 免费开源，包含 CLI、上下文引擎、子代理与多模型支持。云端个人版同样免费，可用于托管环境下的探索。你仍需自行承担大模型和数仓的费用。企业版通过定制报价额外提供团队治理、SSO、审计日志和带 SLA 的技术支持。",
+    q: "Datus 可以免费使用吗？",
+    a: "可以。你可以在本地免费运行开源的 Datus Agent，也可以在早期体验期间通过浏览器免费使用云端个人版。接入付费的大模型或数仓后，相关费用按服务商的计费规则结算。",
   },
   {
-    q: "云端个人版和企业版分别包含什么？",
-    a: "云端个人版让你不装 CLI 就能在浏览器里试用 Datus，适合演示和轻量探索。企业版额外提供共享上下文存储、访问控制、审计留痕、专属支持，以及面向合规团队的部署选项。LinkedIn、Expedia、Coinbase 这一量级的需求对应的是企业版，而不是免费档。",
+    q: "云端个人版和企业版怎么选？",
+    a: "如果你想在浏览器里自己问数、分析数据，可以先用云端个人版。团队需要共享业务定义、通过 SSO 管理访问权限，或在自己的环境中部署 Datus 时，可以考虑企业版。询价时可以一起确认需要哪些权限控制和技术支持。",
   },
   {
     q: "怎么获取企业版报价？",
-    a: "企业版价格不公开列出。请通过站内表单或销售邮箱联系 Datus 团队，并说明团队规模、使用的数仓和合规要求。典型客户需要 SSO、审计日志、工程师之间共享的上下文，以及 SLA。POC 通常先从开源版开始，之后再升级。",
+    a: "选择企业版下的“获取企业版报价”，在表单中说明团队人数、计划接入的数仓和大模型，以及希望部署在哪个环境。如果对访问权限、网络或技术支持有特殊要求，也请一并说明。",
   },
   {
     q: "大模型用量需要单独付费吗？",
-    a: "CLI 和大多数自部署场景下需要。Datus 不打包模型 Token，你自己接入 OpenAI、Anthropic 或其他厂商的 Key。这样推理成本是透明的，也能给不同子代理挑不同模型。云端个人版可能包含少量托管额度——具体配额请以定价页当前信息为准。",
+    a: "如果使用自己的大模型 API 密钥，费用由模型服务商按约定收取。估算成本时，可以先用选定的模型完成一项典型任务，再到服务商后台查看用量。如果任务还会查询数仓，请单独核对查询费用。",
   },
   {
-    q: "可以随时取消或降级吗？",
-    a: "开源 CLI 没有订阅——不想用了直接停用即可。云端个人版没有合同，随时可以弃用。企业版条款取决于双方协议；标准 POC 通常会转为年度合同，并附带协商好的退出条款。从 CLI 导出的数据上下文不存在任何锁定。",
+    q: "能随时取消或降级吗？",
+    a: "开源的 Datus CLI 无需订阅。停止使用云端个人版前，建议检查已连接的付费服务是否还在计费。企业版的续约时间、部署方案调整和取消条件以双方签订的协议为准。",
   },
   {
-    q: "开源许可允许商用吗？",
-    a: "允许。Apache 2.0 在保留署名的前提下允许商业使用、修改与分发。你可以在公司内部运行 Datus，也可以在遵守 Apache 条款的前提下把衍生的子代理 API 嵌入自己的产品。除非你需要厂商支持、SSO 或托管的上下文存储，否则企业版是可选的。",
+    q: "开源版允许商用吗？",
+    a: "可以。Datus Agent 采用 Apache 2.0 许可，遵守许可条款即可商用。分发软件或修改后的版本时，请查看代码仓库中有关许可和声明的要求。企业版的部署和支持服务另行约定。",
   },
 ];
 

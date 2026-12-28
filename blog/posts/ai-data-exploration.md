@@ -3,7 +3,7 @@ title: "AI Data Exploration: Why Did Customer Value Drop?"
 description: "Follow a retail team as it uses AI to investigate a drop in margin per customer, compare two months, check refund timing and trace the change to orders."
 author: "Evan Paul"
 date: "2026-11-30"
-lastmod: "2026-12-17"
+lastmod: 2026-12-18
 heroImage: "/images/ai-data-exploration/cover-editorial.jpg"
 heroImageAlt: "Follow the Evidence: a highlighted chart point connects to a segment matrix and detail records"
 head:
@@ -78,6 +78,18 @@ For supported metrics, DOSI provides formula and dimension attribution. Formula 
 In the Northstar scenario, a contribution concentrated in one region would justify inspecting that region. It would not prove that a regional manager, a campaign or delivery performance caused the decline. A formula contribution from refunds would justify checking the refund records and policy timing. The next question should follow that evidence, not a story selected before the data was examined.
 
 <figure><picture><source media="(max-width: 600px)" srcset="/images/ai-data-exploration/investigation-mobile.svg"><img src="/images/ai-data-exploration/investigation.svg" alt="A scoped customer-value question leads to a comparable baseline, competing explanations and record inspection; evidence guides the next question" loading="lazy" decoding="async"></picture><figcaption>An illustrative investigation. Alternative explanations are candidates to check, not findings; the metric definition stays explicit across follow-ups.</figcaption></figure>
+
+### How do I tell a business change from a data issue?
+
+Before explaining a change in Northstar’s margin per customer, check three things against the original dashboard.
+
+- **Freshness.** Did both months finish loading? Compare the last successful refresh and row counts with the source.
+- **Coverage.** Is a segment missing? Check join keys and empty region labels before treating an absent row as zero.
+- **Filters.** Did the dates, customer population or refund rules change? Rerun both periods with the same definition and filters.
+
+Save the SQL, the data timestamp and one competing explanation. Ask the business owner what evidence would distinguish them. For example, a late refund feed and a genuine increase in returns call for different follow-up work.
+
+The [DOSI order-value breakdown](https://dosi.datus.ai/attribution/) uses a separate Orders dataset. It illustrates how to inspect a missing group, independently of the Northstar calculation.
 
 ## Follow a business relationship to the records
 

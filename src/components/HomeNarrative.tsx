@@ -107,6 +107,12 @@ export function WorkingPaths(){
  return <section id="interfaces" className="nordic-section nordic-wrap hp-section hp-experience hp-audiences">
   <NarrativeHeading t={t}/>
   <div className="hp-path-tabs" role="tablist" aria-label={t.heading}>{t.paths.map((path,i)=><button key={path.name} type="button" role="tab" id={`${id}-tab-${i}`} aria-controls={`${id}-panel-${i}`} aria-selected={active===i} tabIndex={active===i?0:-1} onClick={()=>setActive(i)} onKeyDown={event=>tabKey(event,i,3,setActive)}>{path.name}<ArrowRight size={16}/></button>)}</div>
-  {t.paths.map((path,i)=><div key={path.name} role="tabpanel" id={`${id}-panel-${i}`} aria-labelledby={`${id}-tab-${i}`} hidden={active!==i} tabIndex={0}><div className="hp-path-layout hp-role-layout"><div className="hp-path-copy"><h3>{path.title}</h3><p>{path.body}</p><a className="nordic-text-link" href={l(path.href)}>{path.link}<ArrowUpRight size={16}/></a></div>{active===i&&(i===0?<ProductInterfacePreview kind="studio"/>:i===1?<AnalystPreview/>:<BusinessAssistantPreview/>)}</div></div>)}
+  {t.paths.map((path,i)=><div key={path.name} role="tabpanel" id={`${id}-panel-${i}`} aria-labelledby={`${id}-tab-${i}`} hidden={active!==i} tabIndex={0}><div className="hp-path-layout hp-role-layout"><div className="hp-path-copy"><h3>{path.title}</h3><p>{path.body}</p>
+    {path.check && <p>{path.check}</p>}
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px 16px' }}>
+     <a className="nordic-text-link" href={l(path.href)}>{path.link}<ArrowUpRight size={16}/></a>
+     {path.github && <a className="nordic-text-link" href="https://github.com/Datus-ai/Datus-agent">{path.github}<ArrowUpRight size={16}/></a>}
+    </div>
+   </div>{active===i&&(i===0?<ProductInterfacePreview kind="studio"/>:i===1?<AnalystPreview/>:<BusinessAssistantPreview/>)}</div></div>)}
  </section>;
 }

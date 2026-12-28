@@ -201,6 +201,8 @@ A report with embedded results remains a snapshot until regenerated or replaced.
 
 ## Related articles
 
+- [Before You Create a Metric, Check What Already Exists](/blog/reuse-or-create-a-metric/)
+
 - [How Should AI Agents Validate Business Rules Before Reusing Them?](/blog/validate-business-rules-ai-agents/)
 - [From Existing SQL to Reusable Business Metrics](/blog/sql-to-business-metrics/)
 - [Data Context Layer: Five Checks Before You Buy](/blog/data-context-layer-evaluation/)

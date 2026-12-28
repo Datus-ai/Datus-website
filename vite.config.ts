@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react-swc';
 import path from 'path';
-import { existsSync, statSync, readFileSync } from 'node:fs';
+import { existsSync, statSync, readFileSync, readdirSync } from 'node:fs';
 import { withSiteTheme } from './scripts/lib/site-theme.mjs';
 import { pageShells } from './scripts/lib/page-shells.mjs';
 import { PAGE_ENTRIES, PAGE_REDIRECTS } from './src/seo/pages';
@@ -54,7 +54,7 @@ const zhDevRoutes = () => ({
   configureServer(server: { middlewares: { use: (fn: (req: any, res: any, next: () => void) => void) => void } }) {
     server.middlewares.use((req, _res, next) => {
       const url = req.url || '';
-      if (!/^\/zh(\/|$|\?)/.test(url)) return next();
+      if (!/^\/zh(\/|$|\?)/.test(url) || /^\/zh\/blog(\/|$|\?)/.test(url)) return next();
       const [pathname, query] = url.split('?');
       const stripped = pathname.replace(/^\/zh/, '') || '/';
       req.url = `${stripped === '/' ? '/index.html' : stripped}${query ? `?${query}` : ''}`;
@@ -76,13 +76,13 @@ const MIME: Record<string, string> = {
 };
 const serveBuiltBlog = () => {
   const DIST = path.resolve(__dirname, 'dist');
-  const BLOG_ROOT = path.resolve(DIST, 'blog');
+  const roots = ['blog', 'zh/blog'].map(dir => path.resolve(DIST, dir));
   let warned = false;
   const resolveFile = (urlPath: string): string | null => {
     const p = (urlPath.split('?')[0] || '').replace(/\/$/, '') || '/blog';
-    // Resolve and confine to dist/blog so `..` segments can't escape the dir.
+    // Resolve and confine to a generated blog directory so `..` segments can't escape the dir.
     const base = path.resolve(DIST, `.${p}`);
-    if (base !== BLOG_ROOT && !base.startsWith(BLOG_ROOT + path.sep)) return null;
+    if (!roots.some(root => base === root || base.startsWith(root + path.sep))) return null;
     for (const cand of [base, path.join(base, 'index.html')]) {
       if (existsSync(cand) && statSync(cand).isFile()) return cand;
     }
@@ -93,7 +93,7 @@ const serveBuiltBlog = () => {
     configureServer(server: { middlewares: { use: (fn: (req: any, res: any, next: () => void) => void) => void } }) {
       server.middlewares.use((req, res, next) => {
         const url = req.url || '';
-        if (!/^\/blog(\/|$|\?)/.test(url)) return next();
+        if (!/^\/(zh\/)?blog(\/|$|\?)/.test(url)) return next();
         const file = resolveFile(url);
         if (!file) {
           if (!warned) {
@@ -134,6 +134,10 @@ const serveBlogPublic = () => {
 };
 
 export default defineConfig(() => ({
+  define: {
+    __ZH_BLOG_SLUGS__: JSON.stringify(readdirSync(path.resolve(__dirname, 'blog/posts/zh'))
+      .filter(file => file.endsWith('.md')).map(file => file.slice(0, -3)).sort()),
+  },
   plugins: [
     pageShells({ root: __dirname, pages: PAGE_ENTRIES, redirects: PAGE_REDIRECTS, site: SITE }),
     react(),

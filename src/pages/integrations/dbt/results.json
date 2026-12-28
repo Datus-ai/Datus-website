@@ -1,0 +1,20 @@
+{
+  "reference": {
+    "East": 480,
+    "West": 420
+  },
+  "shipping": {
+    "sales": {
+      "East": 400,
+      "West": 500
+    },
+    "sql": "SELECT\n  orders.shipping_region AS \"shipping_region\",\n  SUM(orders.net_amount) AS \"net_sales\"\nFROM \"metric_check\".\"main\".\"fct_orders\" AS orders\nGROUP BY\n  orders.shipping_region\nORDER BY\n  orders.shipping_region NULLS LAST"
+  },
+  "billing": {
+    "sales": {
+      "East": 480,
+      "West": 420
+    },
+    "sql": "SELECT\n  orders.billing_region AS \"billing_region\",\n  SUM(orders.net_amount) AS \"net_sales\"\nFROM \"metric_check\".\"main\".\"fct_orders\" AS orders\nGROUP BY\n  orders.billing_region\nORDER BY\n  orders.billing_region NULLS LAST"
+  }
+}
