@@ -89,12 +89,18 @@ MCP 规定的是工具接口，没有统一规定指标定义或权限模型。�
 
 <section id="try-trial-conversion" class="northstar-cta" aria-labelledby="try-trial-conversion-title">
 <h3 id="try-trial-conversion-title">有多少试用在 14 天内转为付费？</h3>
-<p>点击下方按钮，将提示词带入 Claude。请在已启用 Data 插件的会话中使用。如果登录后输入框为空，可以回到这里复制提示词。根据提示提供试用与付款记录。</p>
+<p>先<a href="/examples/trial-conversion/trial-conversion.zip" download>下载并解压试用转化率示例</a>，里面有模拟数据、语义模型和本地 DuckDB。用 Claude 网页版时，在自己的终端运行它给出的命令，再把 result.json 交给 Claude；已获本地终端权限的 Claude Code 可以直接运行。若新会话里提示词为空，请用「复制提示词」。</p>
 
-```claude-prompt 用 Claude 核查我的试用转化率
-请先问我要分析哪一批试用、数据截至哪一天，并请我提供包含所有试用（含未付费试用）的记录和对应的付款记录。确认试用 ID、开始时间、成功付款口径、时区，以及测试记录和退款的处理方式。每个试用 ID 只计一次，去除重复付款。先列出已走完 14 天观察期的试用数，再单列观察期未满的数量。在完整观察期的试用中，计算开始后 14 天内成功付款的数量和比例。列出分子、分母和排除原因。缺少未付费试用、关键时间或有效关联字段时，先指出缺口。
+```claude-prompt 用 Claude 运行本地 DOSI 示例
+请带我在本机用 DOSI 实算 14 天试用转化率。使用文章里的 trial-conversion.zip（https://datus.ai/examples/trial-conversion/trial-conversion.zip），先确认我已解压并进入包含 model.yaml 的目录。如果你有权限访问该本地终端，请在这里运行；如果是网页会话，请逐步给我终端命令，并等我提供 result.json。
 
-请用中文回复。
+先运行 dosi --version。示例用 0.2.3 验证。若未安装，请先确认操作系统，在 macOS 或 Linux 上按示例 README 中的命令将 DOSI 0.2.3 装入示例目录、设置 PATH 并复查版本。其他环境先参考 https://dosi.datus.ai/install/ 确认安装方式。
+
+在解压目录运行：
+dosi validate --model model.yaml
+dosi query --model model.yaml --connections local.yaml --db trials.duckdb --metrics converted_trials,mature_trials,pending_trials,conversion_rate --execute --format json > result.json
+
+根据实际输出的 rows 和 sql，用中文报告已转化、已满观察期、待观察的试用数及转化率。结合 seed.sql 解释重复付款和第 14 天付款的处理。若命令失败，先排查错误。最后问我是否要用自己的试用和付款字段复用这套口径。
 ```
 
 </section>

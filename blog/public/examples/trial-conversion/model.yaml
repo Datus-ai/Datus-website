@@ -1,0 +1,27 @@
+version: 0.3.0.dev0
+name: january_trial_conversion
+description: January 2026 non-test trials observed through February 1 at midnight UTC.
+datasets:
+  - name: trials
+    source: main.trial_outcomes
+    primary_key: [trial_id]
+    fields:
+      - name: trial_id
+        expression: {dialects: [{dialect: ANSI_SQL, expression: trial_id}]}
+      - name: mature
+        expression: {dialects: [{dialect: ANSI_SQL, expression: mature}]}
+      - name: paid_in_window
+        expression: {dialects: [{dialect: ANSI_SQL, expression: paid_in_window}]}
+metrics:
+  - name: mature_trials
+    expression: {dialects: [{dialect: ANSI_SQL, expression: "SUM(CASE WHEN trials.mature THEN 1 ELSE 0 END)"}]}
+  - name: converted_trials
+    expression: {dialects: [{dialect: ANSI_SQL, expression: "SUM(CASE WHEN trials.mature AND trials.paid_in_window THEN 1 ELSE 0 END)"}]}
+  - name: pending_trials
+    expression: {dialects: [{dialect: ANSI_SQL, expression: "SUM(CASE WHEN trials.mature THEN 0 ELSE 1 END)"}]}
+  - name: conversion_rate
+    description: Share of mature trials with at least one settled payment within 14 days.
+    expression:
+      sql: >
+        SUM(CASE WHEN trials.mature AND trials.paid_in_window THEN 1.0 ELSE 0.0 END)
+        / NULLIF(SUM(CASE WHEN trials.mature THEN 1 ELSE 0 END), 0)

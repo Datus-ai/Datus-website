@@ -115,12 +115,18 @@ With a semantic model, request the reviewed conversion metric and its supported 
 
 <section id="try-trial-conversion" class="northstar-cta" aria-labelledby="try-trial-conversion-title">
 <h3 id="try-trial-conversion-title">How many trials converted within 14 days?</h3>
-<p>Open the prompt in Claude with the Data plugin enabled. If the draft is empty after sign-in, use Copy prompt and paste it into the chat. Attach your trial and payment records when asked.</p>
+<p>First <a href="/examples/trial-conversion/trial-conversion.zip" download>download and extract the trial conversion sample</a>. It includes synthetic records, a semantic model and a local DuckDB database. In Claude web, run the commands in your own terminal and attach result.json. Claude Code with authorized terminal access can run them for you. If the draft opens empty, use Copy prompt.</p>
 
-```claude-prompt Check my trial conversion in Claude
-Ask which trial cohort to analyze and the data cutoff. Request all trials, including unpaid trials, plus payment records. Confirm trial ID, start time, qualifying payment status, timezone, and treatment of test and reversed payments. Count each trial once and deduplicate repeated payments. Show the denominator of trials with a full 14-day observation window and the count still pending. Among mature trials, count those with a qualifying payment within 14 days of starting. Report numerator, denominator, rate and exclusions. If unpaid trials, timestamps or join keys are missing, identify the gap before estimating a rate.
+```claude-prompt Run the local DOSI example with Claude
+Help me run the 14-day trial conversion example locally with DOSI. Use the article’s trial-conversion.zip (https://datus.ai/examples/trial-conversion/trial-conversion.zip). Start in the extracted folder containing model.yaml. If you have authorized access to that local terminal, run the steps there. Otherwise give me the commands for my terminal and wait for me to attach result.json.
 
-Please respond in English.
+Check dosi --version. This example was tested with 0.2.3. If missing, confirm my OS. On macOS or Linux, walk me through the README commands to install 0.2.3 inside the sample folder, set PATH and check the version again. For other environments check https://dosi.datus.ai/install/ first.
+
+From the extracted folder run:
+dosi validate --model model.yaml
+dosi query --model model.yaml --connections local.yaml --db trials.duckdb --metrics converted_trials,mature_trials,pending_trials,conversion_rate --execute --format json > result.json
+
+Use the actual rows and SQL in result.json to report converted, mature and pending trials and the conversion rate. Use seed.sql to explain the duplicate payment and the day-14 boundary. If a command fails, diagnose the error first. Then ask if I want to map the same rule to my own trial and payment fields. Please respond in English.
 ```
 
 </section>
