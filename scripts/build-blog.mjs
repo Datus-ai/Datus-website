@@ -94,7 +94,7 @@ const CATEGORIES = [
       "open-semantic-layer-apache-doris-data-agents", "ontology-on-starrocks",
       "semantic-layer-based-ontology", "ontology-for-ai-agents-five-approaches", "why-text-to-sql-fails-without-a-semantic-layer"] },
   { label: "Agentic Analytics", description: "AI agents that plan and run multi-step analytical work — and what has to be true underneath for it to be reliable.",
-    slugs: ["ai-data-analysis-tools", "sql-python-ai-analysis-workflow", "augmented-analytics", "generative-ai-data-analytics", "decision-intelligence", "ai-data-exploration", "agentic-analytics-platforms", "agent-memory-approved-metrics", "ai-analytics-roi", "html-dashboard-data-permissions", "what-is-agentic-analytics", "what-is-conversational-bi", "row-level-security-ai-analytics", "validate-business-rules-ai-agents", "data-lineage-ai-analytics", "cube-agentic-analytics", "composable-analytics-agent-built-dashboards", "is-the-dashboard-dead"] },
+    slugs: ["perplexity-computer-forecast-workbook", "ai-data-analysis-tools", "sql-python-ai-analysis-workflow", "augmented-analytics", "generative-ai-data-analytics", "decision-intelligence", "ai-data-exploration", "agentic-analytics-platforms", "agent-memory-approved-metrics", "ai-analytics-roi", "html-dashboard-data-permissions", "what-is-agentic-analytics", "what-is-conversational-bi", "row-level-security-ai-analytics", "validate-business-rules-ai-agents", "data-lineage-ai-analytics", "cube-agentic-analytics", "composable-analytics-agent-built-dashboards", "is-the-dashboard-dead"] },
   { label: "Glossary", description: "Core data engineering terms — defined, with how they connect to agents and context.",
     slugs: ["what-is-text-to-sql", "what-is-schema-linking", "rag-data-engineering", "what-is-data-catalog",
       "what-is-data-mesh", "what-is-data-agent", "what-is-lakehouse", "what-is-lakehouse-catalog",
@@ -230,6 +230,7 @@ function readPosts() {
     posts.set(slug, {
       slug,
       title: data.title || slug,
+      useExactTitle: data.useExactTitle === true,
       description: data.description || "",
       author: data.author || "",
       // Hand-picked labels. `insight` marks a deep piece written by the team
@@ -680,6 +681,8 @@ function postPage(post, locale = "en") {
     faqLd +
     (post.html.includes('data-sales-chat') || post.html.includes('data-sales-model')
       ? '\n<link rel="stylesheet" href="/blog/sales-examples.css" /><script type="module" src="/blog/sales-examples.js"></script>' : '') +
+    (post.html.includes('class="forecast-kit"')
+      ? '\n<link rel="stylesheet" href="/blog/forecast-kit.css" />' : '') +
     (post.slug === 'datus-dosi-executable-business-context'
       ? '\n<link rel="stylesheet" href="/blog/home-architecture.css" />' : '');
   const updated = post.lastmod && post.lastmod !== post.date
@@ -707,7 +710,8 @@ function postPage(post, locale = "en") {
     </div>`;
   const body = articleBody({ crumbs, hero, inner, html: cover.html, canonical, locale });
   return shell({
-    locale, title: `${post.title} | Datus ${nav.blog}`, description: post.description, canonical, head, body,
+    locale, title: post.useExactTitle ? post.title : `${post.title} | Datus ${nav.blog}`,
+    description: post.description, canonical, head, body,
     type: "article",
     ...(/\.(?:png|jpe?g|webp)(?:\?.*)?$/i.test(cover.image || "")
       ? { image: new URL(cover.image, SITE).href } : {}),
