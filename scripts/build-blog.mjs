@@ -75,7 +75,7 @@ md.renderer.rules.fence = (tokens, index, options, env, renderer) => {
   if (kind === "harness-prompt") {
     actions += '<a data-harness-launch hidden href="dsh://open">Open DeepSeek Harness</a>';
   } else if (kind === "claude-prompt") {
-    actions = `<a href="https://claude.ai/new" target="_blank" rel="noopener noreferrer">${label} ↗</a>${copyButton}`;
+    actions = `<a href="https://claude.ai/new?q=${encodeURIComponent(prompt)}" target="_blank" rel="noopener noreferrer">${label} ↗</a>${copyButton}`;
   } else {
     const launchLabel = label || (zh ? "打开 ChatGPT" : "Open ChatGPT");
     actions = `<a href="https://chatgpt.com/?q=${encodeURIComponent(prompt)}" target="_blank" rel="noopener noreferrer">${launchLabel} ↗</a>${copyButton}`;
