@@ -554,5 +554,9 @@
   "ontology-on-starrocks": {
     "image": "/images/ontology-on-starrocks/editorial-cover.svg",
     "source": "reused"
+  },
+  "ossie-expression-sql": {
+    "image": "/images/ossie-expression-sql/editorial-cover.svg",
+    "source": "generated-flat-svg"
   }
 }
