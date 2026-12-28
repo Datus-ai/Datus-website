@@ -1,7 +1,7 @@
 ---
 title: "Claude Data 插件是什么？安装方法与数据接入"
 description: "了解如何用 Claude Data 插件编写 SQL、制作图表和看板，如何接入数据，以及哪些业务分析需要共享指标定义。"
-lastmod: 2026-12-06
+lastmod: 2026-12-28
 heroImageAlt: "紫色背景上，层层抽象线条围绕着一个中心节点。"
 ---
 
@@ -87,14 +87,23 @@ MCP 规定的是工具接口，没有统一规定指标定义或权限模型。�
 
 使用语义模型时，请求经过审查的转化率指标，并选用该指标支持的同期群维度。在分析中保留指标版本、筛选条件、观察窗口和返回结果。如果模型没有表达所需的观察窗口或排除条件，应先请负责人复核定义，不能拿一个方便查询的近似指标当作原指标。
 
-可以在请求中把这些要求写清楚：
+<section id="try-trial-conversion" class="northstar-cta" aria-labelledby="try-trial-conversion-title">
+<h3 id="try-trial-conversion-title">有多少试用在 14 天内转为付费？</h3>
+<p>先<a href="/examples/trial-conversion/trial-conversion.zip" download>下载并解压试用转化率示例</a>，里面有模拟数据、语义模型和本地 DuckDB。用 Claude 网页版时，在自己的终端运行它给出的命令，再把 result.json 交给 Claude；已获本地终端权限的 Claude Code 可以直接运行。若新会话里提示词为空，请用「复制提示词」。</p>
 
-```text
-Analyze January trial conversion using our reviewed definition.
-Show the cohort cutoff, denominator, exclusion rules, and data source.
-If the available data or metric cannot answer the question, explain the gap.
-Separate an observed change from a proposed explanation.
+```claude-prompt 用 Claude 运行本地 DOSI 示例
+请带我在本机用 DOSI 实算 14 天试用转化率。使用文章里的 trial-conversion.zip（https://datus.ai/examples/trial-conversion/trial-conversion.zip），先确认我已解压并进入包含 model.yaml 的目录。如果你有权限访问该本地终端，请在这里运行；如果是网页会话，请逐步给我终端命令，并等我提供 result.json。
+
+先运行 dosi --version。示例用 0.2.3 验证。若未安装，请先确认操作系统，在 macOS 或 Linux 上按示例 README 中的命令将 DOSI 0.2.3 装入示例目录、设置 PATH 并复查版本。其他环境先参考 https://dosi.datus.ai/install/ 确认安装方式。
+
+在解压目录运行：
+dosi validate --model model.yaml
+dosi query --model model.yaml --connections local.yaml --db trials.duckdb --metrics converted_trials,mature_trials,pending_trials,conversion_rate --execute --format json > result.json
+
+根据实际输出的 rows 和 sql，用中文报告已转化、已满观察期、待观察的试用数及转化率。结合 seed.sql 解释重复付款和第 14 天付款的处理。若命令失败，先排查错误。最后问我是否要用自己的试用和付款字段复用这套口径。
 ```
+
+</section>
 
 这段请求说明了分析要求。哪些操作被允许，必须由工具和执行环境落实。审查者则可以对照这段说明，判断答案是否切合原问题。
 

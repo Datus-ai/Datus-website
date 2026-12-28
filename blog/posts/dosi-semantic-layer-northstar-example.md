@@ -3,7 +3,7 @@ title: "DOSI Semantic Layer Example: Who Qualifies for Premier?"
 description: "Follow a DOSI semantic layer example as a retailer defines Premier customers, checks the numbers and changes the rules—with a runnable Northstar dataset."
 author: "Evan Paul"
 date: 2026-11-13
-lastmod: 2026-11-13
+lastmod: 2026-12-28
 head:
   - - meta
     - name: keywords
@@ -120,6 +120,18 @@ This is a small, local functional example. Its value is that you can follow the 
 ## Explore the example yourself
 
 [Download the Northstar example](/examples/dosi-northstar.zip) to inspect the synthetic data, semantic model, ontology overlay and verification files. If you prefer to read before running anything, open the [model](/examples/dosi-northstar/model.yaml), [generated customer SQL](/examples/dosi-northstar/evidence/customers.sql) or [complete results and checks](/examples/dosi-northstar/evidence/verification.json).
+
+<section id="try-premier-decision" class="northstar-cta" aria-labelledby="try-premier-decision-title">
+<h3 id="try-premier-decision-title">Why did a customer qualify under one rule?</h3>
+<p>Explore the published sample results with Data in ChatGPT. If the file link does not open there, download the <a href="/examples/dosi-northstar/evidence/verification.json" download>verification JSON</a> and attach it.</p>
+
+```chatgpt-prompt Explain a Premier decision in ChatGPT
+@Data Use the public Northstar verification results at https://datus.ai/examples/dosi-northstar/evidence/verification.json. If you cannot read the file, ask me to attach verification.json before answering. If Data is unavailable, guide me to enable it or read the attached JSON in this chat. Find Sofia Rivera in customer_query.rows. Explain her Premier decision under rules A and B. Use the conditions in customer_query.sql and cite her contribution margin, qualifying orders and return rate alongside each threshold. Check both decision flags. Which condition changes the outcome? Offer to repeat this check for another customer. Use the recorded results; no warehouse connection is needed.
+
+Please respond in English.
+```
+
+</section>
 
 The verified setup used **Python 3.12.14, DOSI engine 0.1.13, DuckDB 1.5.6 and PyYAML 6.0.3** on macOS ARM64. The archive’s README contains the full setup notes. With Python 3.12 installed, extract the archive into a new directory and run:
 

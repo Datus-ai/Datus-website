@@ -3,7 +3,7 @@ title: "What Is the Claude Data Plugin? Setup and Data Access"
 description: "Learn how the Claude Data plugin handles SQL, charts and dashboards, how to connect data, and when shared metric definitions matter for business analysis."
 author: "Evan Paul"
 date: 2026-08-22
-lastmod: 2026-12-06
+lastmod: 2026-12-28
 head:
   - - meta
     - name: keywords
@@ -113,14 +113,23 @@ With warehouse SQL, inspect the join between trials and payments. Multiple payme
 
 With a semantic model, request the reviewed conversion metric and its supported cohort dimension. Preserve the metric version, filters, observation window, and returned result with the analysis. If the model does not express the required window or exclusions, ask the owner to review the definition before treating a convenient substitute as the same metric.
 
-A useful request makes those expectations explicit:
+<section id="try-trial-conversion" class="northstar-cta" aria-labelledby="try-trial-conversion-title">
+<h3 id="try-trial-conversion-title">How many trials converted within 14 days?</h3>
+<p>First <a href="/examples/trial-conversion/trial-conversion.zip" download>download and extract the trial conversion sample</a>. It includes synthetic records, a semantic model and a local DuckDB database. In Claude web, run the commands in your own terminal and attach result.json. Claude Code with authorized terminal access can run them for you. If the draft opens empty, use Copy prompt.</p>
 
-```text
-Analyze January trial conversion using our reviewed definition.
-Show the cohort cutoff, denominator, exclusion rules, and data source.
-If the available data or metric cannot answer the question, explain the gap.
-Separate an observed change from a proposed explanation.
+```claude-prompt Run the local DOSI example with Claude
+Help me run the 14-day trial conversion example locally with DOSI. Use the article’s trial-conversion.zip (https://datus.ai/examples/trial-conversion/trial-conversion.zip). Start in the extracted folder containing model.yaml. If you have authorized access to that local terminal, run the steps there. Otherwise give me the commands for my terminal and wait for me to attach result.json.
+
+Check dosi --version. This example was tested with 0.2.3. If missing, confirm my OS. On macOS or Linux, walk me through the README commands to install 0.2.3 inside the sample folder, set PATH and check the version again. For other environments check https://dosi.datus.ai/install/ first.
+
+From the extracted folder run:
+dosi validate --model model.yaml
+dosi query --model model.yaml --connections local.yaml --db trials.duckdb --metrics converted_trials,mature_trials,pending_trials,conversion_rate --execute --format json > result.json
+
+Use the actual rows and SQL in result.json to report converted, mature and pending trials and the conversion rate. Use seed.sql to explain the duplicate payment and the day-14 boundary. If a command fails, diagnose the error first. Then ask if I want to map the same rule to my own trial and payment fields. Please respond in English.
 ```
+
+</section>
 
 This request is an analysis brief, not an access-control mechanism. The tools and execution environment must implement the allowed operations. The brief helps the reviewer see whether the answer matches the intended question.
 

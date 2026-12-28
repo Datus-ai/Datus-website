@@ -62,19 +62,29 @@ md.use(anchor, { permalink: anchor.permalink.headerLink() });
 const defaultFence = md.renderer.rules.fence;
 md.renderer.rules.fence = (tokens, index, options, env, renderer) => {
   const token = tokens[index];
-  const harness = token.info === "harness-prompt";
-  if (!harness && token.info !== "northstar-prompt") return defaultFence(tokens, index, options, env, renderer);
+  const [kind, ...words] = token.info.trim().split(/\s+/);
+  if (!["northstar-prompt", "harness-prompt", "chatgpt-prompt", "claude-prompt"].includes(kind)) {
+    return defaultFence(tokens, index, options, env, renderer);
+  }
   const prompt = token.content.trim();
   const zh = env.locale === "zh";
-  const copyButton = `<button type="button" hidden data-copy-prompt>${zh ? "复制提示词" : "Copy prompt"}</button>`;
-  const actions = harness
-    ? `${copyButton}<a data-harness-launch hidden href="dsh://open">Open DeepSeek Harness</a>`
-    : `<a href="https://chatgpt.com/?q=${encodeURIComponent(prompt)}" target="_blank" rel="noopener noreferrer">${zh ? "打开 ChatGPT" : "Open ChatGPT"} ↗</a>${copyButton}`;
+  const label = esc(words.join(" "));
+  const copyLabel = zh ? "复制提示词" : "Copy prompt";
+  const copyButton = `<button type="button" hidden data-copy-prompt>${copyLabel}</button>`;
+  let actions = copyButton;
+  if (kind === "harness-prompt") {
+    actions += '<a data-harness-launch hidden href="dsh://open">Open DeepSeek Harness</a>';
+  } else if (kind === "claude-prompt") {
+    actions = `<a href="https://claude.ai/new?q=${encodeURIComponent(prompt)}" target="_blank" rel="noopener noreferrer">${label} ↗</a>${copyButton}`;
+  } else {
+    const launchLabel = label || (zh ? "打开 ChatGPT" : "Open ChatGPT");
+    actions = `<a href="https://chatgpt.com/?q=${encodeURIComponent(prompt)}" target="_blank" rel="noopener noreferrer">${launchLabel} ↗</a>${copyButton}`;
+  }
   return `<div class="northstar-actions">
   ${actions}
   <span role="status" data-copied="${zh ? "已复制" : "Copied"}" data-selected="${zh ? "已选中提示词，请手动复制。" : "Prompt selected. Copy it manually."}"></span>
 </div>
-<pre class="northstar-prompt">${esc(prompt)}</pre>`;
+<pre class="northstar-prompt" translate="no" lang="${zh ? "zh-CN" : "en"}">${esc(prompt)}</pre>`;
 };
 
 
