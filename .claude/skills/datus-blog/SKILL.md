@@ -203,6 +203,8 @@ Follow `references/research-protocol.md`. Before drafting:
   artifacts go into the PR description, not the repo.
 
 ### Step 3 — Write the post
+Before outlining, use the [worked editorial example](references/writing-quality.md#6-turn-a-readers-question-into-an-article) to choose the reader’s decision, the sequence of questions and the job of each figure. Revisit it in the final read-through.
+
 Create `blog/posts/<slug>.md` following `references/blog-standard.md` exactly,
 with the skeleton for its ArticleType (`references/article-types.md` §3) and the
 checks in `references/writing-quality.md` (BLUF in three places, one claim per
