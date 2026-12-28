@@ -554,5 +554,9 @@
   "ontology-on-starrocks": {
     "image": "/images/ontology-on-starrocks/editorial-cover.svg",
     "source": "reused"
+  },
+  "dosi-workload-check": {
+    "image": "/images/dosi-workload-check/editorial-cover.svg",
+    "source": "generated-flat-svg"
   }
 }
