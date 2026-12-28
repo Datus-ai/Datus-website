@@ -554,5 +554,9 @@
   "ontology-on-starrocks": {
     "image": "/images/ontology-on-starrocks/editorial-cover.svg",
     "source": "reused"
+  },
+  "semantic-model-validation": {
+    "image": "/images/semantic-model-validation/editorial-cover.svg",
+    "source": "generated-flat-svg"
   }
 }
