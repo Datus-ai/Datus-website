@@ -145,6 +145,7 @@ Do not forward complete referrer URLs, search terms, `utm_term`, external `utm_c
 Blog, Support, and marketing pages share the same website fallback and external-source handoff. `scripts/build-blog.mjs` processes Studio links with `studioUrl()` at build time; `src/site-motion.ts` enables the shared handoff when the Blog loads.
 
 - Blog headers use `utm_content=blog_{slug}_header`; generated closing CTAs use `blog_{slug}_cta`. Slug hyphens become underscores. The index uses `blog_index_header` / `blog_index_cta`; reference pages include their canonical path. Untagged article links receive `blog_{slug}_body`. Existing explicit placement tags remain unchanged.
+- Chinese blog URLs use the same placement rules with a `zh_` prefix, for example `zh_blog_index_header`.
 - Tags come from the public canonical path at build time, excluding query strings and fragments. External arrival source, medium and campaign still pass through the existing consent-aware handoff; no additional data storage or events are added.
 - Historical `blog_header` and `blog_cta` values do not identify an article. Keep them as legacy unspecified placements; do not assign them retrospectively to individual articles.
 - Do not reintroduce the legacy combination `utm_source=datus.ai&utm_medium=blog&utm_campaign=get_started`. The shared builder replaces those historical campaign fields.

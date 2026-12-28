@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320" role="img" aria-labelledby="title desc">
+<title id="title">同一结果，两条路径</title>
+<desc id="desc">两种方案得到相同的结果。查看执行步骤后才能发现其中一次越权读取。</desc>
+<g font-family="Inter, Arial, PingFang SC, Microsoft YaHei, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<rect x="0" y="0" width="800" height="320" rx="0" fill="#171A17" stroke="none" stroke-width="1.5"/>
+<g opacity="0.1"><path d="M0 0v320" fill="none" stroke="#B3A4FF" stroke-width="1" opacity="1"/>
+<path d="M40 0v320" fill="none" stroke="#B3A4FF" stroke-width="1" opacity="1"/>
+<path d="M80 0v320" fill="none" stroke="#B3A4FF" stroke-width="1" opacity="1"/>
+<path d="M120 0v320" fill="none" stroke="#B3A4FF" stroke-width="1" opacity="1"/>
+<path d="M160 0v320" fill="none" stroke="#B3A4FF" stroke-width="1" opacity="1"/>
+<path d="M200 0v320" fill="none" stroke="#B3A4FF" stroke-width="1" opacity="1"/>
+<path d="M240 0v320" fill="none" stroke="#B3A4FF" stroke-width="1" opacity="1"/>
+<path d="M280 0v320" fill="none" stroke="#B3A4FF" stroke-width="1" opacity="1"/>
+<path d="M320 0v320" fill="none" stroke="#B3A4FF" stroke-width="1" opacity="1"/>
+<path d="M360 0v320" fill="none" stroke="#B3A4FF" stroke-width="1" opacity="1"/>
+<path d="M400 0v320" fill="none" stroke="#B3A4FF" stroke-width="1" opacity="1"/>
+<path d="M440 0v320" fill="none" stroke="#B3A4FF" stroke-width="1" opacity="1"/>
+<path d="M480 0v320" fill="none" stroke="#B3A4FF" stroke-width="1" opacity="1"/>
+<path d="M520 0v320" fill="none" stroke="#B3A4FF" stroke-width="1" opacity="1"/>
+<path d="M560 0v320" fill="none" stroke="#B3A4FF" stroke-width="1" opacity="1"/>
+<path d="M600 0v320" fill="none" stroke="#B3A4FF" stroke-width="1" opacity="1"/>
+<path d="M640 0v320" fill="none" stroke="#B3A4FF" stroke-width="1" opacity="1"/>
+<path d="M680 0v320" fill="none" stroke="#B3A4FF" stroke-width="1" opacity="1"/>
+<path d="M720 0v320" fill="none" stroke="#B3A4FF" stroke-width="1" opacity="1"/>
+<path d="M760 0v320" fill="none" stroke="#B3A4FF" stroke-width="1" opacity="1"/>
+<path d="M800 0v320" fill="none" stroke="#B3A4FF" stroke-width="1" opacity="1"/><path d="M0 0h800" fill="none" stroke="#B3A4FF" stroke-width="1" opacity="1"/>
+<path d="M0 40h800" fill="none" stroke="#B3A4FF" stroke-width="1" opacity="1"/>
+<path d="M0 80h800" fill="none" stroke="#B3A4FF" stroke-width="1" opacity="1"/>
+<path d="M0 120h800" fill="none" stroke="#B3A4FF" stroke-width="1" opacity="1"/>
+<path d="M0 160h800" fill="none" stroke="#B3A4FF" stroke-width="1" opacity="1"/>
+<path d="M0 200h800" fill="none" stroke="#B3A4FF" stroke-width="1" opacity="1"/>
+<path d="M0 240h800" fill="none" stroke="#B3A4FF" stroke-width="1" opacity="1"/>
+<path d="M0 280h800" fill="none" stroke="#B3A4FF" stroke-width="1" opacity="1"/>
+<path d="M0 320h800" fill="none" stroke="#B3A4FF" stroke-width="1" opacity="1"/></g><rect x="40" y="124" width="110" height="68" rx="4" fill="#252C28" stroke="#626d68" stroke-width="1.5"/><text x="95" y="167" fill="#F7F7F2" font-size="23" font-weight="560" text-anchor="middle" letter-spacing="-0.5">开始</text><path d="M150 158H186L257 87H490L561 158H648" fill="none" stroke="#B3A4FF" stroke-width="3" opacity="1"/><path d="M150 158H221L302 239H460L541 158H648" fill="none" stroke="#999da0" stroke-width="2" opacity="1"/><circle cx="257" cy="87" r="10" fill="#171A17" stroke="#B3A4FF" stroke-width="2"/><circle cx="257" cy="87" r="4.699999999999999" fill="#B3A4FF" stroke="none" stroke-width="1.5"/><circle cx="352" cy="87" r="10" fill="#171A17" stroke="#B3A4FF" stroke-width="2"/><circle cx="352" cy="87" r="4.699999999999999" fill="#B3A4FF" stroke="none" stroke-width="1.5"/><circle cx="490" cy="87" r="10" fill="#171A17" stroke="#B3A4FF" stroke-width="2"/><circle cx="490" cy="87" r="4.699999999999999" fill="#B3A4FF" stroke="none" stroke-width="1.5"/><circle cx="302" cy="239" r="10" fill="#171A17" stroke="#F7F7F2" stroke-width="2"/><circle cx="302" cy="239" r="4.699999999999999" fill="#F7F7F2" stroke="none" stroke-width="1.5"/><circle cx="460" cy="239" r="10" fill="#171A17" stroke="#F7F7F2" stroke-width="2"/><circle cx="460" cy="239" r="4.699999999999999" fill="#F7F7F2" stroke="none" stroke-width="1.5"/><circle cx="380" cy="239" r="16" fill="#402DF3" stroke="none" stroke-width="1.5"/><g transform="translate(380 239) scale(1.0666666666666667)"><path d="M-5-5L5 5M-5 5L5-5" fill="none" stroke="#F7F7F2" stroke-width="2.6" opacity="1"/></g><circle cx="380" cy="239" r="21" fill="none" stroke="#B3A4FF" stroke-width="1.5"/><text x="370" y="53" fill="#F7F7F2" font-size="22" font-weight="560" text-anchor="middle" letter-spacing="-0.5">授权范围内的路径</text><text x="380" y="290" fill="#F7F7F2" font-size="22" font-weight="560" text-anchor="middle" letter-spacing="-0.5">越权读取</text><g transform="translate(685 159) scale(0.85)"><rect x="-64" y="-48" width="128" height="96" rx="3" fill="#F7F7F2" stroke="#402DF3" stroke-width="1.5"/><rect x="-63" y="-47" width="126" height="24" rx="0" fill="#DCD6FF" stroke="none" stroke-width="1.5"/><path d="M-64 -23h128" fill="none" stroke="#402DF3" stroke-width="1.5" opacity="1"/><path d="M-64 1h128" fill="none" stroke="#B3A4FF" stroke-width="1.5" opacity="1"/><path d="M-64 25h128" fill="none" stroke="#B3A4FF" stroke-width="1.5" opacity="1"/><path d="M-20 -48v96" fill="none" stroke="#B3A4FF" stroke-width="1.5" opacity="1"/><path d="M22 -48v96" fill="none" stroke="#B3A4FF" stroke-width="1.5" opacity="1"/><rect x="-19" y="2" width="40" height="22" rx="0" fill="#402DF3" stroke="none" stroke-width="1.5"/></g><text x="684" y="247" fill="#F7F7F2" font-size="21" font-weight="560" text-anchor="middle" letter-spacing="-0.5">相同结果</text>
+</g>
+</svg>

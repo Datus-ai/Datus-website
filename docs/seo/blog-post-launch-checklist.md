@@ -1,6 +1,11 @@
 # Blog SEO checks after publication
 
 Run this checklist for every new Datus blog post. **Day 1 is the day the article goes live.**
+
+Use the unprefixed English URL for the primary traffic and Search Console
+comparison. Report the Chinese translation separately and count the pair
+as one article. Keep site-wide totals labeled by scope.
+
 Use the first week's impressions to spot opportunities. **Wait until Day 14 or later to
 judge performance.** This is Datus's editorial review schedule, not a Google ranking rule.
 

@@ -54,8 +54,8 @@ export function pick<T>(dict: Record<Locale, T>, locale: Locale): T {
  * Returns `l(href)` — the locale-correct form of an internal href.
  *
  * Every internal link in the marketing tree goes through this so a `/zh` page
- * keeps the reader inside `/zh`. Blog links (and anything else without a
- * mirror) pass through unchanged, which is the documented behaviour.
+ * keeps the reader inside `/zh`. Links without a translation keep the
+ * original path, including articles available only in English.
  */
 export function useHref(): (href: string) => string {
   const locale = useLocale();

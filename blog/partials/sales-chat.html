@@ -1,0 +1,49 @@
+<figure class="story-chat" data-sales-chat aria-label="Example conversation with Datus Agent">
+  <figcaption>
+    <img src="/product/ai-bi-chat/orb.png" alt="" width="30" height="30">
+    <b>Datus Agent</b>
+    <span>Sales analysis</span>
+    <small>Interactive example</small>
+  </figcaption>
+  <div class="story-thread">
+    <div class="story-ask">What was net revenue in Q3 2026?</div>
+    <div class="story-reply">Across all regions, net revenue was <b>$1,200</b>.</div>
+    <div class="story-ask">Only Europe.</div>
+    <div class="story-reply">European customers accounted for <b>$600</b>, half of Q3 net revenue.</div>
+    <div aria-live="polite" aria-atomic="true">
+      <div data-answer="channels">
+        <div class="story-ask">Break that down by channel.</div>
+        <div class="story-reply">Of Europe’s <b>$600</b> in Q3, organic brought in 60% and paid brought in 40%.
+          <div class="story-bars">
+            <span>Organic</span><i style="--share:60%"></i><b>$360</b>
+            <span>Paid</span><i style="--share:40%"></i><b>$240</b>
+          </div>
+        </div>
+      </div>
+      <div data-answer="quarters" hidden>
+        <div class="story-ask">How did Europe compare with Q2?</div>
+        <div class="story-reply">Europe’s net revenue rose by <b>$100</b> from Q2 to Q3, a <b>20%</b> increase.
+          <div class="story-bars">
+            <span>Q3 2026</span><i style="--share:100%"></i><b>$600</b>
+            <span>Q2 2026</span><i style="--share:83.3333%"></i><b>$500</b>
+          </div>
+        </div>
+      </div>
+      <div data-answer="global" hidden>
+        <div class="story-ask">Show all regions again for Q3.</div>
+        <div class="story-reply">Back to <b>$1,200</b> in Q3 net revenue. Europe and North America each contributed half.
+          <div class="story-bars">
+            <span>Europe</span><i style="--share:50%"></i><b>$600</b>
+            <span>North America</span><i style="--share:50%"></i><b>$600</b>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="story-prompts" role="group" aria-label="Choose the last follow-up question" hidden>
+    <span>Try a follow-up</span>
+    <button type="button" data-prompt="channels" aria-pressed="true">By channel</button>
+    <button type="button" data-prompt="quarters" aria-pressed="false">Compare with Q2</button>
+    <button type="button" data-prompt="global" aria-pressed="false">All regions</button>
+  </div>
+</figure>

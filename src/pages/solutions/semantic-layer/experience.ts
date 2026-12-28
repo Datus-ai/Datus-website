@@ -1,7 +1,8 @@
 import type { Locale } from '../../../i18n/config';
 const en = {
- sharedTitle: 'Define business meaning once. Use it everywhere.',
- sharedLead: 'A semantic model brings business logic and its data mappings together. Give teams, BI tools, and agents a shared definition to work from as they ask different questions.',
+ sharedExample: 'The semantic model calculates net sales. The ontology links the refund to its original order and store. The agent uses that scope to query the metric; the analyst checks the result against the settlement report.',
+ sharedTitle: 'What is a semantic layer for AI agents?',
+ sharedLead: 'A semantic layer gives an agent named metrics, their calculation rules and the fields they use. Suppose a store collects $100 and issues a $20 refund. Finance defines net sales as collections less refunds, so the expected answer is $80.',
  sharedItems: [
   { title: 'Metrics & dimensions', body: 'Keep calculations, business attributes, and supported ways to group data together, so each consumer can reference the same meaning.' },
   { title: 'Business relationships', body: 'Describe how business entities relate and map to data. Keep that context alongside the definitions your team uses.' },
@@ -51,7 +52,11 @@ const en = {
  faqs: [
   { q: 'How does a semantic layer differ from a semantic model?', a: 'A semantic model records business definitions, including datasets, dimensions, relationships, and metrics. A semantic layer makes those definitions usable by consumers. In Datus, DOSI validates compatible Apache Ossie models and compiles supported metric queries into SQL, while interfaces make that functionality available to teams, applications, and agents.' },
   { q: 'Where does DOSI execute a semantic query?', a: 'DOSI validates the compatible model and compiles the requested metrics into native SQL. The configured warehouse executes that SQL against its data. Your team can inspect the generated query and source mappings, while CLI, REST, Python, or MCP interfaces provide access to the resulting data.' },
-  { q: 'What can I reuse when I change warehouses?', a: 'Compatible Apache Ossie definitions can be reused while DOSI compiles queries for a supported target dialect. Check connection settings, source mappings, SQL expressions, and feature support for the new source. Sharing definitions across warehouses does not mean that a query automatically joins live data from several warehouses.' },
+  {
+   q: 'How can I check one metric across two cloud data warehouses?',
+   a: 'Load the same snapshot into two supported warehouses. Include a refund, a missing region and a near-midnight order. Fix the model revision, reporting time zone and dates. Have DOSI compile the request for each dialect. Run both queries and compare totals and regional subtotals with a trusted calculation. Keep both SQL statements and investigate date boundaries, nulls and duplicate rows from joins before expanding the rollout.',
+   links: [{label:'See how DOSI compiles a metric request',href:'https://dosi.datus.ai/agents/'},{label:'Download the comparison worksheet (CSV)',href:'/downloads/warehouse-metric-check-en.csv'}],
+  },
   { q: 'How can an AI agent use the semantic layer?', a: 'An agent can use MCP tools to discover metrics and dimensions, compile supported queries, and retrieve results from a configured source. Your team reviews the underlying business definitions and can inspect the generated SQL. The MCP guide covers connection details and the tools available to a client.' },
   { q: 'Is DOSI open source?', a: 'DOSI is licensed under Elastic License 2.0. Apache Ossie (incubating) provides the open specification for compatible semantic models, and Datus Agent is open source. The open model format and the software licenses apply to different parts of the system; they should be evaluated separately when choosing your deployment and workflow.' },
  ],
@@ -66,8 +71,9 @@ const en = {
  ],
 };
 export const SOLUTION_EXPERIENCE: Record<Locale, typeof en> = { en, zh: {
- sharedTitle: '统一定义业务含义，在不同工具中复用。',
- sharedLead: '语义模型将业务逻辑与数据映射放在一起，让团队、BI 工具和 Agent 在回答不同问题时，使用同一套业务定义。',
+ sharedExample: '语义模型负责计算净销售额，本体说明退款对应哪笔订单、归属哪家门店。Agent 按这个范围查询指标，分析师再用结算报表核对结果。',
+ sharedTitle: '面向 AI Agent 的语义层是什么？',
+ sharedLead: '语义层把指标名称、计算口径和数据字段对应起来，供 Agent 查询。比如一家门店收款 100 元、退款 20 元。财务把净销售额定义为收款减退款，这笔业务的净销售额就应是 80 元。',
  sharedItems: [
   { title: '指标与维度', body: '集中维护计算规则、业务属性与受支持的数据分组方式，让不同消费方使用相同的业务含义。' },
   { title: '业务关系', body: '描述业务实体之间的关系及其数据映射，让团队使用的定义包含必要的业务上下文。' },
@@ -117,7 +123,11 @@ export const SOLUTION_EXPERIENCE: Record<Locale, typeof en> = { en, zh: {
  faqs: [
   { q: '语义层与语义模型有什么区别？', a: '语义模型记录数据集、维度、关系和指标等业务定义，语义层则让消费方能够使用这些定义。在 Datus 中，DOSI 校验兼容的 Apache Ossie 模型，将受支持的指标查询编译为 SQL，再通过接口供团队、应用和 Agent 使用。' },
   { q: 'DOSI 的语义查询在哪里执行？', a: 'DOSI 校验兼容的模型，将所需指标编译为原生 SQL，由已配置的数仓对其数据执行。团队可以核查生成的查询与数据源映射，再通过 CLI、REST、Python 或 MCP 接口访问结果。' },
-  { q: '更换数仓时，哪些内容可以复用？', a: '兼容的 Apache Ossie 定义可以复用，由 DOSI 为受支持的目标方言编译查询。切换数据源时仍需检查连接配置、源数据映射、SQL 表达式与功能支持。多个数仓共享定义，不代表查询会自动关联多个数仓中的实时数据。' },
+  {
+   q: '如何核对同一指标在两个云数仓中的结果？',
+   a: '在两个受支持的数仓加载同一份数据快照，包含退款、地区缺失和午夜前后的订单。固定模型版本、报表时区和日期范围，用 DOSI 按两种目标方言分别编译同一指标请求。执行后，对照已确认的结果核对总额和各地区小计。保留两份 SQL，排查日期边界、空值和关联造成的重复计数，再扩大使用范围。',
+   links: [{label:'查看 DOSI 如何编译指标请求',href:'https://dosi.datus.ai/zh/agents/'},{label:'下载跨数仓对账表（CSV）',href:'/downloads/warehouse-metric-check-zh.csv'}],
+  },
   { q: 'AI Agent 如何使用语义层？', a: 'Agent 可以通过 MCP 工具发现指标与维度、编译受支持的查询，并获取已配置数据源中的结果。团队审核底层业务定义，也可以核查生成的 SQL。具体连接方式与可用工具见 MCP 指南。' },
   { q: 'DOSI 是开源软件吗？', a: 'DOSI 采用 Elastic License 2.0 许可。Apache Ossie（孵化中）为兼容语义模型提供开放规范，Datus Agent 则是开源项目。开放的模型格式与软件许可适用于系统中的不同部分，选择部署方式和工作流程时，需要分别了解。' },
  ],

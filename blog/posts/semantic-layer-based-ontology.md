@@ -299,3 +299,4 @@ Apache Ossie provides the portable specification. Dosi provides the runtime need
 - [The first native Apache Ossie engine](/blog/first-native-apache-ossie-engine/) — validate, compile and plan in practice
 - [Dosi MCP: a semantic layer for agents](/blog/dosi-mcp-semantic-layer-for-agents/) — how these surfaces reach an agent
 - [What makes a semantic layer AI-native?](/blog/ai-native-semantic-layer/) — the requirements this architecture is built against
+- [How to Build an Ontology on StarRocks for AI Agents](/blog/ontology-on-starrocks/) — a concrete implementation with value rules, role equivalences and StarRocks execution

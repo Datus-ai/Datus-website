@@ -1,0 +1,45 @@
+.prose .northstar-cta {
+  margin-block: 1.5rem 2rem;
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--line-strong);
+  border-block-start: 3px solid var(--brand-bright);
+  border-radius: var(--r);
+  background: var(--brand-soft);
+  color: var(--ink);
+  scroll-margin-top: 7rem;
+}
+.prose .northstar-cta h3 { margin: 0 0 .6rem; color: inherit; }
+.prose .northstar-cta p { margin: 0; color: var(--ink-dim); font-size: 1rem; }
+.prose .northstar-prompt {
+  margin: 1rem 0;
+  padding: clamp(.875rem, 2vw, 1.25rem);
+  border: 1px solid var(--line-strong);
+  background: var(--panel-solid);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+.northstar-actions { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-block: 1rem; }
+.prose .northstar-actions :is(a, button) {
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: .65rem 1rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  background: var(--panel-solid);
+  color: var(--ink);
+  line-height: 1.4;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: .95rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+.prose .northstar-actions a { background: var(--brand); border-color: var(--brand); color: white; }
+.northstar-actions :is(a, button):hover { text-decoration: underline; }
+.northstar-cta :focus-visible { outline: 2px solid var(--brand-bright); outline-offset: 3px; }
+.northstar-actions [role="status"] { color: var(--ink-dim); font-size: .9rem; }

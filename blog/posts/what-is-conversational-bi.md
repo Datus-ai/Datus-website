@@ -1,9 +1,9 @@
 ---
 title: "What Is Conversational BI? From Questions to Trusted Metrics"
-description: "Learn how conversational BI answers business questions, check a multi-turn example, and evaluate how metrics, filters, and context stay consistent across turns."
+description: "See how Datus Agent handles follow-up questions in conversational BI. Narrow sales to Europe, compare quarters and switch back to a global view in one chat."
 author: "Evan Paul"
 date: 2026-10-12
-lastmod: 2026-11-04
+lastmod: 2026-12-21
 head:
   - - meta
     - name: keywords
@@ -13,7 +13,7 @@ head:
       content: "What Is Conversational BI? From Questions to Trusted Metrics"
   - - meta
     - property: og:description
-      content: "Learn how conversational BI answers business questions, check a multi-turn example, and evaluate how metrics, filters, and context stay consistent across turns."
+      content: "See how Datus Agent handles follow-up questions in conversational BI. Narrow sales to Europe, compare quarters and switch back to a global view in one chat."
   - - meta
     - property: og:type
       content: article
@@ -35,16 +35,7 @@ head:
 
 ## TL;DR
 
-- Conversational BI lets you explore business data through questions and follow-ups.
-- Reliable answers need shared definitions, clear context, and appropriate access.
-- Test a complete conversation: refine a filter, compare periods, and explicitly reset the scope. Check the result at every turn.
-- Shared definitions support consistency; the application still manages the conversation and user access.
-
-**Conversational BI is a way to explore business data through natural-language questions and follow-ups.** Instead of building a new report for each question, you ask, review the answer, and keep exploring. A useful system remembers the relevant context and shows enough detail for you to understand what the numbers mean.
-
-Here, **conversational analytics means dialogue with business data**, not analysis of customer calls or support transcripts. The same phrase can describe both markets, so check which task a tool actually serves.
-
-“What was revenue last quarter?” is a starting point. “Only Europe” and “Which channels changed most?” turn that answer into a conversation. The value is being able to follow a question where it leads, without losing the meaning of the original analysis.
+**Conversational BI lets you explore business data by asking questions in plain language.** Start with “What was net revenue last quarter?” A follow-up as short as “Only Europe” can narrow the result while keeping the same quarter and definition of revenue.
 
 ## What conversational BI makes easier
 
@@ -56,7 +47,13 @@ Natural language makes asking easier. It does not automatically make the answer 
 
 This connection between conversation and business definitions is not new. An <a href="https://research.ibm.com/publications/conversational-bi-an-ontology-driven-conversation-system-for-business-intelligence-applications" rel="nofollow noopener">IBM research paper on conversational BI</a> describes building dialogue around an underlying business model. Today's language models make the interaction more flexible, but the need for shared meaning remains.
 
-As of November 2026, <a href="https://docs.cloud.google.com/looker/docs/conversational-analytics-looker-data" rel="nofollow noopener">Looker’s documentation</a> describes follow-up questions that refine earlier results within the active conversation, including clarification when a field is ambiguous. This is a useful capability to evaluate if your business definitions already live in Looker. It does not imply that context persists across separate conversations or that other products behave identically.
+## Which analytics assistants handle follow-up questions?
+
+**[Datus Agent](https://docs.datus.ai/0.4/subagent/ask_metrics/) can answer follow-up questions without making you repeat the original request.** Ask for Q3 net revenue, narrow it to Europe, then choose a follow-up below.
+
+<div data-blog-sales-chat></div>
+
+You can also [connect another assistant to the same metrics through MCP](https://dosi.datus.ai/mcp/). Try the [five questions below](#what-a-useful-conversation-looks-like) to check what carries over when you change the scope.
 
 ## How it differs from dashboards and agentic analytics
 
@@ -75,7 +72,7 @@ These approaches can work together. A dashboard gives you the starting view; con
 
 ## What a useful conversation looks like
 
-A useful conversation changes the requested scope while preserving the business rules that still apply. Use this small illustrative reference case to check that behavior. These are invented, already-aggregated net-revenue values in USD, not customer results or a product benchmark. Net revenue excludes refunds, periods are complete calendar quarters in 2026, and region means customer region.
+Use these sample figures to check when a follow-up should keep a filter and when it should clear one. Each cell contains net revenue in USD after refunds. Region refers to the customer, and the periods are calendar quarters in 2026. We ran the underlying metric requests through DOSI 0.2.3 over MCP on DuckDB 1.5.5 using these illustrative values. The prompts below show what to ask. The results verify the queries, while each assistant’s interpretation of the prompts needs a separate test.
 
 | Quarter | Customer region | Organic channel | Paid channel |
 | --- | --- | ---: | ---: |
@@ -84,24 +81,19 @@ A useful conversation changes the requested scope while preserving the business 
 | Q3 | Europe | 360 | 240 |
 | Q3 | North America | 280 | 320 |
 
-For this reference case, Europe and North America are the entire dataset; “global” means both regions. An analyst can calculate each expected answer directly from the table before trying a conversational tool. That independent reference helps reveal a filter or definition change even when the response sounds convincing.
+Europe and North America are the entire dataset. Assume the person asking can see both. In one conversation, try these five turns and compare each answer with the source table.
 
-You begin with **“What was net revenue in Q3 2026?”** The expected answer is 1,200 USD across both regions and channels. If you had asked for “last quarter,” the response would first need to resolve that phrase to dates. Here, Q3 means July 1 through September 30, rather than a rolling three-month window.
-
-Next, ask **“Only Europe.”** The total becomes 600 USD, while the metric, currency, and quarter stay the same. The system should use customer region, as agreed above. If its model also contains shipping region, a clarification is appropriate when it cannot determine which one you mean.
-
-Then ask **“Break that down by acquisition channel.”** Europe and Q3 should remain selected. Organic returns 360 USD and paid returns 240 USD; the two values reconcile to the 600 USD total. This is a simple check of whether the follow-up changed the breakdown without silently clearing the region filter.
-
-Finally, **“Compare it with Q2 2026”** adds a period. Europe rises from 500 to 600 USD: organic changes from 300 to 360, and paid from 200 to 240. Those movements describe the difference; they do not explain what caused it. Keep the same metric and regional definition in both periods.
-
-| Follow-up | Expected scope | Expected result |
+| What you ask | What should change | Expected net revenue |
 | --- | --- | --- |
-| “Only Europe” | Net revenue, Q3, customer region Europe | 600 USD |
-| “By acquisition channel” | Same scope, split by channel | Organic 360; paid 240 USD |
-| “Compare it with Q2 2026” | Europe, both quarters, same channels | Q2 500 → Q3 600 USD |
-| “Now show the global Q3 total, all channels” | Q3 only, both regions, no channel breakdown | 1,200 USD |
+| “What was net revenue in Q3 2026?” | Start with July through September, all regions and channels. | $1,200 |
+| “Only Europe.” | Add the customer region filter. | $600 |
+| “Break that down by acquisition channel.” | Group Europe’s Q3 revenue by channel. | $360 organic + $240 paid |
+| “Compare that with Q2 2026.” | Add Q2 and keep Europe and both channels. | Organic $300 → $360, paid $200 → $240 |
+| “Now show the global Q3 total, all channels.” | Drop Europe, Q2 and the channel grouping. | $1,200 |
 
-The last request deliberately resets the region, comparison period, and breakdown. Keeping Europe selected would return 600 USD and fail the test, even though earlier turns were correct. If a shorter request such as “global total” leaves the intended period unclear, the application should clarify or state its interpretation. Remembering context includes knowing which parts the user has replaced.
+The final turn is as revealing as the first follow-up. If the assistant returns $600, it has kept a filter you explicitly cleared. If you simply say “global total” after comparing two quarters, ask it to name the period it used. That separates a missed instruction from an ambiguous question.
+
+The quarter comparison also tells you how much each channel contributed. Organic gained $60 and paid gained $40, accounting for Europe’s $100 increase. To understand why customers spent more, you would need further evidence about traffic, orders or prices.
 
 ## Why convincing answers can still be wrong
 
@@ -133,27 +125,23 @@ For the retail example, “Q3 2026 net revenue in USD, grouped by acquisition ch
 
 This matters when someone copies a chart into a presentation. The context should travel with the result, so another person can see what was measured. If a correction changes the number, the system should explain whether the change came from a new filter, updated data, or a different interpretation.
 
-## Dosi's approach: shared definitions across tools
+## What follows you when you switch assistants?
 
-As of November 2026, DOSI provides semantic execution that a conversational application can use underneath its interface. Teams define metrics and relationships in compatible Apache Ossie models, and DOSI validates those models and compiles supported metric requests into native SQL for the selected source. Its <a href="https://dosi.datus.ai/">official documentation</a> describes the available interfaces and supported connections; check the target engine and feature rather than relying on a headline database count.
+**A shared model carries the definition of net revenue across tools. A fresh conversation needs the details of your question.** If you start a new chat in another MCP client with “Break that down by channel,” the client may have access to the same metrics and still have no idea which region or quarter you meant.
 
-For a business team, the important consequence is reuse: the revenue definition can belong to a shared model rather than being buried inside one dashboard or chat interface. Different applications can work from that model. The conversational application remains responsible for understanding follow-ups, asking clarifying questions, and handling the user's access.
+![Different applications call DOSI, which uses shared Apache Ossie definitions to query a selected database, warehouse or lakehouse.](/images/what-is-conversational-bi/dosi-shared-definitions.svg)
 
-![Different applications call Dosi, which uses shared Apache Ossie definitions to query a selected supported database, warehouse, or lakehouse engine.](/images/what-is-conversational-bi/dosi-shared-definitions.svg)
+*Datus Agent and other clients can use the same model. Each client supplies the scope for its request.*
 
-*One shared model can serve different interfaces and supported sources. Each request targets a selected source; the applications manage conversation and user access.*
+Try starting the new chat with “Show Q3 2026 net revenue for European customers by acquisition channel.” With the same model, data snapshot and access, you can check the result against the earlier $360 and $240. If the numbers differ, compare the metric, the filters sent to DOSI and the data each user can access.
 
-DOSI’s <a href="https://dosi.datus.ai/agents/">agent tools</a> support discovering metrics, previewing compiled SQL, and executing supported metric queries. They do not establish that a business definition is correct or keep the Europe filter for the application. The [semantic layer in the agent loop](/blog/semantic-layer-in-the-agent-loop/) explains how those tools fit into deeper exploration.
-
-Dosi's distinction is its vendor-neutral approach, built on the open Apache Ossie standard and compatible with open-source agent workflows. It supports multiple data sources without requiring teams to keep their definitions inside one vendor's existing stack. That does not promise automatic joins across separate warehouses; the data mappings and definitions still need to be checked.
-
-Dosi itself is source-available under Elastic License 2.0, while the Datus agent is open-source. Keeping that distinction clear helps teams evaluate the engine, the agent, and the interface on their own terms.
+DOSI compiles supported requests against compatible [Apache Ossie models](/apache-ossie/) into SQL for the selected data source. A team can review how refunds affect revenue in one place and use that calculation across conversations. The [semantic layer in the agent loop](/blog/semantic-layer-in-the-agent-loop/) explains how an agent discovers and queries those metrics.
 
 ## How to evaluate conversational BI
 
 Start with questions your team already asks and answers an analyst can verify. Test a whole conversation, including follow-ups and corrections, rather than judging a single impressive demo.
 
-Use the reference conversation above as a small acceptance test, then replace its fixture with questions and definitions from your own business. Check each turn rather than scoring only the final answer.
+Use the sales example above as a quick test. Then repeat it with a metric your team knows well. Ask a colleague to check each answer against a trusted report. A correct final total can hide a mistake in an earlier breakdown.
 
 | Test | What should happen |
 | --- | --- |
@@ -173,13 +161,13 @@ Begin with one business area and an owner for its metric definitions. Expand whe
 
 ## Conclusion
 
-Conversational BI makes it easier to follow a business question beyond a prepared report. Its value depends on keeping definitions consistent, carrying the right context forward, and making answers easy to check. DOSI supports that foundation with shared definitions; the conversation still needs its own context handling and access controls. For a concrete next step, inspect the [working semantic-model example](/blog/semantic-model-examples/) and compare its expected answers with the definitions your team uses.
+Test conversational BI with a question that gets narrower and then broader. A channel breakdown should still add up to the regional total, and an explicit reset should bring back the full quarter. Try this sequence with Datus Agent or your own MCP client using a [working semantic model](/blog/semantic-model-examples/) and an answer you already know.
 
 ## Frequently asked questions
 
-### What is conversational business intelligence?
+### Does DOSI remember my last question over MCP?
 
-Conversational business intelligence lets people explore business data through natural-language questions and follow-ups. Answers can include numbers, tables, charts, and explanations. A useful system keeps relevant context so you can refine an analysis without rebuilding a report.
+DOSI processes each MCP request independently. The assistant uses the conversation to decide which metric, dates and filters to send with the next request. Ask it to show the selected scope if a follow-up produces a surprising number.
 
 ### Is conversational BI the same as text-to-SQL?
 
@@ -191,7 +179,7 @@ Usually they serve different needs. Dashboards work well for recurring reports, 
 
 ### Does conversational BI require a semantic layer?
 
-Not every implementation requires a separate semantic layer, but repeated business reporting needs maintained definitions somewhere. A semantic layer is one way to share those rules across tools. Curated queries or existing BI models can also supply definitions. The application still has to interpret follow-ups correctly, preserve the right filters, and use the configured access controls.
+A team can start with curated queries or existing BI models. A shared semantic layer becomes useful when several assistants need to apply the same refund policy or calculate the same revenue metric. Each assistant still needs to interpret the user’s follow-up and pass the right filters.
 
 ### Can conversational BI work across multiple data sources?
 
@@ -206,6 +194,6 @@ Check the intended task. Conversational BI explores business data through dialog
 - [What is agentic analytics?](/blog/what-is-agentic-analytics/) — when an agent chooses the next analytical step
 - [What is a semantic layer?](/blog/what-is-semantic-layer/) — shared business definitions
 - [Why text-to-SQL fails without a semantic layer](/blog/why-text-to-sql-fails-without-a-semantic-layer/) — why valid queries can give misleading answers
-- [The semantic layer in the agent loop](/blog/semantic-layer-in-the-agent-loop/) — how Dosi supports deeper exploration
+- [The semantic layer in the agent loop](/blog/semantic-layer-in-the-agent-loop/) — how DOSI supports deeper exploration
 - [Semantic model examples](/blog/semantic-model-examples/) — inspect definitions alongside checked results
 - [Datus glossary](/glossary/#conversational-bi) — the short definition and related concepts

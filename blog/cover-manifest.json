@@ -1,4 +1,16 @@
 {
+  "perplexity-computer-forecast-workbook": {
+    "image": "/images/perplexity-computer-forecast-workbook/renewal-forecast.png",
+    "source": "reused"
+  },
+  "ai-trends-for-business-professionals": {
+    "image": "/images/ai-trends-for-business-professionals/resource-cover.png",
+    "source": "reused"
+  },
+  "ai-trends-for-data-engineers": {
+    "image": "/images/ai-trends-for-data-engineers/resource-cover.png",
+    "source": "reused"
+  },
   "build-ai-context-layer": {
     "image": "/images/build-ai-context-layer/cover.jpg",
     "source": "reused"
@@ -63,6 +75,10 @@
     "image": "/images/sql-to-business-metrics/cover.svg",
     "source": "reused"
   },
+  "reuse-or-create-a-metric": {
+    "image": "/images/reuse-or-create-a-metric/editorial-cover.svg",
+    "source": "generated-flat-svg"
+  },
   "row-level-security-ai-analytics": {
     "image": "/images/row-level-security-ai-analytics/cover.svg",
     "source": "reused"
@@ -108,7 +124,7 @@
     "source": "generated-flat-svg"
   },
   "ontology-for-ai-agents-five-approaches": {
-    "image": "/images/ontology-for-ai-agents-five-approaches/cover-business-meaning.svg",
+    "image": "/images/ontology-for-ai-agents-five-approaches/ontology-for-agents.jpg",
     "source": "reused"
   },
   "semantic-model-examples": {
@@ -533,6 +549,18 @@
   },
   "open-semantic-layer-apache-doris-data-agents": {
     "image": "/images/open-semantic-layer-apache-doris-data-agents/architecture.svg",
+    "source": "reused"
+  },
+  "local-vs-remote-mcp-for-business-data": {
+    "image": "/images/local-vs-remote-mcp-for-business-data/editorial-cover.svg",
+    "source": "generated-flat-svg"
+  },
+  "ontology-on-starrocks": {
+    "image": "/images/ontology-on-starrocks/cover-generated.webp",
+    "source": "reused"
+  },
+  "semantic-model-validation": {
+    "image": "/images/semantic-model-validation/cover-generated.webp",
     "source": "reused"
   }
 }

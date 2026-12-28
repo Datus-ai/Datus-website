@@ -65,9 +65,8 @@ const GlossaryPage = () => {
                 <article key={term.slug} id={term.slug} className="glossary-card">
                   <h3 className="glossary-card__term">{term.term}</h3>
                   <p className="glossary-card__def">{term.definition}</p>
-                  {/* Guides live on the blog, which ships English only. */}
                   {term.article && (
-                    <a className="glossary-card__link" href={term.article}>
+                    <a className="glossary-card__link" href={l(term.article)}>
                       {t.readGuide}
                     </a>
                   )}

@@ -1,0 +1,7 @@
+﻿Check,Metric,Model revision,Snapshot,Input rows,Period and time zone,Expected result,Tolerance,Warehouse A and role,SQL A,Result A,Warehouse B and role,SQL B,Result B,Difference and cause,Review decision
+Overall total,,,,,,,,,,,,,,,
+Regional subtotals,,,,,,,,,,,,,,,
+Refund,,,,,,,,,,,,,,,
+Missing region,,,,,,,,,,,,,,,
+Local midnight,,,,,,,,,,,,,,,
+Order joined to multiple lines,,,,,,,,,,,,,,,

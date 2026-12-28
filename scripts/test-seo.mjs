@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { runInNewContext } from 'node:vm';
 import { latestDate, sitemapLastmod, sitemapIndex } from './lib/sitemap-dates.mjs';
@@ -72,14 +72,55 @@ for(const [,entry] of index.matchAll(/<sitemap>(.*?)<\/sitemap>/gs)){
  assert.equal(sitemapLastmod(entry),sitemapLastmod(read(loc.replace('https://datus.ai/',''))));
 }
 const blog=read('blog/sitemap.xml');
-assert(!blog.includes('/zh/blog/'));assert(!read('blog/index.html').includes('hreflang="zh-Hans"'));
+const translated = new Set(['/blog/', ...readdirSync('blog/posts/zh')
+ .filter(f => f.endsWith('.md')).map(f => `/blog/${f.slice(0, -3)}/`)]);
+const expectedZh = [...translated].map(url => '/zh' + url).sort();
+const actualZh = [...blog.matchAll(/<loc>https:\/\/datus\.ai(\/zh\/blog\/[^<]*)<\/loc>/g)].map(m=>m[1]).sort();
+assert.deepEqual(actualZh, expectedZh, 'Only authored translations and their index belong in the blog sitemap');
+assert(!sitemap.includes('/zh/blog/'));
+for (const url of translated) {
+ const en = 'https://datus.ai' + url, zh = 'https://datus.ai/zh' + url;
+ for (const target of [en, zh]) {
+  const pathname = new URL(target).pathname;
+  const html = read(pathname.slice(1) + 'index.html');
+  const entry = blog.split('<url>').find(item=>item.startsWith(`<loc>${target}</loc>`));
+  assert(entry, target);
+  assert.equal(attr(canonical(html), 'href'), target);
+  assert.equal(metas(html)['og:url'], target);
+  assert(html.includes(`<html lang="${target===zh?'zh-CN':'en-US'}"`));
+  assert(!metas(html).robots.includes('noindex'));
+  assert(html.includes(`data-lang-href="${target === zh ? url : '/zh' + url}"`));
+  assert.equal((html.match(/<h1\b/g)||[]).length,1);
+  for (const [code,href] of [['en',en],['zh-Hans',zh],['x-default',en]]) {
+   const alternate = `hreflang="${code}" href="${href}"`;
+   assert(html.includes(alternate) && entry.split('</url>')[0].includes(alternate), target + ' ' + code);
+  }
+ }
+ const html = read('zh' + url + 'index.html');
+ assert(html.includes('name="metadata__lang" value="chinese"'));
+ assert(html.includes('href="/zh/book-a-demo/"'));
+ if (url !== '/blog/') {
+  const article = read(url.slice(1) + 'index.html');
+  const sectionIds = body => [...body.matchAll(/<h[2-6] id="([^"]+)"[^>]*><a class="header-anchor"|<div class="post-title-anchor" id="([^"]+)"/g)].map(m => m[1] || m[2]);
+  assert.deepEqual(sectionIds(html), sectionIds(article), `Matching translated sections at ${url}`);
+  const groups = (prefix) => {
+   const cards = [...read(prefix + 'blog/index.html').matchAll(/<article class="journal-card" data-categories="([^"]+)"[^>]*>\s*<a href="([^"]+)"/g)];
+   return cards.find(([, , path]) => path === (prefix ? '/zh' : '') + url)?.[1];
+  };
+  assert(groups('zh/'), `Missing translation in blog feed at ${url}`);
+  assert.equal(groups('zh/'), groups(''), `Matching category filters at ${url}`);
+  assert(html.includes('"inLanguage":"zh-CN"') && html.includes('"mainEntityOfPage":"' + zh + '"'));
+  assert.notEqual(metas(html).description, metas(read(url.slice(1) + 'index.html')).description);
+ }
+}
+assert(read('zh/index.html').includes('href="/zh/blog/"'));
 const llms=read('llms.txt');assert(llms.includes('The trusted enterprise data context for AI agents.'));
 assert(llms.includes('Elastic License 2.0'));assert(llms.includes('https://datus.ai/solutions/semantic-layer/'));
 for(const [,url] of llms.matchAll(/\]\((https:\/\/datus.ai\/[^)]*)\)/g)){
  const relative=url.replace('https://datus.ai/','');assert(existsSync(join('dist',relative))||existsSync(join('dist',relative,'index.html')),url);
 }
 assert(read('robots.txt').includes('Allow: /'));
-console.log('PASS sitemap dates, English-only blog, llms links/positioning and crawler access');
+console.log('PASS sitemap dates, localized blog, llms links/positioning and crawler access');
 
 // Historical post URLs must terminate at an indexable, self-canonical article.
 // Read the generated sitemap so future posts join this contract automatically.
@@ -88,6 +129,10 @@ const postUrls = [...blog.matchAll(/<loc>(https:\/\/datus\.ai\/blog\/([^/<]+)\/)
 const postTitles = new Set(), postDescriptions = new Set();
 for (const [, url, slug] of postUrls) {
  const destination = read(`blog/${slug}/index.html`);
+ if (!translated.has(`/blog/${slug}/`)) {
+  assert(!destination.includes('hreflang="zh-Hans"'), `No Chinese alternate for ${slug}`);
+  assert(!existsSync(join('dist/zh/blog', slug, 'index.html')), `No Chinese copy of ${slug}`);
+ }
  const title = destination.match(/<title>(.*?)<\/title>/s)?.[1];
  const description = metas(destination).description;
  assert(title && !postTitles.has(title), `Unique blog title: ${url}`); postTitles.add(title);

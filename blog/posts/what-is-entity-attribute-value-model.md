@@ -1,19 +1,19 @@
 ---
-title: "Entity-Attribute-Value (EAV) Model: Examples and Tradeoffs"
-description: "Learn how the entity-attribute-value (EAV) model stores flexible fields, where analytics counts go wrong, and how to prepare a reliable semantic model."
+title: "What Is EAV? Entity-Attribute-Value With a Table Example"
+description: "EAV stands for entity-attribute-value. See how five rows describe three customers, compare two SQL counts, and learn when to use an EAV table or typed columns."
 author: "Evan Paul"
 date: 2026-10-19
-lastmod: 2026-10-19
+lastmod: 2026-12-18
 head:
   - - meta
     - name: keywords
       content: "entity attribute value model, EAV pattern, EAV database design, EAV example, EAV analytics, semantic model"
   - - meta
     - property: og:title
-      content: "Entity-Attribute-Value (EAV) Model: Examples and Tradeoffs"
+      content: "What Is EAV? Entity-Attribute-Value With a Table Example"
   - - meta
     - property: og:description
-      content: "Learn how the entity-attribute-value (EAV) model stores flexible fields, where analytics counts go wrong, and how to prepare a reliable semantic model."
+      content: "EAV stands for entity-attribute-value. See how five rows describe three customers, compare two SQL counts, and learn when to use an EAV table or typed columns."
   - - meta
     - property: og:type
       content: article
@@ -31,15 +31,27 @@ head:
       href: https://datus.ai/blog/what-is-entity-attribute-value-model/
 ---
 
-# Entity-Attribute-Value (EAV) Model: Examples and Tradeoffs
+# What Is EAV? Entity-Attribute-Value With a Table Example
 
 ## TL;DR
 
-- **Entity-attribute-value (EAV)** stores changing properties as rows instead of adding a column for every possible property.
-- That flexibility helps capture sparse data, but an attribute row is not an entity. Counting the wrong grain can inflate an analysis.
-- Keep the flexible source when it serves the application; give recurring analysis a typed, tested, one-row-per-entity view and a reviewed semantic definition.
+**EAV stands for entity-attribute-value.** An EAV table stores one fact per row. The entity identifies the subject, the attribute names a property, and the value records what you know about that property.
 
-**An entity-attribute-value model is a database pattern that represents each property as an entity ID, an attribute name, and a value.** A customer can have a `plan` row and a `region` row rather than fixed `plan` and `region` columns. It accommodates properties that vary across customers. For analytics, the critical step is to turn those rows back into a clearly defined entity before counting or joining. See the short [EAV glossary entry](/glossary/#entity-attribute-value) for the term at a glance.
+## What does an EAV table look like?
+
+In this example, customer 101 has a Pro plan and lives in the West region. One customer takes up two rows.
+
+| Entity (`customer_id`) | Attribute (`attribute_name`) | Value (`value_text`) |
+| --- | --- | --- |
+| 101 | plan | Pro |
+| 101 | region | West |
+| 102 | plan | Pro |
+| 102 | region | East |
+| 103 | plan | Free |
+
+**Five rows describe three customers.** The first column tells you who each fact belongs to. Customer 103 has a plan but no recorded region. If you count rows to size your customer base, you get five. Count the distinct IDs in this sample and you get three.
+
+Use EAV when records have many optional properties that change over time. For stable fields you filter on every day, typed columns are often easier to query. See the [EAV glossary entry](/glossary/#entity-attribute-value) for a short definition.
 
 ![EAV attribute rows become a reviewed one-row-per-customer dataset before a governed customer metric is queried.](/images/what-is-entity-attribute-value-model/cover.svg)
 
@@ -49,19 +61,7 @@ head:
 
 An EAV table typically has three logical fields: **entity**, **attribute**, and **value**. A separate entity table may hold stable fields such as `customer_id` and `created_at`. The attribute table carries properties that can differ by entity or change as a product adds custom fields. This is often called a *vertical* representation: properties that would be columns in a conventional table appear as multiple rows instead. The <a href="https://mariadb.com/docs/server/ha-and-performance/optimization-and-tuning/optimizing-tables/entity-attribute-value-implementation" rel="nofollow noopener">MariaDB EAV implementation guide</a> describes the original motivation as an open-ended attribute set with mixed value types and ad hoc queries.
 
-Suppose a customer application permits optional `plan` and `region` fields. This **illustrative**, hand-sized dataset shows the physical rows; it is not a product benchmark or a customer example.
-
-| `customer_id` | `attribute_name` | `value_text` |
-| --- | --- | --- |
-| 101 | plan | Pro |
-| 101 | region | West |
-| 102 | plan | Pro |
-| 102 | region | East |
-| 103 | plan | Free |
-
-The table has **five attribute rows for three customers**. Customer 103 has no `region` row; absence needs an agreed interpretation. If the attribute is optional, absence may simply mean unknown. It should not silently become “East,” “West,” or “not applicable.” The application can add a new property without adding a new physical column, but each analytical question must still decide which properties matter and how missing values behave.
-
-A useful distinction is between an *entity* and a *fact about an entity*. `customer_id = 101` identifies the customer. Its `plan = Pro` and `region = West` rows are two facts. They cannot both become two customers merely because a query joined them. This distinction is easy to preserve in application code that fetches one customer at a time. It is easier to lose when a reporting query starts from the attribute table.
+A missing row also needs an agreed interpretation. If region is optional, customer 103’s region may be unknown. Assigning a default of East or West would change the regional totals without adding any evidence.
 
 ## Where EAV helps—and what it asks you to manage
 
@@ -86,11 +86,12 @@ These are not arguments against the pattern in every case. They are the contract
 The easiest EAV error to demonstrate is a count at the wrong grain. Suppose `customers` contains IDs 101, 102, and 103, and `customer_attributes` contains the five rows above. A left join followed by `COUNT(*)` answers “How many joined rows are there?” For this fixture the answer is **five**, even though there are **three** customers. More attributes per customer make the gap larger.
 
 ```sql
-SELECT COUNT(*) AS joined_rows
+SELECT COUNT(*) AS joined_rows,
+       COUNT(DISTINCT c.customer_id) AS customers_counted
 FROM customers AS c
 LEFT JOIN customer_attributes AS a
   ON a.customer_id = c.customer_id;
--- illustrative result: 5, not 3 customers
+-- joined_rows = 5, customers_counted = 3
 ```
 
 `COUNT(DISTINCT c.customer_id)` returns three here, but it is not a complete modeling strategy. A distinct count does not tell you which `region` to use if there are two rows for that attribute, whether a missing `plan` should count as Free, or which version of a value was in force on a past date. It can also conceal a broken join that affects sums and averages differently. Start by declaring the desired **grain**—one row per customer, one row per order, or one row per observation—then check every join against it.

@@ -185,6 +185,7 @@ Single-platform team (all Snowflake, all Databricks, all BigQuery) → platform-
 
 ## Related articles
 
+- [10 AI Trends Data Engineers Can’t Ignore in 2027](/blog/ai-trends-for-data-engineers/)
 - [Best Data Engineering Agents](/blog/best-data-engineering-agents-2026/) — full category comparison
 - [Open Source Data Engineering Agents](/blog/open-source-data-engineering-agents/) — the open alternative
 - [What is a data engineering agent?](/blog/what-is-data-engineering-agent/) — the category definition

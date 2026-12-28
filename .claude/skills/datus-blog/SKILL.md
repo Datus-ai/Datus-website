@@ -17,8 +17,10 @@ is an SEO asset serving that goal.
 **Working repo:** `Datus-ai/Datus-website`, base branch `main` — the repo that
 contains this skill. Run every shell command from the **repo root**.
 
-**Language:** talk to the operator in **中文**; write the post and all repo
-artifacts (frontmatter, commits, PR) in **English**, matching the site.
+**Language:** talk to the operator in **中文**. Finalize the English post first.
+Translate the final article into `blog/posts/zh/<slug>.md` in the same PR.
+Keep the evidence, structure, links and images aligned. Preview both locales
+using DEVELOPMENT.md. Keep commits and PR text in English.
 
 ---
 
@@ -201,6 +203,8 @@ Follow `references/research-protocol.md`. Before drafting:
   artifacts go into the PR description, not the repo.
 
 ### Step 3 — Write the post
+Before outlining, use the [worked editorial example](references/writing-quality.md#6-turn-a-readers-question-into-an-article) to choose the reader’s decision, the sequence of questions and the job of each figure. Revisit it in the final read-through.
+
 Create `blog/posts/<slug>.md` following `references/blog-standard.md` exactly,
 with the skeleton for its ArticleType (`references/article-types.md` §3) and the
 checks in `references/writing-quality.md` (BLUF in three places, one claim per
