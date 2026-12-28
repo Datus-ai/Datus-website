@@ -5,6 +5,8 @@ showHeroDescription: false
 author: "Evan Paul"
 date: 2026-12-28
 lastmod: 2026-12-28
+heroImage: "/images/dosi-workload-check/cover-generated.webp"
+heroImageAlt: "Editorial illustration: two query result cards line up behind a purple check mark, representing Dosi workload check matching a semantic model to existing SQL."
 head:
   - - meta
     - name: keywords

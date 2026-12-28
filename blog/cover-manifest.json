@@ -556,7 +556,7 @@
     "source": "reused"
   },
   "dosi-workload-check": {
-    "image": "/images/dosi-workload-check/editorial-cover.svg",
-    "source": "generated-flat-svg"
+    "image": "/images/dosi-workload-check/cover-generated.webp",
+    "source": "reused"
   }
 }
