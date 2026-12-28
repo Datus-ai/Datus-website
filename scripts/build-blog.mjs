@@ -58,6 +58,25 @@ const PRODUCTS_NAV = [
 
 const md = new MarkdownIt({ html: true, linkify: true, typographer: true });
 md.use(anchor, { permalink: anchor.permalink.headerLink() });
+// The article's visible prompt also supplies the static draft URL and clipboard text.
+const defaultFence = md.renderer.rules.fence;
+md.renderer.rules.fence = (tokens, index, options, env, renderer) => {
+  const token = tokens[index];
+  const harness = token.info === "harness-prompt";
+  if (!harness && token.info !== "northstar-prompt") return defaultFence(tokens, index, options, env, renderer);
+  const prompt = token.content.trim();
+  const zh = env.locale === "zh";
+  const copyButton = `<button type="button" hidden data-copy-prompt>${zh ? "复制提示词" : "Copy prompt"}</button>`;
+  const actions = harness
+    ? `${copyButton}<a data-harness-launch hidden href="dsh://open">Open DeepSeek Harness</a>`
+    : `<a href="https://chatgpt.com/?q=${encodeURIComponent(prompt)}" target="_blank" rel="noopener noreferrer">${zh ? "打开 ChatGPT" : "Open ChatGPT"} ↗</a>${copyButton}`;
+  return `<div class="northstar-actions">
+  ${actions}
+  <span role="status" data-copied="${zh ? "已复制" : "Copied"}" data-selected="${zh ? "已选中提示词，请手动复制。" : "Prompt selected. Copy it manually."}"></span>
+</div>
+<pre class="northstar-prompt">${esc(prompt)}</pre>`;
+};
+
 
 /* -------- category structure (ported from the old VitePress sidebar) -------- */
 // The curated rail at the top of /blog. Membership is opt-in per post by
@@ -72,7 +91,7 @@ const CATEGORIES = [
   { label: "What is Datus", description: "Start here — the problem, the product, and the thesis behind it.",
     slugs: ["cursor-for-data-engineering", "meet-the-general-chat-agent", "meet_datus", "agentic-data-stack", "welcome"] },
   { label: "Data Engineering Agent", description: "The category, the comparisons, and how to build with one — our core cluster.",
-    slugs: ["local-vs-remote-mcp-for-business-data", "sql-was-never-the-hard-part", "what-is-data-engineering-agent-2026", "what-is-data-engineering-agent",
+    slugs: ["deepseek-harness-business-metrics", "local-vs-remote-mcp-for-business-data", "sql-was-never-the-hard-part", "what-is-data-engineering-agent-2026", "what-is-data-engineering-agent",
       "contextual-data-engineering", "best-data-engineering-agents-2026", "open-source-data-engineering-agents",
       "build-your-first-data-engineering-agent", "data-engineering-agent-vs-claude-code",
       "data-engineering-agent-vs-sql-copilot", "one-person-data-team", "context-engine-data-engineering-agent-accuracy",
@@ -92,9 +111,9 @@ const CATEGORIES = [
       "ai-native-semantic-layer", "dosi-semantic-layer-northstar-example", "apache-ossie-dosi-quickstart",
       "semantic-layer-vs-ontology", "from-semantic-layer-to-ontology",
       "open-semantic-layer-apache-doris-data-agents", "ontology-on-starrocks",
-      "semantic-layer-based-ontology", "ontology-for-ai-agents-five-approaches", "why-text-to-sql-fails-without-a-semantic-layer", "ossie-expression-sql"] },
+      "semantic-layer-based-ontology", "ontology-for-ai-agents-five-approaches", "why-text-to-sql-fails-without-a-semantic-layer", "semantic-model-validation", "ossie-expression-sql"] },
   { label: "Agentic Analytics", description: "AI agents that plan and run multi-step analytical work — and what has to be true underneath for it to be reliable.",
-    slugs: ["ai-data-analysis-tools", "sql-python-ai-analysis-workflow", "augmented-analytics", "generative-ai-data-analytics", "decision-intelligence", "ai-data-exploration", "agentic-analytics-platforms", "agent-memory-approved-metrics", "ai-analytics-roi", "html-dashboard-data-permissions", "what-is-agentic-analytics", "what-is-conversational-bi", "row-level-security-ai-analytics", "validate-business-rules-ai-agents", "data-lineage-ai-analytics", "cube-agentic-analytics", "composable-analytics-agent-built-dashboards", "is-the-dashboard-dead"] },
+    slugs: ["perplexity-computer-forecast-workbook", "ai-data-analysis-tools", "sql-python-ai-analysis-workflow", "augmented-analytics", "generative-ai-data-analytics", "decision-intelligence", "ai-data-exploration", "agentic-analytics-platforms", "agent-memory-approved-metrics", "ai-analytics-roi", "html-dashboard-data-permissions", "what-is-agentic-analytics", "what-is-conversational-bi", "row-level-security-ai-analytics", "validate-business-rules-ai-agents", "data-lineage-ai-analytics", "cube-agentic-analytics", "composable-analytics-agent-built-dashboards", "is-the-dashboard-dead"] },
   { label: "Glossary", description: "Core data engineering terms — defined, with how they connect to agents and context.",
     slugs: ["what-is-text-to-sql", "what-is-schema-linking", "rag-data-engineering", "what-is-data-catalog",
       "what-is-data-mesh", "what-is-data-agent", "what-is-lakehouse", "what-is-lakehouse-catalog",
@@ -150,7 +169,7 @@ function salesExample(name) {
 // headings, which would otherwise emit multiple <h1>s.
 function renderBody(content, locale = "en") {
   const stripped = content.replace(/^\s*#\s+.+\r?\n+/, "");
-  const html = md.render(stripped)
+  const html = md.render(stripped, { locale })
     .replace(/<(\/?)h1\b/g, "<$1h2")
     .replace(/<div data-blog-(sales-chat|sales-model)><\/div>/g, (_, name) => salesExample(name));
   const marker = '<div data-blog-home-architecture></div>';
@@ -230,6 +249,7 @@ function readPosts() {
     posts.set(slug, {
       slug,
       title: data.title || slug,
+      useExactTitle: data.useExactTitle === true,
       description: data.description || "",
       author: data.author || "",
       // Hand-picked labels. `insight` marks a deep piece written by the team
@@ -680,6 +700,10 @@ function postPage(post, locale = "en") {
     faqLd +
     (post.html.includes('data-sales-chat') || post.html.includes('data-sales-model')
       ? '\n<link rel="stylesheet" href="/blog/sales-examples.css" /><script type="module" src="/blog/sales-examples.js"></script>' : '') +
+    (post.html.includes('class="northstar-cta"')
+      ? '\n<link rel="stylesheet" href="/blog/northstar-cta.css" /><script type="module" src="/blog/northstar-cta.js"></script>' : '') +
+    (post.html.includes('class="forecast-kit"')
+      ? '\n<link rel="stylesheet" href="/blog/forecast-kit.css" />' : '') +
     (post.slug === 'datus-dosi-executable-business-context'
       ? '\n<link rel="stylesheet" href="/blog/home-architecture.css" />' : '');
   const updated = post.lastmod && post.lastmod !== post.date
@@ -707,7 +731,8 @@ function postPage(post, locale = "en") {
     </div>`;
   const body = articleBody({ crumbs, hero, inner, html: cover.html, canonical, locale });
   return shell({
-    locale, title: `${post.title} | Datus ${nav.blog}`, description: post.description, canonical, head, body,
+    locale, title: post.useExactTitle ? post.title : `${post.title} | Datus ${nav.blog}`,
+    description: post.description, canonical, head, body,
     type: "article",
     ...(/\.(?:png|jpe?g|webp)(?:\?.*)?$/i.test(cover.image || "")
       ? { image: new URL(cover.image, SITE).href } : {}),
