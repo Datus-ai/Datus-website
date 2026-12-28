@@ -1268,3 +1268,10 @@ land on the new article by design.
 - Validation: blog check 14 pass / 0 warn / 0 fail; build, prerender, blog build, SEO and browser checks passed.
 - PR: https://github.com/Datus-ai/Datus-website/pull/237 — draft.
 - Inserted 20 content slides from the official NEXT QUERY 2026 deck (slides 2–21; thank-you omitted), replacing the title slide image with an embedded YouTube video; aligned the Dosi metrics with the slide (60 MB, 16 dialects at recording; current list 20).
+
+### perplexity-computer-forecast-workbook
+- Title: Edit a Forecast in Excel and Resume Analysis in Perplexity
+- Article: /blog/perplexity-computer-forecast-workbook/
+- Category: Agentic Analytics. Date: 2026-12-28.
+- Scope: Return a workbook from Excel or Google Sheets to Perplexity Computer, compare versions and reconcile a January renewal forecast.
+- PR: https://github.com/Datus-ai/Datus-website/pull/244 — draft.
