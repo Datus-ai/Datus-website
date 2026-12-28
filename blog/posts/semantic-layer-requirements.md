@@ -318,3 +318,4 @@ Yes, when those consumers actually query the model or use implementations that h
 ## Related articles
 
 - [Data Context Layer: Five Checks Before You Buy](/blog/data-context-layer-evaluation/) — procurement questions rather than implementation checks.
+- [Semantic model validation](/blog/semantic-model-validation/) — comparing declared keys and joins with warehouse facts.

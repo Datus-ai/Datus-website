@@ -5,8 +5,8 @@ showHeroDescription: false
 author: "Evan Paul"
 date: 2026-12-25
 lastmod: 2026-12-25
-heroImage: "/images/ontology-on-starrocks/editorial-cover.svg"
-heroImageAlt: "Nested rounded layers around a central plus sign, an editorial illustration for building an ontology on StarRocks."
+heroImage: "/images/ontology-on-starrocks/cover-generated.webp"
+heroImageAlt: "A concept map of ivory and purple nodes rises from layered semantic-layer tiles on a charcoal background, an editorial cover for building an ontology on StarRocks."
 head:
   - - meta
     - name: keywords

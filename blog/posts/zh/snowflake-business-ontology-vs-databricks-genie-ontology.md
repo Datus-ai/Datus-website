@@ -1,7 +1,7 @@
 ---
 title: "Databricks Genie 与 Snowflake 对比：本体、语义视图与 AI 分析"
 description: "以净销售额为例，对比 Databricks Genie Ontology（现名 Unity Ontology）与 Snowflake 的 Business Ontology、Semantic Views 和 Cortex Sense，看 AI 如何找到正确口径并完成计算。"
-lastmod: 2026-12-18
+lastmod: 2026-12-28
 heroImageAlt: "两条业务知识处理路径从源文档和查询出发，连接经过审核的业务定义与最终的分析结果。"
 ---
 
@@ -53,7 +53,11 @@ Databricks 文档区分了**主动建模的知识**和**从既有工作中学到
 
 Snowflake 由 Cortex Sense 推断上下文，Business Ontology 记录业务含义，Semantic Views 执行计算。按照产品介绍，负责人审核拟议定义，批准后的业务含义优先于推断结果；不同业务域有意采用的口径差异可以明确保留。详见 <a href="https://www.snowflake.com/en/blog/business-ontology-context/" rel="nofollow noopener">Snowflake 的 Business Ontology 概览</a>。
 
-两种方案都把明确纳入治理的业务含义与从既有工作推断出的知识区别对待。更值得比较的是这种区别在实际项目中如何体现：发生冲突后还能找到原始来源吗？审核人员能查出选用某个定义的原因吗？底层计算修改后，哪些内容会随之改变？
+### 净销售额草稿被拒后，核对 Agent 能查到的内容
+
+先确认 Agent 用哪种工具取数。直接检索 Business Ontology 时，草稿不会出现在搜索结果里。财务人员批准节点后，检索结果还取决于调用角色的业务域权限和索引刷新进度。用报表读者的角色检查净销售额节点是否可见。详见 <a href="https://docs.snowflake.com/en/user-guide/snowflake-horizon/business-ontology-search-agents" rel="nofollow noopener">Snowflake 的本体检索指南</a>。
+
+如果 Agent 使用 Cortex Sense，即使财务人员拒绝了草稿，也要检查生成草稿的来源是否仍在上下文范围内。绑定业务域后，已批准的定义优先于从来源推断出的口径，已采纳的反馈又可能覆盖该定义。用前面的订单再问一次净销售额，核对引用的定义、退款处理方式，以及结果是否为 880 美元。详见 <a href="https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-sense/business-ontology" rel="nofollow noopener">Snowflake 对定义和反馈优先级的说明</a>。
 
 ![架构对比简图：Snowflake 结合推断出的上下文、Business Ontology 中已批准的概念和 Semantic View 的计算；Databricks 结合学到的知识片段、主动建模的知识和 Metric Views。两者都通过各自平台的管控机制向 Agent 提供服务。](/images/snowflake-business-ontology-vs-databricks-genie-ontology/architecture-zh.svg)
 
