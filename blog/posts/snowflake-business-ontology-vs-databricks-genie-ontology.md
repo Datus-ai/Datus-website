@@ -3,7 +3,7 @@ title: "Databricks Genie vs Snowflake: Ontology, Semantic Views & AI"
 description: "Compare Databricks Genie Ontology, now Unity Ontology, with Snowflake Business Ontology, Semantic Views and Cortex Sense using one net sales example for AI."
 author: "Evan Paul"
 date: 2026-11-12
-lastmod: 2026-12-18
+lastmod: 2026-12-28
 heroImage: "/images/snowflake-business-ontology-vs-databricks-genie-ontology/cover.svg"
 heroImageAlt: "Two streams of business knowledge connect source documents and queries to reviewed definitions and analytical answers."
 heroLayout: stacked
@@ -82,7 +82,11 @@ Databricks' documentation distinguishes **modeled knowledge** from **learned sni
 
 Snowflake assigns inferred context to Cortex Sense, business meaning to Business Ontology, and calculation to Semantic Views. Its product article says owners review proposed definitions, approved meaning takes precedence over inference, and intentional domain differences can remain explicit. <a href="https://www.snowflake.com/en/blog/business-ontology-context/" rel="nofollow noopener">Snowflake's Business Ontology overview</a> describes this separation.
 
-The practical similarity is important: both approaches give explicitly governed meaning a different role from knowledge inferred from existing work. The useful comparison is how that distinction behaves in a real project. Does a conflicting source remain discoverable? Can a reviewer see why one definition was selected? What happens after the underlying calculation changes?
+### What an agent can see after Finance rejects a net sales draft
+
+Check which tool the agent calls. A direct Business Ontology search omits draft nodes. Once Finance approves a node, its visibility depends on the calling role’s domain access and the search index refresh. Look up the net sales node using the report reader’s role. See <a href="https://docs.snowflake.com/en/user-guide/snowflake-horizon/business-ontology-search-agents" rel="nofollow noopener">Snowflake’s ontology search guide</a>.
+
+With Cortex Sense, check whether the source that produced the draft is still in scope after Finance rejects it. In a bound domain, the approved definition takes priority over an inference, but feedback that Sense has accepted can override the definition. Ask for net sales on the same orders again. Inspect the cited definition, the treatment of refunds and whether the result matches the expected $880. See <a href="https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-sense/business-ontology" rel="nofollow noopener">Snowflake’s guide to definitions and feedback</a>.
 
 ![Simplified architecture comparison: Snowflake combines inferred context, approved Business Ontology concepts, and Semantic View calculation; Databricks combines learned snippets, modeled knowledge, and Metric Views. Both serve agents through their platform controls.](/images/snowflake-business-ontology-vs-databricks-genie-ontology/architecture.svg)
 

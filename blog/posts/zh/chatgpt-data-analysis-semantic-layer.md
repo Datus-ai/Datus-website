@@ -1,7 +1,7 @@
 ---
 title: "用语义层支持 ChatGPT 数据分析"
 description: "让 ChatGPT 按团队统一的指标口径分析数据。通过一个零售案例，了解 Datus 和 DOSI 如何提供经过审阅的业务定义，让 Data 插件据此生成报告和看板。"
-lastmod: 2026-12-18
+lastmod: 2026-12-28
 heroImageAlt: "ChatGPT 根据 DOSI 提供的统一指标定义进行数据分析的对话示意。"
 ---
 
@@ -68,17 +68,32 @@ ChatGPT 所在的工作区需要能够连接语义查询工具，用户也要有
 
 按照 OpenAI 的<a href="https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt" rel="nofollow noopener">自定义 MCP 连接要求</a>，检查服务地址或隧道、身份验证和工作区审批。再用实际使用者的账号确认工具可见、数据源可访问。在本地编程 Agent 里安装插件，和在 ChatGPT 工作区中配置连接，是两项独立的操作。
 
-连接就绪后，可以明确告诉 Data 插件要解决的业务问题，以及应该使用哪份模型。下面是一段可供改写的提示词示例。
+<section id="try-northstar" class="northstar-cta" aria-labelledby="northstar-title">
+<h3 id="northstar-title">用 ChatGPT 核对 Premier A 客户名单</h3>
+<p>下载 <a href="/examples/data-ontology-example/northstar-ontology-example.zip" download>Northstar 示例包（ZIP）</a>，解压到新文件夹。先为 Python 3 安装 <code>duckdb</code> 包，再按<a href="https://dosi.datus.ai/install/">安装指南</a>配置 <a href="https://github.com/Datus-ai/dosi-dist/releases/tag/v0.2.2">DOSI CLI 0.2.2</a>，确保能在终端运行 <code>dosi</code>。</p>
 
-```text
-@Data 请通过已配置的 DOSI 连接，使用经过审阅的 Northstar 语义模型，
-找出符合 Premier A 条件的客户。
+```northstar-prompt
+@Data 如果当前会话可以使用 Data，请直接开始下面的分析。如果还没安装，请先指导我打开插件目录（Plugins），找到 Data，点击「安装插件」（Install plugin），再提醒我回到会话选择 Data。如果工作区限制安装，请告诉我需要向管理员申请什么权限。等 Data 可用后再开始。
 
-先核对资格定义、统计窗口和客户粒度。
-使用模型里的客户贡献利润、订单数和订单退货率。
-按客户返回结果，并附上可以核查的查询依据。
-如果缺少连接或必要定义，请先说明缺少什么，暂缓生成报告。
+请用 Northstar 的模拟数据查出符合 Premier A 条件的客户。示例包：
+https://datus.ai/examples/data-ontology-example/northstar-ontology-example.zip
+
+进入本机刚解压的 northstar-ontology-example 目录。在 macOS 或 Linux 终端运行 dosi --version。如果找不到命令或版本不是 0.2.2，用以下命令把该版本安装到示例目录：
+curl -fsSLo install-dosi.sh https://dosi.datus.ai/install.sh
+DOSI_VERSION=0.2.2 DOSI_INSTALL_DIR="$PWD/.dosi/bin" XDG_DATA_HOME="$PWD/.dosi/share" sh install-dosi.sh
+export PATH="$PWD/.dosi/bin:$PATH"
+dosi --version
+
+确认显示 dosi 0.2.2 后，在同一个终端继续。使用已安装 duckdb 包的 Python 3。如果当前工作区有权访问本地终端和示例目录，请运行：
+python3 setup_demo.py --database northstar.duckdb
+python3 verify.py --db northstar.duckdb
+
+如果没有这些权限，请指导我在本地终端完成上述步骤，等脚本显示 PASS 后，提醒我上传刚生成的 verification.json。请根据其中的 eligible_query 结果列出每位入选客户的姓名、贡献利润、合格订单数和订单退货率，并注明查询依据。
 ```
+
+<p>第一次使用 Data？打开插件目录（Plugins），选择 Data，点击<strong>「安装插件」（Install plugin）</strong>。如果工作区限制安装，请联系管理员为你的角色开放 Data。<a href="https://help.openai.com/en/articles/20001518-using-the-data-plugin-in-chatgpt-work-and-codex" rel="nofollow noopener">查看 OpenAI 安装指南</a>。</p>
+<p>如果链接打不开，请在 ChatGPT Work 或 Codex 中新建会话，选择 Data。若输入框为空，复制上面的提示词并粘贴即可。</p>
+</section>
 
 DOSI 的 <a href="https://dosi.datus.ai/mcp/" rel="nofollow noopener">MCP 参考文档</a>列出了查找、预览和执行查询的工具。Agent 可以先找到指标或数据集，读懂定义，再发起支持的查询。如果配置了本体，概念描述和关系路径还可以帮助 Agent 判断问题涉及哪种关联。审阅者可以分别核对模型、查询和返回结果。
 

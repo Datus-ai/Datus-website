@@ -3,7 +3,7 @@ title: "ChatGPT Data Analysis with a Semantic Layer"
 description: "Ground ChatGPT data analysis in shared metrics. See how Datus and DOSI supply reviewed definitions for the Data plugin to create reports and dashboards."
 author: "Evan Paul"
 date: 2026-12-09
-lastmod: 2026-12-09
+lastmod: 2026-12-28
 heroImage: /images/chatgpt-data-analysis-semantic-layer/cover.webp
 heroImageAlt: "Illustrative ChatGPT analysis conversation grounded in shared metric definitions served by DOSI."
 heroLayout: stacked
@@ -91,18 +91,32 @@ ChatGPT needs a connection to the semantic tools, with the appropriate workspace
 
 For ChatGPT, follow OpenAI's <a href="https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt" rel="nofollow noopener">custom MCP connection requirements</a>, including its supported endpoint or tunnel options, authentication, and workspace approval. Confirm that the intended user can see the required tools and access the configured source. A local coding-agent plugin installation and a ChatGPT workspace connection are separate setup tasks, even when they serve the same semantic definitions.
 
-Once the connection is available, give the Data plugin a concrete business question and the source of truth it should use. The following is a request pattern for a configured environment, not a transcript of a ChatGPT session executed for this article:
+<section id="try-northstar" class="northstar-cta" aria-labelledby="northstar-title">
+<h3 id="northstar-title">Find Premier A customers with ChatGPT</h3>
+<p>Download the <a href="/examples/data-ontology-example/northstar-ontology-example.zip" download>Northstar sample ZIP</a> and extract it into a fresh folder. The sample needs Python 3 with the <code>duckdb</code> package and <a href="https://dosi.datus.ai/install/">DOSI CLI</a> <a href="https://github.com/Datus-ai/dosi-dist/releases/tag/v0.2.2">0.2.2</a> on your path.</p>
 
-```text
-@Data Use the approved Northstar semantic model through the available
-DOSI connection. Identify customers who satisfy Premier A.
+```northstar-prompt
+@Data If Data is already available in this chat, continue with the analysis below. Otherwise, help me enable it first. Guide me to Plugins → Data → Install plugin, then ask me to select Data in this chat. If my workspace restricts installation, tell me what to request from the administrator. Wait until Data is available before starting.
 
-First inspect the definition, reporting window, and customer grain.
-Use the model's customer margin, order count, and return-rate fields.
-Return the customer-level result and the query evidence available.
-If the connection or a required definition is missing, explain what
-is missing before creating the report.
+Which Northstar customers qualify for Premier A? Use this synthetic sample:
+https://datus.ai/examples/data-ontology-example/northstar-ontology-example.zip
+
+In the freshly extracted northstar-ontology-example folder on my computer, check dosi --version. On macOS or Linux, if DOSI is missing or the version differs from 0.2.2, install that version inside the sample folder:
+curl -fsSLo install-dosi.sh https://dosi.datus.ai/install.sh
+DOSI_VERSION=0.2.2 DOSI_INSTALL_DIR="$PWD/.dosi/bin" XDG_DATA_HOME="$PWD/.dosi/share" sh install-dosi.sh
+export PATH="$PWD/.dosi/bin:$PATH"
+dosi --version
+
+Once the output reads dosi 0.2.2, continue in the same terminal with Python 3 and its duckdb package. If the workspace has authorized access to my local terminal and sample folder, run:
+python3 setup_demo.py --database northstar.duckdb
+python3 verify.py --db northstar.duckdb
+
+Otherwise, walk me through those steps in my local terminal and ask me to upload the newly generated verification.json after PASS. Use its eligible_query rows to report each qualifying customer's name, contribution margin, qualifying orders and return rate. Cite the query evidence.
 ```
+
+<p>First time using Data? Open Plugins, select Data and choose <strong>Install plugin</strong>. If installation is restricted, ask your workspace administrator to enable Data for your role. <a href="https://help.openai.com/en/articles/20001518-using-the-data-plugin-in-chatgpt-work-and-codex" rel="nofollow noopener">OpenAI’s Data setup guide</a>.</p>
+<p>If the link is blocked, open a new conversation in ChatGPT Work or Codex. Select Data and paste the prompt above if the draft is empty.</p>
+</section>
 
 DOSI's <a href="https://dosi.datus.ai/mcp/" rel="nofollow noopener">MCP reference</a> describes discovery, preview, and execution tools. An assistant can discover a metric or dataset, inspect its meaning, and use a supported query rather than deriving a fresh formula from raw columns. Where an ontology is configured, concept descriptions and paths can also help resolve which relationship the question refers to. The model, the selected query, and the returned evidence each remain reviewable.
 
