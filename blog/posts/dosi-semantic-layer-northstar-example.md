@@ -127,6 +127,8 @@ This is a small, local functional example. Its value is that you can follow the 
 
 ```chatgpt-prompt Explain a Premier decision in ChatGPT
 @Data Use the public Northstar verification results at https://datus.ai/examples/dosi-northstar/evidence/verification.json. If you cannot read the file, ask me to attach verification.json before answering. If Data is unavailable, guide me to enable it or read the attached JSON in this chat. Find Sofia Rivera in customer_query.rows. Explain her Premier decision under rules A and B. Use the conditions in customer_query.sql and cite her contribution margin, qualifying orders and return rate alongside each threshold. Check both decision flags. Which condition changes the outcome? Offer to repeat this check for another customer. Use the recorded results; no warehouse connection is needed.
+
+Please respond in English.
 ```
 
 </section>

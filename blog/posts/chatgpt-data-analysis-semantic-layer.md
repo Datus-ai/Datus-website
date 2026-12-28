@@ -112,6 +112,8 @@ python3 setup_demo.py --database northstar.duckdb
 python3 verify.py --db northstar.duckdb
 
 Otherwise, walk me through those steps in my local terminal and ask me to upload the newly generated verification.json after PASS. Use its eligible_query rows to report each qualifying customer's name, contribution margin, qualifying orders and return rate. Cite the query evidence.
+
+Please respond in English.
 ```
 
 <p>First time using Data? Open Plugins, select Data and choose <strong>Install plugin</strong>. If installation is restricted, ask your workspace administrator to enable Data for your role. <a href="https://help.openai.com/en/articles/20001518-using-the-data-plugin-in-chatgpt-work-and-codex" rel="nofollow noopener">OpenAI’s Data setup guide</a>.</p>

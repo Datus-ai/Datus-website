@@ -115,10 +115,12 @@ With a semantic model, request the reviewed conversion metric and its supported 
 
 <section id="try-trial-conversion" class="northstar-cta" aria-labelledby="try-trial-conversion-title">
 <h3 id="try-trial-conversion-title">How many trials converted within 14 days?</h3>
-<p>Copy this prompt into a Claude session with the Data plugin enabled. Then provide the trial and payment records for your cohort.</p>
+<p>Copy the prompt, open Claude, and paste it into a chat with the Data plugin enabled. Attach your trial and payment records when asked.</p>
 
-```copy-prompt Check my trial conversion in Claude
+```claude-prompt Check my trial conversion in Claude
 Ask which trial cohort to analyze and the data cutoff. Request all trials, including unpaid trials, plus payment records. Confirm trial ID, start time, qualifying payment status, timezone, and treatment of test and reversed payments. Count each trial once and deduplicate repeated payments. Show the denominator of trials with a full 14-day observation window and the count still pending. Among mature trials, count those with a qualifying payment within 14 days of starting. Report numerator, denominator, rate and exclusions. If unpaid trials, timestamps or join keys are missing, identify the gap before estimating a rate.
+
+Please respond in English.
 ```
 
 </section>

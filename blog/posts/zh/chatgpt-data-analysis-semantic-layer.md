@@ -89,6 +89,8 @@ python3 setup_demo.py --database northstar.duckdb
 python3 verify.py --db northstar.duckdb
 
 如果没有这些权限，请指导我在本地终端完成上述步骤，等脚本显示 PASS 后，提醒我上传刚生成的 verification.json。请根据其中的 eligible_query 结果列出每位入选客户的姓名、贡献利润、合格订单数和订单退货率，并注明查询依据。
+
+请用中文回复。
 ```
 
 <p>第一次使用 Data？打开插件目录（Plugins），选择 Data，点击<strong>「安装插件」（Install plugin）</strong>。如果工作区限制安装，请联系管理员为你的角色开放 Data。<a href="https://help.openai.com/en/articles/20001518-using-the-data-plugin-in-chatgpt-work-and-codex" rel="nofollow noopener">查看 OpenAI 安装指南</a>。</p>

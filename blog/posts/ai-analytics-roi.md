@@ -215,6 +215,8 @@ Use the [pilot worksheet](/examples/ai-analytics-roi/verification-pilot.csv) to 
 
 ```chatgpt-prompt Calculate my pilot ROI in ChatGPT
 Ask me to upload my completed pilot CSV. Pair baseline and assisted workflows by task_id under comparable acceptance conditions. Flag missing pairs, duplicates, blank costs and failed tasks; keep observed failure costs visible. Sum clarification, analysis, verification and rework minutes for each workflow. Show baseline minus assisted hours per pair and overall. Keep elapsed time separate. If labor rates are missing, show net hours first, then ask for rates and currency. Compare allocated operating costs and ask about unrecorded setup costs. Show capacity value separately from realized cash savings. Calculate ROI only for a stated benefit, period and positive incremental cost; show the inputs and avoid counting review time twice.
+
+Please respond in English.
 ```
 
 </section>
