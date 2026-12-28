@@ -1220,11 +1220,21 @@ land on the new article by design.
 - Refreshed 2026-12-17: Moved five role-based checks ahead of the product comparison and clarified how to run the pilot.
 
 
+### reuse-or-create-a-metric
+- Title: Before You Create a Metric, Check What Already Exists
+- Article: /blog/reuse-or-create-a-metric/
+- Category: Semantic Layer. Date: 2026-12-24.
+
 ### build-ai-context-layer
 - Title: Building an AI Context Layer from SQL, Docs and Data Models
 - Category: Semantic Layer
 - Article: /blog/build-ai-context-layer/
 - PR: https://github.com/Datus-ai/Datus-website/pull/155 — awaiting review; not published.
+
+### local-vs-remote-mcp-for-business-data
+- Title: How Do AI Coding Agents Access Business Data?
+- Article: /blog/local-vs-remote-mcp-for-business-data/
+- Category: Data Engineering Agent. Date: 2026-12-24.
 
 ### ai-trends-for-data-engineers
 - Title: 10 AI Trends Data Engineers Can’t Ignore in 2027
@@ -1238,3 +1248,71 @@ land on the new article by design.
 - Title: AI-Assisted Decision Making With a Human Review Trail
 - Article: /blog/ai-assisted-decision-making/
 - Category: Agentic Analytics. Date: 2026-12-24.
+
+### ai-trends-for-business-professionals
+- Title: 10 AI Trends Business Professionals Can’t Ignore in 2027
+- Target keyword: AI trends for business professionals
+- Angle: Follow an hour saved with AI through the 2026 workday to see where managers, marketers and operators can invest it in 2027. The engineering companion addresses technical reliability.
+- Source direction: operator-specified
+- Article type: Research
+- Investment Score: 4.4/5   Gate A: KEEP — separate audience, intent and workplace evidence.
+- Audit: 88.8/100, grade A (editorial self-assessment). P0 pass. Source links retained for verification. The insight tag drives the category.
+- Key sources: https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai , https://academic.oup.com/pnasnexus/article/5/12/pgag371/9231789 , https://supermetrics.com/marketing-data-report-2027 , https://hbr.org/2026/02/ai-doesnt-reduce-work-it-intensifies-it
+- Internal links added: ai-analytics-roi, agent-memory-approved-metrics, ai-trends-for-data-engineers (reciprocal), /solutions/semantic-layer/
+- Glossary updated: no — a year-end research article.
+- Category: Product & Insight
+- PR: https://github.com/Datus-ai/Datus-website/pull/229   Status: open draft, based on #228
+- Date: 2026-12-21
+
+### ontology-on-starrocks
+- Title: How to Build an Ontology on StarRocks for AI Agents
+- Article: /blog/ontology-on-starrocks/
+- Category: Semantic Layer. Date: 2026-12-25.
+- Scope: field-guide adaptation of Harrison Zhao's NEXT QUERY 2026 talk; concepts, mappings, value rules, role equivalences and StarRocks execution.
+- Validation: blog check 14 pass / 0 warn / 0 fail; build, prerender, blog build, SEO and browser checks passed.
+- PR: https://github.com/Datus-ai/Datus-website/pull/237 — draft.
+- Inserted 20 content slides from the official NEXT QUERY 2026 deck (slides 2–21; thank-you omitted), replacing the title slide image with an embedded YouTube video; aligned the Dosi metrics with the slide (60 MB, 16 dialects at recording; current list 20).
+
+### perplexity-computer-forecast-workbook
+- Title: Edit a Forecast in Excel and Resume Analysis in Perplexity
+- Article: /blog/perplexity-computer-forecast-workbook/
+- Category: Agentic Analytics. Date: 2026-12-28.
+- Scope: Return a workbook from Excel or Google Sheets to Perplexity Computer, compare versions and reconcile a January renewal forecast.
+- PR: https://github.com/Datus-ai/Datus-website/pull/244 — draft.
+
+### deepseek-harness-business-metrics
+- Article: /blog/deepseek-harness-business-metrics/
+- Scope: Find a shared metric from DeepSeek Harness using Studio sign-in and reproduce a local policy comparison.
+- Category: Data Engineering Agent. Date: 2026-12-28.
+
+### semantic-model-validation
+- Title: Semantic Model Validation: Does the Warehouse Agree?
+- Article: /blog/semantic-model-validation/
+- Category: Semantic Layer. Date: 2026-12-28.
+- Type: Tutorial. PR: https://github.com/Datus-ai/Datus-website/pull/239 — draft.
+- Scope: Dosi 0.2.3 fact probe; model key claims (unique, NOT NULL, foreign key) checked against the warehouse; evidence labels, facts file, validate --facts, narrow --apply, limits and CI.
+- Validation: blog check 14 pass / 0 warn / 0 fail; build, prerender, blog build, SEO and browser checks passed. Reciprocal link from semantic-layer-requirements.
+
+### semantic-layer-query-planner
+- Title: Semantic Layer Query Planner: How Dosi Writes Native SQL
+- Article: /blog/semantic-layer-query-planner/
+- Category: Semantic Layer. Date: 2026-12-28.
+- Type: Research. PR: https://github.com/Datus-ai/Datus-website/pull/240 — draft.
+- Scope: Dosi 0.2.3 new default query planner; warehouse-native planning, relationship graph and fan-out protection, grain/filter/window rules, stable errors, explain, legacy coverage and upgrade checks.
+- Validation: blog check 14 pass / 0 warn / 0 fail; build, prerender, blog build, SEO and browser checks passed. Reciprocal link from first-native-apache-ossie-engine.
+
+### ossie-expression-sql
+- Title: Apache Ossie 0.3: expression.sql for Portable Metrics
+- Article: /blog/ossie-expression-sql/
+- Category: Semantic Layer. Date: 2026-12-28.
+- Type: Research. PR: https://github.com/Datus-ai/Datus-website/pull/241 — draft.
+- Scope: Apache Ossie 0.3.0.dev0 read by Dosi 0.2.3; expression.sql, nonportable_dialects, dataset-scoped metrics and AGG(dataset.metric), parser limits, authoring contract, in-place upgrade.
+- Validation: blog check 14 pass / 0 warn / 0 fail; build, prerender, blog build, SEO and browser checks passed. Reciprocal link from what-is-semantic-model. 0.3 sample model validated with local dosi.
+
+### dosi-workload-check
+- Title: Dosi Workload Check: Can Your Semantic Model Match Your SQL?
+- Article: /blog/dosi-workload-check/
+- Category: Semantic Layer. Date: 2026-12-28.
+- Type: Tutorial. PR: https://github.com/Datus-ai/Datus-website/pull/242 — draft.
+- Scope: Dosi 0.2.3 workload check; four verdicts, generated YAML, equivalence fields, --execute and --facts, reader limits, migration workflow.
+- Validation: blog check 14 pass / 0 warn / 0 fail; build, prerender, blog build, SEO and browser checks passed. Reciprocal link from sql-was-never-the-hard-part.

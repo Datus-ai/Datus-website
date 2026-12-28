@@ -45,3 +45,20 @@ export const ONTOLOGY_CONTENT:Record<Locale,typeof en>={en,zh:{
  {q:'采用 DOSI 本体能力前需要确认什么？',a:'目前官方参考文档将本体能力标为实验阶段。请核对受支持的结构与安装版本，准备兼容的语义模型和映射，再测试实际需要的查询。不能由此推断产品具备通用 OWL 推理、任意业务规则执行或跨数仓联邦查询能力。'},
  ],relatedTitle:'继续了解',related:[{title:'语义层解决方案',href:'/solutions/semantic-layer/'},{title:'Apache Ossie 标准',href:'/apache-ossie/'},{title:'为 AI Agent 构建本体的五种方法（英文）',href:'/blog/ontology-for-ai-agents-five-approaches/'},{title:'语义层与本体的区别（英文）',href:'/blog/semantic-layer-vs-ontology/'},{title:'从语义层到本体（英文）',href:'/blog/from-semantic-layer-to-ontology/'},{title:'基于语义层的本体架构（英文）',href:'/blog/semantic-layer-based-ontology/'}],
 }};
+
+export const HOTEL_ONTOLOGY_VIDEO = {
+  en: {
+    label: 'Hotel booking example',
+    title: 'Trace nine canceled nights back to one booking',
+    description: 'A report counts one canceled booking as one cancellation. Watch the agent use the hotel’s ontology to find the booking behind nine canceled room nights and show what that changes about a proposed fee.',
+    language: 'English',
+    watch: 'Watch on YouTube',
+  },
+  zh: {
+    label: '酒店预订示例',
+    title: '从取消的九个间夜追溯到一笔预订',
+    description: '每笔取消的预订在报表里只算一次。看看 Agent 如何借助酒店本体找到导致九个间夜被取消的那笔预订，以及这条发现如何影响团队对取消费的判断。',
+    language: '英文',
+    watch: '在 YouTube 观看',
+  },
+};
