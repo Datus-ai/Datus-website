@@ -86,6 +86,25 @@ Both <a href="https://support.microsoft.com/en-gb/excel/functions/sumifs-functio
 
 To reproduce the third row, change the exclusive upper bound to `DATE(2027,3,1)` with the rate at 85%. Compare the first two rows to measure the rate change on January alone. Then compare the last two to measure the extra contracts at the revised rate. That order matters because the February contracts also receive the higher rate.
 
+### Check the January forecast with DOSI
+
+Which total would Finance get from its contract records? Use the same snapshot that fed the original workbook. Count each contract once, assign it to the month of its contractual renewal date, and sum its term value in USD. Keep the planner’s renewal rate as a separate input.
+
+We ran this check locally with DOSI 0.2.3 and DuckDB on the 120 fictional contracts above. To repeat it, save the [renewal model](/examples/perplexity-forecast-workbook/renewals.yaml) and [contract fixture](/examples/perplexity-forecast-workbook/contracts.sql) in an empty directory. Run these commands there with the DuckDB and DOSI CLIs installed.
+
+```sh
+duckdb forecast.duckdb < contracts.sql
+dosi query --model renewals.yaml --db forecast.duckdb \
+  --metrics eligible_contracts,eligible_value \
+  --start-time 2027-01-01 --end-time 2027-02-01 --execute
+```
+
+DOSI returned **100 contracts worth $100,000**. The end date is exclusive. Repeat the query with `--end-time 2027-03-01` to include February, and it returns **120 contracts worth $120,000**. Applying the planner’s 85% rate to the January total gives **$85,000**. The extra $20,000 of February contract value explains the remaining **$17,000** in the edited workbook at that rate.
+
+Paste the January result into the same Perplexity session as the returned workbook and ask:
+
+> Finance counts each contract once in its contractual renewal month. Our January check returned 100 contracts worth $100,000 before applying the renewal rate. Compare that with the version I just returned. Which contract IDs counted in its forecast fall outside January? Show their renewal dates, term values and the sheet or cells you used. At 85%, how much did those rows add, and what January forecast should I report? Flag any rows you cannot verify.
+
 ## Follow-up questions to paste into Computer
 
 **Start with the evidence.** This question works even when you do not know which cell changed.
