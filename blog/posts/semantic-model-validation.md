@@ -4,6 +4,8 @@ description: "Semantic model validation needs more than valid YAML. See how Dosi
 author: "Evan Paul"
 date: 2026-12-28
 lastmod: 2026-12-28
+heroImage: "/images/semantic-model-validation/cover-generated.webp"
+heroImageAlt: "Editorial illustration: three repeated key rows lead to a purple check mark, representing fact-probe validation of a semantic model against the warehouse."
 showHeroDescription: false
 head:
   - - meta
