@@ -1,7 +1,7 @@
 ---
 title: "Claude Data 插件是什么？安装方法与数据接入"
 description: "了解如何用 Claude Data 插件编写 SQL、制作图表和看板，如何接入数据，以及哪些业务分析需要共享指标定义。"
-lastmod: 2026-12-06
+lastmod: 2026-12-28
 heroImageAlt: "紫色背景上，层层抽象线条围绕着一个中心节点。"
 ---
 
@@ -87,14 +87,15 @@ MCP 规定的是工具接口，没有统一规定指标定义或权限模型。�
 
 使用语义模型时，请求经过审查的转化率指标，并选用该指标支持的同期群维度。在分析中保留指标版本、筛选条件、观察窗口和返回结果。如果模型没有表达所需的观察窗口或排除条件，应先请负责人复核定义，不能拿一个方便查询的近似指标当作原指标。
 
-可以在请求中把这些要求写清楚：
+<section id="try-trial-conversion" class="northstar-cta" aria-labelledby="try-trial-conversion-title">
+<h3 id="try-trial-conversion-title">有多少试用在 14 天内转为付费？</h3>
+<p>复制提示词，粘贴到已启用 Data 插件的 Claude 会话，然后提供试用与付款记录。</p>
 
-```text
-Analyze January trial conversion using our reviewed definition.
-Show the cohort cutoff, denominator, exclusion rules, and data source.
-If the available data or metric cannot answer the question, explain the gap.
-Separate an observed change from a proposed explanation.
+```copy-prompt 用 Claude 核查我的试用转化率
+请先问我要分析哪一批试用、数据截至哪一天，并请我提供包含所有试用（含未付费试用）的记录和对应的付款记录。确认试用 ID、开始时间、成功付款口径、时区，以及测试记录和退款的处理方式。每个试用 ID 只计一次，去除重复付款。先列出已走完 14 天观察期的试用数，再单列观察期未满的数量。在完整观察期的试用中，计算开始后 14 天内成功付款的数量和比例。列出分子、分母和排除原因。缺少未付费试用、关键时间或有效关联字段时，先指出缺口。
 ```
+
+</section>
 
 这段请求说明了分析要求。哪些操作被允许，必须由工具和执行环境落实。审查者则可以对照这段说明，判断答案是否切合原问题。
 

@@ -3,7 +3,7 @@ title: "What Is the Claude Data Plugin? Setup and Data Access"
 description: "Learn how the Claude Data plugin handles SQL, charts and dashboards, how to connect data, and when shared metric definitions matter for business analysis."
 author: "Evan Paul"
 date: 2026-08-22
-lastmod: 2026-12-06
+lastmod: 2026-12-28
 head:
   - - meta
     - name: keywords
@@ -113,14 +113,15 @@ With warehouse SQL, inspect the join between trials and payments. Multiple payme
 
 With a semantic model, request the reviewed conversion metric and its supported cohort dimension. Preserve the metric version, filters, observation window, and returned result with the analysis. If the model does not express the required window or exclusions, ask the owner to review the definition before treating a convenient substitute as the same metric.
 
-A useful request makes those expectations explicit:
+<section id="try-trial-conversion" class="northstar-cta" aria-labelledby="try-trial-conversion-title">
+<h3 id="try-trial-conversion-title">How many trials converted within 14 days?</h3>
+<p>Copy this prompt into a Claude session with the Data plugin enabled. Then provide the trial and payment records for your cohort.</p>
 
-```text
-Analyze January trial conversion using our reviewed definition.
-Show the cohort cutoff, denominator, exclusion rules, and data source.
-If the available data or metric cannot answer the question, explain the gap.
-Separate an observed change from a proposed explanation.
+```copy-prompt Check my trial conversion in Claude
+Ask which trial cohort to analyze and the data cutoff. Request all trials, including unpaid trials, plus payment records. Confirm trial ID, start time, qualifying payment status, timezone, and treatment of test and reversed payments. Count each trial once and deduplicate repeated payments. Show the denominator of trials with a full 14-day observation window and the count still pending. Among mature trials, count those with a qualifying payment within 14 days of starting. Report numerator, denominator, rate and exclusions. If unpaid trials, timestamps or join keys are missing, identify the gap before estimating a rate.
 ```
+
+</section>
 
 This request is an analysis brief, not an access-control mechanism. The tools and execution environment must implement the allowed operations. The brief helps the reviewer see whether the answer matches the intended question.
 

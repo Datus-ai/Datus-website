@@ -3,7 +3,7 @@ title: "AI Analytics ROI: Metrics and Two Worked Examples"
 description: "Measure AI analytics ROI with incremental margin, cash savings and losses avoided. Two examples show how to value faster decisions and analyst time saved."
 author: "Evan Paul"
 date: 2026-11-16
-lastmod: 2026-12-21
+lastmod: 2026-12-28
 heroImage: /images/ai-analytics-roi/cover.png
 heroImageAlt: "An AI-generated chart passes through a magnifying glass and evidence checks before reaching a reviewed result."
 heroLayout: stacked
@@ -208,6 +208,16 @@ For each task, record the question, definition revision, data snapshot and permi
 ### Record effort as the work happens
 
 Use the [pilot worksheet](/examples/ai-analytics-roi/verification-pilot.csv) to capture clarification, analysis, verification, rework, elapsed time, outcome and operating costs. It contains blank baseline and assisted rows, with no assumed performance. Record each person's effort when it occurs; estimates of how long a task “usually takes” make a weaker comparison.
+
+<section id="try-pilot-roi" class="northstar-cta" aria-labelledby="try-pilot-roi-title">
+<h3 id="try-pilot-roi-title">Did the pilot save enough time to cover its cost?</h3>
+<p>Fill in both rows for each task in the worksheet above. Open the prompt in ChatGPT, then attach your completed copy.</p>
+
+```chatgpt-prompt Calculate my pilot ROI in ChatGPT
+Ask me to upload my completed pilot CSV. Pair baseline and assisted workflows by task_id under comparable acceptance conditions. Flag missing pairs, duplicates, blank costs and failed tasks; keep observed failure costs visible. Sum clarification, analysis, verification and rework minutes for each workflow. Show baseline minus assisted hours per pair and overall. Keep elapsed time separate. If labor rates are missing, show net hours first, then ask for rates and currency. Compare allocated operating costs and ask about unrecorded setup costs. Show capacity value separately from realized cash savings. Calculate ROI only for a stated benefit, period and positive incremental cost; show the inputs and avoid counting review time twice.
+```
+
+</section>
 
 Keep rework attached to the original question. If the agent chooses order amount instead of net sales, a successful second answer should not erase the first attempt. Record the reason for correction too. Repeated metric confusion suggests a different fix from incomplete source data or unsupported causal claims. A shorter review that overlooks more errors is not an improvement under the same quality standard.
 
