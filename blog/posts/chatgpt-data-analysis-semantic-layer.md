@@ -101,7 +101,13 @@ For ChatGPT, follow OpenAI's <a href="https://help.openai.com/en/articles/125844
 Which Northstar customers qualify for Premier A? Use this synthetic sample:
 https://datus.ai/examples/data-ontology-example/northstar-ontology-example.zip
 
-If this workspace has authorized access to my local terminal and sample folder, start there. From the freshly extracted northstar-ontology-example folder containing README.txt, use DOSI CLI 0.2.2 and Python 3 with duckdb to run:
+In the freshly extracted northstar-ontology-example folder on my computer, check dosi --version. On macOS or Linux, if DOSI is missing or the version differs from 0.2.2, install that version inside the sample folder:
+curl -fsSLo install-dosi.sh https://dosi.datus.ai/install.sh
+DOSI_VERSION=0.2.2 DOSI_INSTALL_DIR="$PWD/.dosi/bin" XDG_DATA_HOME="$PWD/.dosi/share" sh install-dosi.sh
+export PATH="$PWD/.dosi/bin:$PATH"
+dosi --version
+
+Once the output reads dosi 0.2.2, continue in the same terminal with Python 3 and its duckdb package. If the workspace has authorized access to my local terminal and sample folder, run:
 python3 setup_demo.py --database northstar.duckdb
 python3 verify.py --db northstar.duckdb
 

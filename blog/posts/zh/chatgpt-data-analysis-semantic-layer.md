@@ -78,7 +78,13 @@ ChatGPT 所在的工作区需要能够连接语义查询工具，用户也要有
 请用 Northstar 的模拟数据查出符合 Premier A 条件的客户。示例包：
 https://datus.ai/examples/data-ontology-example/northstar-ontology-example.zip
 
-如果当前工作区已获准访问我的本地终端和示例目录，请直接在本地开始。进入刚解压的 northstar-ontology-example 文件夹（内含 README.txt），用 DOSI CLI 0.2.2 和已安装 duckdb 包的 Python 3 依次运行：
+进入本机刚解压的 northstar-ontology-example 目录。在 macOS 或 Linux 终端运行 dosi --version。如果找不到命令或版本不是 0.2.2，用以下命令把该版本安装到示例目录：
+curl -fsSLo install-dosi.sh https://dosi.datus.ai/install.sh
+DOSI_VERSION=0.2.2 DOSI_INSTALL_DIR="$PWD/.dosi/bin" XDG_DATA_HOME="$PWD/.dosi/share" sh install-dosi.sh
+export PATH="$PWD/.dosi/bin:$PATH"
+dosi --version
+
+确认显示 dosi 0.2.2 后，在同一个终端继续。使用已安装 duckdb 包的 Python 3。如果当前工作区有权访问本地终端和示例目录，请运行：
 python3 setup_demo.py --database northstar.duckdb
 python3 verify.py --db northstar.duckdb
 
