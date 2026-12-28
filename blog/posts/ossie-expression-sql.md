@@ -5,6 +5,8 @@ showHeroDescription: false
 author: "Evan Paul"
 date: 2026-12-28
 lastmod: 2026-12-28
+heroImage: "/images/ossie-expression-sql/cover-generated.webp"
+heroImageAlt: "Editorial illustration: a purple expression document branches to four dialect tiles, with an expression.sql label."
 head:
   - - meta
     - name: keywords

@@ -556,7 +556,7 @@
     "source": "reused"
   },
   "ossie-expression-sql": {
-    "image": "/images/ossie-expression-sql/editorial-cover.svg",
-    "source": "generated-flat-svg"
+    "image": "/images/ossie-expression-sql/cover-generated.webp",
+    "source": "reused"
   }
 }
