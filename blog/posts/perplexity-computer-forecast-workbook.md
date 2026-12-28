@@ -40,9 +40,21 @@ head:
 
 **Open the workbook from Perplexity Computer, edit it in Excel or Google Sheets, then return to Computer and click Finish editing.** In the same session, ask Computer to compare the new version with the original and recalculate the forecast on the same contracts. In the January example below, the workbook gains $22,000. Only $5,000 of that belongs in the January forecast. You can reproduce the arithmetic with the sample inputs. The editing steps come from Perplexity’s documentation, and the example uses fictional contracts.
 
+<aside class="forecast-kit" id="forecast-starter-kit" aria-labelledby="forecast-kit-title">
+<div class="forecast-kit__content">
+<strong id="forecast-kit-title">Try the January renewal forecast</strong>
+<p>Start with 120 fictional contracts in Excel. Edit the renewal rate, then use the included DOSI model to check which contracts belong in January.</p>
+<div class="forecast-kit__actions">
+<a class="forecast-kit__download" href="/examples/perplexity-forecast-workbook/forecast-starter.zip" download>Download the starter kit <span aria-hidden="true">↓</span></a>
+<a class="forecast-kit__open" href="https://www.perplexity.ai/computer" target="_blank" rel="nofollow noopener noreferrer">Open Perplexity Computer <span aria-hidden="true">↗</span></a>
+</div>
+</div>
+<div class="forecast-kit__art" aria-hidden="true"><i></i><i></i><i></i></div>
+</aside>
+
 ## How to edit the workbook and resume the analysis
 
-Start in the Computer web session where the forecast workbook was created. For Google Sheets, connect Google Drive. For Excel, connect Microsoft 365. Perplexity describes the external copy, the return action and the version menu in its <a href="https://www.perplexity.ai/help-center/en/articles/2026102801-what-are-artifacts" rel="nofollow noopener">artifact editing guide</a>.
+If you downloaded the kit, unzip it and attach <code>january-renewals.xlsx</code> in Computer on the web. Ask it to create an editable workbook preserving the Forecast and Contracts sheets and their formulas. Check that Forecast!B6 shows $80,000. If you already have a Computer workbook, open it in its original session. For Google Sheets, connect Google Drive. For Excel, connect Microsoft 365. Perplexity describes the external copy, the return action and the version menu in its <a href="https://www.perplexity.ai/help-center/en/articles/2026102801-what-are-artifacts" rel="nofollow noopener">artifact editing guide</a>.
 
 1. **Establish the baseline.** Open the workbook in Computer. Record its version, forecast total, renewal rate and count of distinct eligible contract IDs. Note the cell containing the total. For this exercise the baseline is 100 January contracts at 80%, worth $80,000 in expected renewals.
 2. **Open the same workbook in your editor.** Use **Edit in Excel** or **Edit in Google Sheets** in the artifact header. You can also choose the editor from the arrow beside **Edit**. Perplexity opens a temporary copy in OneDrive or Google Drive.

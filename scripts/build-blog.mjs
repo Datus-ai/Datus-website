@@ -681,6 +681,8 @@ function postPage(post, locale = "en") {
     faqLd +
     (post.html.includes('data-sales-chat') || post.html.includes('data-sales-model')
       ? '\n<link rel="stylesheet" href="/blog/sales-examples.css" /><script type="module" src="/blog/sales-examples.js"></script>' : '') +
+    (post.html.includes('class="forecast-kit"')
+      ? '\n<link rel="stylesheet" href="/blog/forecast-kit.css" />' : '') +
     (post.slug === 'datus-dosi-executable-business-context'
       ? '\n<link rel="stylesheet" href="/blog/home-architecture.css" />' : '');
   const updated = post.lastmod && post.lastmod !== post.date
