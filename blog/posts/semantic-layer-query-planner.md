@@ -1,6 +1,6 @@
 ---
 title: "Semantic Layer Query Planner: How Dosi Writes Native SQL"
-description: "A semantic layer query planner decides how a metric becomes SQL. Inside Dosi 0.2.3's new planner: dialect-aware compilation, join plans and early errors."
+description: "A semantic layer query planner decides how a metric becomes SQL. See how Dosi chooses joins, grain, filters, windows and the SQL each warehouse receives."
 showHeroDescription: false
 author: "Evan Paul"
 date: 2026-12-28
@@ -10,13 +10,13 @@ heroImageAlt: "Editorial illustration: a purple query node branches into four SQ
 head:
   - - meta
     - name: keywords
-      content: "semantic layer query planner, Dosi query planner, semantic layer SQL compiler, dialect-aware SQL, join planning, fan-out protection, Dosi 0.2.3"
+      content: "semantic layer query planner, Dosi query planner, semantic layer SQL compiler, dialect-aware SQL, join planning, fan-out protection"
   - - meta
     - property: og:title
       content: "Semantic Layer Query Planner: How Dosi Writes Native SQL"
   - - meta
     - property: og:description
-      content: "A semantic layer query planner decides how a metric becomes SQL. Inside Dosi 0.2.3's new planner: dialect-aware compilation, join plans and early errors."
+      content: "A semantic layer query planner decides how a metric becomes SQL. See how Dosi chooses joins, grain, filters, windows and the SQL each warehouse receives."
   - - meta
     - property: og:type
       content: article
@@ -36,160 +36,158 @@ head:
 
 # Semantic Layer Query Planner: How Dosi Writes Native SQL
 
-A semantic model can be valid YAML, pass schema validation, and still leave every important question about execution open. Which dataset does `SUM(orders.amount)` read when a query groups by a customer attribute? Does a filter apply before or after a window? What happens when two relationship paths reach the same dimension? Those are not formatting questions, and the file does not answer them. A [semantic layer](/blog/what-is-semantic-layer/) becomes useful at the point a planner answers them and returns rows.
+A semantic model can be valid YAML, pass schema validation, and still leave every important question about execution open. Which dataset does an aggregate read when a query groups by a customer attribute? Does a filter apply before or after a window? What happens when two relationship paths reach the same dimension? Those are not formatting questions, and the file does not answer them. A [semantic layer](/blog/what-is-semantic-layer/) becomes useful at the point a planner answers them and returns rows.
 
-Dosi 0.2.3, released on 2026-12-10, makes a new query planner the default for metric queries, detail queries, explain and attribution. The release note's key sentence is less about speed than method: the planner "writes each warehouse's SQL itself, from what Dosi has measured on that warehouse, instead of translating one SQL into another." This article is a deep dive into what that means. It is not a release recap; it is about where a metric definition stops being documentation and starts making decisions.
+Dosi 0.3 plans metric queries, detail queries, `explain`, and attribution with one query planner. Its defining choice is where it starts: from the requested metrics and the model's declared relationships, then writing the SQL that the target warehouse needs. This article looks at the decisions between a metric definition and a result set. It is about the planner, not about how to write a particular expression; the documentation on metric expressions covers that separate subject.
 
 ## TL;DR
 
-- A semantic layer query planner is the component that turns a metric request into an executable query: the dataset each aggregate reads, the relationship path it joins, the grain it groups at, where filters apply and the SQL the target warehouse receives.
-- Dosi 0.2.3 makes a new planner the default for metric and detail queries, `explain`, and attribution. It writes each warehouse's SQL itself from measured behavior, rather than translating one SQL into another.
-- Correctness is decided in the plan. Relationships are followed strictly many-to-one, only one simple join path is allowed, duplicate-sensitive measures stay on their home dataset, and separate aggregation branches merge on the group-by keys.
-- The semantics contract fixes the details: a week starts on Monday, time ranges are half-open, `where_sql` filters input rows while `having` filters result rows, and windows only read buckets where their base has data.
-- When a warehouse cannot compute the metric as defined, the planner returns a stable error such as `dialect_unsupported_feature` before anything runs. In 0.2.3, several connectors and a few window and level-of-detail shapes still require the frozen legacy planner.
+- A semantic layer query planner turns a metric request into a query plan: the dataset each aggregate reads, the relationship paths it follows, its grouping and filtering, and the SQL sent to the warehouse.
+- Dosi 0.3 uses one planner for metric and detail queries, `explain`, and attribution. It writes SQL for each warehouse from its documented behavior rather than translating a finished query from another dialect.
+- Relationships are the only source of joins. The planner follows one unambiguous path, respects dataset grain, and keeps duplicate-sensitive aggregates where adding a join cannot multiply their rows.
+- `where_sql` filters input rows before aggregation; `having` filters computed results. The distinction changes answers for ranks and shares, and a level-of-detail value has its own input scope.
+- Dosi 0.3 supports window functions over metric values and query-time metric expressions. When a calculation cannot be honored, the planner explains the problem and usually names the change that fixes it.
 
 ## 1. What a semantic layer query planner decides
 
-A semantic layer query planner is the part of an execution engine that turns a named metric request into a query plan. The model supplies the contract; the planner chooses the operations that satisfy it. Before any SQL text exists, it must decide which dataset each aggregate evaluates on, which relationship edges connect that dataset to the grouping fields, how the result is grouped and labeled, and whether a condition belongs before aggregation or after it.
+A semantic layer query planner is the part of an execution engine that turns a named metric request into a query plan. The model supplies the definition; the planner chooses the operations that satisfy it. Before any SQL text exists, it must decide which dataset each aggregate evaluates on, which relationship edges connect that dataset to the grouping fields, how the result is grouped and labeled, and whether a condition belongs before aggregation or after it.
 
-That division of labour is easy to miss because the model contains SQL-looking expressions. An Apache Ossie metric is, at its simplest, a name and an aggregate expression; a relationship is a mapping of columns. The [Apache Ossie specification](https://ossie.apache.org/) describes what those declarations mean without prescribing how an engine must execute them. Dosi, the semantic-layer engine from Datus, fills that gap with its [semantics contract](https://dosi.datus.ai/semantics/), a normative document that says, for example, how a measure moves between datasets and which join paths are legal. The planner is the program that implements those rules for a particular query and warehouse.
+That division of labour is easy to miss because the model contains SQL-looking expressions. An Apache Ossie metric is, at its simplest, a name and an aggregate expression; a relationship is a mapping of columns. The [Apache Ossie specification](https://ossie.apache.org/) describes what those declarations mean without prescribing how an engine must execute them. Dosi publishes the rules it follows in its [query documentation](https://dosi.datus.ai/semantics/). The planner applies those rules to a particular query and warehouse.
 
-The decisions form a sequence, and each one removes an ambiguity the YAML does not settle. A simplified view:
+The main decisions are:
 
-| Plan decision | What it settles | Contract rule that fixes it |
+| Plan decision | What it settles |
+| --- | --- |
+| Evaluation dataset | Which dataset an aggregate reads |
+| Join path | Which relationship edges connect datasets |
+| Grouping | Which keys define a result row |
+| Filter position | Whether a condition runs before or after aggregation |
+| Window calculation | Which buckets a rolling frame, offset, rank or share reads |
+| Dialect rendering | Which native SQL expresses the chosen meaning on this warehouse |
+
+A planner is therefore not a formatter. A formatter starts from a finished SQL string and swaps function names or clause spellings. A planner starts from the metric request, the model and the target warehouse, then builds the relational structure that the SQL will express. This is the difference between [an interchange format and an execution engine](/blog/why-osi-needs-execution-engine/): the specification records meaning, and the engine decides what that meaning requires on one platform. Two engines can read the same metric and legitimately produce different SQL text; the planner's job is to make both texts mean the same thing.
+
+## 2. Planning from the model, not from a finished SQL string
+
+A familiar approach is to render a model into a portable SQL string and then rewrite that string for the target dialect. It works while two warehouses agree on the meaning of the same statement. It becomes fragile when the same-looking statement has different behavior on two engines, or when the target has no faithful implementation of one function. By the time the rewrite happens, the query shape is already fixed.
+
+Dosi starts from the other end. It builds a logical plan for the metric request, including the joins, grouping and filters it requires, and then chooses a SQL form for the target warehouse. The planned behavior for a warehouse comes from tests and documented checks on that warehouse. For some connectors, including Snowflake, Inceptor and MongoDB, the behavior follows the vendor's documentation and has not been tested live; those cases are marked as such rather than treated as measured. A result that the planner cannot compute the way the definition asks for is normally refused before execution. The local capability list belongs to the connector page, not to a general promise that every dialect supports every query.
+
+| Question | A translator | Dosi's planner |
 | --- | --- | --- |
-| Evaluation base | Which dataset an aggregate reads | S-FAN-1, S-FAN-2 |
-| Join path | Which relationship edges connect datasets | S-JOIN-1 to S-JOIN-3 |
-| Grouping | Which keys define a result row | S-FAN-3, S-TIME-1, S-TIME-2 |
-| Filter position | Whether a condition runs before or after aggregation | S-FILTER-1, S-FILTER-4 |
-| Window computation | Which buckets a frame or offset reads | S-WIN-1 |
-| Dialect rendering | Which native SQL expresses the chosen semantics | Per-connector capability list |
+| What is the source of the query? | A rendered SQL string | A metric request plus the model's rules |
+| When are joins chosen? | Often already present in the source SQL | After resolving the relationship graph and the required datasets |
+| How is a dialect difference handled? | Rewrite the expression for the target | Choose a form that has the required meaning on that warehouse |
+| What happens to an impossible calculation? | May fail at run time, or mean something else | Normally refused with an explanation before execution |
+| How is coverage known? | Implied by the syntax | Listed per connector and per capability |
 
-A planner is therefore not a formatter. A formatter starts from a finished SQL string and swaps function names or clause spellings. A planner starts from the metric request, the model and the target warehouse, then constructs the relational structure that the SQL will express. This is the difference between [an interchange format and an execution engine](/blog/why-osi-needs-execution-engine/): the specification records meaning, and the engine decides what that meaning requires on one platform. Two engines can read the same metric and legitimately produce different SQL text; the planner's job is to make both texts mean the same thing.
+This is not automatically the better choice for every team. A single warehouse, a small set of stable queries, and a team comfortable owning that SQL can use a single-dialect compiler or the warehouse's own semantic views. Warehouse-native planning matters most when one model serves several engines, or when a subtle semantic difference would otherwise surface as two plausible numbers. It is a correctness argument, not a latency claim. For a runtime comparison with another engine, see [Dosi vs MetricFlow](/blog/dosi-vs-metricflow/).
 
-## 2. From translated SQL to warehouse-native planning
+## 3. Joins come from the relationship graph
 
-The release note describes the previous approach as translating one SQL into another. That is a familiar architecture. Express a model in a portable SQL-like form, render it once, and then rewrite the result for the target dialect. It works while the dialects agree on semantics and adapts cheaply when only spelling differs. Its weak point is the opposite case: two warehouses accept a statement of the same shape but give it different meanings, or one warehouse has no faithful implementation of a function at all. The rewrite has already committed to a shape before those questions are asked.
+The planner never joins two columns because they share a name. Relationships are the only source of joins. Each edge is followed from its many side to its one side, and rows on the many side survive an unmatched lookup as a NULL in the dimension fields. This is why an order with no matching store still appears in a grouped total.
 
-Dosi 0.2.3 changes the starting point. The planner begins with the logical plan and with what the engine has measured about the target warehouse, then writes SQL for that warehouse. "Measured" matters here: a function or join form is usable only where the engine knows how to produce the contract's result. If it cannot, the query fails. The coverage list in the release note is therefore not a marketing appendix; it is the set of warehouses for which the planner has a measured rendering path. The [release notes](https://dosi.datus.ai/release-notes/) name more than a dozen systems, including DuckDB and SQLite files through it, PostgreSQL, MySQL, StarRocks, ClickHouse, Trino, BigQuery and Databricks.
+Reachability is strict. The normal relationship forms compare the declared key columns for equality. Versioned datasets go further: declaring a `validity` period on a dataset and an `as_of` date on a relationship lets the planner add a time condition to the join. An order then matches the customer version whose period includes the order date instead of every version of that customer. The planner also declines to guess. A target dataset is reachable only when exactly one simple path exists, with at most six hops. Several candidate paths produce an error that lists them and asks the query to choose.
 
-The distinction is easiest to see in a comparison:
+This is very different from letting a language model guess a join from column names. The graph makes the choice inspectable: a reader can ask why `orders` reached `customers`, and the answer is a sequence of declared edges. It also means model quality sets a ceiling on planner quality. A missing relationship cannot be invented; a wrong relationship will be followed faithfully. That makes the relationship declaration, not a prompt or a similarity score, the place where joins are designed.
 
-| Question | Translation model | Warehouse-native planning |
+## 4. Fan-out protection: choose where each aggregate runs
+
+A join that multiplies rows is a quiet way to get a wrong metric. A sum over a fact table joined to a one-to-many dimension may run without error and return a number nobody questions. The planner's answer is to choose each aggregate's evaluation dataset before writing SQL. A measure belongs to the dataset its columns live in. A duplicate-sensitive aggregate such as `SUM`, `AVG` or `COUNT` must stay there if the join required by the grouping would otherwise repeat its rows.
+
+Other aggregates have more freedom. `COUNT(DISTINCT ...)`, `MIN`, `MAX`, `MAX_BY` and `MIN_BY` may also be evaluated from a dataset that reaches their home, because a duplicate from a join cannot change those values. When measures cannot share one evaluation dataset, the planner aggregates each measure separately at its own grain and merges the branches on the group-by columns. A query with no group-by returns one row.
+
+This explains why a semantic planner does not fix fan-out by adding `DISTINCT` to the final SQL. If a duplicate-sensitive measure has no safe place to run, the planner stops and names the conflict. It distinguishes two causes: a path may exist but would duplicate rows, or no declared path may connect the measure to the grouping at all. The message names the problem; the fix belongs in the model or the question, not in a rewrite of the generated query.
+
+One more choice is easy to overlook. Rows whose group-by key is NULL form a group of their own, and NULL groups from separate branches merge into one row. An order with no matching store appears under a NULL store bucket, not under a label such as "unknown". That choice is part of the documented behavior too; implementations that made opposite choices would disagree on the same model.
+
+## 5. Grain, grouping and the two filter positions
+
+Grain is the meaning of one row. The planner preserves it at the time bucket, at each measure's evaluation, and at the point where a condition is applied. A grain can be a unit such as minute, hour, day, week, month, quarter or year, or a count such as 15 minutes or four hours. Weeks start on Monday, a time range includes its start and excludes its end, and a grouping applies only to a time field.
+
+Filters are where two queries that look identical can ask different questions. `where_sql` filters the input rows before aggregation, in every branch of the plan. `having` filters result rows after the metrics, ranks and shares are computed. For an ordinary metric the two positions give the same number. For a rank or a share they do not: filtering a store's market in `where_sql` ranks its stores only against that market, while the same condition in `having` keeps a rank among all markets. The planner therefore does not treat the clauses as interchangeable.
+
+A level-of-detail value has a separate input scope. A fixed calculation — a customer's lifetime spend, for example — reads the rows of the dataset it is defined over, not just the rows left by the query's time range or `where_sql`. A condition on those input rows must be written on their own columns; the query filter is not a way to narrow them. If the value should follow the query's period instead, a total that excludes the grouping is the relevant tool. This boundary is easy to miss because the query and the value appear in the same `SELECT`.
+
+## 6. Windows, level of detail and parameter bindings
+
+Dosi 0.3 can use window functions over metric values in a metric expression. For example, `RANK() OVER (ORDER BY AGG(revenue) DESC)` ranks groups or time buckets, and `AVG(ROLLING(AGG(revenue), 3))` averages a rolling three-bucket window. These are definitions, not SQL pasted into a query. The planner computes the aggregate values at the requested grain and then evaluates the window, so a rank computed inside a metric keeps its meaning when another query changes the period. Time functions and window functions may nest, within documented limits.
+
+A level-of-detail calculation answers the same "what grain?" question for a fixed entity rather than a time window. A fixed field can compute a value per customer before the query groups customers by region. The query's grouping controls the displayed rows; the declaration controls the calculation's grain. That distinction matters when the same customer appears in several groups, and it is why the planner must not simply push the outer grouping into the inner aggregate. [Getting the level of detail right](/blog/dosi-datus-agent-level-of-detail/) covers that difference in detail.
+
+Parameters remain useful for reusable metric definitions. A parameter is a typed slot in a metric declaration, with a type and an allowed range, rather than text pasted into SQL. The CLI, the Python engine and the REST API accept parameter bindings. The agent-facing query and attribution tools no longer accept them. For a one-off calculation, the current guidance is to use a query-time metric expression; if it proves useful, the same expression can be saved as a model metric.
+
+## 7. When the planner cannot honor a calculation
+
+A planner is useful only if its failures are legible. A few problems are model errors: an ambiguous path, a filter in the wrong clause, or a reference to another dataset. Others concern the target: a function has no compatible implementation there, or the model has no SQL for the warehouse at all. Some checks are conclusive before execution; others are not. An unknown scalar function can be passed through to the warehouse, which may reject it at run time. A numeric behavior that has not been measured can produce a warning rather than an error. The planner does not promise to catch every possible database error.
+
+The common messages are collected here instead of scattered through the article:
+
+| Message | What happened | What to do |
 | --- | --- | --- |
-| What is the source of the query? | A rendered SQL string | A logical metric request plus model rules |
-| When are joins chosen? | Often already written in the source SQL | After resolving the relationship graph and required datasets |
-| How is a dialect difference handled? | Rewrite the expression for the target | Choose a form the engine knows produces the contractual result |
-| What happens to an impossible calculation? | May fail at run time, or silently mean something else | Named error before execution, where the ability was measured |
-| How is coverage known? | Implied by the portable syntax | Enumerated per connector and per capability |
+| `no_join_path` | No declared relationship reaches both the measure and the grouping fields | Add the relationship or change the question |
+| `ambiguous_join_path` | More than one simple path fits | Name the path in the question |
+| `fan_out_risk` | The available path would repeat rows for a duplicate-sensitive aggregate | Fix the relationship grain or change the grouping |
+| `grain_too_fine` | The question needs finer detail than a relationship declares | Adjust the relationship or group at an allowed grain |
+| `metric_in_where` | A condition on a metric was placed in `where_sql` | Move that condition to `having` |
+| `unsupported_filter` | The filter shape cannot be given one meaning | Rewrite it as a supported field condition |
+| `dialect_unsupported_feature` | This warehouse cannot express the requested calculation as defined | Check the connector page or choose a supported dialect |
+| `no_sql_dialect` | The expression has no SQL for this warehouse | Add a portable expression or a matching dialect entry |
 
-The newer approach is not automatically better in every deployment. A team with one warehouse and a small, stable set of queries can get a long way with a single-dialect compiler or with the warehouse's own semantic views. The case for planning natively from measured rules is strongest when one model must serve several engines, and when a subtle semantic difference would otherwise surface as two plausible numbers. This is a correctness argument, not a performance claim: the 0.2.3 note does not present latency benchmarks for the planner, and this article does not either. For the runtime-level comparison with another implementation, see [Dosi vs MetricFlow](/blog/dosi-vs-metricflow/).
+Some errors are more useful than others. An ambiguous path message lists the candidate routes; a condition on a metric points to the correct clause; a fan-out message identifies the affected measure. That is what makes a semantic layer useful to an agent as well as to a human: the reply says which part of the model or the request needs attention. Other mistakes still return a normal database error, so the plan is a guide to semantic failures, not a replacement for query testing.
 
-## 3. Dialect knowledge is semantic behavior
+## 8. Inspect a plan before waiting for a number
 
-The warehouse differences that matter most are not keyword spellings. They are the edges where the same-looking expression has different behavior. Dosi 0.2.3 reads expressions in `expression.sql`, `where_sql`, `context_filter` and the DATUS extensions as Apache Ossie SQL. A PostgreSQL-style `::` cast, an `INTERVAL`, or `x IS TRUE` now fails with a message that gives the Ossie spelling. Dialect entries are not translated: an entry for another warehouse fails with `no_sql_dialect`, and comparing a string field with a number or a date field fails with `implicit_cast`. Those rules make the planner input portable, which is what the new default can rely on.
+`dosi explain` takes the same query flags as `dosi query` but stops at the logical plan. It shows the join path, the evaluation dataset for each measure, the grain and the filter position. The [CLI reference](https://dosi.datus.ai/cli/) documents the flags. A typical invocation is:
 
-The same principle applies to functions with no faithful implementation. The release notes say `TRY_CAST` is refused with `dialect_unsupported_feature` on twelve warehouses, among them PostgreSQL, MySQL, Oracle and Hive, where the previous planner wrote a plain `CAST`. `CURRENT_DATE`, `CURRENT_TIME` and `CURRENT_TIMESTAMP` are read in the query's time zone and fail on the twelve warehouses where Dosi cannot do that, such as MySQL, Oracle, Trino and ClickHouse. A plain cast or a server-clock date would run; it would also change what the metric means. Refusing the expression is the more useful outcome.
-
-That is what "from what Dosi has measured on that warehouse" changes in practice. The planner needs to know not only whether a function exists but whether the warehouse has a form that returns the value the contract specifies. Each connector page lists what is written and refused there. It follows that the same model can compile successfully for one dialect and fail for another, and that a successful compile is not evidence that every query shape is supported everywhere. If you maintain a cross-warehouse model, treat that per-connector list as part of the model's compatibility surface, not as an implementation footnote.
-
-## 4. Joins come from the relationship graph
-
-The planner never chooses a join because two columns share a name. Relationships are the only source of joins. Each edge is followed strictly many-to-one, from the many side to the one side, so walking a path never multiplies the origin's rows. The join condition is the AND of the relationship's column pairs, and the default is a left join: rows on the many side survive even when no dimension row matches, with NULL dimension fields. Those choices are stated in S-JOIN-1 of the semantics contract, and they explain why an unmatched order still appears in a grouped total.
-
-Reachability is equally strict. A target dataset is reachable only when exactly one simple path exists. Zero paths produce `no_join_path`; several produce `ambiguous_join_path` with each candidate path spelled out. The maximum path length is six hops, and self-relationships and cyclic walks are never followed. If an orders table has both a billing-customer relationship and a shipping-customer relationship to customers, "revenue by customer region" has two candidate paths, and the planner asks the query to say which one it means rather than picking the shorter or the first. A prefix in the query, or the suggested retry in the error, resolves it.
-
-This is a very different process from letting a language model guess a join from column names. The graph makes the decision inspectable: a reader can ask why `orders` reached `customers`, and the answer is a sequence of declared edges. It also means model quality sets a ceiling on planner quality. A missing relationship produces `no_join_path`, not a silently invented join; a wrong relationship produces a query that follows the wrong graph faithfully. The planner enforces the map, but the map must still be right. That is why the node that fixes joins is the relationship declaration, not a prompt or a similarity score.
-
-## 5. Fan-out protection: measure at home
-
-A join that multiplies rows is the quietest way to get a wrong metric. A sum over a fact table joined to a one-to-many dimension may run without error and return a number nobody questions. The planner's answer is to choose each aggregate's evaluation base before writing any SQL. The contract defines a measure's home as the dataset its columns live on, and the required set of a query as every dataset referenced by group-by fields and filters. Candidate bases are datasets that can reach both the home and the entire required set (S-FAN-1).
-
-The rest of the rule is deliberately conservative. `SUM`, `AVG` and `COUNT` are duplicate-sensitive, so they evaluate only at their home. `COUNT(DISTINCT ...)`, `MIN`, `MAX`, `MAX_BY` and `MIN_BY` may also evaluate from any dataset that reaches their home. Where the home is a candidate, the measure evaluates there (S-FAN-2). This is why `COUNT(DISTINCT dim.k)` counts the same entities whether it appears alone or beside a fact measure: the aggregate is tied to the row set it names. A measure may move only when its home cannot reach the required set, and then the move follows the joins the grouping actually needs.
-
-When two measures cannot share an evaluation base, the plan splits into branches. Measures on different bases aggregate separately at their own grain, then merge on the group-by columns: any group present in a branch becomes one result row, and a query with no group-by returns one row (S-FAN-3). This is also why a fan-out problem is a planning problem rather than something to patch with a `DISTINCT` in the final SQL. If a duplicate-sensitive measure has no candidate base but some dataset can reach both its home and the group-by fields, the planner raises `fan_out_risk` with a retry hint. If no dataset reaches both, the answer is `no_join_path`. The engine, the contract says, never silently emits a double-counting query.
-
-There is one more detail with outsized practical effect. Rows whose group-by key is NULL form a group of their own, and NULL groups from separate branches merge into one result row (S-FAN-5). An order with no matching store therefore appears under a NULL store bucket, not under a written default such as "unknown". That is a semantic choice, and it belongs in the contract because every implementation could otherwise make a different one. The planner's fan-out rules are the correctness core of the whole system: once a measure is evaluated on the wrong row set, no amount of dialect care repairs the answer.
-
-## 6. Grain, grouping and filter position
-
-Grain is the meaning of one row, and the planner has to preserve it at three points: the time bucket, the measure's evaluation and the position of a filter. The time rules are concrete. A grain is a unit such as minute, hour, day, week, month, quarter or year, or a count of a unit such as 15 minutes or four hours; it applies only to a time field and truncates the value to the start of its bucket. Weeks start on Monday on every warehouse. A time range is half-open, `[start, end)`, and is applied before aggregation. These choices are why `DATE_TRUNC('15 minute', ts)` lands `10:14:59` at `10:00:00` and a January-to-February range does not count a boundary day twice by accident.
-
-Filters are where two queries that look identical can ask different questions. The contract separates `--where` (`where_sql`), which filters input rows before anything is aggregated in every branch, from `--having` (`having`), which filters result rows after every metric, window level and compose has been computed (S-FILTER-1). For most metrics the position makes no difference. For a rank or a share, it changes the population. Filtering `stores.market = 'North'` in `where_sql` ranks North's stores only against North; the same condition in `having` keeps their rank among all markets (S-FILTER-4). A planner that treated the two clauses as interchangeable would return a correct-looking number for a different question.
-
-The contract refuses filter shapes it cannot give one meaning. Subqueries, window functions and bind parameters in a filter fail with `unsupported_filter`; an inline aggregate fails with `aggregate_in_where`; naming a metric in `where_sql` fails with `metric_in_where`, which tells the caller to move it to `having` (S-FILTER-3). A condition on a grouped field is legal in both positions, which is exactly why the tool cannot silently choose for the author: the two positions mean different populations for rank- and share-like values. This is also the place to check a model's grain declarations. Relationships between time keys that use different storage formats are now joined on the times they hold, and keys with different `time_granularity` values compile with `join_grain_mismatch`; a query along that relationship fails with `grain_too_fine`.
-
-## 7. Windows, level of detail and parameter values
-
-Three modeling features make a metric more than a plain aggregate: a window reads other periods, a level of detail computes at another grain, and a parameter changes a value at query time. Each needs a planning rule, not a SQL template, because each changes where in the query the value is computed. A raw window function inside a metric expression is rejected with `window_in_metric`. A window metric is a derived value: when the query's dimensions or time grain change, the engine recomputes the base aggregate at the new grain and re-evaluates the window. It never re-aggregates window outputs, which would be a different calculation.
-
-The frame rules are equally specific. A time-ordered window is computed only over buckets where its base has data, and a frame of n buckets looks back n calendar buckets and holds those with data (S-WIN-1). That is why an empty month does not count in a moving average, a change the 0.2.3 release notes call out explicitly. Level-of-detail fields work at the other end of the grain question: a fixed field computes per entity, such as each customer's lifetime spend, before the query groups that value by acquisition channel. The query's grouping is the display; the LOD declaration is the calculation's grain. For how those two grains differ in practice, see [getting the level of detail right](/blog/dosi-datus-agent-level-of-detail/).
-
-Parameters look like a small feature and are a useful test of the planner's discipline. A parameter fills a typed hole in the metric declaration, with a declared type and domain; it is never interpolated into SQL text. A binding outside the domain does not compile, and because the value is a typed slot, the usual injection surface for dynamic SQL disappears. The planner binds parameters before it renders the statement, so the same analysis applies whether the caller uses the CLI, Python or an API. This is the sense in which a parameter is a dial on the declared definition rather than a string stitched into the query. It is also one more place where the logical plan, not text replacement, is the right unit of design.
-
-## 8. The contract, the error codes and the limits of proof
-
-The planner is only as trustworthy as the contract it implements, so the interesting documentation is normative rather than descriptive. Dosi's [semantics contract](https://dosi.datus.ai/semantics/) labels every rule with an identifier such as `S-JOIN-2` or `S-FILTER-4` and says it is versioned with the engine: behavioral changes are breaking changes. That makes each promise testable. A test can assert that zero paths give `no_join_path`, that a window frame skips empty buckets or that a filter's position changes a rank. The public contract separates the part of the system that can be reviewed from the part that must be trusted.
-
-The error surface is part of that review. Codes such as `no_join_path`, `ambiguous_join_path`, `fan_out_risk`, `metric_in_where`, `unsupported_filter`, `implicit_cast`, `no_sql_dialect` and `dialect_unsupported_feature` are stable handles on specific failures, not stack traces. Several of the contract's errors name a fix: `ambiguous_join_path` lists candidate paths, `metric_in_where` says to move the condition to `having`, and `fan_out_risk` carries a retry hint. For an automated caller, this is the difference between a message a tool can act on and a prose error it has to parse. The failure codes are the API of a planner that takes semantics seriously.
-
-None of this proves that your particular model is true. A relationship that declares a many-to-one cardinality can still be many-to-many in the data; the planner will faithfully produce the wrong total. Dosi 0.2.3 also added an experimental way to check the model against the warehouse: `dosi fact probe` asks whether primary keys are unique, foreign keys find their row, and key columns are never NULL, and `dosi validate --facts` reports what the data disproves. The engine can also read SQL back into a metric query with `dosi workload check`; the release note says it offers an answer only after compiling it and reading its SQL back. Those checks are the right complement to a correct planner, not optional extras. Treating native SQL as correct because the planner wrote it would give the compiler more credit than it can take. A practical validation checklist is in [semantic layer requirements](/blog/semantic-layer-requirements/).
-
-The 0.2.3 release note is candid that some results change under the new contracts. A nonzero `fill_nulls_with` now shows only for a group with no rows. Time-ordered windows and value windows use only buckets with data. `SUBSTRING` follows SQL:2003, `LIKE` is case-sensitive, and `TRIM` removes ASCII whitespace. The average of a value of no declared type is a double, and PostgreSQL no longer truncates such a division. Values follow the output column's type, and a detail query's rows always come in one complete order. These are not planner trivia. They are the kind of change a finance metric notices. Save results for a few representative queries before upgrading, compare them after, and read the plan when the numbers differ.
-
-## 9. Reading the plan with dosi explain
-
-You can inspect the planning decisions without generating or running SQL. `dosi explain` takes the same query specification flags as `dosi query` but stops at the logical plan. It is the tool for the questions this article has described: which join path the query follows, which branch each measure is assigned to, how grain is handled and where a filter sits. The [CLI reference](https://dosi.datus.ai/cli/) describes it as useful before you pick a dialect. A typical invocation is:
-
-```
-dosi explain --model semantic_models/orders/model.yaml \
+```bash
+dosi explain --model models/orders/model.yaml \
   --metrics net_revenue --group-by customers.region \
   --dialect starrocks
 ```
 
-The dialect flags are worth understanding. `--dialect` plans the query as `dosi query` compiles it for that dialect; `--connection` does the same for the dialect of a named profile, read from its type without connecting. When both are given they must agree. Without either, the plan is for no dialect, and a plan that reads a field or metric with no SQL for the target fails with `no_sql_dialect`, just as the query would. The output is text, and it includes each join's kind, left or inner, so a `join_type` declaration in the model can be checked against what the planner actually did. `--format json` applies only to the error path; a successful plan is text-only.
+`--dialect` plans the query for that dialect. `--connection` uses the dialect of a named connection without requiring a live query. The output names each join and its type, so a declaration such as a left join can be compared with the plan. A successful plan is plain text. On a failure, the message describes the conflict and usually suggests the alternative.
 
-Read the plan in the order the decisions were made. First confirm that the relationship path is the one your business question needs; an `ambiguous_join_path` or a surprising path is easier to catch here than in a result set. Then check that each measure is on the base you expected and that fan-out-sensitive measures were not moved onto a branch that would multiply rows. Next confirm the group-by grain and the filter positions, especially when a rank or share is involved. Only then look at the SQL. The plan is what the SQL is supposed to mean, and it is shorter than the query.
+Read the plan in the order the decisions were made. Confirm first that the relationship path matches the business question. Then confirm the evaluation dataset of each measure and the group-by grain. Check the filter position, especially for a rank or share. Only then look at the SQL itself. The plan is shorter than the query and states what the query is supposed to mean.
 
-## 10. Coverage, the legacy path and when not to use the new planner
+A plan is not proof that the data is what the model says. A relationship declared many-to-one can still be many-to-many in the warehouse; the planner will then produce a correct query for the declared, wrong model. `dosi validate` checks the model's structure and expressions, while `dosi fact probe` can check key, null and relationship claims against the warehouse. `dosi workload check` compares existing SQL with the model. These answer different questions: what the definition means, what the data contains, and whether an existing query produces the same rows. A wider checklist is in [semantic layer requirements](/blog/semantic-layer-requirements/).
 
-The new planner is the default in 0.2.3, not a universal replacement on its first day. The release note lists more than a dozen covered systems. It also lists cases that still fail under the new planner, mostly with `not_implemented`, and that the previous planner still answers: any query on Snowflake, Inceptor or MongoDB, or on a Spark Thrift Server connection; a few window shapes and level-of-detail combinations; a calculated field that reads a level-of-detail value and holds a window; and the deprecated `attribute` tool, for which `attribute-metrics` and `attribute-dimensions` are the replacements. For those cases, 0.2.3 provides `DOSI_PLANNER=legacy`.
+## 9. When a warehouse-native semantic layer is the better fit
 
-The environment variable has a strict timing rule: set it before the process first compiles a model. That means per command on the CLI, when starting `dosi-server`, and before the first `Engine(...)` call in Python. It is not a per-query switch. The old planner is also frozen, with no new capability and no fixes, so the escape hatch is for compatibility, not a second supported road forward. If the old planner is answering a query your application depends on, the useful work is to understand whether the gap is a connector or a query shape and to track the connector's page in later releases.
+The planner is a reason to use Dosi, not a reason to discard every other approach. A warehouse-native semantic layer such as Snowflake semantic views or Databricks metric views can be the better choice when tight integration with one platform matters more than a model that travels between engines. A single-dialect tool can also be enough for a small, stable environment. Dosi is most useful when the same metric must be available through several consumers, and when its joins, grain and filter rules need to be visible.
 
-The fair conclusion is that no single planner is the right answer for every stack. A warehouse-native semantic layer such as Snowflake semantic views or Databricks metric views can be the better choice when deep platform integration matters more than a portable model. The legacy planner remains correct for the shapes it still supports. What the 0.2.3 change adds is a third option: a planner that derives native SQL from the same portable definitions and states, in public rules and stable errors, where it is not able to do so.
-
-## 11. What to verify on upgrade
-
-An upgrade that changes query semantics should be verified like one. Save the results of a small set of business-critical metrics under the old planner, including at least one grouped query, one filtered query, one ratio and one time-window metric. Then move to 0.2.3 and run the same requests with the new planner. Compare the values, and investigate differences before attributing them to rounding. The release notes explicitly name several behavior changes that can alter results under the same definition, including exact decimal arithmetic and time-ordered windows that ignore empty buckets.
-
-Validation is a separate layer. `dosi validate` checks the model's structure, names, relationships and metric compilation, and with `--dialect` it checks the expressions for that warehouse. That finds a missing SQL rendering or an unparseable expression before a dashboard does; it does not prove the declared keys match the data. Pair it with a facts check where a primary key, foreign key or non-null assumption is load-bearing, and with a read-back such as `dosi workload check` for the queries you care about. The planner, the validator and the data check answer different questions: what the metric means, whether the model can express it, and whether the data satisfies the assumptions it makes.
-
-A useful way to think about the workflow is to keep the plan in the review record. Run `dosi explain` for a new or changed metric, store the expected join path and grain next to the metric definition, and let the SQL follow from that. When the planner changes, or the connector changes, the plan gives reviewers a compact artifact to compare. This is more work than pasting a query into a dashboard, but it is the part of semantic-layer governance that survives a warehouse migration. The planner is what turns a metric definition into rows; the plan is where its meaning can be inspected.
+The planner's job is narrower than "make every query correct". It turns a definition into a concrete execution plan and states the assumptions behind that plan. Testing the source data, reviewing the business model and comparing outputs remain separate tasks. Keeping those responsibilities visible is what makes a semantic layer more than another place to write SQL.
 
 ## Conclusion
 
-Dosi 0.2.3's planner is more than a new way to render SQL. It makes the decisions between a metric definition and a result set explicit: which relationship path, which evaluation base, which grain, which filter position, which window frame and which warehouse capability. That is what it means to write warehouse-native SQL from measured rules rather than translate one dialect into another. The planner does not remove the need to test the model, read the results back or check the plan. It gives those tasks a stable contract to test against. When a metric can no longer be computed as written, the right outcome is a named error before execution, not a query that returns a more familiar number.
+Dosi's planner makes the decisions between a metric definition and a result set explicit: which relationship path, which evaluation dataset, which grain, which filter position, which window calculation, and which warehouse behavior. It plans from the model rather than rewriting an existing SQL string. That helps when the same definition must work against more than one engine, and it gives a reviewer a compact plan to inspect before trusting the number. When a calculation cannot be honored, the best outcome is a clear explanation and a correction in the model or the question—not a plausible number with no visible reason.
 
 ## Frequently asked questions
 
 ### What is a semantic layer query planner?
-A semantic layer query planner turns a metric request into an executable query plan. It chooses where each aggregate is evaluated, which declared relationships connect the datasets, what grain the result groups at, where filters apply and which native SQL the target warehouse receives. The semantic model states the definition; the planner decides how that definition is executed. In Apache Ossie the core specification leaves these execution semantics to engines, so a planner's rules are what make one model's result consistent across consumers and warehouses.
 
-### Does Dosi still translate one SQL dialect into another?
-No. The 0.2.3 release note says the new planner "writes each warehouse's SQL itself, from what Dosi has measured on that warehouse, instead of translating one SQL into another". Translation is a reasonable approach for a small single-dialect deployment, but it commits to a query shape before it asks whether the target can preserve that shape's meaning. Native planning resolves the known differences and refuses when no faithful implementation exists.
+A semantic layer query planner turns a metric request into an executable query plan. It chooses where each aggregate is evaluated, which declared relationships connect the datasets, what grain the result groups at, where filters apply and which native SQL the target warehouse receives. The semantic model states the definition; the planner decides how that definition is executed. In Apache Ossie the core specification leaves these execution details to engines, so a planner's rules are what keep one model's results consistent across consumers and warehouses.
+
+### Does Dosi translate one SQL dialect into another?
+
+No. Dosi builds a logical plan for the request and writes SQL for the target warehouse. A translator starts with an already rendered SQL string and rewrites its spelling; Dosi decides the joins and grain first. For some connectors the behavior described in the planner follows vendor documentation rather than live tests, and the connector page records those cases.
 
 ### How does Dosi prevent join fan-out?
-It chooses each aggregate's evaluation base before generating SQL. A measure's home is the dataset its columns live on, and duplicate-sensitive aggregates such as SUM, AVG and COUNT evaluate only there; they stay at home when it can reach the required grouping and filter fields. When measures need different bases, the plan evaluates them in separate branches and merges the branches on the group-by keys. If that is impossible for a duplicate-sensitive measure, the planner raises `fan_out_risk` instead of emitting a query that double-counts.
 
-### Which warehouses did the 0.2.3 planner cover?
-The release note lists more than a dozen: DuckDB (and SQLite files through it), PostgreSQL, Greenplum, GaussDB, GaussDB(DWS), Hologres, Redshift, MySQL, TiDB, StarRocks, Doris, ClickHouse, Trino, Athena, Hive, Oracle, SQL Server, BigQuery, SAP HANA and Databricks. Queries on Snowflake, Inceptor and MongoDB, on a Spark Thrift Server connection, and a few window and level-of-detail shapes still required the legacy planner in 0.2.3. Coverage changes between releases, so check the release note and connector page for your version.
+It chooses each aggregate's evaluation dataset before generating SQL. A measure belongs to the dataset its columns live in, and duplicate-sensitive aggregates such as `SUM`, `AVG` and `COUNT` stay there when the required join would otherwise repeat their rows. When measures need different datasets, the plan evaluates them separately and merges the branches on the group-by keys. When no safe evaluation exists, it reports a duplicate-row risk instead of returning a query that would double-count.
 
-### What does dialect_unsupported_feature mean?
-It means the target warehouse cannot compute the requested calculation the way the semantics contract defines it, so the planner refuses before anything runs. The 0.2.3 release note gives `TRY_CAST` as an example: it is refused on twelve warehouses where the previous planner emitted a plain CAST. The error is a capability statement, not a SQL syntax error: another warehouse may compile the same model, and a different metric may compile on this one. Each connector page lists what is written and refused there.
+### Which warehouses does the Dosi planner support?
 
-### Can I still use the legacy planner?
-As of Dosi 0.2.3, setting `DOSI_PLANNER=legacy` keeps the old planner, but the variable must be set before the process first compiles a model; it cannot be changed per query. The old planner is frozen with no new capability or fixes. Check your installed version before relying on the escape hatch.
+Dosi covers DuckDB, PostgreSQL, MySQL, StarRocks, ClickHouse, Trino, BigQuery, Databricks, SQL Server, Oracle, Hive and several other systems. Its connector pages list the behavior that is tested for each configurable dialect. Snowflake, Inceptor and MongoDB are supported according to their vendors' documentation and have not been tested live, so check their connector pages before relying on a subtle behavior. Coverage changes between releases; the release notes and connector page for your installed version are the authority.
+
+### What happens when a warehouse cannot compute a calculation as defined?
+
+The planner normally stops before running the query and explains that the warehouse cannot produce the requested result in the form the model requires. A missing function, a type rule or an unsupported filter shape can be the cause. The connector page lists what is written and refused there. The same model may compile for another warehouse, so this is a capability statement rather than a claim that the metric itself is invalid.
+
+
+### What should I check before trusting the generated SQL?
+
+Read the plan's relationship path, evaluation dataset, grain and filter position. Confirm the model's business definitions with their owners. Use `dosi validate` for the model and expressions, and check the warehouse facts on the tables that matter. Compare a result with a query or report you already trust. The planner makes the definition executable; it does not certify that the definition is right for the question.
 
 ## Related articles
 
