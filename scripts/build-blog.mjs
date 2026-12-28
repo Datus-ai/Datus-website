@@ -58,6 +58,21 @@ const PRODUCTS_NAV = [
 
 const md = new MarkdownIt({ html: true, linkify: true, typographer: true });
 md.use(anchor, { permalink: anchor.permalink.headerLink() });
+// The article's visible prompt also supplies the static draft URL and clipboard text.
+const defaultFence = md.renderer.rules.fence;
+md.renderer.rules.fence = (tokens, index, options, env, renderer) => {
+  const token = tokens[index];
+  if (token.info !== "northstar-prompt") return defaultFence(tokens, index, options, env, renderer);
+  const prompt = token.content.trim();
+  const zh = env.locale === "zh";
+  return `<div class="northstar-actions">
+  <a href="https://chatgpt.com/?q=${encodeURIComponent(prompt)}" target="_blank" rel="noopener noreferrer">${zh ? "打开 ChatGPT" : "Open ChatGPT"} ↗</a>
+  <button type="button" hidden data-copy-prompt>${zh ? "复制提示词" : "Copy prompt"}</button>
+  <span role="status" data-copied="${zh ? "已复制" : "Copied"}" data-selected="${zh ? "已选中提示词，请手动复制。" : "Prompt selected. Copy it manually."}"></span>
+</div>
+<pre class="northstar-prompt">${esc(prompt)}</pre>`;
+};
+
 
 /* -------- category structure (ported from the old VitePress sidebar) -------- */
 // The curated rail at the top of /blog. Membership is opt-in per post by
@@ -150,7 +165,7 @@ function salesExample(name) {
 // headings, which would otherwise emit multiple <h1>s.
 function renderBody(content, locale = "en") {
   const stripped = content.replace(/^\s*#\s+.+\r?\n+/, "");
-  const html = md.render(stripped)
+  const html = md.render(stripped, { locale })
     .replace(/<(\/?)h1\b/g, "<$1h2")
     .replace(/<div data-blog-(sales-chat|sales-model)><\/div>/g, (_, name) => salesExample(name));
   const marker = '<div data-blog-home-architecture></div>';
@@ -681,6 +696,8 @@ function postPage(post, locale = "en") {
     faqLd +
     (post.html.includes('data-sales-chat') || post.html.includes('data-sales-model')
       ? '\n<link rel="stylesheet" href="/blog/sales-examples.css" /><script type="module" src="/blog/sales-examples.js"></script>' : '') +
+    (post.html.includes('class="northstar-cta"')
+      ? '\n<link rel="stylesheet" href="/blog/northstar-cta.css" /><script type="module" src="/blog/northstar-cta.js"></script>' : '') +
     (post.html.includes('class="forecast-kit"')
       ? '\n<link rel="stylesheet" href="/blog/forecast-kit.css" />' : '') +
     (post.slug === 'datus-dosi-executable-business-context'
