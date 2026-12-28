@@ -558,5 +558,9 @@
   "ontology-on-starrocks": {
     "image": "/images/ontology-on-starrocks/cover-generated.webp",
     "source": "reused"
+  },
+  "semantic-model-validation": {
+    "image": "/images/semantic-model-validation/cover-generated.webp",
+    "source": "reused"
   }
 }
