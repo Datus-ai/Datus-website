@@ -1,4 +1,8 @@
 {
+  "ai-trends-for-business-professionals": {
+    "image": "/images/ai-trends-for-business-professionals/resource-cover.png",
+    "source": "reused"
+  },
   "ai-trends-for-data-engineers": {
     "image": "/images/ai-trends-for-data-engineers/resource-cover.png",
     "source": "reused"
@@ -549,6 +553,10 @@
   },
   "ai-native-semantic-layer-runtime": {
     "image": "/images/ai-native-semantic-layer-runtime/editorial-cover.svg",
+    "source": "reused"
+  },
+  "ontology-on-starrocks": {
+    "image": "/images/ontology-on-starrocks/editorial-cover.svg",
     "source": "reused"
   }
 }

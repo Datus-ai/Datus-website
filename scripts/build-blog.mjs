@@ -91,7 +91,7 @@ const CATEGORIES = [
       "dosi-vs-metricflow", "dosi-with-cube", "cube-semantic-layer-alternatives",
       "ai-native-semantic-layer", "ai-native-semantic-layer-runtime", "dosi-semantic-layer-northstar-example", "apache-ossie-dosi-quickstart",
       "semantic-layer-vs-ontology", "from-semantic-layer-to-ontology",
-      "open-semantic-layer-apache-doris-data-agents",
+      "open-semantic-layer-apache-doris-data-agents", "ontology-on-starrocks",
       "semantic-layer-based-ontology", "ontology-for-ai-agents-five-approaches", "why-text-to-sql-fails-without-a-semantic-layer"] },
   { label: "Agentic Analytics", description: "AI agents that plan and run multi-step analytical work — and what has to be true underneath for it to be reliable.",
     slugs: ["ai-data-analysis-tools", "sql-python-ai-analysis-workflow", "augmented-analytics", "generative-ai-data-analytics", "decision-intelligence", "ai-data-exploration", "agentic-analytics-platforms", "agent-memory-approved-metrics", "ai-analytics-roi", "html-dashboard-data-permissions", "what-is-agentic-analytics", "what-is-conversational-bi", "row-level-security-ai-analytics", "validate-business-rules-ai-agents", "data-lineage-ai-analytics", "cube-agentic-analytics", "composable-analytics-agent-built-dashboards", "is-the-dashboard-dead"] },
@@ -808,7 +808,7 @@ function indexPage(posts, locale = "en") {
       canonical: SITE + url, body, image: new URL(sorted[0]?.listImage || "/og/blog-index-1200x630.png", SITE).href });
   }
   const featured = posts.get("datus-dosi-executable-business-context") || sorted[0];
-  const heroPicks = ["semantic-layer-vs-ontology", "semantic-layer-lod-ontology"].map(slug => posts.get(slug)).filter(Boolean);
+  const heroPicks = ["ai-trends-for-data-engineers", "ai-trends-for-business-professionals"].map(slug => posts.get(slug)).filter(Boolean);
   const date = p => `<time datetime="${esc(safeIso(p.date)?.slice(0,10)||'')}">${fmtDate(p.date)}</time>`;
   const image = (p,lazy=true) => `<img src="${esc(p.listImage)}" alt="" width="1200" height="750" ${lazy?'loading="lazy"':'fetchpriority="high"'} decoding="async"/>`;
   const body = `<div class="container journal">
