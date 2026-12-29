@@ -17,6 +17,8 @@ heroImageAlt: "编辑插图：Tableau 仪表板卡片流经带校验和的源包
 
 **Datus Tableau 插件**是 Datus 的实验性插件，它会读取 Tableau Server 定义，把范围明确的选择变成带校验和的源包，并在任何可视化重建开始之前评估显式的“来源到指标”绑定。它的输出是来源证据和预检结果，不是转换后的 Tableau 工作簿，也不是生成的仪表板。
 
+<figure><picture><source media="(max-width: 600px)" srcset="/images/datus-tableau-plugin/source-sync-flow-zh-mobile.svg"><img src="/images/datus-tableau-plugin/source-sync-flow-zh.svg" alt="Datus Tableau 插件的流程：发现站点与确切资产，用 sync run 写出带校验和的源包，离线检查，再用 rebuild 做只读的 DOSI 绑定预检。同一个源包也可以供 context export-dashboard 生成 Reference SQL，或用 plan 把下载的 Prep 流程转成 SELECT 模型。插件对 Tableau 只读。ready_for_metric_validation 只表示预检通过，不等于已渲染或已发布仪表板。源包不是数值等价的证明。" loading="lazy" decoding="async"></picture><figcaption>图 1. Datus Tableau 插件的读取路径：发现、带校验和的源快照、离线检查，然后做只读的 DOSI 绑定预检。源包是证据；预检不等于已渲染或已发布的仪表板。来源：Datus Tableau 插件 README 与 skill references，v0.1.10，2026 年 12 月。</figcaption></figure>
+
 ## 1. 一个能用的 Tableau 仪表板，不只是一份工作簿文件
 
 Tableau 仪表板看上去是视觉产物，但它的数字来自一连串图上几乎看不出来的决定。视图会使用特定的字段实例、聚合层级、筛选范围、日期部分、排序顺序和参数，有时还有依赖标记或表格位置的计算。两张同名的度量工作表，可能因为一个在聚合前应用筛选、一个把离散的月份跨年分组，或者以不同方向计算累计值，而返回不同结果。重建若只复制图表类型和字段标签，却丢掉这些选择，就可能做出一个看起来很笃定、答案却不同的仪表板。

@@ -24,6 +24,8 @@ heroImageAlt: "概念插画：三张重叠的层次卡片连接到一个指标�
 
 这种混淆有实际后果，不是纯粹的名称之争。三者都会用业务名称暴露字段、定义计算，并承诺同一个数字在多个视图中含义一致。想要治理一个指标，团队可以选择这三者中的任何一个；但没有任何一个能单独给外部 Agent 一个可带到另一个引擎的模型。先给语义层命名，才能把它与 dbt、Cube、Looker 或数仓原生语义视图放在一起比较。
 
+<figure><picture><source media="(max-width: 600px)" srcset="/images/tableau-semantic-layer/three-layers-zh-mobile.svg"><img src="/images/tableau-semantic-layer/three-layers-zh.svg" alt="三个相邻的 Tableau 语义层概念：经典 Tableau 的已发布数据源位于 Tableau Cloud 或 Server，管理逻辑关系、物理联接与字段，为 Tableau 工作簿服务；Tableau Pulse 指标定义建立在一个已发布数据源上，定义度量、时间维度与筛选条件，为 Pulse 指标与摘要服务；Data 360 与 Tableau Next 中的 Tableau Semantics 定义语义模型、指标与目标，为 Tableau Next 和 Agentforce 服务。只有第三个是 Tableau 称为 Tableau Semantics 的产品；三者共享词汇，但存储、执行与许可并不共通。" loading="lazy" decoding="async"></picture><figcaption>图 1. 三个相邻概念，不是同一个产品：经典已发布数据源、Tableau Pulse 指标定义，以及 Data 360 / Tableau Next 中的 Tableau Semantics。依据 Tableau Help 与 Salesforce 文档，2026 年 12 月。</figcaption></figure>
+
 | 团队通常会怎么叫它 | 2026 年 12 月它位于哪里 | 它治理什么 | 主要消费者 |
 | --- | --- | --- | --- |
 | 经典 Tableau 数据模型 | Tableau Cloud 或 Server 中的已发布数据源，在 Desktop 或网页端制作 | 逻辑关系、物理联接与并集、字段和计算 | Tableau 工作簿 |

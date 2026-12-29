@@ -22,6 +22,8 @@ heroImageAlt: "示意图：一份 Tableau 数据源文件经过 Apache Ossie 转
 
 **Tableau 经典转换器**把一份经典的 Tableau 数据源变成 Apache Ossie 语义模型，而 `.loss.json` 报告是输出的一部分，不是可选的日志。如果你在规划一次迁移，这份报告会告诉你面对的是转换还是重写。本教程逐一介绍官方 `ossie-tableau` 命令、数据源中会变成数据集和指标的部分、只以记录损失的形式存活的构造，以及成功退出码不会替你完成的等价性检查。
 
+<figure><picture><source media="(max-width: 600px)" srcset="/images/convert-tableau-to-ossie/conversion-flow-zh-mobile.svg"><img src="/images/convert-tableau-to-ossie/conversion-flow-zh.svg" alt="经典 Tableau 到 Apache Ossie 的路径。ossie-tableau convert 读取 .tds、.twb、.tdsx 与 .twbx 文件，为每个数据源生成一份 .ossie.yaml，并附带 manifest.json 与 .loss.json 报告。数据集、字段、关系、并集、许多聚合指标和扩展元数据可以转换；LOD 与表计算、数据混合、参数、行级安全、提取、文件或已发布数据源，以及部分通配表仍然记为分类损失。先看损失报告，再信任模型。工作表与仪表板不在这个转换器范围内。" loading="lazy" decoding="async"></picture><figcaption>图 1. 经典 Tableau → Apache Ossie 的路径：转换器写出语义模型和一份分类损失报告；工作表与仪表板不在它的范围内。Datus Tableau 插件走的是 Tableau 站点源同步路径，不是这个文件转换器。来源：Apache Ossie Tableau converter README，2026 年 12 月。</figcaption></figure>
+
 ## 1. 转换器覆盖什么，又在哪里停下
 
 `ossie-tableau` 是 [Apache Ossie Converters 仓库](https://github.com/apache/ossie-converters)中的 Tableau 条目。它的 README 描述了一个在 Tableau 经典数据源与 Apache Ossie 之间的双向转换器：`ossie-tableau convert` 负责 Tableau → Ossie，`ossie-tableau to-tds` 负责 Ossie → 逻辑层的 Tableau 数据源。[Tableau 转换器 README](https://github.com/apache/ossie-converters/tree/main/tableau) 是本文所有参数和输出文件名的依据。该转换器由 [PR #82](https://github.com/apache/ossie-converters/pull/82) 加入，并于 2026 年 11 月 23 日合并。
