@@ -1244,6 +1244,10 @@ land on the new article by design.
 - Related reading: platform-native-data-agents-compared, what-is-semantic-layer, agentic-etl-what-changes-beyond-traditional-etl, the-operating-model-of-an-agentic-data-team.
 - Validation: production build, SEO, article links and responsive card interaction checks passed.
 - PR: https://github.com/Datus-ai/Datus-website/pull/225. Status: merged.
+### ai-assisted-decision-making
+- Title: AI-Assisted Decision Making With a Human Review Trail
+- Article: /blog/ai-assisted-decision-making/
+- Category: Agentic Analytics. Date: 2026-12-24.
 
 ### ai-trends-for-business-professionals
 - Title: 10 AI Trends Business Professionals Can’t Ignore in 2027
@@ -1269,6 +1273,15 @@ land on the new article by design.
 - PR: https://github.com/Datus-ai/Datus-website/pull/237 — draft.
 - Inserted 20 content slides from the official NEXT QUERY 2026 deck (slides 2–21; thank-you omitted), replacing the title slide image with an embedded YouTube video; aligned the Dosi metrics with the slide (60 MB, 16 dialects at recording; current list 20).
 
+### ai-native-semantic-layer-runtime
+- Title: How to Build an AI-Native Semantic Layer for AI Agents
+- Article: /blog/ai-native-semantic-layer-runtime/
+- Category: Semantic Layer. Date: 2026-12-25.
+- Scope: engineering companion to ai-native-semantic-layer, adapted from Harrison Zhao's QCon Shanghai 2026 talk.
+- Angle: the analysis chain behind a metric query, four semantic-layer breakpoints, an executable semantic runtime, and tools for an agent reasoning loop.
+- Validation: blog check 14 pass / 0 warn / 0 fail; build, prerender, blog build, SEO and browser checks passed.
+- PR: https://github.com/Datus-ai/Datus-website/pull/236 — draft.
+- Added 29 translated English slide figures and a Chinese translation adapted from the team WeChat write-up. Chinese title uses the high-performing WeChat headline, 「我们为什么从 MetricFlow 转向 Apache Ossie」.
 ### perplexity-computer-forecast-workbook
 - Title: Edit a Forecast in Excel and Resume Analysis in Perplexity
 - Article: /blog/perplexity-computer-forecast-workbook/

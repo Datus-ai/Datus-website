@@ -7,6 +7,7 @@
 /,en,mobile_menu,Get Started Free,home_mobile_menu,https://studio.datus.ai/?utm_source=datus.ai&utm_content=home_mobile_menu
 /chatbot/,en,body,Get Started Free,chatbot_closing,https://studio.datus.ai/?utm_source=datus.ai&utm_content=chatbot_closing
 /chatbot/,en,header,Get Started Free,chatbot_header,https://studio.datus.ai/?utm_source=datus.ai&utm_content=chatbot_header
+/chatbot/,en,body,Get Started Free,chatbot_hero,https://studio.datus.ai/?utm_source=datus.ai&utm_content=chatbot_hero
 /chatbot/,en,mobile_menu,Get Started Free,chatbot_mobile_menu,https://studio.datus.ai/?utm_source=datus.ai&utm_content=chatbot_mobile_menu
 /databases/,en,body,Get Started Free,databases_closing,https://studio.datus.ai/?utm_source=datus.ai&utm_content=databases_closing
 /databases/,en,header,Get Started Free,databases_header,https://studio.datus.ai/?utm_source=datus.ai&utm_content=databases_header
@@ -74,6 +75,7 @@
 /zh/,zh,mobile_menu,免费开始使用,zh_home_mobile_menu,https://studio.datus.ai/?utm_source=datus.ai&utm_content=zh_home_mobile_menu
 /zh/chatbot/,zh,body,免费开始使用,zh_chatbot_closing,https://studio.datus.ai/?utm_source=datus.ai&utm_content=zh_chatbot_closing
 /zh/chatbot/,zh,header,免费开始使用,zh_chatbot_header,https://studio.datus.ai/?utm_source=datus.ai&utm_content=zh_chatbot_header
+/zh/chatbot/,zh,body,免费开始使用,zh_chatbot_hero,https://studio.datus.ai/?utm_source=datus.ai&utm_content=zh_chatbot_hero
 /zh/chatbot/,zh,mobile_menu,免费开始使用,zh_chatbot_mobile_menu,https://studio.datus.ai/?utm_source=datus.ai&utm_content=zh_chatbot_mobile_menu
 /zh/databases/,zh,body,免费开始使用,zh_databases_closing,https://studio.datus.ai/?utm_source=datus.ai&utm_content=zh_databases_closing
 /zh/databases/,zh,header,免费开始使用,zh_databases_header,https://studio.datus.ai/?utm_source=datus.ai&utm_content=zh_databases_header
@@ -272,6 +274,12 @@
 /zh/integrations/dbt/,zh,header,免费开始使用,zh_integrations_dbt_header,https://studio.datus.ai/?utm_source=datus.ai&utm_content=zh_integrations_dbt_header
 /zh/integrations/dbt/,zh,mobile_menu,免费开始使用,zh_integrations_dbt_mobile_menu,https://studio.datus.ai/?utm_source=datus.ai&utm_content=zh_integrations_dbt_mobile_menu
 /zh/integrations/dbt/,zh,body,免费开始使用,zh_dbt_closing,https://studio.datus.ai/?utm_source=datus.ai&utm_content=zh_dbt_closing
+/tools/row-level-security-test/,en,body,Try Datus Studio,rls_test_studio,https://studio.datus.ai/?utm_source=datus.ai&utm_content=rls_test_studio
+/tools/row-level-security-test/,en,header,Get Started Free,tools_row_level_security_test_header,https://studio.datus.ai/?utm_source=datus.ai&utm_content=tools_row_level_security_test_header
+/tools/row-level-security-test/,en,mobile_menu,Get Started Free,tools_row_level_security_test_mobile_menu,https://studio.datus.ai/?utm_source=datus.ai&utm_content=tools_row_level_security_test_mobile_menu
+/zh/tools/row-level-security-test/,zh,body,试用 Datus Studio,zh_rls_test_studio,https://studio.datus.ai/?utm_source=datus.ai&utm_content=zh_rls_test_studio
+/zh/tools/row-level-security-test/,zh,header,免费开始使用,zh_tools_row_level_security_test_header,https://studio.datus.ai/?utm_source=datus.ai&utm_content=zh_tools_row_level_security_test_header
+/zh/tools/row-level-security-test/,zh,mobile_menu,免费开始使用,zh_tools_row_level_security_test_mobile_menu,https://studio.datus.ai/?utm_source=datus.ai&utm_content=zh_tools_row_level_security_test_mobile_menu
 /zh/blog/,zh,header,免费开始使用,zh_blog_index_header,https://studio.datus.ai/?utm_source=datus.ai&utm_content=zh_blog_index_header
 /zh/blog/chatgpt-data-analysis-semantic-layer/,zh,header,免费开始使用,zh_blog_chatgpt_data_analysis_semantic_layer_header,https://studio.datus.ai/?utm_source=datus.ai&utm_content=zh_blog_chatgpt_data_analysis_semantic_layer_header
 /zh/blog/chatgpt-data-analysis-semantic-layer/,zh,generated_cta,免费开始使用,zh_blog_chatgpt_data_analysis_semantic_layer_cta,https://studio.datus.ai/overview?utm_source=datus.ai&utm_content=zh_blog_chatgpt_data_analysis_semantic_layer_cta

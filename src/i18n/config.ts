@@ -89,6 +89,7 @@ export const MIRRORED_PATHS = [
   "/glossary/",
   "/osi-field-mapping/",
   "/tools/osi-playground/",
+  "/tools/row-level-security-test/",
   ...CONVERTER_PATHS,
 ] as const;
 
