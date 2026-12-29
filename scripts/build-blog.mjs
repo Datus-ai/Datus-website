@@ -216,7 +216,7 @@ function translatedPost(post) {
   return {
     ...post, title: data.title, description: data.description, html: titleAnchor + html,
     keywords: extractKeywords(data), breadcrumbLabel: data.breadcrumbLabel || "",
-    listImage: chineseCover(post.listImage), heroImage: chineseCover(post.heroImage),
+    listImage: chineseCover(post.listImage), defaultCover: chineseCover(post.defaultCover), heroImage: chineseCover(post.heroImage),
     heroImageAlt: data.heroImageAlt || data.title, lastmod: data.lastmod || post.lastmod,
   };
 }
@@ -259,7 +259,7 @@ function readPosts() {
       date: data.date || "",
       lastmod: data.lastmod || data.date || "",
       breadcrumbLabel: data.breadcrumbLabel || "",
-      showHeroDescription: data.showHeroDescription !== false,
+      showHeroDescription: data.showHeroDescription === true,
       heroImage: data.heroImage || data.cover || "",
       heroImageAlt: data.heroImageAlt || "",
       heroLayout: data.heroLayout === "stacked" ? "stacked" : "",
@@ -728,7 +728,7 @@ function postPage(post, locale = "en") {
   const hero = heroHtml({
     eyebrow: zh ? categoryZh[categoryFor(post.slug)] : categoryFor(post.slug), byline, title: post.title,
     lead: post.showHeroDescription ? post.description : "",
-    image: cover.image, imageAlt: cover.alt, layout: post.heroLayout,
+    image: cover.image || post.defaultCover, imageAlt: cover.alt || post.heroImageAlt, layout: post.heroLayout,
   });
   const inner = `<div class="prose">${articleProse(post.slug, wrapTldr(cover.html), locale)}</div>
     <div class="post-cta">
@@ -1021,7 +1021,7 @@ function buildReferencePages() {
       ? { image: post.heroImage, alt: post.heroImageAlt, html: post.html }
       : extractLeadImage(post.html);
     const hero = heroHtml({
-      eyebrow: isIndex ? "" : hubLabel, byline, title: post.title, lead: post.description,
+      eyebrow: isIndex ? "" : hubLabel, byline, title: post.title, lead: isIndex || data.showHeroDescription === true ? post.description : "",
       image: cover.image, imageAlt: cover.alt,
     });
     const inner = `<div class="prose">${wrapTldr(cover.html)}</div>

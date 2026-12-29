@@ -150,6 +150,12 @@ lastmod: 2026-06-15
 Content here...
 ```
 
+The article description supplies the search snippet and social metadata. Set
+`showHeroDescription: true` only when the same copy is also an intentional
+visible introduction. The article hero prefers explicit cover art and then a
+leading image. When neither is supplied, a dedicated listing cover or generated
+editorial cover is displayed. Figures embedded within the article stay in place.
+
 2. **Categorize it** (optional): add the slug (`my-post`) to a category's
    `slugs` array in the `CATEGORIES` list in `scripts/build-blog.mjs`.
    Uncategorized posts automatically appear under "More essays".
