@@ -129,7 +129,7 @@ When differences appear, and on a first pass they usually do, Datus enters a loo
 - **Every fix names its logic.** Each iteration must state which business rule changed and on what evidence: difference statistics, samples, source fields, or user confirmation.
 - **Uncertainty gets escalated.** When a difference cannot be resolved from evidence, the agent asks instead of deciding.
 
-A matching result is the success signal, not the goal. The goal is correct, rerunnable, explainable SQL. What reconciliation actually produces is an **evidence chain**: requirement -> knowledge base -> approved plan -> reviewed SQL -> reconciled output. That chain is what lets a human sign off on AI-built data without re-deriving every number by hand.
+A matching result is the success signal, not the goal. The goal is correct, rerunnable, explainable SQL. What reconciliation actually produces is an **evidence chain**: requirement -> knowledge base -> approved plan -> reviewed SQL -> reconciled output. That chain is what lets a human sign off on AI-built data without re-deriving every number by hand. When the reference is an existing semantic model rather than a generated query result, [Dosi workload check](/blog/dosi-workload-check/) tests whether the model reproduces the SQL already in use.
 
 ## Skills: Workflow as Code
 
