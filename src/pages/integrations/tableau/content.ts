@@ -5,8 +5,8 @@ const en = {
   "status": "Experimental · Read-only to Tableau",
   "title": "Tableau Source Sync for Datus Agents",
   "lead": "Bring Tableau Cloud or Tableau Server dashboard sources, workbooks and published data sources into Datus as reviewable evidence. The experimental plugin snapshots definitions, source SQL, lineage and coverage into a checksummed bundle, then supports offline inspection and a read-only DOSI binding preflight. It does not publish to Tableau, refresh extracts or prove numerical equivalence.",
-  "primary": "Read the plugin README",
-  "secondary": "See the workflow",
+  "primary": "Try it locally in your agent",
+  "secondary": "Read the plugin README",
   "heroNodes": [
     "Tableau Cloud / Server dashboards, workbooks + published data sources",
     "Site-scoped discovery (REST + Metadata)",
@@ -118,15 +118,20 @@ const en = {
     ]
   },
   "setup": {
-    "eyebrow": "Connect your environment",
-    "title": "Install the plugin. Confirm the site. Start with a single dashboard.",
+    "eyebrow": "Try it locally",
+    "title": "Run the Tableau path in your own Datus Agent.",
+    "lead": "There is no hosted one-click Tableau sandbox. The shortest supported trial is local: install Datus Agent, add the experimental plugin, connect a Tableau profile, then give your agent one real dashboard to convert.",
     "steps": [
-      "Install datus-tableau-plugin from the Datus-Plugins repository and configure a Tableau profile with an explicit server_url, auth_mode and site_content_url.",
-      "Use token authentication for Tableau Cloud or MFA-enabled servers; use login only where username and password are allowed. Keep secrets as environment-variable references.",
-      "Enable the Tableau Metadata API and grant native download permissions for the selected assets. Run status, choose a site and exact selection, then sync and inspect the bundle offline."
+      "Install Datus Agent with the official one-line installer (Python 3.12+). Then clone Datus-Plugins and install the Tableau plugin from its datus-tableau-plugin folder.",
+      "Configure a Tableau Cloud or Server profile from the plugin README, including the site and read permissions. Keep the Tableau token in environment variables, not in the prompt.",
+      "Open Datus Agent in the project and paste the prompt below. It turns the dashboard's metric definitions and semantic model into an Ossie-compatible YAML model, rebuilds the dashboard as a Datus report or dashboard, and shows coverage gaps before validation."
     ],
-    "note": "Experimental: compatibility with your Tableau Cloud or Server deployment is not assumed. Tableau Server 2023.3+ is the design baseline; check the negotiated API version, Metadata availability and download permissions.",
-    "link": "Setup and profile reference in the README"
+    "code": "curl -fsSL https://raw.githubusercontent.com/datus-ai/datus-agent/main/install.sh | sh\ngit clone --depth 1 https://github.com/Datus-ai/Datus-Plugins.git\ncd Datus-Plugins\ndatus plugin install src:./datus-tableau-plugin",
+    "promptLabel": "Paste into Datus Agent:",
+    "prompt": "Read this Tableau dashboard: <dashboard URL>. Turn its metric definitions and semantic model into an Ossie-compatible YAML model in this project. Rebuild the dashboard as a Datus report or dashboard on that model. Show me coverage gaps and blocked charts first. After the rebuild, validate representative numbers and views against Tableau.",
+    "note": "You need read access to a Tableau Cloud or Server site and its definitions. This path is experimental. Setup happens in your terminal; the conversion runs in your own Datus Agent, not a hosted demo.",
+    "link": "Setup and profile reference in the README",
+    "quickstartLabel": "Install Datus Agent: official quickstart"
   },
   "faqTitle": "Tableau integration questions",
   "faqs": [
@@ -180,8 +185,8 @@ export const TABLEAU_CONTENT: Record<Locale, typeof en> = { en, zh: {
   "status": "实验性 · 对 Tableau 只读",
   "title": "为 Datus Agent 同步 Tableau 源定义",
   "lead": "将 Tableau Cloud 或 Tableau Server 的看板来源、工作簿与已发布数据源带入 Datus，作为可审核的依据。实验性插件会把定义、源 SQL、血缘与覆盖情况快照为带校验和的源包，并支持离线检查与只读的 DOSI 绑定预检。它不会向 Tableau 发布内容、刷新提取或证明数值等价。",
-  "primary": "查看插件 README",
-  "secondary": "查看工作流程",
+  "primary": "在自己的 Agent 里本地试用",
+  "secondary": "查看插件 README",
   "heroNodes": [
     "Tableau Cloud / Server 看板、工作簿 + 已发布数据源",
     "站点级发现（REST + Metadata）",
@@ -293,15 +298,20 @@ export const TABLEAU_CONTENT: Record<Locale, typeof en> = { en, zh: {
     ]
   },
   "setup": {
-    "eyebrow": "接入现有环境",
-    "title": "安装插件，确认站点，从一张看板开始。",
+    "eyebrow": "本地试用",
+    "title": "在自己的 Datus Agent 里走一遍 Tableau 路径。",
+    "lead": "目前没有托管的一键 Tableau 演示。最短的试用路径在本地：安装 Datus Agent，加入实验性插件，配置 Tableau profile，再把一张真实仪表板交给 Agent 转换。",
     "steps": [
-      "从 Datus-Plugins 仓库安装 datus-tableau-plugin，并配置明确指定 server_url、auth_mode 与 site_content_url 的 Tableau 配置。",
-      "Tableau Cloud 或启用 MFA 的服务器使用 token 认证；仅当允许用户名与密码时使用 login。密钥必须通过环境变量引用。",
-      "启用 Tableau Metadata API，并授予所选资产的原生定义下载权限。运行 status，选择站点与确切范围，再同步并离线检查源包。"
+      "用官方一行安装脚本安装 Datus Agent（需要 Python 3.12+），然后克隆 Datus-Plugins，从 datus-tableau-plugin 目录安装 Tableau 插件。",
+      "按插件 README 配置 Tableau Cloud 或 Server 的 profile，包括站点与读取权限。Tableau token 放在环境变量里，不要写进 prompt。",
+      "在项目里打开 Datus Agent，粘贴下方 prompt。它会将仪表板的指标定义与语义模型转为 Ossie 兼容的 YAML 模型，把仪表板重建为 Datus 报告或仪表板，并在验证前显示覆盖缺口。"
     ],
-    "note": "实验性功能：不假设兼容你的 Tableau Cloud 或 Server 部署。Tableau Server 2023.3+ 是设计基线；请核对协商的 API 版本、Metadata 可用性与下载权限。",
-    "link": "查看 README 中的配置说明"
+    "code": "curl -fsSL https://raw.githubusercontent.com/datus-ai/datus-agent/main/install.sh | sh\ngit clone --depth 1 https://github.com/Datus-ai/Datus-Plugins.git\ncd Datus-Plugins\ndatus plugin install src:./datus-tableau-plugin",
+    "promptLabel": "粘贴到 Datus Agent：",
+    "prompt": "读取这张 Tableau 仪表板：<dashboard URL>。把它在仪表板中的指标定义与语义模型转为这个项目里的 Ossie 兼容 YAML 模型。基于该模型，把仪表板重建为 Datus 报告或仪表板。先展示覆盖缺口和被阻断的图表。重建后，用 Tableau 对照验证有代表性的数字与视图。",
+    "note": "你需要对 Tableau Cloud 或 Server 站点和其中的定义有读权限。这条路径仍是实验性的。安装在本机终端完成；转换运行在你自己的 Datus Agent 中，而不是托管演示。",
+    "link": "查看 README 中的配置说明",
+    "quickstartLabel": "安装 Datus Agent：官方快速开始"
   },
   "faqTitle": "Tableau 集成常见问题",
   "faqs": [

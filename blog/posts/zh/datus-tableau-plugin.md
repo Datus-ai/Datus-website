@@ -82,6 +82,8 @@ Datus 的 Tableau 路径把两者放在一起，但区别对待。它把 Tableau
 
 Datus Tableau 插件之所以重要，是因为它同时把一个仪表板当作两样东西：一个可以成为 Datus 中兼容 Ossie 的 YAML 语义模型的定义层，以及一个可以重建为建立在该模型上的 Datus 报告或仪表板的视觉体验。“Datus 能把 Tableau 仪表板转换为 Ossie 吗？”正确的回答正是这种双输出：定义进入模型，仪表板在 Datus 中重建，Tableau 布局不会被序列化进 Ossie 文件。这条路径是实验性的，对 Tableau 只读，缺少验证就不算完成。清楚守住这些边界的团队，会得到持久的部分——一个受治理的语义模型——以及与之配套的可用报告或仪表板。
 
+<div class="post-cta"><a class="btn btn-primary btn-lg" href="/zh/integrations/tableau/#try-locally">在自己的 Datus Agent 里本地试用这条路径</a></div>
+
 ## 常见问题
 
 ### Datus Tableau 插件已经正式可用了吗？

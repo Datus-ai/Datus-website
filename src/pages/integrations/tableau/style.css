@@ -47,6 +47,8 @@
 .tableau-page .tb-limits h3{font-size:18px;margin:0 0 8px}
 .tableau-page .tb-limits p{font-size:14px;margin:0}
 .tb-setup{display:grid;grid-template-columns:1fr 1fr;gap:65px}
+.tb-setup > *{min-width:0}
+.tb-setup .tb-try-prompt p,.tb-setup li{overflow-wrap:anywhere}
 .tb-setup ol{counter-reset:setup;list-style:none;display:grid;gap:24px;padding:0;margin:20px 0}
 .tb-setup li{counter-increment:setup;display:flex;gap:16px;font-size:15px;line-height:1.8}
 .tb-setup li::before{content:'0' counter(setup);color:var(--brand-bright);font-size:12px;flex-shrink:0;margin-top:3px}
@@ -62,3 +64,9 @@
 @media(max-width:900px){.tb-hero{gap:35px}.tb-workflow-panel{gap:30px}.tb-value-grid{gap:20px}.tb-tabs{gap:22px}.tb-tabs button{font-size:14px}}
 @media(max-width:700px){.tb-hero,.tb-workflow-panel,.tb-setup{grid-template-columns:1fr;gap:26px}.tb-hero{padding-block:25px 45px}.tb-section{padding-block:48px}.tb-value-grid,.tb-two-grid,.tb-limits{grid-template-columns:1fr}.tb-tabs{gap:20px;overflow:auto}.tb-tabs button{white-space:nowrap;font-size:13px}.tb-source-flow{padding:20px}.tb-workflow-panel{min-height:0}.tb-code-window pre{font-size:11px;padding:18px}.tb-source-flow figcaption{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.tableau-page *{animation:none!important;transition:none!important}}
+.tb-setup .tb-code-window{margin-top:24px}
+.tb-try-prompt{margin-top:22px;padding:20px 24px;border:1px solid var(--line-strong);border-radius:12px;background:var(--tb-panel)}
+.tb-try-prompt h3{font-size:17px!important;margin:0 0 10px!important}
+.tableau-page .tb-try-prompt p{font-size:15px;line-height:1.8;margin:0;color:var(--ink)}
+.tb-quickstart-link{margin-top:18px}
+

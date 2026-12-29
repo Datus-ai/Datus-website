@@ -20,6 +20,7 @@ import "./style.css";
 
 const README =
   "https://github.com/Datus-ai/Datus-Plugins/blob/main/datus-tableau-plugin/README.md";
+const QUICKSTART = "https://docs.datus.ai/latest/getting_started/Quickstart/";
 
 function keyboardTab(
   event: KeyboardEvent<HTMLButtonElement>,
@@ -241,7 +242,7 @@ function Setup() {
   const t = useT(TABLEAU_CONTENT).setup;
 
   return (
-    <section className="tb-section tb-band" id="setup">
+    <section className="tb-section tb-band" id="try-locally">
       <div className="container tb-setup">
         <div className="tb-section-heading">
           <span className="eyebrow">{t.eyebrow}</span>
@@ -252,12 +253,33 @@ function Setup() {
           </a>
         </div>
         <div>
+          <p>{t.lead}</p>
           <ol>
             {t.steps.map((step) => (
               <li key={step}>{step}</li>
             ))}
           </ol>
+          <div className="tb-code-window">
+            <div className="tb-window-head">
+              <span>Terminal</span>
+              <Braces size={16} />
+            </div>
+            <pre tabIndex={0}>{t.code}</pre>
+          </div>
+          <div className="tb-try-prompt">
+            <h3>{t.promptLabel}</h3>
+            <p>{t.prompt}</p>
+          </div>
           <p className="tb-note">{t.note}</p>
+          <a
+            className="tb-link tb-quickstart-link"
+            href={QUICKSTART}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {t.quickstartLabel}
+            <ArrowUpRight size={16} />
+          </a>
         </div>
       </div>
     </section>
@@ -288,18 +310,18 @@ export default function TableauPage() {
           <h1>{t.title}</h1>
           <p>{t.lead}</p>
           <div className="tb-actions">
+            <a className="btn btn-primary btn-lg" href="#try-locally">
+              {t.primary}
+              <ArrowRight size={17} />
+            </a>
             <a
-              className="btn btn-primary btn-lg"
+              className="tb-link"
               href={README}
               target="_blank"
               rel="noopener noreferrer"
             >
-              {t.primary}
-              <ArrowUpRight size={17} />
-            </a>
-            <a className="tb-link" href="#workflow">
               {t.secondary}
-              <ArrowRight size={16} />
+              <ArrowUpRight size={16} />
             </a>
           </div>
         </div>

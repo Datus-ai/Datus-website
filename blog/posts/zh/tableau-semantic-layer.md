@@ -136,6 +136,8 @@ Tableau 语义层不是拿来与 dbt 或 Cube 比较的单一对象。Tableau �
 
 如果你的消费者都留在 Tableau 里，就用 Tableau 给你的层。如果一个 Agent 或第二个数仓必须使用同一个定义，从一开始就为开放模型和执行路径做设计。关于 Datus 如何连接 Tableau，请看 [Tableau 集成](/integrations/tableau/)；关于更广的类别，请看[什么是语义层](/blog/what-is-semantic-layer/)。
 
+<div class="post-cta"><a class="btn btn-primary btn-lg" href="/zh/integrations/tableau/#try-locally">在自己的 Datus Agent 里本地试用这条路径</a></div>
+
 ## 常见问题
 
 ### Tableau 有语义层吗？

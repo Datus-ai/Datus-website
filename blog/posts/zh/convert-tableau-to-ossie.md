@@ -122,6 +122,8 @@ uv run ossie-tableau convert <file-or-dir> -o out/
 
 两条路径，两个目的地。路径 A 是从经典 Tableau 数据源定义到 Apache Ossie 的文件级转换，带一份分类损失报告。路径 B 是 Datus 的 Tableau 路径：把仪表板的指标定义和语义模型变成兼容 Ossie 的 YAML 模型，再在该模型上把仪表板重建为 Datus 报告或仪表板。根据产物和结果选择，并在依赖数字之前验证两者。
 
+<div class="post-cta"><a class="btn btn-primary btn-lg" href="/zh/integrations/tableau/#try-locally">在自己的 Datus Agent 里本地试用这条路径</a></div>
+
 ## 常见问题
 
 ### Datus Tableau 插件与官方转换器是同一个东西吗？

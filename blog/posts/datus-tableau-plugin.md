@@ -111,6 +111,8 @@ The path needs read access to the Tableau site and the definitions behind the da
 
 The Datus Tableau plugin matters because it treats a dashboard as two things at once: a definition layer that can become an Ossie-compatible YAML semantic model in Datus, and a visual experience that can be rebuilt as a Datus report or dashboard on that model. That two-output answer is the right response to "Can Datus convert a Tableau dashboard to Ossie?" The definitions go into the model, the dashboard is rebuilt in Datus, and the Tableau layout is not serialized into an Ossie file. The path is experimental, read-only to Tableau and incomplete without validation. Teams that keep those boundaries clear get the durable part — a governed semantic model — and a working report or dashboard to go with it.
 
+<div class="post-cta"><a class="btn btn-primary btn-lg" href="/integrations/tableau/#try-locally">Try the Tableau path locally in your Datus Agent</a></div>
+
 ## Frequently asked questions
 
 ### Is the Datus Tableau plugin generally available?
