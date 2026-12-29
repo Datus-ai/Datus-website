@@ -3,7 +3,7 @@ title: "What Is a Data Contract? Definition, Schema Enforcement & Examples"
 description: "Data contract definition: a machine-checked producer–consumer agreement on schema, semantics, quality, and SLAs. Tools, enforcement, and the agent angle."
 author: "Evan Paul"
 date: 2026-06-29
-lastmod: 2026-07-10
+lastmod: 2026-12-29
 head:
   - - meta
     - name: keywords
@@ -187,14 +187,15 @@ But it is important to be honest about the limits. A contract captures the **sta
 
 The relationship is complementary, not competitive. Contracts make the producer boundary explicit and enforced; context engines make the accumulated, evolving knowledge retrievable. Data contracts do not replace evolvable context, and evolvable context does not remove the need for contracts.
 
-## 8. Adopting data contracts: a practical checklist
+## 8. How to implement a data contract
 
-1. **Start at the boundary that breaks most.** Put your first contract on the one upstream dataset whose changes have burned you — not on all 4,000 tables.
-2. **Contract the interface, not the internals.** Govern what consumers depend on; leave the producer free to refactor behind it.
-3. **Put semantics in, not just types.** The `data_type` catches structural breaks; the description catches the expensive misreads. Write what each field means.
-4. **Enforce as early as you can.** Prefer produce-time (schema registry) or build-time (dbt contract) enforcement over post-hoc monitoring — but keep monitoring as the safety net.
-5. **Version and deprecate explicitly.** A contract without a deprecation policy just relocates the breaking change; state a backward-compatibility window.
-6. **Make contracts machine-readable from day one.** YAML in Git (ODCS or the Data Contract Specification) so both CI and downstream agents can consume them.
+Start with one dataset and one team that depends on it. For example, Finance might rely on an Orders table for its daily close. The first contract should protect the assumptions that would change that report.
+
+1. **Agree on the promise.** Ask Finance what one row represents, when the data must be ready, and what a missing order would cost. Record the answers and name the Orders engineer who handles a breach.
+2. **Put the agreement in Git.** Describe the interface in a versioned file. An [ODCS contract](https://bitol.io/odcs/) can record the schema, field meanings, quality expectations, and service levels together.
+3. **Prove a breaking change gets caught.** In a test branch, rename a required column. Run the contract check against the proposed output and confirm that CI blocks the release. Then try duplicating an order ID. The column types still match, so this case needs a separate uniqueness check.
+4. **Check the live delivery.** A passing build cannot tell Finance that today's delivery is late. Monitor the agreed deadline and route a missed delivery to the owner named in the contract.
+5. **Rehearse a change with the consumer.** If Orders needs a different row grain, publish a second version alongside the first. Ask Finance to reconcile a day's totals and agree on a retirement date before withdrawing the original.
 
 ## Conclusion
 
