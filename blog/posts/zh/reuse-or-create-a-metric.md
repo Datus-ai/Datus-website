@@ -48,6 +48,8 @@ DOSI 插件的 Semantic Hub 定义编写流程，会在 agent 动笔之前先交
 
 ## 相关文章
 
+- [AI Agent 怎么知道该用哪个指标？](/blog/how-ai-agents-choose-metrics/)
+
 - [当 Agent 记忆与已批准的指标冲突时](/blog/agent-memory-approved-metrics/)
 - [从 SQL 到业务指标](/blog/sql-to-business-metrics/)
 - [一个可复现的 DOSI 语义层示例](/blog/dosi-semantic-layer-northstar-example/)
