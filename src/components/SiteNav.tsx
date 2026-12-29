@@ -69,7 +69,7 @@ function NavEntry({ item }: { item: NavItem }) {
         {item.label}
         <ChevronDown size={15} />
       </button>
-      <div className={`nav-dd__menu${item.groups ? " nav-dd__menu--grouped" : item.featuredGuide ? " nav-dd__menu--resources" : ""}`} role="menu">
+      <div className={`nav-dd__menu${item.groups ? " nav-dd__menu--grouped" : item.featuredGuide ? " nav-dd__menu--resources" : ""}${item.groups?.length === 3 ? " nav-dd__menu--three-col" : ""}`} role="menu">
         {item.groups ? item.groups.map((group) => (
           <div key={group.label} className="nav-dd__group" role="group" aria-label={group.label}>
             <div className="nav-dd__group-label">{group.label}</div>
@@ -79,6 +79,7 @@ function NavEntry({ item }: { item: NavItem }) {
           <div><DropdownLinks links={item.children ?? []} /></div>
           <GuideCard locale={locale} href={l(GUIDE_PATH)} placement="menu" />
         </> : <DropdownLinks links={item.children ?? []} />}
+        {item.footerLinks && <div className="nav-dd__footer-links"><DropdownLinks links={item.footerLinks} /></div>}
       </div>
     </div>
   );
@@ -188,6 +189,7 @@ function MobileMenu({ onClose }: { onClose: () => void }) {
                   <MobileLinks links={group.links} />
                 </div>
               )) : <MobileLinks links={item.children ?? []} />}
+              {item.footerLinks && <div className="mobile-nav__footer"><MobileLinks links={item.footerLinks} /></div>}
               {item.featuredGuide && <GuideCard locale={locale} href={l(GUIDE_PATH)} placement="mobile" />}
             </div>
           ) : (

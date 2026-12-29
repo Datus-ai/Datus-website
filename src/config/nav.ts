@@ -31,13 +31,19 @@ export interface NavLink {
   description?: string;
 }
 
+export interface NavGroup {
+  label: string;
+  links: NavLink[];
+}
+
 export interface NavItem {
   label: string;
   href?: string;
   external?: boolean;
   children?: NavLink[];
   featuredGuide?: boolean;
-  groups?: { label: string; links: NavLink[] }[];
+  groups?: NavGroup[];
+  footerLinks?: NavLink[];
 }
 
 // Hrefs are written in their English (unprefixed) form throughout. The nav
@@ -58,12 +64,41 @@ export function productsNav(locale: Locale): NavLink[] {
   ];
 }
 
-export function integrationsNav(locale: Locale): NavLink[] {
+export function integrationsNav(locale: Locale): NavGroup[] {
   const t = UI[locale].products;
   return [
-    { label: t.allIntegrations, href: "/integrations/", description: t.allIntegrationsDesc },
-    { label: t.databases, href: "/databases/", description: t.databasesDesc },
-    { label: t.models, href: "/models/", description: t.modelsDesc },
+    {
+      label: t.models,
+      links: [
+        { label: "Claude", href: "/models/claude/" },
+        { label: "OpenAI GPT", href: "/models/openai/" },
+      ],
+    },
+    {
+      label: t.databases,
+      links: [
+        { label: "Snowflake", href: "/databases/snowflake/" },
+        { label: "Databricks", href: "/databases/databricks/" },
+        { label: "BigQuery", href: "/databases/bigquery/" },
+        { label: "DuckDB", href: "/databases/duckdb/" },
+      ],
+    },
+    {
+      label: "BI",
+      links: [
+        { label: t.superset, href: "/integrations/superset/" },
+        { label: "Tableau", href: "/integrations/tableau/" },
+      ],
+    },
+  ];
+}
+
+export function integrationsFooterNav(locale: Locale): NavLink[] {
+  const t = UI[locale].products;
+  return [
+    { label: "dbt", href: "/integrations/dbt/" },
+    { label: "Claude Code", href: "/integrations/claude-code/" },
+    { label: t.allIntegrations, href: "/integrations/" },
   ];
 }
 
@@ -73,7 +108,11 @@ export function siteNav(locale: Locale): NavItem[] {
   return [
     { label: t.products, children: productsNav(locale) },
     { label: t.solutions, groups: solutionGroups(t, growth) },
-    { label: t.integrations, children: integrationsNav(locale) },
+    {
+      label: t.integrations,
+      groups: integrationsNav(locale),
+      footerLinks: integrationsFooterNav(locale),
+    },
     { label: t.pricing, href: "/pricing/" },
     {
       label: t.resources,

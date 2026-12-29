@@ -363,6 +363,18 @@
     "favicon": "/brand-mark.svg"
   },
   {
+    "path": "/integrations/tableau/",
+    "entry": "/src/pages/integrations/tableau/main.tsx",
+    "title": "Tableau to Agent-Native Semantic Models and HTML Dashboards | Datus",
+    "description": "With Datus, migrate Tableau data sources and dashboards into an Agent-native semantic model, then rebuild them as an HTML dashboard your team and AI agents can use.",
+    "image": "https://datus.ai/og/integrations-1200x630.png",
+    "imageAlt": "Tableau data sources and dashboards to an Agent-native semantic model and rebuilt HTML dashboards with Datus",
+    "author": false,
+    "favicon": "/brand-mark.svg",
+    "ogDescription": "With Datus, migrate Tableau data sources and dashboards into an Agent-native semantic model, then rebuild them as an HTML dashboard your team and AI agents can use.",
+    "twitterDescription": "With Datus, migrate Tableau data sources and dashboards into an Agent-native semantic model, then rebuild them as an HTML dashboard your team and AI agents can use."
+  },
+  {
     "path": "/models/claude/",
     "entry": "/src/pages/models/claude/main.tsx",
     "title": "Claude for Business Data Analysis | Datus",

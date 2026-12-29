@@ -1326,6 +1326,33 @@ land on the new article by design.
 - Scope: Dosi 0.2.3 workload check; four verdicts, generated YAML, equivalence fields, --execute and --facts, reader limits, migration workflow.
 - Validation: blog check 14 pass / 0 warn / 0 fail; build, prerender, blog build, SEO and browser checks passed. Reciprocal link from sql-was-never-the-hard-part.
 
+### tableau-semantic-layer
+- Title: What Is the Tableau Semantic Layer? Tableau Semantics Guide
+- Article: /blog/tableau-semantic-layer/
+- Category: Semantic Layer. Date: 2026-12-29.
+- Type: Research. PR: https://github.com/Datus-ai/Datus-website/pull/249
+- Target keyword: tableau semantic layer. Secondary: tableau semantics, does tableau have a semantic layer, tableau semantic layer dbt, metrics store.
+- Scope: the three things called the Tableau semantic layer — classic published data sources, Tableau Pulse metric definitions, Tableau Semantics in Data 360 / Tableau Next; metrics store distinction; external semantic-layer connections; where agents stop.
+- Validation: blog check 14 pass / 0 warn / 0 fail; build, prerender, blog build and test:seo passed; EN/ZH parity checked.
+
+### convert-tableau-to-ossie
+- Title: Convert Tableau to Ossie: Official Converter vs Datus Path
+- Article: /blog/convert-tableau-to-ossie/
+- Category: Semantic Layer. Date: 2026-12-29.
+- Type: Tutorial. PR: https://github.com/Datus-ai/Datus-website/pull/249
+- Target keyword: convert tableau to ossie. Secondary: tableau to ossie, Tableau classic converter, Tableau semantic layer.
+- Scope: solution-level comparison of the official Apache classic file converter (Route A) with Datus's dashboard path (Route B: definitions and semantic model to an Ossie-compatible YAML model, dashboard rebuilt as a Datus report or dashboard). Includes the two-paths figure, pilot choice and validation.
+- Validation: blog check 14 pass / 0 warn / 0 fail; build, prerender, blog build and test:seo passed; EN/ZH parity checked.
+
+### datus-tableau-plugin
+- Title: Datus Tableau Plugin: Rebuild Tableau Dashboards on DOSI
+- Article: /blog/datus-tableau-plugin/
+- Category: Semantic Layer. Date: 2026-12-29.
+- Type: Product. PR: https://github.com/Datus-ai/Datus-website/pull/249
+- Target keyword: Datus Tableau plugin. Secondary: Tableau dashboard migration, Tableau dashboard rebuild, Tableau to Ossie, Tableau to DOSI.
+- Scope: solution-level Datus Tableau path (metric definitions and semantic model to an Ossie-compatible YAML model, dashboard rebuilt as a Datus report or dashboard); solution diagram, 22-second release-video demo, workflow steps, limits, comparison with the official file converter and pilot choice. Local trial CTA removed.
+- Validation: blog check 14 pass / 0 warn / 0 fail; build, prerender, blog build and test:seo passed; EN/ZH parity checked.
+
 ### how-ai-agents-choose-metrics
 - Title: How Does an AI Agent Know Which Metric to Use?
 - Article: /blog/how-ai-agents-choose-metrics/

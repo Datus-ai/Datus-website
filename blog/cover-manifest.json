@@ -586,5 +586,17 @@
   "ossie-expression-sql": {
     "image": "/images/ossie-expression-sql/cover-generated.webp",
     "source": "reused"
+  },
+  "tableau-semantic-layer": {
+    "image": "/images/tableau-semantic-layer/cover-generated.webp",
+    "source": "reused"
+  },
+  "convert-tableau-to-ossie": {
+    "image": "/images/convert-tableau-to-ossie/cover-generated.webp",
+    "source": "reused"
+  },
+  "datus-tableau-plugin": {
+    "image": "/images/datus-tableau-plugin/cover-generated.webp",
+    "source": "reused"
   }
 }
