@@ -1,4 +1,8 @@
 {
+  "ai-assisted-decision-making": {
+    "image": "/images/ai-assisted-decision-making/editorial-cover.svg",
+    "source": "generated-flat-svg"
+  },
   "perplexity-computer-forecast-workbook": {
     "image": "/images/perplexity-computer-forecast-workbook/renewal-forecast.png",
     "source": "reused"
