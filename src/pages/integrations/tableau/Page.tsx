@@ -315,18 +315,13 @@ export default function TableauPage() {
           <h1>{t.title}</h1>
           <p>{t.lead}</p>
           <div className="tb-actions">
-            <a className="btn btn-primary btn-lg" href="#demo">
+            <a className="btn btn-primary btn-lg" href={l("/book-a-demo/")}>
               {t.primary}
               <ArrowRight size={17} />
             </a>
-            <a
-              className="tb-link"
-              href={README}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <a className="tb-link" href="#demo">
               {t.secondary}
-              <ArrowUpRight size={16} />
+              <ArrowRight size={16} />
             </a>
           </div>
         </div>
@@ -346,14 +341,9 @@ export default function TableauPage() {
         <div className="container tb-closing">
           <h2>{t.closingTitle}</h2>
           <p>{t.closingLead}</p>
-          <a
-            className="btn btn-primary btn-lg"
-            href={README}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <a className="btn btn-primary btn-lg" href={l("/book-a-demo/")}>
             {t.closingCta}
-            <ArrowUpRight size={17} />
+            <ArrowRight size={17} />
           </a>
         </div>
       </section>

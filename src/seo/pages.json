@@ -365,12 +365,14 @@
   {
     "path": "/integrations/tableau/",
     "entry": "/src/pages/integrations/tableau/main.tsx",
-    "title": "Tableau Source Sync Plugin for Datus Agents (Experimental) | Datus",
-    "description": "Use the experimental, read-only Tableau plugin to sync Tableau Cloud or Server dashboard sources, workbooks and published data sources into checksummed bundles with SQL, lineage and coverage. Inspect offline and preflight DOSI bindings before conversion.",
+    "title": "Tableau to Agent-Native Semantic Models and HTML Dashboards | Datus",
+    "description": "With Datus, migrate Tableau data sources and dashboards into an Agent-native semantic model, then rebuild them as an HTML dashboard your team and AI agents can use.",
     "image": "https://datus.ai/og/integrations-1200x630.png",
-    "imageAlt": "Datus + Tableau experimental source sync — source SQL, lineage and coverage",
+    "imageAlt": "Tableau data sources and dashboards to an Agent-native semantic model and rebuilt HTML dashboards with Datus",
     "author": false,
-    "favicon": "/brand-mark.svg"
+    "favicon": "/brand-mark.svg",
+    "ogDescription": "With Datus, migrate Tableau data sources and dashboards into an Agent-native semantic model, then rebuild them as an HTML dashboard your team and AI agents can use.",
+    "twitterDescription": "With Datus, migrate Tableau data sources and dashboards into an Agent-native semantic model, then rebuild them as an HTML dashboard your team and AI agents can use."
   },
   {
     "path": "/models/claude/",

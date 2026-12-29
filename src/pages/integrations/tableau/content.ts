@@ -3,22 +3,22 @@ import type { Locale } from '../../../i18n/config';
 const en = {
   "eyebrow": "Datus + Tableau",
   "status": "Experimental · Read-only to Tableau",
-  "title": "Tableau Source Sync for Datus Agents",
-  "lead": "Bring Tableau Cloud or Tableau Server dashboard sources, workbooks and published data sources into Datus as reviewable evidence. The experimental plugin snapshots definitions, source SQL, lineage and coverage into a checksummed bundle, then supports offline inspection and a read-only DOSI binding preflight. It does not publish to Tableau, refresh extracts or prove numerical equivalence.",
-  "primary": "Watch the 22-second demo",
-  "secondary": "Read the plugin README",
+  "title": "Tableau to Agent-Native Semantic Models and HTML Dashboards",
+  "lead": "Datus turns the definitions behind your Tableau data sources and dashboards into an Agent-native semantic model, then rebuilds the dashboard experience as an HTML dashboard. Your team and AI agents get one reusable definition layer, while Tableau stays a read-only source.",
+  "primary": "Book a demo",
+  "secondary": "Watch the 22-second demo",
   "heroNodes": [
-    "Tableau Cloud / Server dashboards, workbooks + published data sources",
-    "Site-scoped discovery (REST + Metadata)",
-    "Checksummed source bundle: SQL, lineage, coverage",
-    "Datus context or dashboard conversion preflight"
+    "Tableau data sources + dashboard definitions",
+    "Agent-native semantic model",
+    "Rebuilt HTML reports + dashboards",
+    "Read-only to Tableau, validated against source"
   ],
-  "heroLabel": "Tableau source evidence becomes a checksummed bundle for Datus context or dashboard conversion",
-  "heroNote": "Experimental source sync. Read-only to Tableau. A verified bundle does not prove complete runtime SQL recovery or numerical equivalence.",
+  "heroLabel": "Tableau data sources and dashboard definitions become an Agent-native semantic model, then an HTML dashboard rebuilt on that model. Tableau remains read-only.",
+  "heroNote": "Experimental and read-only to Tableau. The definitions become a reusable model; the layout is rebuilt as an HTML dashboard in Datus. Validate representative numbers and views before relying on the result.",
   "workflow": {
-    "eyebrow": "From Tableau source to reviewable evidence",
-    "title": "Sync the source. Inspect it offline. Bind it deliberately.",
-    "lead": "Start from one site and one explicit selection. The plugin snapshots Tableau definitions and query evidence; it never edits Tableau content.",
+    "eyebrow": "How the path works",
+    "title": "From Tableau definitions to an Agent-native semantic model.",
+    "lead": "Start with one dashboard and the definitions behind it. The plugin reads the source evidence; Datus turns the definitions into an Ossie-compatible semantic model and supports the rebuilt HTML dashboard on that model.",
     "tabs": [
       "Select the source",
       "Sync + inspect",
@@ -175,8 +175,8 @@ const en = {
     }
   ],
   "closingTitle": "Start with one Tableau dashboard.",
-  "closingLead": "Install the experimental plugin, sync a single dashboard, and review its bundle before using it as context.",
-  "closingCta": "Read the plugin README",
+  "closingLead": "Book a walkthrough and bring one dashboard. We'll show its definitions becoming an Agent-native semantic model and an HTML dashboard rebuilt on it, with the evidence and validation steps along the way.",
+  "closingCta": "Book a demo",
   "relatedTitle": "Continue exploring",
   "related": [
     {
@@ -201,22 +201,22 @@ const en = {
 export const TABLEAU_CONTENT: Record<Locale, typeof en> = { en, zh: {
   "eyebrow": "Datus + Tableau",
   "status": "实验性 · 对 Tableau 只读",
-  "title": "为 Datus Agent 同步 Tableau 源定义",
-  "lead": "将 Tableau Cloud 或 Tableau Server 的看板来源、工作簿与已发布数据源带入 Datus，作为可审核的依据。实验性插件会把定义、源 SQL、血缘与覆盖情况快照为带校验和的源包，并支持离线检查与只读的 DOSI 绑定预检。它不会向 Tableau 发布内容、刷新提取或证明数值等价。",
-  "primary": "看 22 秒演示",
-  "secondary": "查看插件 README",
+  "title": "把 Tableau 数据源和仪表板迁移为 Agent 原生语义模型与 HTML 看板",
+  "lead": "Datus 把 Tableau 数据源和仪表板背后的定义迁移为 Agent 原生语义模型，再把仪表板体验重建为 HTML 看板。团队和 AI Agent 从此共用一套可复用的定义，Tableau 仍是只读来源。",
+  "primary": "预约演示",
+  "secondary": "看 22 秒演示",
   "heroNodes": [
-    "Tableau Cloud / Server 看板、工作簿 + 已发布数据源",
-    "站点级发现（REST + Metadata）",
-    "带校验和的源包：SQL、血缘与覆盖",
-    "用于 Datus 上下文或看板转换的预检"
+    "Tableau 数据源 + 仪表板定义",
+    "Agent 原生语义模型",
+    "重建的 HTML 报告 + 看板",
+    "对 Tableau 只读，并用来源验证"
   ],
-  "heroLabel": "将 Tableau 来源依据整理为带校验和的源包，用于 Datus 上下文或看板转换",
-  "heroNote": "实验性源同步；对 Tableau 只读。通过校验的源包并不证明完整的运行时 SQL 已被恢复，也不证明数值等价。",
+  "heroLabel": "Tableau 数据源与仪表板定义变为 Agent 原生语义模型，再被重建为该模型上的 HTML 看板。Tableau 保持只读。",
+  "heroNote": "实验性功能，对 Tableau 只读。定义成为可复用的模型；布局在 Datus 里重建为 HTML 看板。依赖结果前，先验证有代表性的数字与视图。",
   "workflow": {
-    "eyebrow": "从 Tableau 来源到可审核依据",
-    "title": "同步来源，离线检查，再明确绑定。",
-    "lead": "从选定站点和一次明确选择开始。插件会快照 Tableau 定义与查询依据，不会编辑 Tableau 内容。",
+    "eyebrow": "路径怎么工作",
+    "title": "从 Tableau 定义到 Agent 原生语义模型。",
+    "lead": "从一张仪表板及其背后的定义开始。插件读取来源证据；Datus 把定义转为兼容 Ossie 的语义模型，并支持在该模型上重建 HTML 看板。",
     "tabs": [
       "选择来源",
       "同步并检查",
@@ -373,8 +373,8 @@ export const TABLEAU_CONTENT: Record<Locale, typeof en> = { en, zh: {
     }
   ],
   "closingTitle": "从一张 Tableau 看板开始。",
-  "closingLead": "安装实验性插件，同步单张看板，先审核源包再将其用作上下文。",
-  "closingCta": "查看插件 README",
+  "closingLead": "预约一次演示，带上一张仪表板。我们会展示它的定义如何变成 Agent 原生语义模型，以及如何在该模型上重建 HTML 看板，同时展示来源证据和验证步骤。",
+  "closingCta": "预约演示",
   "relatedTitle": "继续了解",
   "related": [
     {

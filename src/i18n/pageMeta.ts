@@ -213,10 +213,10 @@ export const ZH_PAGE_META: Record<string, PageMeta> = {
     ogDescription: "从已有 BI 知识到可复用指标、分析 Agent 与 Datus 报告和看板。",
   },
   "/integrations/tableau/": {
-    title: "Tableau 源同步插件：实验性接入 Datus Agent | Datus",
-    description: "使用实验性、只读的 Tableau 插件，将 Tableau Cloud 或 Server 的看板来源、工作簿和已发布数据源同步为带校验和的源包，查看源 SQL、血缘与覆盖，并离线检查与预检 DOSI 绑定。",
-    ogTitle: "Tableau 源同步插件：实验性接入 Datus Agent | Datus",
-    ogDescription: "同步 Tableau 源定义、SQL 与 Prep 依赖为可审核的源包；插件对 Tableau 只读，不证明数值等价。",
+    title: "Tableau 集成：把数据源和看板迁移为 Agent 原生语义模型与 HTML 看板 | Datus",
+    description: "Datus 将 Tableau 数据源和仪表板迁移为 Agent 原生语义模型，并把仪表板体验重建为 HTML 看板，让团队和 AI Agent 共用一套可复用的指标定义。",
+    ogTitle: "Tableau 集成：把数据源和看板迁移为 Agent 原生语义模型与 HTML 看板 | Datus",
+    ogDescription: "从 Tableau 数据源与仪表板到 Agent 原生语义模型和 HTML 看板；对 Tableau 只读，并用源结果验证重建结果。",
   },
   "/integrations/": {
     title: "集成 — Datus 接入你现有的数据栈",

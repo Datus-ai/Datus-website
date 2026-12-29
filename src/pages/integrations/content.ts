@@ -159,8 +159,8 @@ const EN: IntegrationsCopy = {
   bi: {
     eyebrow: "BI copilot",
     heading: "BI Platform Copilot",
-    lead: "Use the Superset plugin to export selected dashboard queries, build Reference SQL and metrics, and prepare analysis agents. The experimental Tableau source-sync plugin discovers Tableau Cloud or Server dashboards, workbooks and published data sources, then snapshots source SQL, lineage and coverage into a checksummed bundle for review.",
-    tags: ["Superset plugin", "Tableau source sync (experimental)", "Metrics + Reference SQL", "Datus reports + dashboards"],
+    lead: "Use the Superset plugin to export selected dashboard queries, build Reference SQL and metrics, and prepare analysis agents. The experimental Tableau path turns Tableau data sources and dashboards into an Agent-native semantic model and rebuilds the experience as an HTML dashboard.",
+    tags: ["Superset plugin", "Tableau → Agent-native semantic model", "Metrics + Reference SQL", "Datus reports + dashboards"],
     roadmap: "Capabilities depend on the selected plugin and installed version. Each guide documents its workflow and limits.",
     links: [
       { label: "Explore the Superset integration", href: "/integrations/superset/" },
@@ -287,8 +287,8 @@ const ZH: IntegrationsCopy = {
   bi: {
     eyebrow: "BI Copilot",
     heading: "BI 平台 Copilot",
-    lead: "通过 Superset 插件导出选定看板查询，构建 Reference SQL 和指标，并准备分析 Agent。实验性的 Tableau 源同步插件可发现 Tableau Cloud 或 Server 上的看板、工作簿与已发布数据源，并把源 SQL、血缘与覆盖情况快照为带校验和的源包，供团队审核。",
-    tags: ["Superset 插件", "Tableau 源同步（实验性）", "指标 + Reference SQL", "Datus 报告与看板"],
+    lead: "通过 Superset 插件导出选定看板查询，构建 Reference SQL 和指标，并准备分析 Agent。实验性的 Tableau 路径把 Tableau 数据源和仪表板转为 Agent 原生语义模型，并把看板体验重建为 HTML 看板。",
+    tags: ["Superset 插件", "Tableau → Agent 原生语义模型", "指标 + Reference SQL", "Datus 报告与看板"],
     roadmap: "具体能力取决于所选插件与安装版本。各接入指南会说明相应的工作流程与边界。",
     links: [
       { label: "了解 Superset 集成", href: "/integrations/superset/" },
