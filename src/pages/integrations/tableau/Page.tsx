@@ -20,6 +20,8 @@ import "./style.css";
 
 const README =
   "https://github.com/Datus-ai/Datus-Plugins/blob/main/datus-tableau-plugin/README.md";
+const INVENTORY_HREF =
+  "/blog/datus-tableau-plugin/#how-do-i-list-the-calculated-fields-used-by-a-tableau-dashboard%3F";
 
 function keyboardTab(
   event: KeyboardEvent<HTMLButtonElement>,
@@ -158,6 +160,7 @@ function Workflow() {
 
 function Evidence() {
   const t = useT(TABLEAU_CONTENT).evidence;
+  const l = useHref();
   const icons = [FileSearch, GitBranch, ShieldCheck];
 
   return (
@@ -177,6 +180,12 @@ function Evidence() {
                 <Icon size={28} />
                 <h3>{card.title}</h3>
                 <p>{card.body}</p>
+                {index === 0 && (
+                  <a className="tb-link tb-evidence-link" href={l(INVENTORY_HREF)}>
+                    {t.inventory}
+                    <ArrowRight size={15} />
+                  </a>
+                )}
               </article>
             );
           })}

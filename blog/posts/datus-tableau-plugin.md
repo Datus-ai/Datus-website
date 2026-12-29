@@ -73,6 +73,26 @@ Each step leaves you something you can check: the source read, the model, the re
 
 **Read the dashboard and its definitions.** The plugin connects to Tableau Cloud or Server and targets a site, project, or dashboard you choose. It reads the dashboard along with its metric definitions, data sources, and semantic model — including the fields and calculations the view depends on, and the relationships that give those fields meaning. It doesn't crawl the whole estate by default. The read is read-only, and anything it can't reach — a missing permission, an unavailable definition — stays visible as a gap. That matters: a gap in the reading isn't proof the dependency doesn't exist.
 
+After a sync, `datus tableau sync inspect <snapshot> --summary` is a good first check: it tells you the snapshot status, asset counts, chart names, dependencies and coverage codes. What it does not do is list formulas. To answer “which calculated fields does this dashboard use?”, start from the selected worksheet and follow its real field references.
+
+### How do I list the calculated fields used by a Tableau dashboard?
+
+“Defined in the workbook” and “used by this worksheet” are different facts. The plugin’s test fixture gives a useful pair. In the `local` worksheet, the rows shelf binds `[sales].[usr:Local:qk]`, and a column-instance maps that to `[Local]`. A second local field, `[Unused]`, sits in the same worksheet-local definitions, but no shelf binding reaches it. Only the first one is on the active path.
+
+Start with the chart record in `assets.json`: read its worksheet bindings and `column-instance` mappings, then the local `datasource-dependencies`. Follow each referenced field into its scoped datasource definition, and use `dependencies.json` to keep track of the links. That is how the plugin gets from `[Local]` to its upstream fields — and where “defined” turns into “actually used.”
+
+| Calculated field | Original formula | Referenced field | Use evidence in the selected worksheet, or item to review |
+| --- | --- | --- | --- |
+| `[Local]` | `[Scaled] + 1` | `[sales].[Scaled]` | Used: the `rows` binding goes through the column-instance `[usr:Local:qk]` to `[Local]`. Follow the chain to `[sales].[Scaled]` → `[sales].[Shared]` → `[sales].[Amount]`. |
+| `[sales].[Scaled]` | `[Shared] * 2` | `[sales].[Shared]` | On the active path. The worksheet also references `other`, where another `[Scaled]` exists; the worksheet-local dependency scope resolves this one to `sales`. |
+| `[sales].[Shared]` | `{FIXED : SUM([Amount])}` | `[sales].[Amount]` | Needs review: the used chain reaches this `FIXED` expression. The plugin records `tableau_calculation` and marks the `local` chart unsupported until the semantics are mapped. |
+| `[Unused]` | `TOTAL(SUM([Amount]))` | `[sales].[Amount]` | Defined in the worksheet-local dependencies, but no shelf or column-instance reference reaches it. It is not on the used path, so it does not block the `local` chart. |
+
+The useful part is the difference between the last two rows: `[Local]` is a plain `[Scaled] + 1` formula, but its dependency chain hits a `FIXED` expression; `[Unused]` is a table calculation that looks alarming in isolation and does not block a worksheet that never uses it. Both facts matter when you review a snapshot. Do not treat the presence of a formula as evidence that the view depends on it, and do not assume a simple formula is safe without following its references.
+
+The full four-column inventory, including the upstream fields, is in [calculated-field-inventory.csv](/images/datus-tableau-plugin/calculated-field-inventory.csv). It comes from the plugin’s `test_worksheet_local_calculations_instances_and_datasource_scope` fixture; the field names, formulas and chart outcomes are the test’s. Check the flagged items against the Tableau worksheet before you trust a rebuild.
+
+
 **Turn the definitions into an Ossie-compatible YAML model.** This is the main output, not a chart: a model. The plugin writes the dashboard's metric definitions and semantic model as an Ossie-compatible YAML model — metrics, dimensions, relationships, filters, and the other semantics the dashboard relies on. You can open it and review it. It becomes the shared definition layer for the next report, dashboard, or agent. Check it against the source before you trust it. A Tableau field can depend on context: an aggregation, a filter that applies at a certain stage, a date bucket, or a calculation at another level. If something is missing or outside what the path can express, it should stand out as an open item, not disappear into a plausible-looking metric.
 
 **Rebuild the dashboard as a Datus report or dashboard.** Now the visual part. Datus uses its read of the Tableau source and the semantic model to recreate the dashboard as a Datus report or dashboard, with the metrics coming from that model. The result has its own layout, filters, and interactions. The Tableau dashboard is the reference — its layout isn't serialized into Ossie. That's what people mean when they say the dashboard is rebuilt rather than converted. You get a working experience in Datus, not a Tableau file with a different extension.

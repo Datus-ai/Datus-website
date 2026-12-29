@@ -44,6 +44,26 @@ Datus Studio 2026 年 11 月的发布视频把这条路径实际跑了一遍。�
 
 **读取仪表板及其定义。** 插件连到 Tableau Cloud 或 Server，定位你选定的站点、项目或仪表板。它读的不只是图表，还包括背后的指标定义、数据源和语义模型——视图依赖的字段和计算，以及给这些字段赋予含义的关系。默认不会扫整个资产库。读取过程对 Tableau 只读；读不到的东西——少权限、拿不到定义——会作为缺口留在那里。别把“没读到”当成“依赖不存在”，这两回事。
 
+同步完成后，`datus tableau sync inspect <snapshot> --summary` 可以先做一次检查：它会给出快照状态、资产数量、图表名、依赖数和覆盖代码。但它不会列出公式。要回答“这张仪表板到底用了哪些计算字段”，得从选中的工作表出发，沿着真实的字段引用往下走。
+
+### 如何列出一张 Tableau 仪表板实际用到的计算字段？
+
+“工作簿定义了这个字段”和“这张工作表用了这个字段”是两回事。插件的测试样例给了一对很合适的例子：在 `local` 工作表里，行架绑定的是 `[sales].[usr:Local:qk]`，通过一个 column-instance 映射到 `[Local]`；同一份工作表局部定义里还放着 `[Unused]`，但没有任何架位绑定指向它。只有第一个在活跃路径上。
+
+先看 `assets.json` 里的 chart 记录：读工作表绑定和 `column-instance` 映射，再看局部的 `datasource-dependencies`。然后按作用域找到每个被引用字段的数据源定义，用 `dependencies.json` 跟踪依赖边。插件就是这样从 `[Local]` 追到上游字段的——也是在这里，“有定义”变成了“确实被用”。
+
+| 计算字段 | 原始公式 | 引用的字段 | 所选工作表中的使用证据，或待复核项 |
+| --- | --- | --- | --- |
+| `[Local]` | `[Scaled] + 1` | `[sales].[Scaled]` | 已使用：`rows` 绑定通过 column-instance `[usr:Local:qk]` 指到 `[Local]`。继续沿依赖走：`[sales].[Scaled]` → `[sales].[Shared]` → `[sales].[Amount]`。 |
+| `[sales].[Scaled]` | `[Shared] * 2` | `[sales].[Shared]` | 在活跃路径上。这张工作表还引用了 `other`，那里也有一个 `[Scaled]`；按工作表局部依赖的作用域，这里解析到 `sales`。 |
+| `[sales].[Shared]` | `{FIXED : SUM([Amount])}` | `[sales].[Amount]` | 待复核：活跃依赖链走到这个 `FIXED` 表达式。插件会记录 `tableau_calculation`，并把 `local` 图表标为不支持，直到这层语义被映射。 |
+| `[Unused]` | `TOTAL(SUM([Amount]))` | `[sales].[Amount]` | 在工作表局部定义里存在，但没有任何架位或 column-instance 指向它。它不在使用路径上，所以不阻断 `local` 图表。 |
+
+最有用的正是最后两行的对照：`[Local]` 自己的公式只是普通的 `[Scaled] + 1`，但依赖链撞上了 `FIXED`；`[Unused]` 单看是个很吓人的表计算，却因为没被这张工作表使用而不构成阻断。审阅快照时，两件事都要看。不要把“有公式”当成“视图依赖它”的证据，也别看到一个简单公式就跳过它的引用链。
+
+包含上游字段的完整四列盘点在 [calculated-field-inventory.csv](/images/datus-tableau-plugin/calculated-field-inventory.csv)。它整理自插件的 `test_worksheet_local_calculations_instances_and_datasource_scope` 测试样例；字段名、公式和图表结果都来自那条测试。信任重建结果前，把其中的待复核项拿回 Tableau 工作表对一遍。
+
+
 **把定义转成兼容 Ossie 的 YAML 模型。** 这一步的主要产物是模型，不是图表。插件会把仪表板的指标定义和语义模型写成兼容 Ossie 的 YAML 模型——指标、维度、关系、筛选器，以及仪表板用到的其他语义。你可以打开它、审阅它。它会成为下一份报告、下一个仪表板或下一个 Agent 共用的定义层。但先拿它和来源对一遍。Tableau 的字段可能依赖上下文：一个聚合、某个阶段才生效的筛选、一个日期分桶，或者另一层级的计算。如果哪里缺了，或者超出了这条路径能表达的范围，它应该作为待确认项跳出来，而不是悄悄变成一个看着合理的指标。
 
 **把仪表板重建成 Datus 报告或仪表板。** 现在是视觉部分。Datus 根据读到的 Tableau 来源和语义模型，把仪表板重建成一个 Datus 报告或仪表板，指标来自那个模型。结果有自己的布局、筛选器和交互。Tableau 仪表板只是参考——它的布局不会被序列化进 Ossie。这就是大家说“重建”而不是“转换”的意思：你拿到的是 Datus 里能用的东西，不是换了个扩展名的 Tableau 文件。

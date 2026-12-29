@@ -126,6 +126,8 @@ An Ossie-compatible model is the part that lasts in either migration. Dashboards
 
 Start with the artifact and the output. Then test the choice on one object before you widen.
 
+Before you choose, inventory the calculations the worksheet actually uses — not every formula in the workbook. Follow each used field to its upstream references, and separate a plain expression from one that depends on worksheet context. Then check that list against the converter's loss report when Route A is in play: a calculation the worksheet uses and the converter records as a loss is a review item; an unused formula is not a reason to reject the sheet. The [calculated-field inventory](/blog/datus-tableau-plugin/#how-do-i-list-the-calculated-fields-used-by-a-tableau-dashboard%3F) walks through an example.
+
 1. **Name the artifact.** A classic `.tds`/`.twb` data-source definition points to Route A. A Tableau Cloud or Server dashboard, with its metric definitions and sources, points to Route B.
 2. **Name the output.** Route A gives you an Apache Ossie model and a loss report. Route B gives you an Ossie-compatible YAML model and a Datus report or dashboard rebuilt on it. If you need only a definition, a dashboard rebuild is extra. If you need the dashboard experience, Route A stops short.
 3. **Pilot on one object.** Pick a small data source or a dashboard with a known answer. For Route A, read the loss report before the model. For Route B, inspect the source coverage and the rebuilt result.

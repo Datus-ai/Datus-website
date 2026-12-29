@@ -66,7 +66,7 @@ const en = {
     "cards": [
       {
         "title": "Source definitions and lineage",
-        "body": "assets.json, dependencies.json, queries.json and coverage.json describe the source graph, query provenance and object-level findings. Native definitions and observed metadata stay separable from derived processing output."
+        "body": "assets.json, dependencies.json, queries.json and coverage.json describe the source graph, query provenance and object-level findings. Native definitions and observed metadata stay separable from derived processing output. See which fields a dashboard calculation depends on and which definitions still need review."
       },
       {
         "title": "SQL with its provenance",
@@ -76,7 +76,8 @@ const en = {
         "title": "Validated offline",
         "body": "With no Tableau credentials, sync inspect verifies the manifest checksums, schema, identities and dependency edges. A partial snapshot is saved for inspection and returns exit code 1; a failed update keeps the previous usable snapshot."
       }
-    ]
+    ],
+    "inventory": "See a calculated-field inventory"
   },
   "limits": {
     "eyebrow": "Boundaries",
@@ -263,7 +264,7 @@ export const TABLEAU_CONTENT: Record<Locale, typeof en> = { en, zh: {
     "cards": [
       {
         "title": "源定义与血缘",
-        "body": "assets.json、dependencies.json、queries.json 与 coverage.json 描述来源图、查询来源信息与对象级发现。原生定义、观察到的元数据与派生处理结果保持可区分。"
+        "body": "assets.json、dependencies.json、queries.json 与 coverage.json 描述来源图、查询来源信息与对象级发现。原生定义、观察到的元数据与派生处理结果保持可区分。查看一个仪表板计算依赖哪些字段，以及哪些定义仍需复核。"
       },
       {
         "title": "带来源信息的 SQL",
@@ -273,7 +274,8 @@ export const TABLEAU_CONTENT: Record<Locale, typeof en> = { en, zh: {
         "title": "离线校验",
         "body": "无需 Tableau 凭据，sync inspect 会校验清单校验和、schema、身份与依赖边。部分快照会保存供检查并返回退出码 1；失败更新会保留上一份可用快照。"
       }
-    ]
+    ],
+    "inventory": "查看计算字段盘点"
   },
   "limits": {
     "eyebrow": "边界",

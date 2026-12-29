@@ -1,0 +1,5 @@
+calculated_field,original_formula,referenced_field,worksheet_evidence_or_review
+[sales].[Local],[Scaled] + 1,[sales].[Scaled],Used: rows binding [sales].[usr:Local:qk] resolves through column-instance [usr:Local:qk] to [Local]. Dependency chain: [Local] -> [sales].[Scaled] -> [sales].[Shared] -> [sales].[Amount].
+[sales].[Scaled],[Shared] * 2,[sales].[Shared],On the active path from [Local]. Scope resolves to sales because this is the worksheet-local dependency for datasource sales; another [Scaled] exists in [other].
+[sales].[Shared],{FIXED : SUM([Amount])},[sales].[Amount],Needs review: the used dependency chain reaches this FIXED expression. Coverage records tableau_calculation; chart 'local' is unsupported until the semantics are mapped.
+[Unused],TOTAL(SUM([Amount])),[sales].[Amount],Not used on the selected worksheet: defined in the worksheet-local dependencies but no shelf or column-instance reference reaches it. Does not block chart 'local'.
