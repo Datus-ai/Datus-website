@@ -30,6 +30,9 @@
 .enterprise-route { border-top: 2px solid var(--brand-bright); padding-top: 22px; }
 .enterprise-route p { max-width: 510px; }
 .enterprise-route .link-arrow { display: inline-flex; align-items: center; gap: 8px; }
+@media (min-width: 1024px) and (max-height: 850px) {
+  .section.enterprise-pilot { padding-block: 44px; }
+}
 .enterprise-pilot__steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; list-style: none; margin: 32px 0 0; padding: 0; }
 .enterprise-pilot__steps > li { position: relative; border-top: 1px solid var(--line-strong); padding-top: 24px; }
 .enterprise-pilot__steps > li > svg { display: block; margin-bottom: 18px; }

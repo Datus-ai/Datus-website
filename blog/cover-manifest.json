@@ -1,4 +1,8 @@
 {
+  "ai-assisted-decision-making": {
+    "image": "/images/ai-assisted-decision-making/editorial-cover.svg",
+    "source": "generated-flat-svg"
+  },
   "perplexity-computer-forecast-workbook": {
     "image": "/images/perplexity-computer-forecast-workbook/renewal-forecast.png",
     "source": "reused"
@@ -555,12 +559,20 @@
     "image": "/images/local-vs-remote-mcp-for-business-data/editorial-cover.svg",
     "source": "generated-flat-svg"
   },
+  "ai-native-semantic-layer-runtime": {
+    "image": "/images/ai-native-semantic-layer-runtime/editorial-cover.svg",
+    "source": "reused"
+  },
   "ontology-on-starrocks": {
     "image": "/images/ontology-on-starrocks/cover-generated.webp",
     "source": "reused"
   },
   "semantic-model-validation": {
     "image": "/images/semantic-model-validation/cover-generated.webp",
+    "source": "reused"
+  },
+  "semantic-layer-query-planner": {
+    "image": "/images/semantic-layer-query-planner/cover-generated.webp",
     "source": "reused"
   },
   "dosi-workload-check": {

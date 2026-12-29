@@ -114,3 +114,30 @@ Within the type's Datus-share cap (`article-types.md`):
   better choice.
 - CTAs: GitHub, docs.datus.ai or Studio, placed naturally in the Conclusion or
   FAQ — at most two.
+
+## 6. Turn a reader's question into an article
+
+Read [Ontology for AI Agents: Five Approaches to Business Context](https://datus.ai/blog/ontology-for-ai-agents-five-approaches/) as a worked example. Borrow a technique where it helps a reader make a judgment. The five-part comparison suits that article. A tutorial may need a single worked example, and an operations story may need a timeline.
+
+**Give the reader a reason to keep reading.** The headline promises five approaches. The summary gives the reader a way to choose among them. The discussion of hiring then introduces a genuine puzzle. Companies are recruiting ontologists while teams still disagree on what those people should build. Use a detail someone could verify and explain the question it raises. For a definition query, give the short answer early. For a decision story, enter at the moment someone has a choice. Put comparison tables in the body, after the reader knows what the comparison will settle.
+
+**Build a sequence of questions.** The guide distinguishes four terms, asks where business meaning lives, compares five answers, then helps a team diagnose its own failure. Each move depends on the last. During outlining, read just the headings and finish the sentence “The reader now knows ___ and still needs to decide ___.” Merge sections that do the same job. When a companion article already owns a definition, a sentence and a descriptive link usually give the reader enough context to continue.
+
+**Write from the reader's side of the desk.** “Was our ice cream in that freezer?” gives the reader a stake in the distinction between *stocks* and *holds*. The short question earns a more technical paragraph explaining the missing record. Vary sentence length as the reasoning changes. Use concrete subjects and verbs, then explain the consequence. When citing several practitioners, identify the actual disagreement and say what changes for the reader depending on the answer. Source lists alone leave the synthesis to the reader.
+
+**Hold the example steady where comparisons matter.** The freezer explains a missing relationship. Later, a buyer's question about Acme's spend and contracts puts all five approaches through the same test. That lets readers see which part each approach resolves and where responsibility passes to another system or person. Give each example a job. Introduce a second one only when it tests something the first cannot show.
+
+**Assign each visual an explanatory job.**
+
+| Reader needs to see | Format and placement | What the surrounding prose contributes |
+| --- | --- | --- |
+| What the whole article investigates | A cover that frames the central question, such as where meaning lives between source data and an agent | The headline and lead tell readers what they will be able to decide. |
+| Why an answer is uncertain | A relationship diagram immediately after the freezer question. Labeled links show the known facts and a dashed link marks the missing storage record. | The next paragraph explains which record would settle the question. Include the distinction in the alt text. |
+| How several approaches relate and when to use each | An overview diagram shows the five locations for meaning. The nearby table adds a criterion readers can use to choose a starting point. | Walk through the consequence of one choice. Keep both formats only when the second adds information. |
+| Which judgment to remember | A sparing pull quote at the transition from evidence to interpretation | Keep the reasoning and attribution in readable text. Reserve quotation marks for genuine quotations. |
+
+For other topics, match the visual to the difficulty. A local/remote comparison can show where a query runs and credentials stay. A decision log can use a timeline to separate evidence available on Monday from an outcome learned on Friday. A screenshot earns its place when a reader needs to recognize a real control or inspect an output. Check captions, labels and alt text in context, including at phone width.
+
+**End with a test the reader can run.** The ontology guide sends someone investigating a wrong total to grain, filters and joins. A duplicate supplier points them toward entity identity. Give the reader a similarly specific next move. Introduce Datus where a model, command, report or demo helps perform that move.
+
+At review, skim the headline, opening, headings, visuals and ending in sequence, then read one section closely. Can a colleague state the article's promise, interpret a diagram, explain one trade-off in their own words and choose a next step? Revise the passage where they lose the thread.

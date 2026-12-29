@@ -108,12 +108,12 @@ const CATEGORIES = [
       "semantic-layer-tools-list-osi", "what-is-ontology", "what-is-timbr", "what-is-atscale",
       "first-native-apache-ossie-engine", "why-osi-needs-execution-engine", "dosi-mcp-semantic-layer-for-agents",
       "dosi-vs-metricflow", "dosi-with-cube", "cube-semantic-layer-alternatives",
-      "ai-native-semantic-layer", "dosi-semantic-layer-northstar-example", "apache-ossie-dosi-quickstart",
+      "ai-native-semantic-layer", "ai-native-semantic-layer-runtime", "dosi-semantic-layer-northstar-example", "apache-ossie-dosi-quickstart",
       "semantic-layer-vs-ontology", "from-semantic-layer-to-ontology",
       "open-semantic-layer-apache-doris-data-agents", "ontology-on-starrocks",
-      "semantic-layer-based-ontology", "ontology-for-ai-agents-five-approaches", "why-text-to-sql-fails-without-a-semantic-layer", "semantic-model-validation", "dosi-workload-check"] },
+      "semantic-layer-based-ontology", "ontology-for-ai-agents-five-approaches", "why-text-to-sql-fails-without-a-semantic-layer", "semantic-model-validation", "semantic-layer-query-planner", "dosi-workload-check"] },
   { label: "Agentic Analytics", description: "AI agents that plan and run multi-step analytical work — and what has to be true underneath for it to be reliable.",
-    slugs: ["perplexity-computer-forecast-workbook", "ai-data-analysis-tools", "sql-python-ai-analysis-workflow", "augmented-analytics", "generative-ai-data-analytics", "decision-intelligence", "ai-data-exploration", "agentic-analytics-platforms", "agent-memory-approved-metrics", "ai-analytics-roi", "html-dashboard-data-permissions", "what-is-agentic-analytics", "what-is-conversational-bi", "row-level-security-ai-analytics", "validate-business-rules-ai-agents", "data-lineage-ai-analytics", "cube-agentic-analytics", "composable-analytics-agent-built-dashboards", "is-the-dashboard-dead"] },
+    slugs: ["ai-assisted-decision-making", "perplexity-computer-forecast-workbook", "ai-data-analysis-tools", "sql-python-ai-analysis-workflow", "augmented-analytics", "generative-ai-data-analytics", "decision-intelligence", "ai-data-exploration", "agentic-analytics-platforms", "agent-memory-approved-metrics", "ai-analytics-roi", "html-dashboard-data-permissions", "what-is-agentic-analytics", "what-is-conversational-bi", "row-level-security-ai-analytics", "validate-business-rules-ai-agents", "data-lineage-ai-analytics", "cube-agentic-analytics", "composable-analytics-agent-built-dashboards", "is-the-dashboard-dead"] },
   { label: "Glossary", description: "Core data engineering terms — defined, with how they connect to agents and context.",
     slugs: ["what-is-text-to-sql", "what-is-schema-linking", "rag-data-engineering", "what-is-data-catalog",
       "what-is-data-mesh", "what-is-data-agent", "what-is-lakehouse", "what-is-lakehouse-catalog",
@@ -656,9 +656,15 @@ const guideTopics = new Map([
   ["operationalize-semantic-model-ontology", "pilot"],
   ["datus-dosi-executable-business-context", "trust"],
   ["ai-native-semantic-layer", "architecture"],
+  ["ai-native-semantic-layer-runtime", "architecture"],
 ]);
 
 function articleProse(slug, html, locale) {
+  if (slug === "row-level-security-ai-analytics") {
+    const kit = `<aside class="field-guide-wrap"><a class="link-arrow" href="/tools/row-level-security-test/">Try the interactive row-level security test and download the sample orders →</a></aside>`;
+    const test = html.indexOf('<h2 id="a-practical-rls-test-before-launch"');
+    html = test < 0 ? html + kit : html.slice(0, test) + kit + html.slice(test);
+  }
   const topic = guideTopics.get(slug);
   if (!topic) return html;
   const card = `<aside class="field-guide-wrap">${guideMarkup("inline", topic, locale)}</aside>`;
