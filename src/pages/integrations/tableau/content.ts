@@ -2,7 +2,6 @@ import type { Locale } from '../../../i18n/config';
 
 const en = {
   "eyebrow": "Datus + Tableau",
-  "status": "Experimental · Read-only to Tableau",
   "title": "Tableau to Agent-Native Semantic Models and HTML Dashboards",
   "lead": "Datus turns the definitions behind your Tableau data sources and dashboards into an Agent-native semantic model, then rebuilds the dashboard experience as an HTML dashboard. Your team and AI agents get one reusable definition layer, while Tableau stays a read-only source.",
   "primary": "Book a demo",
@@ -200,7 +199,6 @@ const en = {
 
 export const TABLEAU_CONTENT: Record<Locale, typeof en> = { en, zh: {
   "eyebrow": "Datus + Tableau",
-  "status": "实验性 · 对 Tableau 只读",
   "title": "把 Tableau 数据源和仪表板迁移为 Agent 原生语义模型与 HTML 看板",
   "lead": "Datus 把 Tableau 数据源和仪表板背后的定义迁移为 Agent 原生语义模型，再把仪表板体验重建为 HTML 看板。团队和 AI Agent 从此共用一套可复用的定义，Tableau 仍是只读来源。",
   "primary": "预约演示",

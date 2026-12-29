@@ -310,7 +310,6 @@ export default function TableauPage() {
         <div>
           <div className="tb-kicker">
             <span className="eyebrow">{t.eyebrow}</span>
-            <span className="tb-status">{t.status}</span>
           </div>
           <h1>{t.title}</h1>
           <p>{t.lead}</p>
