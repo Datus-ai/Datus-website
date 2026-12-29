@@ -574,5 +574,9 @@
   "semantic-layer-query-planner": {
     "image": "/images/semantic-layer-query-planner/cover-generated.webp",
     "source": "reused"
+  },
+  "dosi-workload-check": {
+    "image": "/images/dosi-workload-check/cover-generated.webp",
+    "source": "reused"
   }
 }
