@@ -68,3 +68,10 @@
 @media(max-width:700px){.tb-hero,.tb-workflow-panel{grid-template-columns:1fr;gap:26px}.tb-hero{padding-block:25px 45px}.tb-section{padding-block:48px}.tb-value-grid,.tb-two-grid,.tb-limits{grid-template-columns:1fr}.tb-tabs{gap:20px;overflow:auto}.tb-tabs button{white-space:nowrap;font-size:13px}.tb-source-flow{padding:20px}.tb-workflow-panel{min-height:0}.tb-code-window pre{font-size:11px;padding:18px}.tb-source-flow figcaption{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.tableau-page *{animation:none!important;transition:none!important}}
 .tb-value-grid article .tb-evidence-link{margin-top:16px}
+.tb-migration-steps{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.tb-migration-steps li{padding:28px;border:1px solid var(--line-strong);border-radius:12px;background:var(--tb-panel)}
+.tb-step-number{display:block;color:var(--brand-bright);font-size:12px;font-family:var(--font-mono);margin-bottom:14px}
+.tableau-page .tb-migration-steps h3{font-size:20px;line-height:1.35;margin:0 0 10px}
+.tableau-page .tb-migration-steps p{font-size:15px;line-height:1.75;margin:0}
+.tableau-page .tb-platform-name{font-size:21px;line-height:1.3;margin-top:14px;overflow-wrap:anywhere}
+@media(max-width:700px){.tb-migration-steps{grid-template-columns:1fr}}

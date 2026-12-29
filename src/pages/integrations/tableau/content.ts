@@ -3,7 +3,7 @@ import type { Locale } from '../../../i18n/config';
 const en = {
   "eyebrow": "Datus + Tableau",
   "title": "Tableau to Agent-Native Semantic Models and HTML Dashboards",
-  "lead": "Datus turns the definitions behind your Tableau data sources and dashboards into an Agent-native semantic model, then rebuilds the dashboard experience as an HTML dashboard. Your team and AI agents get one reusable definition layer, while Tableau stays a read-only source.",
+  "lead": "Datus migrates your Tableau data sources and dashboards into an Agent-native semantic model, then rebuilds the experience as an HTML dashboard on that model. One shared definition layer now serves agents, reports and the people who read them—while your Tableau estate stays in place.",
   "primary": "Book a demo",
   "secondary": "Watch the 22-second demo",
   "heroNodes": [
@@ -13,107 +13,93 @@ const en = {
     "Read-only to Tableau, validated against source"
   ],
   "heroLabel": "Tableau data sources and dashboard definitions become an Agent-native semantic model, then an HTML dashboard rebuilt on that model. Tableau remains read-only.",
-  "heroNote": "Experimental and read-only to Tableau. The definitions become a reusable model; the layout is rebuilt as an HTML dashboard in Datus. Validate representative numbers and views before relying on the result.",
+  "heroNote": "Experimental, read-only to Tableau. Start with a scoped pilot and validate representative numbers and views before a wider rollout.",
   "workflow": {
-    "eyebrow": "How the path works",
-    "title": "From Tableau definitions to an Agent-native semantic model.",
-    "lead": "Start with one dashboard and the definitions behind it. The plugin reads the source evidence; Datus turns the definitions into an Ossie-compatible semantic model and supports the rebuilt HTML dashboard on that model.",
-    "tabs": [
-      "Select the source",
-      "Sync + inspect",
-      "Bind + preflight"
-    ],
-    "panels": [
+    "eyebrow": "The migration path",
+    "title": "A migration, not another dashboard export.",
+    "lead": "Start with one Tableau dashboard and the definitions behind it. The path turns that source into an Agent-native semantic model, rebuilds the experience as an HTML dashboard, and shows what still needs a human decision.",
+    "steps": [
       {
-        "title": "Choose the site and the exact assets.",
-        "body": "Discovery lists projects, workbooks, dashboards, published data sources and Prep flows. Every asset is site-scoped, so the plugin never guesses a site or widens a dashboard selection on its own.",
-        "labels": [
-          "Explicit site via site_content_url",
-          "Workbook, dashboard and published data source IDs",
-          "Confirmed project or dashboard scope"
-        ],
-        "code": "datus tableau status\ndatus tableau sites list\ndatus tableau dashboards list --project-id PROJECT_LUID"
+        "title": "Choose one dashboard",
+        "body": "Pick a dashboard people use and whose numbers they know. Scope the pilot to that dashboard and its supporting definitions. The rest of Tableau stays exactly where it is."
       },
       {
-        "title": "Snapshot definitions, SQL and dependencies.",
-        "body": "The sync writes a checksummed bundle under bi_sources/tableau/ with a manifest, source graph, query provenance and object-level coverage. Retrieved source SQL stays distinct from reconstructed or derived SQL.",
-        "labels": [
-          "manifest.json checksums",
-          "assets, dependencies, queries, coverage",
-          "Offline inspect without credentials"
-        ],
-        "code": "datus tableau sync run \\\n  --dashboard-id 'dashboard:WORKBOOK_LUID:DASHBOARD_NAME'\ndatus tableau sync inspect bi_sources/tableau/SNAPSHOT --summary"
+        "title": "Turn the definitions into an Agent-native semantic model",
+        "body": "Datus reads the data source definitions, calculations, dimensions and relationships behind the dashboard. What it can carry becomes an Ossie-compatible semantic model; what is missing or ambiguous stays visible for review."
       },
       {
-        "title": "Check explicit DOSI bindings before any rebuild.",
-        "body": "The offline rebuild preflight verifies the bundle and checks supplied bindings and a metric catalogue discovered from DOSI. It prints proposed artifact tool calls but runs no metric query and writes no target SQL or dashboard.",
-        "labels": [
-          "Bindings pin manifest SHA256 + metric identity",
-          "Coverage and semantic gaps stay visible",
-          "Preflight is not a render or publish"
-        ],
-        "code": "datus tableau rebuild \\\n  --bundle bi_sources/tableau/SNAPSHOT \\\n  --bindings bi_rebuild/bindings.json \\\n  --metric-catalog bi_rebuild/metric-catalog.json"
+        "title": "Rebuild the experience as an HTML dashboard",
+        "body": "The layout, filters and interactions are rebuilt in Datus on that model. The result is an HTML dashboard your team can open and share, not a static export or a screenshot of Tableau."
+      },
+      {
+        "title": "Validate, then decide what comes next",
+        "body": "Compare representative numbers and views with the source. Resolve flagged definitions, record the acceptance decision, and use that evidence to choose the next dashboard."
       }
     ],
-    "note": "Explanatory workflow based on the plugin README and skill references. Site version, API availability, permissions and per-object coverage must be verified in your environment.",
-    "docs": "Open the plugin README on GitHub"
+    "note": "The aim is a reusable platform asset, not a perfect clone of every Tableau feature. Scope the first move around one decision you want the platform to support.",
+    "docs": "Read the technical guide for your data team"
   },
   "evidence": {
-    "eyebrow": "Inside the source bundle",
-    "title": "Evidence you can check, not a list of table names.",
-    "lead": "Every selected object is recorded with the identities and gaps the plugin actually observed.",
+    "eyebrow": "Evidence before trust",
+    "title": "A migration your team can review before it scales.",
+    "lead": "The result should not be a black box. Datus records the basis of the model, the gaps and the validation path so business, data and platform owners can make one decision together.",
     "cards": [
       {
-        "title": "Source definitions and lineage",
-        "body": "assets.json, dependencies.json, queries.json and coverage.json describe the source graph, query provenance and object-level findings. Native definitions and observed metadata stay separable from derived processing output. See which fields a dashboard calculation depends on and which definitions still need review."
+        "title": "What came from Tableau",
+        "body": "The source definitions, calculations, relationships and observed coverage are kept for review. You can see which definitions the model is built from and what still needs a decision. See which fields a dashboard calculation depends on and which definitions still need review."
       },
       {
-        "title": "SQL with its provenance",
-        "body": "sql/ holds retrieved source SQL, explicitly distinguished from reconstructed SQL. Unavailable runtime chart SQL, unsupported calculations and missing upstream definitions remain explicit coverage findings."
+        "title": "What the platform receives",
+        "body": "A reusable Agent-native semantic model, not a screenshot. It becomes shared context for the Datus Agent, Dosi, reports and HTML dashboards instead of logic locked inside one workbook."
       },
       {
-        "title": "Validated offline",
-        "body": "With no Tableau credentials, sync inspect verifies the manifest checksums, schema, identities and dependency edges. A partial snapshot is saved for inspection and returns exit code 1; a failed update keeps the previous usable snapshot."
+        "title": "What must be proven",
+        "body": "Compare representative numbers and views with Tableau before acceptance. A model that loads or a dashboard that renders is a candidate, not evidence that the business answer is correct."
       }
     ],
     "inventory": "See a calculated-field inventory"
   },
   "limits": {
-    "eyebrow": "Boundaries",
-    "title": "What the plugin does not claim.",
+    "eyebrow": "What to plan for",
+    "title": "The boundaries are part of the plan.",
     "items": [
       {
-        "title": "Read-only to Tableau",
-        "body": "No publish, delete, flow run or extract refresh. api call issues GET only; sync writes local workspace files."
+        "title": "Tableau stays in place",
+        "body": "The migration is read-only to Tableau: no publish, delete, flow run or extract refresh. Existing Tableau users keep working while the pilot runs."
       },
       {
-        "title": "Not a complete Tableau compiler",
-        "body": "LOD expressions, table and window calculations, scripts and unsupported Prep operations can block affected charts. Unsupported objects stay visible rather than approximated."
+        "title": "Not every dashboard is a straight lift",
+        "body": "Worksheet-specific calculations, missing definitions and access limits can require review. Unsupported pieces are called out instead of being hidden or approximated."
       },
       {
-        "title": "Not numerical equivalence",
-        "body": "Missing definitions, filtered Metadata, failed downloads and unresolved ETL dependencies are reported, not filled in. Source sync alone does not prove results match."
+        "title": "Rendered is not the same as correct",
+        "body": "A model that loads or a dashboard that renders does not prove the business answer. Accept a migration only after it matches representative Tableau numbers and views."
       },
       {
-        "title": "Experimental compatibility",
-        "body": "Tableau Server 2023.3+ is the design baseline. Verify your Tableau Cloud or Server version, Metadata API access and native download permissions."
+        "title": "Start small, then scale",
+        "body": "The Tableau plugin is experimental and every estate is different. Confirm fit on a scoped dashboard, with an owner and a clear acceptance gate, before planning a wider rollout."
       }
     ]
   },
   "workflows": {
-    "eyebrow": "Pick the owning workflow",
-    "title": "Context initialization and visual conversion are different jobs.",
-    "lead": "Let the host skill own output selection, confirmation and acceptance; the Tableau plugin supplies source interpretation, coverage and binding evidence.",
+    "eyebrow": "Platform value",
+    "title": "One model. Three places the value compounds.",
+    "lead": "The point is not a copy of one dashboard. It is giving every consumer the same definitions: the agent that answers, the engine that runs metrics, and the team that reads the HTML dashboard.",
     "cards": [
       {
-        "name": "dashboard-bootstrap",
-        "label": "For context initialization",
-        "body": "For Reference SQL or DOSI metric context initialization alone, load dashboard-bootstrap first, then the tableau skill to select and export sources."
+        "label": "Ask",
+        "name": "Datus Agent",
+        "body": "An agent can answer questions such as “Which store led net sales?” from the migrated metrics, dimensions and relationships—not from a copied chart or a fresh guess at the SQL."
       },
       {
-        "name": "external-bi-dashboard-conversion",
-        "label": "For Datus dashboard conversion",
-        "body": "For conversion into a Datus project visual dashboard, load the authorized external-bi-dashboard-conversion skill first, then tableau and its rebuild reference. If that skill is unavailable, use legacy dashboard-bootstrap only when the installed host guidance still supports visual rebuilding."
+        "label": "Execute",
+        "name": "Dosi",
+        "body": "The same semantic model is what Dosi uses to compile and run queries. Reports, dashboards and agent answers resolve against one definition."
+      },
+      {
+        "label": "See & share",
+        "name": "HTML dashboards",
+        "body": "Analysts get a familiar dashboard experience in HTML, with reports they can open, share and schedule on the same model. Improve the view without redefining the metrics."
       }
     ]
   },
@@ -150,27 +136,31 @@ const en = {
     ],
     "note": "Demo excerpt from Datus Studio · November 2026, EXPLORE → BUILD. It is the happy path on a sample dashboard; a real migration still needs coverage review and number validation against your own Tableau Server."
   },
-  "faqTitle": "Tableau integration questions",
+  "faqTitle": "Questions for a migration decision",
   "faqs": [
     {
-      "q": "Does the Tableau plugin modify my Tableau content?",
-      "a": "No. The experimental plugin is read-only to Tableau: there is no publish, delete, flow run or extract refresh, and the generic api call command issues GET requests only. sync run writes a workspace-local snapshot under bi_sources/tableau/. Profile setup may write Datus configuration, not Tableau content."
+      "q": "Is Datus replacing Tableau?",
+      "a": "No. Tableau stays in place and remains read-only to Datus. Datus migrates the definitions behind a selected dashboard into a semantic model and rebuilds the experience as an HTML dashboard on that model. Teams can keep using Tableau while the new path is validated."
     },
     {
-      "q": "Does a Tableau source bundle prove numerical equivalence?",
-      "a": "No. A bundle records retrieved definitions, SQL, lineage and coverage, and it is not proof of complete runtime SQL recovery or equivalent results. Missing dependencies, unsupported calculations and unavailable runtime chart SQL remain explicit. Separate metric validation, saved queries and source-result comparisons are required."
+      "q": "What does the business get from a migration?",
+      "a": "One reusable set of definitions for people and agents. Datus Agent answers using the migrated context, reports and HTML dashboards run on the same metrics, and the logic no longer lives inside a single workbook."
     },
     {
-      "q": "Is Tableau Cloud supported, or only Tableau Server?",
-      "a": "The plugin is intended for Tableau Cloud and Tableau Server with site-scoped profiles. Tableau Cloud and MFA-enabled servers require token authentication. Tableau Server 2023.3+ is the design baseline, and Metadata availability, API version and permissions must be verified per environment. No production compatibility is claimed until that target is checked."
+      "q": "Do we need to migrate every dashboard at once?",
+      "a": "No. Start with one dashboard that has an owner and a known answer. Use its evidence and acceptance decision to choose what to move next. The plugin’s scope is explicit; it doesn’t crawl your whole estate by default."
     },
     {
-      "q": "What does datus tableau rebuild actually do?",
-      "a": "It is an offline, read-only evaluator. It verifies the bundle, checks explicit bindings against a metric catalogue discovered from DOSI, and prints proposed save_metric_query_template calls for the existing artifact tool. It runs no metric query and writes no target SQL or dashboard; ready_for_metric_validation only means the preflight passed."
+      "q": "Can we trust a rebuilt dashboard to match Tableau?",
+      "a": "Not until it is validated. Compare representative numbers and views at the same grain, filters and time zone. Treat flagged definitions and blocked charts as work still open."
     },
     {
-      "q": "How do dashboard-bootstrap and external-bi-dashboard-conversion relate to the plugin?",
-      "a": "Use dashboard-bootstrap for Reference SQL or DOSI metric context initialization, then load the tableau skill for source selection and export. Use external-bi-dashboard-conversion for conversion into a Datus project visual dashboard; it owns output choices, confirmation, metric policy and task order. The tableau skill and its rebuild reference supply native interpretation, coverage and DOSI binding preflight."
+      "q": "What do we need before a pilot?",
+      "a": "A Tableau Cloud or Server site you can read, a dashboard with an owner and a known answer, and a small group to review the definitions and validate the result. The plugin is experimental, so confirm compatibility and access in your own environment first."
+    },
+    {
+      "q": "Who owns the model after migration?",
+      "a": "Treat the semantic model as a shared platform asset. The analytics or data engineering team reviews and governs definitions; report owners can change the HTML dashboard without redefining the metrics. Agree this ownership before the pilot starts."
     }
   ],
   "closingTitle": "Start with one Tableau dashboard.",
@@ -200,7 +190,7 @@ const en = {
 export const TABLEAU_CONTENT: Record<Locale, typeof en> = { en, zh: {
   "eyebrow": "Datus + Tableau",
   "title": "把 Tableau 数据源和仪表板迁移为 Agent 原生语义模型与 HTML 看板",
-  "lead": "Datus 把 Tableau 数据源和仪表板背后的定义迁移为 Agent 原生语义模型，再把仪表板体验重建为 HTML 看板。团队和 AI Agent 从此共用一套可复用的定义，Tableau 仍是只读来源。",
+  "lead": "Datus 把 Tableau 数据源和仪表板迁移为 Agent 原生语义模型，并在这套模型上把体验重建为 HTML 看板。同一套定义开始服务 Agent、报告和读报告的人，现有的 Tableau 环境留在原位。",
   "primary": "预约演示",
   "secondary": "看 22 秒演示",
   "heroNodes": [
@@ -210,107 +200,93 @@ export const TABLEAU_CONTENT: Record<Locale, typeof en> = { en, zh: {
     "对 Tableau 只读，并用来源验证"
   ],
   "heroLabel": "Tableau 数据源与仪表板定义变为 Agent 原生语义模型，再被重建为该模型上的 HTML 看板。Tableau 保持只读。",
-  "heroNote": "实验性功能，对 Tableau 只读。定义成为可复用的模型；布局在 Datus 里重建为 HTML 看板。依赖结果前，先验证有代表性的数字与视图。",
+  "heroNote": "实验性功能，对 Tableau 只读。先做范围明确的试点，并验证有代表性的数字与视图，再考虑扩大范围。",
   "workflow": {
-    "eyebrow": "路径怎么工作",
-    "title": "从 Tableau 定义到 Agent 原生语义模型。",
-    "lead": "从一张仪表板及其背后的定义开始。插件读取来源证据；Datus 把定义转为兼容 Ossie 的语义模型，并支持在该模型上重建 HTML 看板。",
-    "tabs": [
-      "选择来源",
-      "同步并检查",
-      "绑定与预检"
-    ],
-    "panels": [
+    "eyebrow": "迁移路径",
+    "title": "这是一次迁移，不是再多做一张看板。",
+    "lead": "从一张 Tableau 仪表板及其背后的定义开始。这条路径把来源转成 Agent 原生语义模型，再把体验重建为 HTML 看板，同时清楚地告诉你哪些地方还需要人来判断。",
+    "steps": [
       {
-        "title": "选择站点和确切的资产。",
-        "body": "发现命令会列出项目、工作簿、看板、已发布数据源与 Prep 流程。所有资产都属于特定站点，插件不会自行猜测站点，也不会擅自扩大单张看板的选择范围。",
-        "labels": [
-          "通过 site_content_url 明确站点",
-          "工作簿、看板与已发布数据源 ID",
-          "已确认的项目或看板范围"
-        ],
-        "code": "datus tableau status\ndatus tableau sites list\ndatus tableau dashboards list --project-id PROJECT_LUID"
+        "title": "选一张仪表板",
+        "body": "挑一张团队在用的、数字也有已知答案的仪表板。把试点范围限定在这张仪表板及其支撑定义上，Tableau 里的其他内容保持原样。"
       },
       {
-        "title": "快照定义、SQL 与依赖。",
-        "body": "同步会在 bi_sources/tableau/ 下写入带校验和的源包，包含清单、来源图、查询来源信息与对象级覆盖情况。取回的源 SQL 与重建或派生 SQL 保持明确区分。",
-        "labels": [
-          "manifest.json 与校验和",
-          "assets、dependencies、queries、coverage",
-          "无需凭据的离线检查"
-        ],
-        "code": "datus tableau sync run \\\n  --dashboard-id 'dashboard:WORKBOOK_LUID:DASHBOARD_NAME'\ndatus tableau sync inspect bi_sources/tableau/SNAPSHOT --summary"
+        "title": "把定义转成 Agent 原生语义模型",
+        "body": "Datus 读取仪表板背后的数据源定义、计算、维度和关系。能带过来的部分成为兼容 Ossie 的语义模型；缺失或有歧义的部分留待审核，不会被悄悄猜掉。"
       },
       {
-        "title": "重建前核对显式 DOSI 绑定。",
-        "body": "离线重建预检会校验源包，并核对提交的绑定与从 DOSI 发现的指标目录。它会输出建议的 artifact 工具调用，但不执行指标查询，也不写入目标 SQL 或看板。",
-        "labels": [
-          "绑定固定 manifest SHA256 与指标身份",
-          "保留覆盖与语义缺口",
-          "预检不等于渲染或发布"
-        ],
-        "code": "datus tableau rebuild \\\n  --bundle bi_sources/tableau/SNAPSHOT \\\n  --bindings bi_rebuild/bindings.json \\\n  --metric-catalog bi_rebuild/metric-catalog.json"
+        "title": "把体验重建为 HTML 看板",
+        "body": "布局、筛选和交互在 Datus 里基于这套模型重建。团队得到一张可以打开、可以分享的 HTML 看板，而不是静态导出或 Tableau 的截图。"
+      },
+      {
+        "title": "验证，再决定下一步",
+        "body": "拿有代表性的数字和视图跟来源对照。处理被标记的定义，记下验收结论，再用这份证据决定下一张仪表板。"
       }
     ],
-    "note": "依据插件 README 与技能参考整理的流程示意。站点版本、API 可用性、权限与逐对象覆盖情况仍需在目标环境中核对。",
-    "docs": "在 GitHub 查看插件 README"
+    "note": "目标是留下可复用的平台资产，不是把 Tableau 的每个功能都做成一模一样的复制品。先把第一步的范围绑在你想让平台支撑的一个业务决策上。",
+    "docs": "查看给数据团队的技术指南"
   },
   "evidence": {
-    "eyebrow": "源包内容",
-    "title": "可以核查的依据，不只是表名清单。",
-    "lead": "每个选中的对象都会记录插件实际观察到的身份与缺口。",
+    "eyebrow": "先看证据，再谈信任",
+    "title": "先让团队审得明白，再谈规模化。",
+    "lead": "结果不该是黑盒。Datus 会留下模型的依据、缺口和验证路径，让业务、数据和平台负责人可以一起做同一个判断。",
     "cards": [
       {
-        "title": "源定义与血缘",
-        "body": "assets.json、dependencies.json、queries.json 与 coverage.json 描述来源图、查询来源信息与对象级发现。原生定义、观察到的元数据与派生处理结果保持可区分。查看一个仪表板计算依赖哪些字段，以及哪些定义仍需复核。"
+        "title": "哪些定义来自 Tableau",
+        "body": "来源定义、计算、关系和实际观察到的覆盖情况都保留下来供审核。你可以看到模型建立在哪些定义上，以及哪里还需要决定。查看一个仪表板计算依赖哪些字段，以及哪些定义仍需复核。"
       },
       {
-        "title": "带来源信息的 SQL",
-        "body": "sql/ 保存取回的源 SQL，并明确区分于重建 SQL。无法取得的运行时图表 SQL、不受支持的计算与缺失的上游定义会保留为明确的覆盖问题。"
+        "title": "平台拿到了什么",
+        "body": "一个可复用的 Agent 原生语义模型，而不是一张截图。它成为 Datus Agent、Dosi、报告和 HTML 看板共用的上下文，而不是锁在一个工作簿里的逻辑。"
       },
       {
-        "title": "离线校验",
-        "body": "无需 Tableau 凭据，sync inspect 会校验清单校验和、schema、身份与依赖边。部分快照会保存供检查并返回退出码 1；失败更新会保留上一份可用快照。"
+        "title": "必须先证明什么",
+        "body": "验收前先拿有代表性的数字和视图跟 Tableau 对照。模型能打开、看板能渲染，只是候选；它并不证明业务答案是对的。"
       }
     ],
     "inventory": "查看计算字段盘点"
   },
   "limits": {
-    "eyebrow": "边界",
-    "title": "插件不声称能做什么。",
+    "eyebrow": "先想清楚边界",
+    "title": "边界本身就是迁移计划的一部分。",
     "items": [
       {
-        "title": "对 Tableau 只读",
-        "body": "不发布、不删除、不运行流程、不刷新提取。api call 只发起 GET；sync 只写本地工作区文件。"
+        "title": "Tableau 留在原位",
+        "body": "迁移对 Tableau 只读：不发布、不删除、不运行流程、也不刷新提取。试点期间，现有 Tableau 用户继续正常工作。"
       },
       {
-        "title": "不是完整的 Tableau 编译器",
-        "body": "LOD 表达式、表计算与窗口计算、脚本及不受支持的 Prep 操作可能阻断受影响图表。不支持的对象会显式保留，而不是近似处理。"
+        "title": "不是每张看板都能直接搬",
+        "body": "依赖特定工作表的计算、缺失的定义和访问限制都可能需要复核。不支持的部分会被明确标出，而不是藏起来或近似处理。"
       },
       {
-        "title": "不等于数值等价",
-        "body": "缺失定义、被过滤的 Metadata、失败的下载与未解析的 ETL 依赖会被报告，而不会被补齐。仅同步来源不能证明结果一致。"
+        "title": "能渲染不等于算得对",
+        "body": "模型能加载、看板能渲染，不代表业务答案正确。只有对上有代表性的 Tableau 数字和视图，迁移才算通过验收。"
       },
       {
-        "title": "实验性兼容范围",
-        "body": "Tableau Server 2023.3+ 是设计基线。请核对你的 Tableau Cloud 或 Server 版本、Metadata API 访问与原生定义下载权限。"
+        "title": "先小范围，再扩大",
+        "body": "Tableau 插件仍属实验性，每家企业环境也不同。先用一张范围明确的仪表板确认适配，明确负责人和验收门槛，再规划更大范围的推广。"
       }
     ]
   },
   "workflows": {
-    "eyebrow": "选择负责的工作流程",
-    "title": "上下文初始化与可视化转换是两件事。",
-    "lead": "由宿主技能负责输出选择、确认与验收；Tableau 插件提供来源解释、覆盖与绑定依据。",
+    "eyebrow": "平台价值",
+    "title": "一套模型，三处持续放大的价值。",
+    "lead": "重点不是复制一张看板，而是让每个使用方拿到同一套定义：回答问题的 Agent、执行指标的引擎，以及读 HTML 看板的团队。",
     "cards": [
       {
-        "name": "dashboard-bootstrap",
-        "label": "用于上下文初始化",
-        "body": "仅初始化 Reference SQL 或 DOSI 指标上下文时，先加载 dashboard-bootstrap，再用 tableau 技能选择并导出源。"
+        "label": "提问",
+        "name": "Datus Agent",
+        "body": "Agent 可以基于迁移过来的指标、维度和关系回答“哪家门店的净销售额最高？”这类问题，而不是从复制来的图表或临时猜的 SQL 出发。"
       },
       {
-        "name": "external-bi-dashboard-conversion",
-        "label": "用于 Datus 看板转换",
-        "body": "将 Tableau 看板转换为 Datus 项目可视化看板时，先加载已授权的 external-bi-dashboard-conversion，再加载 tableau 及其重建参考。若该技能不可用，仅当已安装的宿主指南仍支持可视化重建时，才使用旧的 dashboard-bootstrap。"
+        "label": "执行",
+        "name": "Dosi",
+        "body": "Dosi 编译和运行查询时用的也是这套语义模型。报告、看板和 Agent 的回答都落到同一套定义上。"
+      },
+      {
+        "label": "查看与分享",
+        "name": "HTML 看板",
+        "body": "分析师拿到熟悉的 HTML 看板体验，也能在同一套模型上打开、分享和安排报告。改视图不用重新定义指标。"
       }
     ]
   },
@@ -347,27 +323,31 @@ export const TABLEAU_CONTENT: Record<Locale, typeof en> = { en, zh: {
     ],
     "note": "演示节选自 Datus Studio · 2026 年 11 月，EXPLORE → BUILD。这是样板仪表板上的顺利路径；真实迁移仍要检查覆盖情况，并对照你自己的 Tableau Server 验证数字。"
   },
-  "faqTitle": "Tableau 集成常见问题",
+  "faqTitle": "Tableau 迁移常见问题",
   "faqs": [
     {
-      "q": "Tableau 插件会修改我的 Tableau 内容吗？",
-      "a": "不会。该实验性插件对 Tableau 只读：没有发布、删除、运行流程或刷新提取，通用 api call 也只发起 GET 请求。sync run 会在 bi_sources/tableau/ 下写入工作区本地快照。配置流程可能写入 Datus 配置，但不会改动 Tableau 内容。"
+      "q": "Datus 是要替换 Tableau 吗？",
+      "a": "不是。Tableau 继续留在原位，对 Datus 只读。Datus 把选中的仪表板背后的定义迁移成语义模型，再在该模型上把体验重建为 HTML 看板。在新路径完成验证前，团队可以继续用 Tableau。"
     },
     {
-      "q": "Tableau 源包能证明数值等价吗？",
-      "a": "不能。源包记录取回的定义、SQL、血缘与覆盖情况，但不等同于完整运行时 SQL 已被恢复或结果等价。缺失依赖、不受支持的计算与无法取得的运行时图表 SQL 会保持显式。仍需要单独的指标验证、保存查询和源结果对比。"
+      "q": "迁移能给业务带来什么？",
+      "a": "让团队和 Agent 共用一套可复用的定义。Datus Agent 用迁移来的上下文回答问题，报告和 HTML 看板跑在同一套指标上，业务逻辑不再只活在一个工作簿里。"
     },
     {
-      "q": "支持 Tableau Cloud，还是仅支持 Tableau Server？",
-      "a": "该插件面向 Tableau Cloud 与 Tableau Server，使用站点级配置。Tableau Cloud 和启用 MFA 的服务器要求 token 认证。Tableau Server 2023.3+ 是设计基线；Metadata 可用性、API 版本与权限需逐环境核对。目标环境验证前，不声称生产兼容性。"
+      "q": "我们需要一次迁移所有仪表板吗？",
+      "a": "不需要。先选一张有负责人、答案也已知的仪表板。用它的证据和验收结论决定下一步迁什么。插件会明确自己的范围，不会默认扫遍整个资产。"
     },
     {
-      "q": "datus tableau rebuild 实际会做什么？",
-      "a": "它是一个离线、只读的评估器：校验源包，依据从 DOSI 发现的指标目录检查显式绑定，并为现有 artifact 工具输出建议的 save_metric_query_template 调用。它不执行指标查询，也不写入目标 SQL 或看板；ready_for_metric_validation 只表示预检通过。"
+      "q": "重建的看板可以和 Tableau 信任到一样吗？",
+      "a": "验证之前不能。用相同的粒度、筛选和时区对齐，比较有代表性的数字和视图。被标记的定义和被阻断的图表都算尚未完成的工作。"
     },
     {
-      "q": "dashboard-bootstrap 与 external-bi-dashboard-conversion 和插件是什么关系？",
-      "a": "仅初始化 Reference SQL 或 DOSI 指标上下文时，使用 dashboard-bootstrap，再加载 tableau 技能选择并导出源。转换为 Datus 项目可视化看板时，使用 external-bi-dashboard-conversion；它负责任务顺序、确认与指标策略。tableau 技能及其重建参考提供原生语义解释、覆盖与 DOSI 绑定预检。"
+      "q": "做试点之前需要准备什么？",
+      "a": "一个你有读取权限的 Tableau Cloud 或 Server 站点、一张有负责人和已知答案的仪表板，以及一小群负责审核定义和验证结果的人。插件仍是实验性功能，所以要先在你们的环境里确认兼容性与访问权限。"
+    },
+    {
+      "q": "迁移后，这套模型归谁负责？",
+      "a": "把语义模型当成共享的平台资产。分析和数据工程团队负责审核和治理定义；报告负责人可以修改 HTML 看板，而不必重新定义指标。开始在试点之前就应约定清楚。"
     }
   ],
   "closingTitle": "从一张 Tableau 看板开始。",
