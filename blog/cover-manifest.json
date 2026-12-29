@@ -559,6 +559,10 @@
     "image": "/images/local-vs-remote-mcp-for-business-data/editorial-cover.svg",
     "source": "generated-flat-svg"
   },
+  "ai-native-semantic-layer-runtime": {
+    "image": "/images/ai-native-semantic-layer-runtime/editorial-cover.svg",
+    "source": "reused"
+  },
   "ontology-on-starrocks": {
     "image": "/images/ontology-on-starrocks/cover-generated.webp",
     "source": "reused"

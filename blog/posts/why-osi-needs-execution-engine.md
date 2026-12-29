@@ -192,3 +192,4 @@ Unlikely as a universal outcome — and that is healthy. MetricFlow remains the 
 - [Apache Ossie / OSI vs dbt MetricFlow](/blog/osi-vs-dbt-metricflow/) — format vs runtime, in depth.
 - [Introducing Dosi](/blog/introducing-dosi/) — a native OSI runtime in practice.
 - [What makes a semantic layer AI-native?](/blog/ai-native-semantic-layer/) — the six requirements a runtime has to meet.
+- [How to Build an AI-Native Semantic Layer for AI Agents](/blog/ai-native-semantic-layer-runtime/) — how a runtime enforces joins, grain and metric composition in an agent loop.
