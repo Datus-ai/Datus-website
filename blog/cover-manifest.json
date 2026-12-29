@@ -578,5 +578,9 @@
   "dosi-workload-check": {
     "image": "/images/dosi-workload-check/cover-generated.webp",
     "source": "reused"
+  },
+  "ossie-expression-sql": {
+    "image": "/images/ossie-expression-sql/cover-generated.webp",
+    "source": "reused"
   }
 }
