@@ -1,6 +1,6 @@
 ---
-title: "Convert Tableau to Ossie with Apache: What Survives?"
-description: "Convert Tableau to Ossie with Apache's Tableau classic converter. See the exact commands, what survives, the classified losses, and how to validate results."
+title: "Convert Tableau to Ossie: Official Converter vs Datus Path"
+description: "Convert Tableau to Ossie: compare the official Apache file converter with Datus's path that turns definitions into an Ossie model and rebuilds dashboards."
 showHeroDescription: false
 author: "Evan Paul"
 date: 2026-12-29
@@ -10,13 +10,13 @@ heroImageAlt: "Editorial illustration: a Tableau data source file passes through
 head:
   - - meta
     - name: keywords
-      content: "convert tableau to ossie, tableau to ossie, Tableau classic converter, Tableau data source to Apache Ossie, Tableau semantic layer"
+      content: "convert tableau to ossie, tableau to ossie, Tableau classic converter, Tableau data source to Apache Ossie, Tableau semantic layer, Datus Tableau plugin, Tableau dashboard conversion"
   - - meta
     - property: og:title
-      content: "Convert Tableau to Ossie with Apache: What Survives?"
+      content: "Convert Tableau to Ossie: Official Converter vs Datus Path"
   - - meta
     - property: og:description
-      content: "Convert Tableau to Ossie with Apache's Tableau classic converter. See the exact commands, what survives, the classified losses, and how to validate results."
+      content: "Convert Tableau to Ossie: compare the official Apache file converter with Datus's path that turns definitions into an Ossie model and rebuilds dashboards."
   - - meta
     - property: og:type
       content: article
@@ -34,247 +34,148 @@ head:
       href: https://datus.ai/blog/convert-tableau-to-ossie/
 ---
 
-# Convert Tableau to Ossie with Apache: What Survives?
+# Convert Tableau to Ossie: Official Converter vs Datus Path
 
-Most Tableau developers use "data source" for the connection, tables, joins, calculated fields and field metadata a worksheet queries. That object is not the dashboard. A `.tds` file can hold one data source definition; a `.twb` workbook can hold several data sources alongside worksheets and dashboards; a `.tdsx` or `.twbx` package carries the definition with its assets. A published data source is a server object that other workbooks reference. A dashboard is a layout of worksheets and marks that queries those definitions at run time.
+Most Tableau developers use "data source" for the connection, logical tables, joins, calculated fields and field metadata a worksheet queries. That object is not the dashboard. A `.tds` file can hold one data source definition; a `.twb` workbook can hold several data sources alongside worksheets and dashboards; a `.tdsx` or `.twbx` package carries the definition with its assets. A published data source is a server object other workbooks reference. A dashboard is a layout of worksheets and marks that reads those definitions at run time.
 
-"Convert Tableau to Apache Ossie" is therefore a claim about the semantic definition, not the visual artifact. The useful question is which object a tool reads, what it can carry into a vendor-neutral model, and what it records as lost. Two tools answer two versions of that question. If your input is a classic data-source file, the path is the Apache Ossie Converters' Tableau classic converter. If your input is a Tableau Cloud or Server dashboard or workbook estate and you want Datus context or a rebuild plan, the path is Datus's Tableau plugin.
+These are two different jobs. One is a file conversion: turn a classic Tableau data-source definition into Apache Ossie. The other is a solution-level migration: turn a Tableau dashboard's metric definitions and semantic model into an Ossie-compatible YAML model, then rebuild the dashboard itself as a Datus report or dashboard built on that model. The Tableau layout is not serialized into an Ossie file; the visual artifact is rebuilt as a Datus artifact. This guide compares both paths by what they take, what they deliver and where they stop.
 
 ## TL;DR
 
-- **"Converting Tableau to Ossie" moves a Tableau semantic definition — datasets, fields, relationships, calculations — into a vendor-neutral model. It does not move the dashboard.** Sheet layout, marks, filters and actions stay with Tableau.
-- **A classic data-source file takes Route A.** Apache's open-source Tableau classic converter (`ossie-tableau convert`) reads `.tds`, `.twb`, `.tdsx` and `.twbx`, writes one `.ossie.yaml` per data source, and records what it cannot represent in a classified `.loss.json`.
-- **A Tableau Cloud or Server estate takes Route B.** Datus's Tableau plugin is an experimental, read-only source-sync path: discovery through REST and Metadata, a checksummed source bundle, offline inspect, then context export or a DOSI rebuild preflight. It is not a `.twb` → `.ossie.yaml` converter and does not publish to Tableau.
-- **A conversion or a preflight is a candidate, not numerical proof.** Reconcile representative metrics in Tableau and the destination engine before trusting the result.
-- **Losses are grouped, not opaque.** Each has a category (`preserved`, `parked`, `approximated`, `dropped`) and a severity; `--strict` or `--strict-kinds` can gate a chosen class of loss.
-- **Start with one small data source, validate, then widen.** On the server path, start with one dashboard or project, inspect its coverage, then extend.
+- **Converting a Tableau data source and converting a Tableau dashboard are different jobs with different destinations.** A classic data-source file becomes an Apache Ossie model. A dashboard's definitions become a model, and the dashboard is rebuilt as a Datus report or dashboard.
+- **Route A is Apache's official file converter.** The Tableau classic converter in Apache Ossie Converters reads classic `.tds`, `.twb`, `.tdsx` and `.twbx` data-source definitions, writes Apache Ossie YAML plus a classified loss report, and does not read or rebuild dashboards.
+- **Route B is Datus's Tableau path.** It turns a Tableau Cloud or Server dashboard's metric definitions and semantic model into an Ossie-compatible YAML model, then rebuilds the dashboard as a Datus report or dashboard built on that model. It is experimental and read-only to Tableau.
+- **The two paths are complementary, not substitutes.** Route A exports a definition from a file. Route B migrates a dashboard and its meaning into Datus.
+- **Neither result is numerical proof.** Converted definitions and rebuilt dashboards must be validated against representative Tableau results before anyone relies on them.
 
-**The Tableau classic converter** is the file-level route: a classic Tableau data source in, an Apache Ossie semantic model plus a `.loss.json` report out. The sections below compare the two paths, then walk Route A and Route B.
+## 1. What you are actually trying to move
 
-## 1. The Tableau object you are actually converting
+Tableau's semantic definition lives in its data sources. A data source contains the connection, logical tables, joins and relationships, fields, calculated fields and metadata that worksheets query. A `.tds` is one such definition serialized to a file; a `.twb` workbook can hold several data sources and the worksheets and dashboards that use them; `.tdsx` and `.twbx` packages carry those artifacts with their assets. A published data source is a server object that workbooks reference. A dashboard is a visual artifact: layout, marks, filters, actions and the worksheet context a table calculation depends on.
 
-Start with the artifact. In a classic Tableau workflow, a data source holds connection details, logical tables, relationships or joins, fields, calculated fields and field metadata.
+A data source is reusable; a dashboard is a consumer of it. One data source can feed many workbooks, and one workbook can use the same field differently on each sheet. That asymmetry explains why a data-source definition can travel as a model while the dashboard layout cannot. The data source is the declarative part. The dashboard carries per-view choices about field instances, filters, sorting, date granularity, marks and actions. A file-level converter can read the first; a dashboard migration must interpret the second as well.
 
-| Tableau object | What it holds | What a semantic conversion can take |
+| Tableau object | What it is | Which path can use it |
 | --- | --- | --- |
-| `.tds` file | one data-source definition: connection, tables, joins or relationships, fields, calculations, metadata | the dataset, field, relationship and aggregate-metric definition |
-| `.twb` workbook | one or more data sources, plus worksheets, dashboards, parameters | each data source's definition; worksheets and dashboards are out of scope |
-| `.tdsx` / `.twbx` package | a data source or workbook with its assets | the inner definitions; the classic converter reads archives in memory |
-| published data source | a server object on Tableau Cloud or Server that workbooks reference | server-side source evidence through the Datus plugin, not a file conversion |
-| dashboard or worksheet | layout, marks, shelves, filters, actions, worksheet context | not a semantic model; no automated dashboard → Ossie conversion |
+| `.tds` / `.tdsx` | one data-source definition and its assets | Route A, the Apache file converter |
+| `.twb` / `.twbx` | one or more data sources plus worksheets and dashboards | Route A reads the data-source definition; worksheets and dashboards stay out of scope |
+| published data source | a server object referenced by workbooks | Route B, Datus reads from Tableau Cloud or Server |
+| dashboard | a visual artifact built on data sources | Route B turns its definitions into an Ossie-compatible model and rebuilds the dashboard as a Datus report or dashboard |
 
-A `.tds` is a serialized data-source definition, not a chart. A `.twb` can contain several data sources and also the worksheets and dashboards that read them, but a converter that opens the workbook can still only carry the data-source layer. A published data source is not a local file at all: it lives on Tableau Cloud or Server and is referenced by workbooks. A dashboard is a visual artifact — layout, marks, filters, actions and the worksheet context a table calculation depends on.
+Apache Ossie is a vendor-neutral YAML description of datasets, fields, relationships and metrics; a [semantic layer](/blog/what-is-semantic-layer/) is the layer that serves such definitions to consumers. Tableau's semantic layer is broader than one `.tds`: it includes the definitions, calculation behavior and permissions Tableau's query engine uses, and the [Tableau semantic layer guide](/blog/tableau-semantic-layer/) covers that surface. A conversion to Ossie maps the part of these definitions that fits a declarative model. It does not serialize Tableau worksheets: marks, layout and view-level calculation context have no equivalent in an Ossie document.
 
-The destination is also a definition, not a runtime. An Apache Ossie document describes datasets, fields, relationships and metrics in vendor-neutral YAML; a [semantic layer](/blog/what-is-semantic-layer/) is the layer that serves such definitions to consumers. Apache Ossie has no representation for shelves, marks, dashboard layout, actions or the visualization context in which a table calculation is evaluated. If a process offers to turn a dashboard into Ossie in one step, ask which part it is reading: usually the source definitions, not the worksheet logic.
+It also helps to name three possible outputs. One is a portable semantic definition: an Apache Ossie model for a classic data source. Another is an Ossie-compatible semantic model derived from the definitions a dashboard uses. The third is a rebuilt report or dashboard in a destination tool. The first two are models, and the third is a working analytics experience. A plan that says "convert the dashboard" without naming which output it wants will set the wrong expectation.
 
-The broader Tableau semantic layer includes more than one `.tds`: it is the set of definitions Tableau's query engine uses for source fields, calculation logic, relationships and permissions, and the [Tableau semantic layer guide](/blog/tableau-semantic-layer/) covers that surface. A conversion maps the part that fits a declarative semantic model. It is not a promise that Tableau's calculation engine can be reproduced exactly by another engine.
+Meaning transfers only as far as the source and destination share the concept. Dataset grain, fields, relationships, metrics and definitions are shared ground. Filters, permissions, query behavior and presentation are engine-specific. A good migration keeps those differences visible rather than hiding them inside a successful-looking export.
 
-## 2. Two paths: the official converter and the Datus plugin
+The object tells you which route applies. A classic data-source file is work for the official Apache converter. A Tableau Cloud or Server dashboard, where the output is a semantic model and a rebuilt report or dashboard, is work for Route B. They can both be part of a migration programme, but one does not do the other's job.
 
-Keep the artifact straight and the tool choice becomes simple. A classic Tableau data-source file is work for the official Apache converter. A Tableau Cloud or Server estate, where the goal is Datus context or a dashboard rebuild plan, is work for the Datus Tableau plugin.
+Figure 1 shows the two destinations.
 
-| | Official Tableau classic converter (Route A) | Datus Tableau plugin (Route B) |
-| --- | --- | --- |
-| Input | classic files: `.tds`, `.twb`, `.tdsx`, `.twbx` | a Tableau Cloud or Server estate: sites, projects, workbooks, dashboards, published data sources, Prep flows |
-| What it does | reads a file or directory and writes one Apache Ossie `.ossie.yaml` per data source, plus `manifest.json` and `.loss.json` | discovers and syncs selected assets through REST and Metadata APIs into a checksummed source bundle; supports offline inspect, context export and a read-only DOSI binding/rebuild preflight |
-| Not part of it | worksheets and dashboards; a Tableau Server connection | a `.twb` → `.ossie.yaml` file conversion; writes to Tableau; rendering or publishing a dashboard; proof of numerical equivalence |
-| Ownership and maturity | Apache Ossie Converters, open source | Datus, experimental, read-only |
-| First step | convert one small data source and read its loss report | sync one dashboard or project, then inspect the bundle |
+<figure><picture><source media="(max-width: 600px)" srcset="/images/convert-tableau-to-ossie/two-paths-mobile.svg"><img src="/images/convert-tableau-to-ossie/two-paths.svg" alt="comparison of two paths: Apache classic file converter turns classic Tableau data-source files into an Apache Ossie model and loss report without rebuilding dashboards; Datus turns a Tableau dashboard's metric definitions and semantic model into an Ossie-compatible YAML model and rebuilds the dashboard as a Datus report or dashboard based on that model." loading="lazy" decoding="async"></picture><figcaption>Figure 1. Two paths with different destinations: the Apache converter exports a data-source definition; Datus turns a Tableau dashboard's definitions into an Ossie-compatible semantic model and rebuilds the dashboard as a Datus report or dashboard. Based on the Apache Ossie Tableau converter README and Datus Tableau plugin README, December 2026.</figcaption></figure>
 
-The official converter lives in the [Apache Ossie Converters repository](https://github.com/apache/ossie-converters). The [converter overview](/blog/apache-ossie-converters/) places it in a hub-and-spoke set around the [Apache Ossie standard](https://ossie.apache.org/), the open interchange format previously called [Open Semantic Interchange (OSI)](/blog/open-semantic-interchange-osi/). Its [Tableau README](https://github.com/apache/ossie-converters/tree/main/tableau) is the reference for the commands in this guide; the converter was added in [PR #82](https://github.com/apache/ossie-converters/pull/82), merged on 23 November 2026. It also ships an optional reverse command, `to-tds`, which writes a logical-layer `.tds` from an Ossie model; Snowflake and BigQuery are the registered warehouses.
+## 2. Route A — Apache's official file-level converter
 
-The Datus Tableau plugin is a separate, experimental, read-only path for Datus. It discovers Tableau Cloud or Server assets and syncs a dashboard, project or site into a checksummed source bundle; offline inspect verifies it; context export supplies reference SQL; a DOSI binding/rebuild preflight checks chart bindings before any visual rebuild. It is not a `.twb` → `.ossie.yaml` file converter, it does not push to Tableau, and a passing preflight is not a rendered or published dashboard or a proof that the numbers match. The [Datus Tableau plugin guide](/blog/datus-tableau-plugin/) covers the full workflow, and the [Tableau integration page](/integrations/tableau/) is the product overview.
+Route A is the file-level converter. The Tableau classic converter is part of the open-source [Apache Ossie Converters repository](https://github.com/apache/ossie-converters). The [converter overview](/blog/apache-ossie-converters/) places it among the spokes around the [Apache Ossie standard](https://ossie.apache.org/), the open interchange format previously called [Open Semantic Interchange (OSI)](/blog/open-semantic-interchange-osi/). Its [Tableau README](https://github.com/apache/ossie-converters/tree/main/tableau) is the reference for its scope; the converter was added in [PR #82](https://github.com/apache/ossie-converters/pull/82), merged on 23 November 2026.
 
-Figure 1 maps the classic file route and marks the Datus site-sync route beside it.
+It reads classic data-source files — `.tds`, `.twb`, `.tdsx` and `.twbx` — and writes one `.ossie.yaml` per data source plus a classified `.loss.json` report. A workbook is read for its data-source layer; worksheets and dashboards are out of scope. The converter does not connect to Tableau Server and cannot rebuild a dashboard. It also offers an optional reverse command that writes a logical-layer `.tds` from an Ossie model; Snowflake and BigQuery are the registered warehouses.
 
-<figure><picture><source media="(max-width: 600px)" srcset="/images/convert-tableau-to-ossie/conversion-flow-mobile.svg"><img src="/images/convert-tableau-to-ossie/conversion-flow.svg" alt="The classic Tableau to Apache Ossie file conversion path. ossie-tableau convert reads .tds, .twb, .tdsx and .twbx files, writes one .ossie.yaml per data source plus manifest.json and a .loss.json report. Datasets, fields, relationships, unions, many aggregate metrics and metadata can cross; LOD and table calculations, data blending, parameters, row-level security, extracts, file or published sources and some wildcard tables remain classified losses. Review the loss report before trusting the model. Worksheets and dashboards stay outside this converter." loading="lazy" decoding="async"></picture><figcaption>Figure 1. The classic Tableau → Apache Ossie conversion path: the converter writes a semantic model plus a classified loss report; worksheets and dashboards stay outside its scope. The separate Datus Tableau plugin uses a site source-sync path, not this file converter. Source: Apache Ossie Tableau converter README, December 2026.</figcaption></figure>
-
-## 3. Route A: run the official converter on one small data source
-
-Route A starts with a file and ends with a semantic-model candidate and a report. Choose one small classic data source first — ideally one you can describe in a sentence: a few warehouse tables, a join or relationship, and a few aggregate calculations.
-
-The converter uses `uv`; the README's first-run commands are:
+The minimal official workflow is a single command family:
 
 ```sh
 cd tableau
 uv sync
-
-# Tableau -> Ossie
 uv run ossie-tableau convert <file-or-dir> -o out/
 ```
 
-The argument accepts one file or a directory. A `.twbx` or `.tdsx` archive is read in memory, without extraction, and every inner `.twb` or `.tds` is converted. Output names are prefixed with the inner file name when there is more than one. For a single file, the README's naming pattern is `<file>__<datasource>.ossie.yaml`; each data source also receives a `.loss.json`.
+The loss report is not optional reading: the converter's policy is that nothing is dropped silently. Each element it cannot represent becomes a classified loss with a remedy. Datasets, fields, equality relationships, unions and many aggregate calculations can cross; LOD and table calculations, data blending, parameters, row-level security, extracts and file or published sources can become classified losses. For a solution decision, the list matters only where it touches the definitions your destination needs. A short validation note follows in Section 6.
 
-One run leaves three kinds of output. They answer different questions.
+A file-level converter is deliberately bounded. Its input is known, its output is inspectable, and a run can be repeated and diffed. That makes it a good fit for a definition someone wants to review, version, compare or load into another Ossie-compatible tool. The boundary is just as clear: no classic file, no conversion. A published data source that exists only on Tableau Cloud, or a dashboard whose logic depends on the current worksheet, is outside what the command can see.
 
-| Output | The question it answers |
-| --- | --- |
-| `.ossie.yaml` for a data source | What the converter kept: datasets, fields, relationships, metrics |
-| `manifest.json` | Which files and data sources were processed, which were skipped, and which runs failed |
-| `.loss.json` for a data source | What could not be represented, how it was classified, and what the converter suggests you do about it |
+The loss report is a review document, not a footnote. A team can decide which losses matter for its destination before anyone attempts a query. If the model is only going into version control or an interchange review, some losses may be acceptable; if it will replace a governed metric, the same loss can be a blocker.
 
-Read them in that order: manifest, loss, YAML. The manifest is the run-level index — every output, skipped data source and failure. A missing or skipped data source shows up there before it shows up as a missing document. The loss report tells you whether a document is complete or partial. Only then open the YAML for the datasets, fields, relationships and metrics that came through.
+Route A is a good fit when you have an exported classic data-source definition and need a portable Ossie model, for example to bring a legacy definition into another Ossie consumer. It is not a dashboard migration: no layout, marks or worksheet logic is rebuilt.
 
-Two safety limits apply: XML with `DOCTYPE` or `ENTITY` declarations and archive members larger than 256 MiB are rejected with exit code 1. Repeat runs can use `--no-clobber` to refuse overwrites and `-q` to print only problems.
+## 3. Route B — Datus's Tableau path
 
-## 4. Route A: read the loss report at the level you need
+Route B starts with the dashboard. Datus's Tableau path, delivered through the experimental Datus Tableau plugin, reads a Tableau Cloud or Server dashboard and the sources and definitions behind it. It turns the dashboard's metric definitions and semantic model into an Ossie-compatible YAML model, then rebuilds the dashboard itself as a Datus report or dashboard built on that model. The Tableau layout is not serialized into the Ossie file; the layout is source material for the rebuild.
 
-The converter's policy is that nothing is dropped silently: each element it cannot represent becomes a loss entry. The documented fields are `kind`, `name`, `detail`, `category`, `severity` and `remedy`. The shape of one entry is:
+Unlike Route A, this is not a `.tds`/`.twb` file converter and it does not begin with a file. It is a solution-level migration: the unit of work is a dashboard and its semantic model, and the destination is a working report or dashboard built on that model. In that sense the dashboard path converts Tableau dashboards to Ossie: the definitions go into an Ossie-compatible model, and the visual artifact is reconstructed in the destination. It is not a promise that Tableau layout becomes Ossie YAML.
 
-```json
-[
-  {
-    "kind": "<loss kind, for example lod>",
-    "name": "<the object the loss refers to>",
-    "detail": "<what could not be represented>",
-    "category": "parked",
-    "severity": "warning",
-    "remedy": "<the action the converter suggests>"
-  }
-]
-```
+The path is experimental and read-only to Tableau: it does not publish to Tableau, delete content or run a Prep flow. It reads the selected dashboard and its supporting definitions from Tableau's APIs, captures their dependencies, and records what it can and cannot cover. Some Tableau logic — LOD expressions, table calculations, permissions or unavailable definitions — can block a chart or require a manual decision. This is a rebuild path with validation gates, not an automated conversion that should be trusted because it finished. The [plugin guide](/blog/datus-tableau-plugin/) covers the workflow and its limits; the [Tableau integration page](/integrations/tableau/) is the product overview.
 
-A shape, not a particular run's output. You do not need to memorise every `kind` before you can read a report. Triage by category first, then severity.
+## 4. The fundamental difference
 
-| Category | What it means |
-| --- | --- |
-| `preserved` | Stashed and re-emitted, so the round trip is lossless |
-| `parked` | Stashed and restorable |
-| `approximated` | Close but not identical |
-| `dropped` | Only the loss record remains |
+The difference is the unit of work and the destination, not a winner. Route A operates on a definition in a file and stops at an interchange model. Route B operates on a dashboard in a live estate and continues to a rebuilt experience. Both can be useful; the common mistake is to ask one to do the other's job.
 
-Category tells you what kind of survival you are looking at. `preserved` and `parked` entries are stashed in a `TABLEAU` extension inside the Ossie document, and a round trip can restore them; they are not executable semantics for another consumer. `approximated` entries became something close, and the `detail` field says how close. `dropped` entries exist only in the report. Reading only the number of losses misses this distinction.
+| | Route A — official Apache converter | Route B — Datus Tableau path |
+| --- | --- | --- |
+| Unit of work | a classic Tableau data-source definition | a Tableau Cloud or Server dashboard and its semantic definitions |
+| Input | `.tds`, `.twb`, `.tdsx`, `.twbx` | a live Tableau dashboard or workbook estate and its dependent sources |
+| What you get | Apache Ossie YAML per data source plus a classified loss report | an Ossie-compatible YAML model from the definitions, and the dashboard rebuilt as a Datus report or dashboard |
+| Destination | an open semantic model you can take to another Ossie consumer | Datus, with the report or dashboard built on the model |
+| Where it stops | does not read dashboards or rebuild visuals; unsupported logic is a recorded loss | experimental and read-only to Tableau; some Tableau logic can block a chart or need validation; layout is rebuilt, not serialized |
+| Best fit | exporting or migrating a classic data-source definition | migrating a Tableau dashboard as a working analytics experience into Datus |
 
-Severity tells you how loudly the tool treats it: `info`, `warning` or `error`. `--strict` turns any error-severity loss into exit code 1; `--strict-kinds k1,k2` turns the kinds you list into failures. Either flag works with either command. That lets a pipeline fail on a security loss such as `row_level_security` while allowing a `folder` warning. A run with no recorded losses means nothing was classified; it does not prove the numbers agree.
+A team can use both: convert a classic definition with Route A, then rebuild the dashboard experience with Route B. The artifacts remain distinct. The official converter cannot read a dashboard, and the dashboard path is not the official `.tds`/`.twb` converter. That route converts the dashboard by carrying its metric definitions and semantic model into an Ossie-compatible YAML model and rebuilding the visual artifact as a report or dashboard. If your definitions arrive from another format such as Cube, dbt, Omni or Power BI, the [semantic model import guide](/blog/convert-semantic-models-to-ossie/) covers those routes.
 
-After category and severity, read `name` and `remedy`. A `blend` loss tells you the relationship was defined in a worksheet; a `file_source` loss says the data source has no warehouse table behind it.
+The trade-off is scope, not quality. The file route is narrower, easier to audit and needs no live Tableau estate; it stops at the model. The dashboard route attempts more, so it carries more dependencies: permissions, source availability, worksheet logic and a destination that must render. Choose by how much of the original experience must survive, not by which tool sounds more capable.
 
-## 5. Route A: validate before you trust the result
+An Ossie-compatible model is the durable part of either migration. Dashboards, report layouts and widget configurations are specific to their consumer; moving them again is another project. If the model is solid, a later rebuild has a foundation. If the model is wrong, a faithful-looking dashboard can hide the problem until someone asks a different question.
 
-An exit code says the file was written, not that a metric returns the same number. A conversion is therefore a syntax and semantic candidate, not numerical proof.
+## 5. How to choose and run a small pilot
 
-The **retrieved** expression is the formula the converter read from the Tableau file, kept in the TABLEAU dialect. The **modeled** expression is the warehouse SQL the converter writes from its calculation catalogue for the inferred warehouse; the README describes a metric as carrying a TABLEAU expression plus warehouse SQL when the catalogue can translate the formula. If it cannot, the metric keeps its Tableau form and the report says `sql_untranslated`: downstream tools that need SQL must translate it themselves. A best-effort window SQL can be marked `sql_unreconciled` when live Snowflake values did not match Tableau's table-across addressing; `expression_approximated` marks a function translated to its closest SQL equivalent.
+Choose by the artifact and the output, then test the choice on one object before widening.
 
-The converter does not run your metric on the warehouse and compare it with Tableau. `--warehouse-type {snowflake,bigquery}` overrides connection-class detection, and only those two warehouses are registered. An unregistered connection class is translated as generic ANSI SQL and recorded as `unknown_warehouse`, so check it against the real database. The README says the BigQuery mapping was checked against live BigQuery — a dialect check, not your metric.
+1. **Name the artifact.** A classic `.tds`/`.twb` data-source definition points to Route A. A Tableau Cloud or Server dashboard, with its metric definitions and sources, points to Route B.
+2. **Name the output.** Route A gives you an Apache Ossie model and a loss report. Route B gives you an Ossie-compatible YAML model and a Datus report or dashboard rebuilt on it. If you need only a definition, a dashboard rebuild is extra; if you need the dashboard experience, Route A stops short.
+3. **Pilot on one object.** Pick a small data source or a dashboard with a known answer. For Route A, read the loss report before the model. For Route B, inspect the source coverage and the rebuilt result.
+4. **Validate before widening.** Compare a handful of representative metrics and views with Tableau, then add files, dashboards or teams.
 
-To validate, pick the metrics that matter and evaluate them from the generated model. Compare the same query in Tableau and the destination engine at the same grain, with the same filters, null handling and time zone. Use a business grouping and a filter on a nullable column rather than one total. A row count on the base dataset is a first check, not a substitute for the metric comparison. Record the Tableau query, the Ossie query and the difference beside the loss report.
+A pilot is a decision exercise, not a demonstration. Before widening, record the artifact, the intended output, the validation result and the known losses or blocked charts. That record makes a later go/no-go decision concrete. It also stops a small ambiguity from becoming a portfolio-wide surprise.
 
-## 6. Route A: what survives, in more detail
+A first object should have an owner and a known answer. If no one can state what a dashboard is supposed to calculate, neither route can validate it; fix that before choosing a tool.
 
-With the report understood, the detailed mapping is easier. The converter keeps the table-level semantic definition and leaves worksheet context to the loss report. For other import sources such as Cube, dbt, Omni and Power BI, see the [semantic model import guide](/blog/convert-semantic-models-to-ossie/).
+Route A needs no Datus. Datus, and its DOSI semantic layer, enters with Route B, when the destination is a governed report or dashboard built on an Ossie-compatible model. If your destination is another Ossie consumer and a classic file is what you have, the Apache converter is the smaller and more direct tool.
 
-### Datasets, fields and names
+## 6. Validation before trust
 
-Datasets come from `object-graph` objects in modern files or top-level relations in legacy files, including the inner `.twb` of a `.twbx`. A warehouse table name that differs from the Ossie dataset name is recorded as an `ai_context` synonym. Fields keep type, dimension-or-measure role, time flag, caption as a label and description. Captions and remote column names that differ from the Ossie name become `ai_context.synonyms`, and structured `ai_context` round-trips through `<user:ossie-ai-context>`.
+Both routes produce candidates, not proof. A converted model can parse, an Ossie-compatible model can validate, and a rebuilt dashboard can render, without reproducing the same numbers. Tableau's calculation context, grain, filters and time zones are easy to get subtly wrong.
 
-### Relationships, joins and unions
+A useful test set is deliberately small: one direct aggregate, one grouped metric, one time comparison and one filtered total. Compare the same grain, filter, null rule and time zone. A difference is information: it may point to a grain error, a filter that belongs on the other side of an aggregate, a join that fans out, or a calculation whose context was lost. Record the source query and the destination query next to the result, so a reviewer can repeat the comparison without opening the original dashboard.
 
-Relationships come from `object-graph` equality expressions, including multi-column `AND` joins, and from legacy `join` trees. Cardinality comes from `unique-key` hints. The first distinct key marked for a dataset becomes `primary_key`; later keys stay on `unique_keys`. Only equality joins between table columns are converted. A non-equality relationship is recorded as `relationship`, and an assumed cardinality as `relationship_cardinality`. A union relation becomes a single `UNION [ALL]` dataset; members with differing columns become a NULL-padded `UNION ALL` with `union` approximated, and unknown column metadata keeps only the first member. Custom SQL is supported; with `@named` query parameters it is kept verbatim as `query_parameter`, because those parameters remain unbound.
+Visual checks sit beside the numbers. A rebuilt report or dashboard should be inspected for field labels, default filters, date handling and permissions, not only whether it renders. A screenshot is not a result set. The numbers and the way they can be filtered are the acceptance criteria.
 
-### Aggregate metrics and count columns
-
-Aggregate calculations over physical columns become metrics. A field reference inside the converted expression uses `[dataset].[field]`; a reference to another metric is a bare identifier when the name is legal, and `metric_inlined` records when it is not. Mixed or cross-dataset aggregates are kept, with `sql_untranslated` when warehouse SQL cannot be produced. Number of Records becomes `COUNT(*)`. A single-table row-level calculation becomes a TABLEAU-dialect field.
-
-The count column of each logical table — `[__tableau_internal_object_id__].[<object>]`, shown as `<table> (Count)` — becomes a `COUNT(*)` metric in that dataset's `metrics` for every table. A calculation that only counts that column can therefore reference the dataset-scoped count. Other metrics, including those that reference the count, are model-scoped.
-
-### Metadata, extension stashes and the reverse direction
-
-Metadata without a first-class Ossie field is not automatically lost. Hidden flags, semantic role, default aggregation and format, folder, legacy join type and the named connection are kept as `TABLEAU` `nonportable_extensions`. Unconverted calculations are preserved verbatim in a document-level `TABLEAU` extension; unknown `<datasource>` children are stashed as `unmodeled_xml` and replayed by `to-tds`. That stash is what makes the loss report honest about a two-way tool: a round trip can restore what the Ossie side cannot express, while the loss record keeps the gap visible to every other consumer.
-
-The optional reverse direction writes a logical-layer `.tds` from an Ossie model. `to-tds` requires a string `source` for each dataset; it rejects structured table sources before writing the TDS or its loss report. It writes `<model>.tds` plus `<model>.tds.loss.json`; the TDS contains no credentials. Snowflake and BigQuery are the supported connection types, and no extract is written. The README's command shape is below; bracketed arguments are optional.
-
-```sh
-uv run ossie-tableau to-tds model.ossie.yaml [--warehouse-type snowflake] \
-  --server <account>.snowflakecomputing.com --warehouse WH --database DB --schema SCH [--role ROLE] -o out/
-```
-
-The reverse direction reports its own losses, including `dataset_metric`, `untranslatable_expression`, `relationship_key_synthesized` and `datatype_defaulted`.
-
-## 7. Route A: what becomes a classified loss, in groups
-
-You rarely need the loss catalogue end to end. These groups change a migration decision; begin with the kinds in your file and read their `remedy`.
-
-### LOD and table calculations
-
-`lod` and `table_calc` are classified losses. A whole-formula `{AGG(x)}`, `{FIXED : AGG(x)}` or `TOTAL(AGG(x))` can be emitted as a metric with a window SQL form and a `lod_translated` approximation; `INCLUDE` and `EXCLUDE`, dimensioned `FIXED`, `RUNNING_*`, `RANK` and `LOOKUP` remain losses. A table calculation depends on the worksheet's addressing, which is not part of the data source, so `table_calc` is parked rather than guessed. `RAWSQL` passthrough is a `rawsql` loss; a `RAWSQL_*` call over resolvable columns can become a SNOWFLAKE field with `rawsql_translated`.
-
-Row-level calculations become fields only for single-table, resolvable cases; otherwise they appear as `row_level_calc` or a related reference loss. A formula that references an unconverted calculation is marked `calc_reference` or `unresolved_reference`. These are where "convert the data source" and "reproduce the dashboard" diverge.
-
-### Parameters, security, extracts and sources
-
-Parameters are not modeled. Referenced parameters are kept in a `TABLEAU` extension with a `parameters` warning; a parameter reference in a calculation is a `parameter_ref` loss. `--inline-parameters` substitutes the current value and records `parameter_inlined` as an approximation: the calculation no longer follows parameter changes. Row-level security is an error-severity `row_level_security` loss; enforce it in the warehouse. A data source filter is not applied — Ossie has no filter construct — and is kept as `datasource_filter`; initial SQL is kept as `initial_sql`.
-
-An extract is a cached copy of a warehouse table; the converter writes the live connection and records `extract` as parked metadata. A file source such as Excel or CSV is dropped as `file_source`; load it into a warehouse table and point the data source at it. A published data source is a server-side reference, dropped as `published_datasource`; convert that published source itself. BigQuery wildcard tables and custom SQL with `@param` query parameters are kept verbatim as `wildcard_table` or `query_parameter`: the text survives, but it may not run until you replace the placeholder.
-
-### Approximations and warehouse coverage
-
-Some conversions finish with a warning rather than a gap. Union members with differing columns become a NULL-padded `UNION ALL` (`union`, approximated). A warehouse connection class that is not registered is treated as generic ANSI SQL and recorded as `unknown_warehouse`; `postgres` and `redshift` are the README's examples. An expression translated to the closest function with no exact equivalent carries `expression_approximated`; a best-effort window SQL may carry `sql_unreconciled` when live Snowflake values did not match Tableau's table-across addressing. The remedy text says to check the result.
-
-Data blending is its own kind: `blend`, a dropped warning. Blends are defined in worksheets and link data sources by fields, so the converter reads each source alone. Repeated sources with the same connection and tables are each converted as `duplicate_datasource`; a data source with no tables is a `no_tables` error. For a source of warehouse tables, equality joins, unions and aggregate calculations, the report is short. The more it depends on worksheet context or its environment, the more the report reads like a work plan.
-
-## 8. Route B: the Datus Tableau plugin, end to end
-
-Route B starts from a Tableau Cloud or Server estate, not from a file. There is no `.twb` to point a converter at, and the definitions that matter may depend on a site, a project, permissions and a published data source. The Datus Tableau plugin is an experimental, read-only way to capture that evidence for Datus. It is not the official converter.
-
-Its path has four stages:
-
-1. **Discovery and selection.** It reads sites, projects, workbooks, dashboards, published data sources and Prep flows through the Tableau REST and Metadata APIs. A site is chosen explicitly, and a sync selects a dashboard, a project or (only on request) a whole site.
-2. **A checksummed source bundle.** `sync run` writes a local bundle with manifests, source identity, assets, dependencies, queries and coverage. The manifest records checksums, so a snapshot can be verified later. A partial snapshot is saved and returns exit code 1: something was incomplete, not that every object failed.
-3. **Offline inspection.** `sync inspect --summary` verifies the bundle's manifest and checksums and returns a compact summary. A missing definition, an inaccessible dependency or an unsupported calculation remains visible as a coverage gap.
-4. **Context or preflight.** `context export-dashboard` copies one dashboard's sources into reference SQL context for a Datus project; `plan` derives reviewable SELECT models from a downloaded native Prep flow; `datus tableau rebuild` is a read-only DOSI binding/rebuild preflight. Its `ready_for_metric_validation` result means the proposed bindings passed that check. It does not mean a metric ran, a dashboard was rendered or anything was published.
-
-The plugin is read-only to Tableau: it does not publish, delete content, run a Prep flow or refresh an extract. It needs the Metadata API and native download permissions for complete definitions; without them the bundle records coverage gaps. LOD expressions, table calculations and unknown transforms can block individual charts. A preflight is not proof of numerical equivalence, and a source bundle is evidence, not a finished migration.
-
-So the answer to "Can Datus convert Tableau dashboards to Ossie?" is no, not as an automated dashboard-to-Ossie file conversion. Datus's supported path is source evidence plus a preflight against DOSI; rebuilding a visual dashboard is a separate host workflow. The [Datus Tableau plugin guide](/blog/datus-tableau-plugin/) has the full workflow and command reference.
-
-## 9. Choose a path and widen the migration
-
-Start with one object, not with an estate. Both routes follow the same discipline: read the evidence, validate the result, then widen.
-
-1. **Name the artifact and the outcome.** A classic data-source file means Route A; a Tableau Cloud or Server estate means Route B. Decide whether you need a portable model, Datus context or a rebuild plan.
-2. **Route A: convert one small data source.** Run the converter on one file, read the manifest and loss report, and keep the output directory.
-3. **Route A: validate the metrics that matter.** Compare representative metrics before adding files; then widen from one file to a directory or a format.
-4. **Route B: sync one dashboard or project.** Inspect coverage and checksums before selecting more assets; review permissions and partial coverage as evidence.
-5. **Route B: pick the next use deliberately.** Context export, a Prep plan and a rebuild preflight answer different questions.
-6. **Keep the evidence with the model.** Store the manifest, loss report, coverage and query comparisons together.
-
-The sequence is deliberately narrow: a loss you do not understand on the first data source will be harder to interpret after a directoryful. Widen from one file to a directory, or from one dashboard to a project, only after the first report makes sense; `--strict-kinds` can then gate the batch.
-
-## 10. Where Datus and DOSI fit
-
-Route A does not require Datus. The official converter is open source and produces an Apache Ossie document you can hand to any compatible consumer. Datus becomes relevant when the problem is wider than a file: context from a live Tableau estate, a repeatable snapshot of dashboards and sources, governed metrics in DOSI, or a plan to rebuild dashboards against those metrics. Datus is an open-source data engineering agent; DOSI is its semantic layer engine and reads Apache Ossie models.
-
-The fit is a sequence rather than a substitution. Use Route A to get a portable definition out of a classic file. Use Route B and DOSI when the estate, not the file, is the unit of work. If your only need is the file, the smaller Apache tool is the right one; adding Datus would not make the conversion more complete. Neither tool claims to reproduce every worksheet, and both make the gaps visible.
+For Route A, remember that a Tableau-dialect expression and a generated warehouse SQL expression are different claims: the converter may keep the original and write modeled SQL from its calculation catalogue, and it does not run the metric for you. For Route B, compare the rebuilt report or dashboard with the source views and treat blocked charts or missing definitions as open work. Record the difference and the source query next to the output; widen only when the comparison is boring.
 
 ## Conclusion
 
-The answer to "what survives?" is two-part. A classic Tableau data source can become an Apache Ossie semantic model through the open-source converter, which keeps the structural definition and many aggregate calculations and records the rest as classified losses. A Tableau Cloud or Server dashboard is not an input to that converter; it is an estate that the Datus Tableau plugin can synchronize as evidence, inspect offline, and preflight for a DOSI rebuild. Pick the route by the artifact in front of you, validate before you trust the output, and widen only after the evidence makes sense.
+Two paths, two destinations. Route A is a file-level conversion from a classic Tableau data-source definition to Apache Ossie, with a classified loss report. Route B is Datus's Tableau path: it turns a dashboard's metric definitions and semantic model into an Ossie-compatible YAML model and rebuilds the dashboard as a Datus report or dashboard built on that model. Pick by the artifact and the outcome, and validate both before you rely on the numbers.
 
 ## Frequently asked questions
 
 ### Is the Datus Tableau plugin the same as the official converter?
 
-No. Apache's Tableau classic converter is a file-level, open-source tool that reads `.tds`, `.twb`, `.tdsx` and `.twbx` and writes an `.ossie.yaml` per data source plus a classified loss report. The Datus Tableau plugin is a separate experimental, read-only path for Tableau Cloud or Server: discovery, a checksummed source bundle, offline inspect, context export and a DOSI binding/rebuild preflight. It is not a `.twb` → `.ossie.yaml` converter and does not publish to Tableau.
+No. The official Apache Ossie Converters' Tableau classic converter is a file-level tool for classic `.tds`, `.twb`, `.tdsx` and `.twbx` data-source definitions. It writes Apache Ossie YAML and a classified loss report and does not read or rebuild dashboards. Datus's Tableau path is a solution-level migration: it turns a Tableau dashboard's metric definitions and semantic model into an Ossie-compatible YAML model and rebuilds the dashboard as a Datus report or dashboard. It is not the official file converter.
 
 ### Can Datus convert Tableau dashboards to Apache Ossie?
 
-Not as an automated dashboard-to-Ossie conversion. Datus's supported path is source evidence and a rebuild preflight: synchronize the estate, inspect coverage, export context or check chart-to-metric bindings against DOSI. Dashboard layout, marks and worksheet logic are not turned into an Ossie file. Rebuilding a visual dashboard is a separate workflow, and a `ready_for_metric_validation` preflight is not a rendered or published dashboard or proof of numerical equivalence.
+Yes, with two linked outputs. Datus turns the dashboard's metric definitions and semantic model into an Ossie-compatible YAML model, and it turns the dashboard itself into a Datus report or dashboard built on that model. The Tableau layout is not serialized into an Ossie file; the visual artifact is rebuilt as a Datus artifact. This is a solution-level path through Tableau Cloud or Server, not the official `.tds`/`.twb` file converter. Coverage is experimental, so validate the rebuilt result.
 
-### What does "convert Tableau to Apache Ossie" actually convert?
+### Does the official converter read Tableau dashboards?
 
-It converts a semantic definition: datasets, fields, relationships, metadata and the aggregate calculations that fit an Apache Ossie model. It does not convert a dashboard's layout, marks, actions or worksheet-only logic. A classic `.tds` or `.twb` data source is work for the Apache converter. A Tableau Cloud or Server estate is work for the Datus Tableau plugin's source-evidence and preflight path.
+No. The Apache Tableau classic converter reads classic data-source files and writes an `.ossie.yaml` per data source plus a classified loss report. Worksheets and dashboards are out of scope. It cannot rebuild a dashboard. Use Datus's Tableau path for a Tableau Cloud or Server dashboard and its semantic model.
 
-### Which Tableau files does `ossie-tableau convert` read?
+### Which Tableau files does the official converter read?
 
-It reads the four Tableau classic formats: `.tds` and `.tdsx` for data sources, `.twb` and `.twbx` for workbooks. Packaged files are read in memory with no extraction, and every inner `.twb` or `.tds` is converted. Each data source becomes its own Ossie YAML document, with `manifest.json` and a `.loss.json` per data source. Worksheets and dashboards are out of scope.
+It reads the four classic formats: `.tds` and `.tdsx` for data sources, `.twb` and `.twbx` for workbooks. Packaged files are read in memory, and every inner `.twb` or `.tds` is converted. Each data source becomes its own Ossie YAML document with a matching `.loss.json` report. Worksheets and dashboards are out of scope.
 
-### What happens to my LOD and table calculations?
+### What happens to the Tableau dashboard layout?
 
-They are reported, not silently dropped. `lod` and `table_calc` are classified losses, and the original calculation is stashed in a `TABLEAU` extension. A whole-formula `{AGG(x)}`, `{FIXED : AGG(x)}` or `TOTAL(AGG(x))` may be emitted as a metric with a window SQL form under `lod_translated`; `INCLUDE` and `EXCLUDE`, dimensioned `FIXED`, `RUNNING_*`, `RANK` and `LOOKUP` stay losses. Rebuild them as window or subquery metrics in the destination and compare results at more than one grain.
+The layout is not serialized into an Ossie file. Datus uses the dashboard as the unit of work, turns its metric definitions and semantic model into an Ossie-compatible YAML model, and rebuilds the visual artifact as a Datus report or dashboard. The original Tableau layout informs that rebuild; it does not become marks, layout or worksheet context in an Ossie document. The official Apache converter does not read dashboards at all.
 
-### Is a successful conversion proof that my metrics are correct?
+### Is a successful conversion or rebuild proof that the numbers match?
 
-No. A conversion is a syntactic and semantic candidate, not numerical proof. The converter does not execute the metric or compare its value with Tableau. Warehouse SQL is produced when the calculation catalogue can translate the formula, and approximations are recorded in the loss report rather than silently accepted. Validate representative metrics against the destination engine before relying on the model, and treat `sql_untranslated`, `sql_unreconciled` and `expression_approximated` entries as items to test.
+No. A conversion is a syntax and semantic candidate, and a rebuilt dashboard is a candidate too. Neither proves numerical equivalence with Tableau. Compare representative metrics and views at the same grain, filters, null handling and time zone, and treat blocked charts, missing definitions and recorded losses as open work. Validate before anyone relies on the result.
 
 ## Related articles
 
@@ -282,5 +183,5 @@ No. A conversion is a syntactic and semantic candidate, not numerical proof. The
 - [Convert Semantic Models to Ossie: Cube, dbt and More](/blog/convert-semantic-models-to-ossie/) — the import path for other source formats and how diagnostics steer it.
 - [What Is a Semantic Layer? Definition, Architecture & Example](/blog/what-is-semantic-layer/) — the model, metric and consumer vocabulary this conversion preserves.
 - [Open Semantic Interchange: From OSI to Apache Ossie](/blog/open-semantic-interchange-osi/) — the standard and its history.
-- [The Tableau Semantic Layer](/blog/tableau-semantic-layer/) — the broader Tableau surface this file converter does not model.
+- [The Tableau Semantic Layer](/blog/tableau-semantic-layer/) — the broader Tableau surface this conversion maps.
 - [The Datus Tableau Plugin](/blog/datus-tableau-plugin/) — Tableau Server synchronization and DOSI-based dashboard rebuilding.
