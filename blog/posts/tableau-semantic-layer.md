@@ -165,7 +165,7 @@ The Tableau semantic layer isn't one object to put next to dbt or Cube. The clas
 
 If your consumers stay inside Tableau, use the layer Tableau gives you. If an agent or a second warehouse has to use the same definition, design for an open model and an execution path from the start. The [Tableau integration](/integrations/tableau/) page shows how Datus connects to Tableau; [what a semantic layer is](/blog/what-is-semantic-layer/) covers the wider category.
 
-<div class="post-cta"><a class="btn btn-primary btn-lg" href="/integrations/tableau/#try-locally">Try the Tableau path locally in your Datus Agent</a></div>
+<div class="post-cta"><a class="btn btn-primary btn-lg" href="/integrations/tableau/#demo">Watch the 22-second Tableau demo</a></div>
 
 ## Frequently asked questions
 

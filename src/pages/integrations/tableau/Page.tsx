@@ -20,7 +20,6 @@ import "./style.css";
 
 const README =
   "https://github.com/Datus-ai/Datus-Plugins/blob/main/datus-tableau-plugin/README.md";
-const QUICKSTART = "https://docs.datus.ai/latest/getting_started/Quickstart/";
 
 function keyboardTab(
   event: KeyboardEvent<HTMLButtonElement>,
@@ -238,49 +237,46 @@ function RelatedWorkflows() {
   );
 }
 
-function Setup() {
-  const t = useT(TABLEAU_CONTENT).setup;
+function Demo() {
+  const t = useT(TABLEAU_CONTENT).demo;
 
   return (
-    <section className="tb-section tb-band" id="try-locally">
-      <div className="container tb-setup">
+    <section className="tb-section" id="demo">
+      <div className="container">
         <div className="tb-section-heading">
           <span className="eyebrow">{t.eyebrow}</span>
           <h2>{t.title}</h2>
-          <a className="tb-link" href={README} target="_blank" rel="noopener noreferrer">
-            {t.link}
-            <ArrowUpRight size={16} />
-          </a>
-        </div>
-        <div>
           <p>{t.lead}</p>
-          <ol>
-            {t.steps.map((step) => (
-              <li key={step}>{step}</li>
+        </div>
+        <div className="tb-demo-grid">
+          <figure className="tb-demo-media">
+            <video
+              controls
+              playsInline
+              preload="metadata"
+              poster={t.poster}
+              width={1280}
+              height={720}
+              aria-label={t.videoTitle}
+            >
+              <source src={t.video} type="video/mp4" />
+              {t.videoFallback}
+            </video>
+            <figcaption>{t.videoCaption}</figcaption>
+          </figure>
+          <ol className="tb-demo-steps">
+            {t.steps.map((step, index) => (
+              <li key={step.title}>
+                <span className="tb-demo-num">0{index + 1}</span>
+                <div>
+                  <h3>{step.title}</h3>
+                  <p>{step.body}</p>
+                </div>
+              </li>
             ))}
           </ol>
-          <div className="tb-code-window">
-            <div className="tb-window-head">
-              <span>Terminal</span>
-              <Braces size={16} />
-            </div>
-            <pre tabIndex={0}>{t.code}</pre>
-          </div>
-          <div className="tb-try-prompt">
-            <h3>{t.promptLabel}</h3>
-            <p>{t.prompt}</p>
-          </div>
-          <p className="tb-note">{t.note}</p>
-          <a
-            className="tb-link tb-quickstart-link"
-            href={QUICKSTART}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {t.quickstartLabel}
-            <ArrowUpRight size={16} />
-          </a>
         </div>
+        <p className="tb-note">{t.note}</p>
       </div>
     </section>
   );
@@ -310,7 +306,7 @@ export default function TableauPage() {
           <h1>{t.title}</h1>
           <p>{t.lead}</p>
           <div className="tb-actions">
-            <a className="btn btn-primary btn-lg" href="#try-locally">
+            <a className="btn btn-primary btn-lg" href="#demo">
               {t.primary}
               <ArrowRight size={17} />
             </a>
@@ -327,11 +323,11 @@ export default function TableauPage() {
         </div>
         <SourceFlow />
       </section>
+      <Demo />
       <Workflow />
       <Evidence />
       <Limits />
       <RelatedWorkflows />
-      <Setup />
       <FAQ
         items={t.faqs}
         heading={t.faqTitle}

@@ -65,6 +65,10 @@ Here's the short version:
 3. Rebuild the dashboard as a Datus report or dashboard on that model.
 4. Validate the numbers and the views against Tableau.
 
+The Datus Studio November 2026 release shows that sequence in motion. In this 22-second excerpt, a Jaffle Shop Tableau dashboard becomes a Datus dashboard in one click, answers “Which store led net sales?” in chat, turns into a Weekly Store Brief report draft, and is published for the team.
+
+<figure><video controls playsinline preload="metadata" poster="/images/datus-tableau-plugin/tableau-plugin-demo-poster.jpg" style="width:100%;height:auto;aspect-ratio:16/9;border-radius:8px" aria-label="Tableau dashboard demo: convert to Datus in one click, explore in chat, preview a report draft, and publish it."><source src="/images/datus-tableau-plugin/tableau-plugin-demo.mp4" type="video/mp4">Your browser cannot play this video.</video><figcaption>Figure 2. Excerpt from the Datus Studio November 2026 release (source 00:07–00:29). A Jaffle Shop Tableau dashboard moves through Datus: the converted model, a chat question, a Weekly Store Brief report draft, and publishing. Real migrations still need validation.</figcaption></figure>
+
 Each step leaves you something you can check: the source read, the model, the rebuilt report or dashboard, and a comparison record. Don't skip the last one. A clean-looking rebuild proves nothing on its own.
 
 **Read the dashboard and its definitions.** The plugin connects to Tableau Cloud or Server and targets a site, project, or dashboard you choose. It reads the dashboard along with its metric definitions, data sources, and semantic model — including the fields and calculations the view depends on, and the relationships that give those fields meaning. It doesn't crawl the whole estate by default. The read is read-only, and anything it can't reach — a missing permission, an unavailable definition — stays visible as a gap. That matters: a gap in the reading isn't proof the dependency doesn't exist.
@@ -122,7 +126,7 @@ Here's the whole thing in one sentence: Datus's Tableau path takes the definitio
 
 Can Datus convert a Tableau dashboard to Ossie? Yes, if you mean those two linked outputs. No, if you expect the layout to turn into YAML. And keep the limits in view: the path is experimental, Tableau stays read-only, and validation is part of the job. Get those straight and you end up with the durable piece — a governed semantic model — plus a report or dashboard your team can actually use.
 
-<div class="post-cta"><a class="btn btn-primary btn-lg" href="/integrations/tableau/#try-locally">Try the Tableau path locally in your Datus Agent</a></div>
+<div class="post-cta"><a class="btn btn-primary btn-lg" href="/integrations/tableau/#demo">Watch the 22-second Tableau demo</a></div>
 
 ## Frequently asked questions
 

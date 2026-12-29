@@ -5,7 +5,7 @@ const en = {
   "status": "Experimental · Read-only to Tableau",
   "title": "Tableau Source Sync for Datus Agents",
   "lead": "Bring Tableau Cloud or Tableau Server dashboard sources, workbooks and published data sources into Datus as reviewable evidence. The experimental plugin snapshots definitions, source SQL, lineage and coverage into a checksummed bundle, then supports offline inspection and a read-only DOSI binding preflight. It does not publish to Tableau, refresh extracts or prove numerical equivalence.",
-  "primary": "Try it locally in your agent",
+  "primary": "Watch the 22-second demo",
   "secondary": "Read the plugin README",
   "heroNodes": [
     "Tableau Cloud / Server dashboards, workbooks + published data sources",
@@ -117,21 +117,38 @@ const en = {
       }
     ]
   },
-  "setup": {
-    "eyebrow": "Try it locally",
-    "title": "Run the Tableau path in your own Datus Agent.",
-    "lead": "There is no hosted one-click Tableau sandbox. The shortest supported trial is local: install Datus Agent, add the experimental plugin, connect a Tableau profile, then give your agent one real dashboard to convert.",
+  "demo": {
+    "eyebrow": "See it work",
+    "title": "A Tableau dashboard, rebuilt and put to work in Datus.",
+    "lead": "This 22-second clip from the Datus Studio November 2026 release follows a Jaffle Shop Tableau dashboard through the whole path: convert it, ask a question in chat, preview a report, and publish it to the team.",
+    "video": "/images/datus-tableau-plugin/tableau-plugin-demo.mp4",
+    "poster": "/images/datus-tableau-plugin/tableau-plugin-demo-poster.jpg",
+    "videoTitle": "Tableau dashboard demo from the Datus Studio November 2026 release: convert to Datus in one click, explore in chat, preview the report draft, then publish it.",
+    "videoCaption": "Excerpt from the Datus Studio November 2026 release (source 00:07–00:29; English interface). The same Tableau source feeds the converted model, the chat answer, and the report draft that gets published.",
+    "videoFallback": "Your browser cannot play this video.",
     "steps": [
-      "Install Datus Agent with the official one-line installer (Python 3.12+). Then clone Datus-Plugins and install the Tableau plugin from its datus-tableau-plugin folder.",
-      "Configure a Tableau Cloud or Server profile from the plugin README, including the site and read permissions. Keep the Tableau token in environment variables, not in the prompt.",
-      "Open Datus Agent in the project and paste the prompt below. It turns the dashboard's metric definitions and semantic model into an Ossie-compatible YAML model, rebuilds the dashboard as a Datus report or dashboard, and shows coverage gaps before validation."
+      {
+        "title": "Start on the Tableau dashboard",
+        "body": "The demo opens on the Jaffle Shop dashboard in Tableau: sales, orders, store and customer views. That is the source the plugin reads — the dashboard together with the metric definitions and semantic model behind it."
+      },
+      {
+        "title": "Convert to Datus in one click",
+        "body": "The converted Datus dashboard shows the same business view on a reusable semantic model. The layout is rebuilt in Datus; the model holds the definitions the report will use."
+      },
+      {
+        "title": "Ask it in chat",
+        "body": "A simple question — “Which store led net sales?” Datus answers from the converted model instead of pulling a number from a single chart."
+      },
+      {
+        "title": "Preview the report draft",
+        "body": "The result becomes a Weekly Store Brief draft: net sales, orders, daily trends and net sales by store. You can check the numbers and the visual before it goes out."
+      },
+      {
+        "title": "Publish for the team",
+        "body": "The last step publishes the report from its draft. The report and its metrics can then be reused, shared, and scheduled."
+      }
     ],
-    "code": "curl -fsSL https://raw.githubusercontent.com/datus-ai/datus-agent/main/install.sh | sh\ngit clone --depth 1 https://github.com/Datus-ai/Datus-Plugins.git\ncd Datus-Plugins\ndatus plugin install src:./datus-tableau-plugin",
-    "promptLabel": "Paste into Datus Agent:",
-    "prompt": "Read this Tableau dashboard: <dashboard URL>. Turn its metric definitions and semantic model into an Ossie-compatible YAML model in this project. Rebuild the dashboard as a Datus report or dashboard on that model. Show me coverage gaps and blocked charts first. After the rebuild, validate representative numbers and views against Tableau.",
-    "note": "You need read access to a Tableau Cloud or Server site and its definitions. This path is experimental. Setup happens in your terminal; the conversion runs in your own Datus Agent, not a hosted demo.",
-    "link": "Setup and profile reference in the README",
-    "quickstartLabel": "Install Datus Agent: official quickstart"
+    "note": "Demo excerpt from Datus Studio · November 2026, EXPLORE → BUILD. It is the happy path on a sample dashboard; a real migration still needs coverage review and number validation against your own Tableau Server."
   },
   "faqTitle": "Tableau integration questions",
   "faqs": [
@@ -185,7 +202,7 @@ export const TABLEAU_CONTENT: Record<Locale, typeof en> = { en, zh: {
   "status": "实验性 · 对 Tableau 只读",
   "title": "为 Datus Agent 同步 Tableau 源定义",
   "lead": "将 Tableau Cloud 或 Tableau Server 的看板来源、工作簿与已发布数据源带入 Datus，作为可审核的依据。实验性插件会把定义、源 SQL、血缘与覆盖情况快照为带校验和的源包，并支持离线检查与只读的 DOSI 绑定预检。它不会向 Tableau 发布内容、刷新提取或证明数值等价。",
-  "primary": "在自己的 Agent 里本地试用",
+  "primary": "看 22 秒演示",
   "secondary": "查看插件 README",
   "heroNodes": [
     "Tableau Cloud / Server 看板、工作簿 + 已发布数据源",
@@ -297,21 +314,38 @@ export const TABLEAU_CONTENT: Record<Locale, typeof en> = { en, zh: {
       }
     ]
   },
-  "setup": {
-    "eyebrow": "本地试用",
-    "title": "在自己的 Datus Agent 里走一遍 Tableau 路径。",
-    "lead": "目前没有托管的一键 Tableau 演示。最短的试用路径在本地：安装 Datus Agent，加入实验性插件，配置 Tableau profile，再把一张真实仪表板交给 Agent 转换。",
+  "demo": {
+    "eyebrow": "看它实际跑一遍",
+    "title": "一张 Tableau 仪表板，在 Datus 里被重建，也用了起来。",
+    "lead": "这段 22 秒的视频来自 Datus Studio 2026 年 11 月发布：跟着一张 Jaffle Shop Tableau 仪表板走完整条路径——转换、在对话里提问、预览报告，再发布给团队。",
+    "video": "/images/datus-tableau-plugin/tableau-plugin-demo.mp4",
+    "poster": "/images/datus-tableau-plugin/tableau-plugin-demo-poster.jpg",
+    "videoTitle": "Datus Studio 2026 年 11 月发布视频中的 Tableau 仪表板演示：一键转换到 Datus，在对话里探索，预览报告草稿，然后发布。",
+    "videoCaption": "节选自 Datus Studio 2026 年 11 月发布视频（源视频 00:07–00:29；英文界面）。同一个 Tableau 来源支撑转换后的模型、对话答案和最终发布的报告草稿。",
+    "videoFallback": "你的浏览器无法播放这段视频。",
     "steps": [
-      "用官方一行安装脚本安装 Datus Agent（需要 Python 3.12+），然后克隆 Datus-Plugins，从 datus-tableau-plugin 目录安装 Tableau 插件。",
-      "按插件 README 配置 Tableau Cloud 或 Server 的 profile，包括站点与读取权限。Tableau token 放在环境变量里，不要写进 prompt。",
-      "在项目里打开 Datus Agent，粘贴下方 prompt。它会将仪表板的指标定义与语义模型转为 Ossie 兼容的 YAML 模型，把仪表板重建为 Datus 报告或仪表板，并在验证前显示覆盖缺口。"
+      {
+        "title": "从 Tableau 仪表板开始",
+        "body": "演示从 Tableau 里的 Jaffle Shop 仪表板开始：销售、订单、门店和客户视图。插件读的就是这个来源——仪表板本身，以及背后的指标定义和语义模型。"
+      },
+      {
+        "title": "一键转换到 Datus",
+        "body": "转换后的 Datus 仪表板用同一个业务视角，跑在可复用的语义模型上。布局在 Datus 里重建；模型里放的是报告之后要用的定义。"
+      },
+      {
+        "title": "在对话里追问",
+        "body": "问题很直接——“哪家门店的净销售额最高？” Datus 从转换后的模型回答，而不是从单张图里抠一个数。"
+      },
+      {
+        "title": "预览报告草稿",
+        "body": "结果变成一份 Weekly Store Brief 草稿：净销售额、订单数、每日趋势和按门店的净销售额。发布前你可以先核对数字和视图。"
+      },
+      {
+        "title": "发布给团队",
+        "body": "最后一步把报告从草稿发布出来。报告和其中的指标之后都可以继续复用、分享，并按计划发送。"
+      }
     ],
-    "code": "curl -fsSL https://raw.githubusercontent.com/datus-ai/datus-agent/main/install.sh | sh\ngit clone --depth 1 https://github.com/Datus-ai/Datus-Plugins.git\ncd Datus-Plugins\ndatus plugin install src:./datus-tableau-plugin",
-    "promptLabel": "粘贴到 Datus Agent：",
-    "prompt": "读取这张 Tableau 仪表板：<dashboard URL>。把它在仪表板中的指标定义与语义模型转为这个项目里的 Ossie 兼容 YAML 模型。基于该模型，把仪表板重建为 Datus 报告或仪表板。先展示覆盖缺口和被阻断的图表。重建后，用 Tableau 对照验证有代表性的数字与视图。",
-    "note": "你需要对 Tableau Cloud 或 Server 站点和其中的定义有读权限。这条路径仍是实验性的。安装在本机终端完成；转换运行在你自己的 Datus Agent 中，而不是托管演示。",
-    "link": "查看 README 中的配置说明",
-    "quickstartLabel": "安装 Datus Agent：官方快速开始"
+    "note": "演示节选自 Datus Studio · 2026 年 11 月，EXPLORE → BUILD。这是样板仪表板上的顺利路径；真实迁移仍要检查覆盖情况，并对照你自己的 Tableau Server 验证数字。"
   },
   "faqTitle": "Tableau 集成常见问题",
   "faqs": [

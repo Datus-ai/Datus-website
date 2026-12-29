@@ -151,7 +151,7 @@ For Route A, remember that a TABLEAU-dialect expression and a generated warehous
 
 Two paths, two destinations. Route A is a file-level conversion from a classic Tableau data-source definition to Apache Ossie, with a classified loss report. Route B is Datus's Tableau path: it turns a dashboard's metric definitions and semantic model into an Ossie-compatible YAML model, then rebuilds the dashboard as a Datus report or dashboard on that model. Pick by the artifact and the outcome, and validate both before you rely on the numbers.
 
-<div class="post-cta"><a class="btn btn-primary btn-lg" href="/integrations/tableau/#try-locally">Try the Tableau path locally in your Datus Agent</a></div>
+<div class="post-cta"><a class="btn btn-primary btn-lg" href="/integrations/tableau/#demo">Watch the 22-second Tableau demo</a></div>
 
 ## Frequently asked questions
 

@@ -36,6 +36,10 @@ heroImageAlt: "编辑插图：Tableau 仪表板卡片流经 Datus Tableau 路径
 3. 在这个模型上，把仪表板重建成 Datus 报告或仪表板。
 4. 拿重建结果和 Tableau 对数字、对视图。
 
+Datus Studio 2026 年 11 月的发布视频把这条路径实际跑了一遍。下面这段 22 秒的节选里，一张 Jaffle Shop Tableau 仪表板一键变成 Datus 仪表板，在对话里回答“哪家门店的净销售额最高？”，再变成一份 Weekly Store Brief 报告草稿，最后发布给团队。
+
+<figure><video controls playsinline preload="metadata" poster="/images/datus-tableau-plugin/tableau-plugin-demo-poster.jpg" style="width:100%;height:auto;aspect-ratio:16/9;border-radius:8px" aria-label="Tableau 仪表板演示：一键转换到 Datus，在对话里探索，预览报告草稿，然后发布。"><source src="/images/datus-tableau-plugin/tableau-plugin-demo.mp4" type="video/mp4">你的浏览器无法播放这段视频。</video><figcaption>图 2. 节选自 Datus Studio 2026 年 11 月发布视频（源视频 00:07–00:29）。一张 Jaffle Shop Tableau 仪表板走完 Datus 流程：转换后的模型、对话提问、Weekly Store Brief 报告草稿，然后发布。真实迁移仍需验证。</figcaption></figure>
+
 每一步都会留下可检查的东西：读到的来源、模型、重建后的报告或仪表板，以及一份比较记录。最后一步别省。一个看起来干净的重建结果，本身证明不了什么。
 
 **读取仪表板及其定义。** 插件连到 Tableau Cloud 或 Server，定位你选定的站点、项目或仪表板。它读的不只是图表，还包括背后的指标定义、数据源和语义模型——视图依赖的字段和计算，以及给这些字段赋予含义的关系。默认不会扫整个资产库。读取过程对 Tableau 只读；读不到的东西——少权限、拿不到定义——会作为缺口留在那里。别把“没读到”当成“依赖不存在”，这两回事。
@@ -93,7 +97,7 @@ heroImageAlt: "编辑插图：Tableau 仪表板卡片流经 Datus Tableau 路径
 
 Datus 能把 Tableau 仪表板转成 Ossie 吗？如果你说的是这两个绑定的输出，答案是能。如果你期待布局直接变成 YAML，那答案是不能。也要记住边界：这条路径还是实验性的，Tableau 始终只读，验证不能跳过。把这几件事说清楚，你最后拿到的是耐用的一层——一个受治理的语义模型——加上一个团队真能用的报告或仪表板。
 
-<div class="post-cta"><a class="btn btn-primary btn-lg" href="/zh/integrations/tableau/#try-locally">在自己的 Datus Agent 里本地试用这条路径</a></div>
+<div class="post-cta"><a class="btn btn-primary btn-lg" href="/zh/integrations/tableau/#demo">看 22 秒 Tableau 演示</a></div>
 
 ## 常见问题
 
