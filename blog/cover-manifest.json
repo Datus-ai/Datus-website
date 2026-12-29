@@ -570,5 +570,9 @@
   "semantic-model-validation": {
     "image": "/images/semantic-model-validation/cover-generated.webp",
     "source": "reused"
+  },
+  "semantic-layer-query-planner": {
+    "image": "/images/semantic-layer-query-planner/cover-generated.webp",
+    "source": "reused"
   }
 }

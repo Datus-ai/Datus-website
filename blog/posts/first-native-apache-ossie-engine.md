@@ -227,3 +227,4 @@ MetricFlow excels when dbt is your authoring and governance system. Ossie enters
 - [Introducing Dosi](/blog/introducing-dosi/) — the product overview of the engine.
 - [Apache Ossie / OSI vs dbt MetricFlow](/blog/osi-vs-dbt-metricflow/) — where Ossie ends and MetricFlow begins.
 - [What is a semantic layer?](/blog/what-is-semantic-layer/) — the category context.
+- [Semantic layer query planner](/blog/semantic-layer-query-planner/) — how Dosi 0.2.3 writes warehouse-native SQL.
