@@ -18,8 +18,8 @@ const EN: FaqItem[] = [
     a: "Yes. Keep dbt as the source for your metric definitions. For a Datus Agent workflow, convert a compiled semantic manifest to Apache Ossie, review the mapping, then compare DOSI results with MetricFlow. Repeat the check when the model changes.",
   },
   {
-    q: "Which BI platforms are supported for Dashboard Copilot?",
-    a: "Apache Superset is supported today. Datus reads a dashboard, extracts every chart's SQL, builds a semantic model and emits two subagents — GenSQL for querying and GenReport for attribution and root-cause. Tableau, PowerBI and Looker adapters are on the roadmap.",
+    q: "Which BI platforms does Datus work with?",
+    a: "Apache Superset is supported today through its BI plugin. The Tableau plugin is experimental: it syncs Tableau Cloud or Server dashboard sources, workbooks and published data sources into checksummed source bundles with source SQL, lineage and coverage; it is read-only to Tableau. PowerBI and Looker adapters are on the roadmap.",
   },
   {
     q: "What's the difference between MCP Client and MCP Server?",
@@ -41,8 +41,8 @@ const ZH: FaqItem[] = [
     a: "可以。继续在 dbt 中维护指标定义。要在 Datus Agent 中使用这些指标，先把编译后的语义文件转换为 Apache Ossie，审阅映射，再核对 DOSI 和 MetricFlow 的结果。更新模型后需要重新验证。",
   },
   {
-    q: "Dashboard Copilot 支持哪些 BI 平台？",
-    a: "目前支持 Apache Superset。Datus 会读取一个看板，抽取每张图表的 SQL，构建语义模型，并产出两个子代理——GenSQL 负责查询，GenReport 负责归因与根因分析。Tableau、PowerBI 和 Looker 的适配器已在规划中。",
+    q: "Datus 支持哪些 BI 平台？",
+    a: "目前通过 BI 插件支持 Apache Superset。Tableau 插件处于实验阶段：它可将 Tableau Cloud 或 Server 的看板来源、工作簿和已发布数据源同步为带校验和的源包，包含源 SQL、血缘与覆盖信息；它对 Tableau 只读。PowerBI 和 Looker 适配器仍在规划中。",
   },
   {
     q: "MCP Client 和 MCP Server 有什么区别？",

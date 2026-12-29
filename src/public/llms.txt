@@ -84,3 +84,6 @@ This file is a navigation and product-summary aid. Product pages and documentati
 
 ## Apache Superset integration
 - [Superset AI Agent integration](https://datus.ai/integrations/superset/): Selected dashboard SQL becomes Reference SQL and semantic metrics; distinguishes Superset authoring, Datus snapshot reports, and Datus live-query dashboards.
+
+## Tableau integration
+- [Tableau source sync plugin](https://datus.ai/integrations/tableau/): Experimental, read-only sync of Tableau Cloud/Server dashboards, workbooks and published data sources into checksummed source bundles with SQL, lineage and coverage; offline inspection and DOSI binding preflight.

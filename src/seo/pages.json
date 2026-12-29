@@ -363,6 +363,16 @@
     "favicon": "/brand-mark.svg"
   },
   {
+    "path": "/integrations/tableau/",
+    "entry": "/src/pages/integrations/tableau/main.tsx",
+    "title": "Tableau Source Sync Plugin for Datus Agents (Experimental) | Datus",
+    "description": "Use the experimental, read-only Tableau plugin to sync Tableau Cloud or Server dashboard sources, workbooks and published data sources into checksummed bundles with SQL, lineage and coverage. Inspect offline and preflight DOSI bindings before conversion.",
+    "image": "https://datus.ai/og/integrations-1200x630.png",
+    "imageAlt": "Datus + Tableau experimental source sync — source SQL, lineage and coverage",
+    "author": false,
+    "favicon": "/brand-mark.svg"
+  },
+  {
     "path": "/models/claude/",
     "entry": "/src/pages/models/claude/main.tsx",
     "title": "Claude for Business Data Analysis | Datus",

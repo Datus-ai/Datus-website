@@ -332,10 +332,31 @@ body {
   gap: 12px;
   padding: 16px;
 }
+.nav-dd__menu--three-col {
+  /* Integrations only: three groups; nudge left so the wide menu stays on-screen. */
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: 900px;
+  max-width: calc(100vw - 48px);
+  left: -140px;
+}
 .nav-dd__group { min-width: 0; }
 .nav-dd__group + .nav-dd__group { border-left: 1px solid var(--line); padding-left: 12px; }
 .nav-dd__group-label { padding: 6px 12px 10px; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-muted); }
 .mobile-nav__group + .mobile-nav__group { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+.nav-dd__footer-links {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+.nav-dd__footer-links .nav-dd__item { padding: 8px 12px; }
+.mobile-nav__footer {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
 .site-nav__mobile .nav-dd__group-label { padding-inline: 0; }
 .nav-dd__item {
   display: block;

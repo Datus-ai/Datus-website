@@ -65,6 +65,7 @@ const Footer = ({ logoSrc = "/logo_dark.svg" }: { logoSrc?: string }) => {
               <li><a href={l("/databases/bigquery/")}>BigQuery</a></li>
               <li><a href={l("/databases/duckdb/")}>DuckDB</a></li>
               <li><a href={l("/integrations/superset/")}>{p.superset}</a></li>
+              <li><a href={l("/integrations/tableau/")}>{p.tableau}</a></li>
               <li><a href={l("/databases/")}>{t.allDatabases}</a></li>
               <li><a href={l("/integrations/")}>{p.allIntegrations}</a></li>
             </ul>

@@ -212,6 +212,12 @@ export const ZH_PAGE_META: Record<string, PageMeta> = {
     ogTitle: "Apache Superset AI Agent 集成 | Datus",
     ogDescription: "从已有 BI 知识到可复用指标、分析 Agent 与 Datus 报告和看板。",
   },
+  "/integrations/tableau/": {
+    title: "Tableau 源同步插件：实验性接入 Datus Agent | Datus",
+    description: "使用实验性、只读的 Tableau 插件，将 Tableau Cloud 或 Server 的看板来源、工作簿和已发布数据源同步为带校验和的源包，查看源 SQL、血缘与覆盖，并离线检查与预检 DOSI 绑定。",
+    ogTitle: "Tableau 源同步插件：实验性接入 Datus Agent | Datus",
+    ogDescription: "同步 Tableau 源定义、SQL 与 Prep 依赖为可审核的源包；插件对 Tableau 只读，不证明数值等价。",
+  },
   "/integrations/": {
     title: "集成 — Datus 接入你现有的数据栈",
     description:
