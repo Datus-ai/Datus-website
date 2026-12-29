@@ -57,6 +57,7 @@ Take that test into the review. Ask each owner which month they expect to change
 
 ## Related articles
 
+- [How an AI agent chooses between two net sales metrics](/blog/how-ai-agents-choose-metrics/)
 - [When agent memory conflicts with approved metrics](/blog/agent-memory-approved-metrics/)
 - [From SQL to business metrics](/blog/sql-to-business-metrics/)
 - [A reproducible DOSI semantic layer example](/blog/dosi-semantic-layer-northstar-example/)

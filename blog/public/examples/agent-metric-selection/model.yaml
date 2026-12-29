@@ -1,0 +1,33 @@
+version: "0.3.0.dev0"
+name: month_end_refund
+description: Two reporting calendars over the same signed EUR payment and refund events.
+datasets:
+  - name: by_order
+    source: main.ledger
+    primary_key: [event_id]
+    fields:
+      - name: event_id
+        expression: { sql: event_id }
+      - name: reporting_date
+        expression: { sql: order_date }
+        dimension: { is_time: true }
+    metrics:
+      - name: net_sales
+        description: Net EUR assigned to the original order date, including subsequent refunds known at the time of reporting.
+        expression: { sql: SUM(source.signed_eur) }
+  - name: by_activity
+    source: main.ledger
+    primary_key: [event_id]
+    fields:
+      - name: event_id
+        expression: { sql: event_id }
+      - name: reporting_date
+        expression: { sql: event_date }
+        dimension: { is_time: true }
+    metrics:
+      - name: net_sales
+        description: Net EUR assigned to the date each payment or refund was recorded.
+        expression: { sql: SUM(source.signed_eur) }
+      - name: refunds_issued
+        description: Positive amount refunded in EUR, grouped by refund event date.
+        expression: { sql: "SUM(CASE WHEN source.event_type = 'refund' THEN -source.signed_eur ELSE 0 END)" }

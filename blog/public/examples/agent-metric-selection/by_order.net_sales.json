@@ -1,0 +1,18 @@
+{
+  "dialect": "duckdb",
+  "sql": "SELECT\n  CAST(DATE_TRUNC('MONTH', by_order.order_date) AS DATE) AS \"reporting_date__month\",\n  SUM(by_order.signed_eur) AS \"net_sales\"\nFROM main.ledger AS by_order\nGROUP BY\n  DATE_TRUNC('MONTH', by_order.order_date)\nORDER BY\n  DATE_TRUNC('MONTH', by_order.order_date) NULLS LAST",
+  "outputs": [
+    {
+      "column": "net_sales",
+      "metric": "by_order.net_sales"
+    }
+  ],
+  "bindings": [],
+  "warnings": [],
+  "rows": [
+    {
+      "reporting_date__month": "2026-03-01",
+      "net_sales": 80
+    }
+  ]
+}

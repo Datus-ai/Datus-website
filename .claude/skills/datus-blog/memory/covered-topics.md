@@ -1325,3 +1325,10 @@ land on the new article by design.
 - Type: Tutorial. PR: https://github.com/Datus-ai/Datus-website/pull/242 — draft.
 - Scope: Dosi 0.2.3 workload check; four verdicts, generated YAML, equivalence fields, --execute and --facts, reader limits, migration workflow.
 - Validation: blog check 14 pass / 0 warn / 0 fail; build, prerender, blog build, SEO and browser checks passed. Reciprocal link from sql-was-never-the-hard-part.
+
+### how-ai-agents-choose-metrics
+- Title: How Does an AI Agent Know Which Metric to Use?
+- Article: /blog/how-ai-agents-choose-metrics/
+- Category: Semantic Layer. Date: 2026-12-29.
+- Scope: Metric selection at query time, contrasting order-month and activity-month net sales with a cross-month refund.
+- Example: DuckDB ledger, model, executed DOSI SQL, monthly results and a reproducible check.
