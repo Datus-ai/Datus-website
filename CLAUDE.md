@@ -348,3 +348,7 @@ Every **new** blog article must ship its own visuals. This is a publication requ
 - **Both locales ship the same visual argument.** Keep the figure positions and meaning aligned; use localized labels and captions. Use desktop/mobile variants with `<picture>` when needed.
 - Verify covers and figures in the rendered article, listing card, desktop and mobile. Check text is readable, nothing clips, alt text describes what is shown, and images resolve from `/images/<slug>/…` (not `/blog/images/…`).
 - Materially refreshed articles replace stale or generic covers with a fresh article-specific image unless the operator explicitly says to keep the existing cover.
+
+# 14. Blog heading style
+
+Do not put numbers in front of article headings. Use descriptive `##` and `###` headings without prefixes such as `1.`, `2.`, or `2.1`. The site navigation and typography already carry the structure; numeric prefixes are harder to scan and become wrong when a section moves. This applies to new posts and content refreshes. Numbered lists inside a section are still fine. **Keep heading anchors:** removing a visible number is not permission to remove the heading anchor link or change an existing anchor ID. When editing an existing article, preserve its old IDs with explicit anchor targets if the generated slug would change; the table of contents and direct links must keep working.

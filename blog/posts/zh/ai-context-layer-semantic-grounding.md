@@ -44,17 +44,23 @@ head:
 
 **AI 上下文层**是数据与 AI Agent 之间有治理的一层。它把已批准的指标和维度定义、可用的关联、当前调用者能看的行，以及理解答案所需的业务上下文交给 Agent。它要做的不是“根据这些表自由写 SQL”，而是“选出正确的受治理对象，编译，按策略执行，再把答案和依据一起带回来”。
 
-## 1. 原始 text-to-SQL 为什么会在企业 AI 中失败
+<div id="1.-why-raw-text-to-sql-fails-in-enterprise-ai" class="legacy-heading-anchor" aria-hidden="true"></div>
+
+## 原始 text-to-SQL 为什么会在企业 AI 中失败
 
 原始 text-to-SQL 是问题到数字之间最短的路。Agent 拿到提示词和物理元数据——表、列、类型、键——自己写 SQL、跑查询。做 demo 时，它往往看起来很聪明。到了生产环境，面前是一大堆表、同一指标的几种说得通的算法，以及一个自信错误答案带来的真实后果。
 
 核心问题很简单：表结构告诉你数据怎么存，不告诉你数据是什么意思。列名和类型不会说明财务批准了哪种收入定义，哪些客户算活跃 logo，或这个用户该套哪条地区过滤条件。模型可以把整张 schema 背下来，仍然漏掉所有让数字可信的业务决定。
 
-### 1.1 模型怎么替你补上规则
+<div id="1.1-when-the-model-fills-in-the-rules" class="legacy-heading-anchor" aria-hidden="true"></div>
+
+### 模型怎么替你补上规则
 
 没有一个可信的来源来回答这些问题，模型就会在每次请求里自己补。它挑一张表、拼一个公式、猜一条关联、编一个范围。同一个提示词跑两次，可能得到不同的 SQL；两个人用稍微不同的说法问同一个问题，可能拿到回答两个不同问题的数字。这就是我们说的“不受治理的推断”：每次回答，都是对从未写进表结构的规则重新解释一遍。这些[失败模式](/blog/why-text-to-sql-fails-without-a-semantic-layer/)不是模型不够强，而是结构问题。
 
-### 1.2 数字出错的三种常见方式
+<div id="1.2-three-ways-the-number-goes-wrong" class="legacy-heading-anchor" aria-hidden="true"></div>
+
+### 数字出错的三种常见方式
 
 有三类失败会反复出现。它们的机制不同，但都有一个很麻烦的共同点：SQL 能跑通，数字却是错的。
 
@@ -64,7 +70,9 @@ head:
 
 **权限边界失败。** 原始 text-to-SQL 用的，是 Agent 背后那个数据库连接的身份。这个账号可能看得到所有租户、地区和薪资行，即使提问的人没有这个权限。行级安全（row-level security，RLS）会加一个过滤条件，让调用者只读到自己范围内的行。可提示词里写“只显示我所在地区”，那还只是对模型的请求，不是访问控制。模型可以跳过它，也可以被绕过去。后果可能是一起隐私事故、一次跨租户泄露，以及一条说不清“谁看到了什么”的审计记录。
 
-## 2. 什么是 AI 上下文层
+<div id="2.-what-an-ai-context-layer-is" class="legacy-heading-anchor" aria-hidden="true"></div>
+
+## 什么是 AI 上下文层
 
 AI 上下文层是原始数据和提问接口之间有治理的执行与上下文边界。这些接口包括 Agent、BI 工具、编码助手和 MCP 客户端。它把语义核心、业务上下文和交付方式放在一起。它不负责替这些客户端回答；它给它们一把把答案说清楚的工具。
 
@@ -72,7 +80,9 @@ AI 上下文层是原始数据和提问接口之间有治理的执行与上下�
 
 <figure><picture><source media="(max-width: 600px)" srcset="/images/ai-context-layer-semantic-grounding/context-layer-map-zh-mobile.svg"><img src="/images/ai-context-layer-semantic-grounding/context-layer-map-zh.svg" alt="示意图：原始数据源进入 AI 上下文层。该层包含语义层核心（指标、维度、显式关联、访问策略），外围还有业务词表、自然语言指引、排除项与规则、数据血缘和外部上下文；再交付给 AI Agent、BI 看板、编码助手和应用。" loading="lazy" decoding="async"></picture><figcaption>图 1. 语义层是确定性的核心。AI 上下文层在外面包上上下文、交付方式和业务规则，让 Agent 选对定义。</figcaption></figure>
 
-### 2.1 语义层核心，以及它外面的上下文
+<div id="2.1-the-semantic-layer-core-and-the-context-around-it" class="legacy-heading-anchor" aria-hidden="true"></div>
+
+### 语义层核心，以及它外面的上下文
 
 语义层核心是确定性的部分。它以代码持有已认证的指标和维度定义、合法的关联路径和访问策略：哪个表达式定义 `recognised_revenue`，哪个字段是 `region`，哪条关联可以用，哪条行过滤生效。语义层可以没有 Agent 也独立存在；[什么是语义层](/blog/what-is-semantic-layer/)讲的就是这一层。
 
@@ -85,7 +95,9 @@ AI 上下文层，则是自主 Agent 真正需要的那套更大包。它在核�
 | 范围 | 结构化的数仓查询 | 结构化查询、解释、发现与说明 |
 | 边界 | 执行模型里的内容 | 不替代语义层，而是在其外包裹更宽的上下文 |
 
-### 2.2 语义锚定给了模型什么
+<div id="2.2-what-semantic-grounding-gives-the-model" class="legacy-heading-anchor" aria-hidden="true"></div>
+
+### 语义锚定给了模型什么
 
 语义锚定把“自由写 SQL”变成一道选择题：模型从一小套有类型的选项里挑。指标是受治理的定义，比如 `recognised_revenue` 或 `logo_churn_rate`；维度是标准属性，比如 `subscription_tier`、`region` 或 `created_at_day`；显式关联规定哪些关系路径合法，以及基数是多少；访问策略则在编译时按调用者加上过滤和掩码。
 
@@ -100,7 +112,9 @@ AI 上下文层，则是自主 Agent 真正需要的那套更大包。它在核�
 
 当问题能对上这些对象，模型就选指标和维度，把编译交给引擎。这比从列名硬猜窄得多，也给出一个清楚的失败方式：如果没有已认证指标能匹配，正确做法是说清楚或请人补定义，而不是用原始列临时造一个。
 
-## 3. 原始 text-to-SQL 与语义指标锚定：差别在哪
+<div id="3.-raw-text-to-sql-vs-semantic-metric-grounding" class="legacy-heading-anchor" aria-hidden="true"></div>
+
+## 原始 text-to-SQL 与语义指标锚定：差别在哪
 
 原始 text-to-SQL 和语义锚定，最后都可能落到数仓里的一条 SQL。区别不在于模型写不写 SQL，而在于定义和变换归谁管：是模型看着表结构即兴发挥，还是语义引擎按审阅过的定义编译。
 
@@ -126,11 +140,15 @@ AI 上下文层，则是自主 Agent 真正需要的那套更大包。它在核�
 
 合起来看，这些证据支持的结论其实更窄：当一个问题真的落在受治理模型覆盖的范围内，把任务从“写 SQL”换成“选指标”，能绕开好几类错误。它没有给出一个通用准确率，也没有说明语义层能修好一个错误的模型。你需要问的是任务集、评分规则、覆盖率的分母，以及失败到底长什么样。
 
-## 4. 哪些东西必须站得住：定义、关联和安全
+<div id="4.-what-has-to-hold-up%3A-definitions%2C-joins-and-security" class="legacy-heading-anchor" aria-hidden="true"></div>
+
+## 哪些东西必须站得住：定义、关联和安全
 
 上下文层要在三件事上站得住：定义说清楚这个数字是什么意思；关联规则说清楚哪些行能合、按什么粒度合；访问策略说清楚谁能读。三样缺一不可。指标定义得再漂亮，关联没管住，数也能被放大；关联写得再对，查询都跑在同一个共享账号下，也可能把别的租户的行露出来。
 
-### 4.1 已认证的指标、维度与 ai_context
+<div id="4.1-certified-metrics%2C-dimensions-and-ai_context" class="legacy-heading-anchor" aria-hidden="true"></div>
+
+### 已认证的指标、维度与 ai_context
 
 已认证的指标和维度，把业务里的说法变成机器能执行的定义。比如 `recognised_revenue` 或 `logo_churn_rate`，它们写在受版本控制的模型里，由负责的团队评审，然后被每个消费者复用。“已认证”说的是一种评审和归属状态，不是什么特殊的 YAML 关键字。表达式、过滤条件和时间逻辑放在同一个地方，而不是藏在某段提示词或某个看板的私有查询里。
 
@@ -154,7 +172,9 @@ metrics:
 
 一段 YAML 语法正确，也可能写进一条没人批准的规则。所以评审时不能只问“能不能解析？”，还要问“对这个客户范围、这个粒度，负责的人同不同意它叫 logo churn？”指标名只是个名字；定义、说明和测试才让它能被 Agent 可靠地使用。[一段完整的上下文搭建过程](/blog/build-ai-context-layer/)会让你看到来源和决定是怎么被记下来的，不只是最后的表达式。
 
-### 4.2 显式关联，挡住粒度陷阱
+<div id="4.2-explicit-joins-and-grain-protection" class="legacy-heading-anchor" aria-hidden="true"></div>
+
+### 显式关联，挡住粒度陷阱
 
 粒度（grain）是一行到底代表什么。还是前面的例子：subscriptions 是账户月粒度，一个账户一个月一行；`invoice_items` 是发票行粒度，一张发票好几行。按月订阅收入求和的指标，是定义在订阅粒度上的。不先聚合就直接 join 到发票行，分析的单位就变了。
 
@@ -162,7 +182,9 @@ metrics:
 
 显式关联把这些知识写了进去。模型会声明哪些关系路径可用、两边分别是什么基数、合并前编译器要做哪种粒度变换。这样就不再依赖从外键名字猜关联键。而且这个决定可以审：关联写错还是会产生错 SQL，但这个错来自一个有名字、有版本的模型对象，而不是每次提示词现场拼出来的东西。
 
-### 4.3 编译期安全与多租户
+<div id="4.3-compile-time-security-and-multi-tenancy" class="legacy-heading-anchor" aria-hidden="true"></div>
+
+### 编译期安全与多租户
 
 编译期安全，就是在查询生成的时候、执行之前把策略加上。面对一个请求，引擎读取可信的调用者属性——租户、地区、角色或权限——再注入过滤条件或掩码。行级安全会加一条 `tenant_id = 'org_8921'` 这样的条件，列掩码把敏感字段遮住，租户隔离通过限定范围的连接、schema 或行策略，把一个客户的数据和其他客户分开。还有一个容易忘记的点：过滤要在聚合之前生效。公司整体的百分比算出来以后，再按地区筛是没用的。
 
@@ -176,9 +198,13 @@ metrics:
 | 显式关联与粒度 | 哪些行以什么粒度合并？ | 关系与基数声明，以及能识别粒度的聚合 | 声明的关系反映了业务流程；仍需负责人判断 |
 | 编译期安全与租户隔离 | 谁可以读哪些行和字段？ | 根据调用者属性施加的行过滤、列掩码与租户范围 | 覆盖每一条运行时路径，或数仓策略可以省略 |
 
-## 5. 交付与验证：MCP、来源信息与评估
+<div id="5.-delivery-and-verification%3A-mcp%2C-provenance-and-evals" class="legacy-heading-anchor" aria-hidden="true"></div>
 
-### 5.1 MCP 统一的是接口，不是权限
+## 交付与验证：MCP、来源信息与评估
+
+<div id="5.1-mcp-standardizes-the-interface%2C-not-the-control" class="legacy-heading-anchor" aria-hidden="true"></div>
+
+### MCP 统一的是接口，不是权限
 
 MCP 给 AI 客户端提供了一条统一的路，去发现并调用上下文服务，不用给每个助手单独写一套集成。有了它，一个受治理的模型可以同时服务 IDE 里的 Agent、聊天助手或内部应用，谁都不用再自己找一遍模型。共享的是接口；内容和策略仍然在服务端。
 
@@ -188,7 +214,9 @@ MCP 给 AI 客户端提供了一条统一的路，去发现并调用上下文服
 
 MCP 还有一层安全提醒。传输方式统一了，不代表一个已接入的客户端就会自动继承另一条路径的权限边界。服务端仍然要验证调用者，检查对方能用哪些工具和模型，套上行列策略，拿不准的时候直接拒绝执行（fail closed）。客户端还是取决于自己出示的身份和凭据，数仓策略也还是最后一道防线。
 
-### 5.2 在合并模型变更之前做评估与回归
+<div id="5.2-evals-and-regression-before-merging-a-model-change" class="legacy-heading-anchor" aria-hidden="true"></div>
+
+### 在合并模型变更之前做评估与回归
 
 会回答企业数据问题的 Agent 已经是生产系统了，所以每项改动都得测。评估（evals）就是自动化的回归套件：一批有代表性的自然语言问题，配上已知正确答案或参考 SQL，再注明应该得到的指标、过滤条件、粒度和行范围。不能只测正常问题，也要放含糊的问题，和系统本来就该拒绝的问题。
 
@@ -198,7 +226,9 @@ MCP 还有一层安全提醒。传输方式统一了，不代表一个已接入�
 
 评估只能对一个样本负责，不能当证明。每次有人纠正了一个答案，就把它收成候选用例，和基线比一比，并且把失败的例子留着。上下文就是这样一点点变好的，而不是变成一堆没人验证过的断言。
 
-## 6. AI 上下文层解决不了什么
+<div id="6.-what-an-ai-context-layer-does-not-fix" class="legacy-heading-anchor" aria-hidden="true"></div>
+
+## AI 上下文层解决不了什么
 
 它不会让源数据变正确，也不会替团队决定归谁管。比如 bookings 表和收入台账因为管道漏掉了迟到事件而差了一截，把定义管好只会让这个缺口更容易看见，不会自动补上。一个 logo 到底算取消、没续约，还是只是逾期未付，总得有人拍板。`ai_context` 可以把这个决定写下来，不能代替做决定。数据质量检查、对账和明确的负责人，仍然是另外的工作。
 
@@ -206,7 +236,9 @@ MCP 还有一层安全提醒。传输方式统一了，不代表一个已接入�
 
 它也不能把模型这一层拿掉。提示词写得差、模型偏弱，或者术语有歧义，还是可能选中错的已认证指标。评估、受限制的工具面，以及一条明确的“答不了”路径，能降低风险。它们不能把解释这件事变得完全自动。
 
-## 7. Datus 如何对应 AI 上下文层
+<div id="7.-how-datus-maps-to-the-ai-context-layer" class="legacy-heading-anchor" aria-hidden="true"></div>
+
+## Datus 如何对应 AI 上下文层
 
 Datus 是本文这套架构的一种实现，不是唯一的做法。它给自己的定位，是建在客户自有数仓上的企业数据上下文层：底层是 Apache Ossie 语义模型和本体。Apache Ossie 提供数据集、关系、维度、指标和 `ai_context` 的开放模型，本体则在上面加了业务概念和关系。数仓还是客户自己的，受支持的查询也还是在数仓里执行。
 
@@ -222,7 +254,9 @@ Datus Studio 的 SQL Policy 用服务端解析出来的用户属性，给受支�
 
 Datus 是已有语义层的补充，不是替代。如果你们已经用 Cube、MetricFlow 或数仓自带的语义视图在提供指标，完全可以保留那条路，只在需要更多上下文、建模协助或 MCP 交付的地方试试 Datus。如果 BI 需求很小、很临时，可能还不需要一个完整的上下文层项目。更适合先找一个反复出现、定义又有争议的问题，从那里开始。
 
-## 8. AI 上下文层的思维模型
+<div id="8.-the-ai-context-layer-mental-model" class="legacy-heading-anchor" aria-hidden="true"></div>
+
+## AI 上下文层的思维模型
 
 整个论证，说到底就是分工。模型负责理解问题、在受治理的选项里做选择。语义层负责公式、维度、关系和编译。访问层负责调用者能看什么。数仓负责执行。评估负责检查结果。少了哪一层，模型就会用自信的猜测把那段补上。
 

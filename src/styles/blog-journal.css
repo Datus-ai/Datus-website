@@ -200,3 +200,6 @@ html:lang(zh) .prose a[href^="/blog/"]::after { content:"（英文）"; font-siz
   .prose .decision-promo > a { grid-template-columns:1fr; gap:18px; }
   .decision-promo__case { padding:14px; }
 }
+
+/* Keep pre-existing numbered-section deep links alive after headings become unnumbered. */
+.prose .legacy-heading-anchor{display:block;height:0;margin:0;padding:0;scroll-margin-top:calc(var(--nav-h) + 24px)}

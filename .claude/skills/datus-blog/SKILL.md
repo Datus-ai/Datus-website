@@ -216,9 +216,10 @@ cap):
 - House structure for the post type (glossary / comparison / thought-leadership
   / how-to — templates in the standard).
 - Single H1 = title; `## TL;DR` as the first block; bold one-sentence definition
-  opener; numbered `##` sections; tables; `## Frequently asked questions` (≥2
+  opener; unnumbered descriptive `##` sections; tables; `## Frequently asked questions` (≥2
   `###` Q&A → auto FAQPage JSON-LD; 4–6 is the target); `## Related articles`.
   **No Disclosure blocks** — see `references/blog-standard.md` §2.
+- **Headings are not numbered.** Do not add `1.`, `2.` or `2.1` prefixes to `##` / `###` headings; use the descriptive heading alone. Keep the heading anchor link and its ID intact; when renaming an existing heading, preserve the old anchor target for deep links.
 - House voice & canonical vocabulary (`references/product-positioning.md`).
   Educational first, not a sales pitch.
 - **Internal links:** 3–6 to existing posts using `/blog/<slug>/`, plus the

@@ -72,16 +72,16 @@ Notes: the build script overrides canonical to `/blog/<slug>/` regardless, but k
 **<Term>** is <one-sentence crisp definition>. When <it fails / why it matters>,
 <consequence>. This guide defines <term>, <what else it covers>.   ← bold-term opener, follows TL;DR, may inline-link a pillar post
 
-## 1. <Term>: a working definition        ← numbered H2 sections
+## <Term>: a working definition          ← unnumbered descriptive H2 headings
 > A production-oriented definition in a blockquote.
 (concrete examples, real column names, a table of ambiguities/variants)
 
-## 2. Where it sits / how it works
-## 3. Why it breaks in production          ← failure modes with ### sub-heads
-## 4. <Techniques / implementations / vendors>   ← comparison table; name real tools with nofollow links
-## 5. <Physical vs semantic / the AI-agent gap>  ← contrast table
-## 6. How context engines / agents improve <term>  ← Datus angle, still educational
-## 7. Practical checklist                  ← numbered, actionable
+## Where it sits / how it works
+## Why it breaks in production            ← failure modes with ### sub-heads
+## <Techniques / implementations / vendors>  ← comparison table; name real tools with nofollow links
+## <Physical vs semantic / the AI-agent gap>  ← contrast table
+## How context engines / agents improve <term>  ← Datus angle, still educational
+## Practical checklist                    ← ordered, actionable
 
 ## Conclusion
 Recap the thesis in 2–4 sentences; land the "context evolves → reliability" point.
@@ -130,7 +130,7 @@ most common three.
 - **Placement** (how many per zone, where the hub link goes): `writing-quality.md` §4.
 
 ## 7. Formatting
-- One H1 only (the title). Body uses `##` / `###` (rarely deeper).
+- One H1 only (the title). Body uses `##` / `###` (rarely deeper). **Do not number article headings**: write `## What you need` and `### Grain` rather than `## 1. What you need` or `### 1.1 Grain`. Numbered lists inside a section are fine. **Keep the heading anchor links and their IDs**: when re-wording or removing numbers from a published heading, preserve the old anchor target as well as the new one so direct links and the table of contents still work.
 - Markdown tables for comparisons/contrasts (a strong ranking signal — most posts have ≥1).
 - Blockquotes for definitions and worked scenarios. Fenced code blocks for SQL/YAML/JSON/CLI.
 - Bulleted + bold-lead-in lists ("**Context-switching.** …").

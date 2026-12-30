@@ -81,7 +81,7 @@ this says where.
 |---|---|---|
 | Opening (before the first `##`) | Usually none; at most the cluster hub | ≤1 |
 | TL;DR | At most one hub / parent concept | Opening + TL;DR ≤2 |
-| Each numbered `##` | Link a term the first time it is explained, to its canonical post | ≤2 unique per section |
+| Each top-level `##` | Link a term the first time it is explained, to its canonical post | ≤2 unique per section |
 | Conclusion | The hub, one sibling spoke, optionally one cross-cluster post | ≤3 |
 | FAQ | Only when the question needs that post; don't introduce new unique targets | — |
 
