@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 288" role="img" aria-labelledby="title desc">
+  <title id="title">A decision record at two moments</title>
+  <desc id="desc">Before acting, save the evidence, recommendation, choice and reason. After acting, add the observed outcome and decide what to test next.</desc>
+  <rect width="640" height="288" rx="18" fill="#f7f6f2"/>
+  <g font-family="Arial, sans-serif" fill="#211e30">
+    <path d="M40 74v146" fill="none" stroke="#8e85c5" stroke-width="3"/>
+    <circle cx="40" cy="64" r="10" fill="#5842bc"/>
+    <circle cx="40" cy="200" r="10" fill="#087568"/>
+    <text x="69" y="69" font-size="26" font-weight="bold">When the choice is made</text>
+    <text x="69" y="109" font-size="23">Save the evidence and original recommendation.</text>
+    <text x="69" y="141" font-size="23">Record who chose, what they chose and why.</text>
+    <text x="69" y="207" font-size="26" font-weight="bold">When the outcome is known</text>
+    <text x="69" y="246" font-size="23">Add the finding. Decide what to test next time.</text>
+  </g>
+</svg>

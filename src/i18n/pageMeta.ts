@@ -24,6 +24,12 @@ export type PageMeta = {
 };
 
 export const ZH_PAGE_META: Record<string, PageMeta> = {
+  "/tools/row-level-security-test/": {
+    title: "AI 分析行级权限测试与验收样例 | Datus",
+    description: "切换四种身份，核对 AI 问答、实时看板和 CSV 导出时可见的订单。下载虚构订单、基准 SQL 和 12 项行级权限核查表，在自己的测试环境中复算。",
+    ogTitle: "AI 分析行级权限测试与验收样例 | Datus",
+    ogDescription: "用相同的复购率问题核查不同角色可见的订单，下载样例数据、基准 SQL 和权限核查表。",
+  },
   "/newsletter/submitted/": {
     title: "请查收确认邮件 | Datus",
     description: "请打开 Datus 发来的确认邮件，通过邮件中的链接验证邮箱。",
@@ -206,6 +212,12 @@ export const ZH_PAGE_META: Record<string, PageMeta> = {
     ogTitle: "Apache Superset AI Agent 集成 | Datus",
     ogDescription: "从已有 BI 知识到可复用指标、分析 Agent 与 Datus 报告和看板。",
   },
+  "/integrations/tableau/": {
+    title: "Tableau 集成：把数据源和看板迁移为 Agent 原生语义模型与 HTML 看板 | Datus",
+    description: "Datus 将 Tableau 数据源和仪表板迁移为 Agent 原生语义模型，并把仪表板体验重建为 HTML 看板，让团队和 AI Agent 共用一套可复用的指标定义。",
+    ogTitle: "Tableau 集成：把数据源和看板迁移为 Agent 原生语义模型与 HTML 看板 | Datus",
+    ogDescription: "从 Tableau 数据源与仪表板到 Agent 原生语义模型和 HTML 看板；对 Tableau 只读，并用源结果验证重建结果。",
+  },
   "/integrations/": {
     title: "集成 — Datus 接入你现有的数据栈",
     description:
@@ -259,9 +271,9 @@ export const ZH_PAGE_META: Record<string, PageMeta> = {
   "/mcp/": {title: "Datus MCP Server：为 AI 客户端提供数据工具", description: "将 MCP 客户端连接到 Datus 的数据库与上下文工具，检查表结构、查找 Reference SQL，并在配置后查询语义指标。", ogTitle: "Datus MCP Server", ogDescription: "检查当前工具与数据范围，再验证分析结果。"},
   "/chatbot/": {
     title: "AI 数据分析聊天助手 | Datus",
-    description: "用 Datus Agent 围绕业务数据提问和追问。查看 Northstar 对话案例，核查 SQL 与指标定义，并从 Datus Studio 开始使用。",
+    description: "用 Datus Agent 分析业务数据。体验零售会员筛选案例，追问客户落选的原因，比较按订单和按件数计算的退货率，下载示例 SQL 核查结果。",
     ogTitle: "AI 数据分析聊天助手 | Datus",
-    ogDescription: "在同一段对话中提出业务问题、追问结果并核查依据。了解 Datus 数据分析聊天助手。",
+    ogDescription: "试着追问一位客户为什么落选，看看指标定义如何影响结果，下载示例 SQL 核查答案。",
   },
   "/pricing/": {
     title: "定价 — Datus 对个人免费，对企业按需定制",

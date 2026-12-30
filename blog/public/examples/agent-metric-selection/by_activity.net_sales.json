@@ -1,0 +1,22 @@
+{
+  "dialect": "duckdb",
+  "sql": "SELECT\n  CAST(DATE_TRUNC('MONTH', by_activity.event_date) AS DATE) AS \"reporting_date__month\",\n  SUM(by_activity.signed_eur) AS \"net_sales\"\nFROM main.ledger AS by_activity\nGROUP BY\n  DATE_TRUNC('MONTH', by_activity.event_date)\nORDER BY\n  DATE_TRUNC('MONTH', by_activity.event_date) NULLS LAST",
+  "outputs": [
+    {
+      "column": "net_sales",
+      "metric": "by_activity.net_sales"
+    }
+  ],
+  "bindings": [],
+  "warnings": [],
+  "rows": [
+    {
+      "reporting_date__month": "2026-03-01",
+      "net_sales": 100
+    },
+    {
+      "reporting_date__month": "2026-04-01",
+      "net_sales": -20
+    }
+  ]
+}

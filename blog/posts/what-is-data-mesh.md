@@ -3,7 +3,7 @@ title: "What Is Data Mesh? Definition, Principles & How Domain Agents Map to It"
 description: "Data mesh definition, four principles, comparison to data fabric, and how subject trees and subagents align with domain ownership."
 author: "Evan Paul"
 date: 2026-06-08
-lastmod: 2026-06-10
+lastmod: 2026-12-29
 head:
   - - meta
     - name: keywords
@@ -61,6 +61,19 @@ head:
 | **Federated computational governance** | Global standards (security, interoperability) + local enforcement | Either chaos (no standards) or gridlock (central veto everything) |
 
 Mesh is not "delete the data platform team." It shifts them from **authoring every dataset** to **enabling domains** with paved roads, observability, and policy-as-code. In practice, a central platform team in a mesh organization builds and maintains the infrastructure that domain teams use to publish data products — the catalog, the pipeline framework, the access control layer, the monitoring dashboards. They stop being the bottleneck that every data request must pass through, and instead become the enabler that lets each domain team publish independently while adhering to global standards for security, schema compatibility, and documentation quality.
+
+### How the data mesh operating model handles a change
+
+Suppose Orders wants to publish one row per shipment. Finance currently expects one row per order. Both tables can be valid, but summing the order amount once per shipment would overstate revenue. Who decides what happens next?
+
+| Who | Decision in this rollout |
+| --- | --- |
+| Orders, the producer | Owns the meaning of a row. Publishes a separate shipment-level interface and keeps the order-level interface available during migration. |
+| Finance, the consumer | Tests a split-shipment order against its ledger. Switches versions once the reconciliation passes. |
+| Platform team | Provides a standard way to publish both versions, discover their owners, and run checks in CI. |
+| Domain and platform representatives | Agree which compatibility and retirement rules every team must follow. The platform can then enforce those shared rules. |
+
+The [data contract](/blog/what-is-data-contract/) is where Finance can look up the grain, owner, and retirement policy for this particular interface. The mesh operating model tells Finance who can change that promise and how to challenge a change. This division of responsibility follows [Zhamak Dehghani’s four data mesh principles](https://martinfowler.com/articles/data-mesh-principles.html).
 
 ## 3. Data mesh vs data fabric vs data warehouse
 

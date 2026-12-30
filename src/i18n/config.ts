@@ -69,6 +69,7 @@ export const MIRRORED_PATHS = [
   "/solutions/composable-analytics/",
   "/integrations/",
   "/integrations/superset/",
+  "/integrations/tableau/",
   "/integrations/dbt/",
   "/integrations/claude-code/",
   "/databases/",
@@ -89,6 +90,7 @@ export const MIRRORED_PATHS = [
   "/glossary/",
   "/osi-field-mapping/",
   "/tools/osi-playground/",
+  "/tools/row-level-security-test/",
   ...CONVERTER_PATHS,
 ] as const;
 

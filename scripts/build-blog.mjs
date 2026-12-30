@@ -58,6 +58,25 @@ const PRODUCTS_NAV = [
 
 const md = new MarkdownIt({ html: true, linkify: true, typographer: true });
 md.use(anchor, { permalink: anchor.permalink.headerLink() });
+// The article's visible prompt also supplies the static draft URL and clipboard text.
+const defaultFence = md.renderer.rules.fence;
+md.renderer.rules.fence = (tokens, index, options, env, renderer) => {
+  const token = tokens[index];
+  const harness = token.info === "harness-prompt";
+  if (!harness && token.info !== "northstar-prompt") return defaultFence(tokens, index, options, env, renderer);
+  const prompt = token.content.trim();
+  const zh = env.locale === "zh";
+  const copyButton = `<button type="button" hidden data-copy-prompt>${zh ? "复制提示词" : "Copy prompt"}</button>`;
+  const actions = harness
+    ? `${copyButton}<a data-harness-launch hidden href="dsh://open">Open DeepSeek Harness</a>`
+    : `<a href="https://chatgpt.com/?q=${encodeURIComponent(prompt)}" target="_blank" rel="noopener noreferrer">${zh ? "打开 ChatGPT" : "Open ChatGPT"} ↗</a>${copyButton}`;
+  return `<div class="northstar-actions">
+  ${actions}
+  <span role="status" data-copied="${zh ? "已复制" : "Copied"}" data-selected="${zh ? "已选中提示词，请手动复制。" : "Prompt selected. Copy it manually."}"></span>
+</div>
+<pre class="northstar-prompt">${esc(prompt)}</pre>`;
+};
+
 
 /* -------- category structure (ported from the old VitePress sidebar) -------- */
 // The curated rail at the top of /blog. Membership is opt-in per post by
@@ -72,7 +91,7 @@ const CATEGORIES = [
   { label: "What is Datus", description: "Start here — the problem, the product, and the thesis behind it.",
     slugs: ["cursor-for-data-engineering", "meet-the-general-chat-agent", "meet_datus", "agentic-data-stack", "welcome"] },
   { label: "Data Engineering Agent", description: "The category, the comparisons, and how to build with one — our core cluster.",
-    slugs: ["ai-trends-for-data-engineers", "sql-was-never-the-hard-part", "what-is-data-engineering-agent-2026", "what-is-data-engineering-agent",
+    slugs: ["deepseek-harness-business-metrics", "local-vs-remote-mcp-for-business-data", "sql-was-never-the-hard-part", "what-is-data-engineering-agent-2026", "what-is-data-engineering-agent",
       "contextual-data-engineering", "best-data-engineering-agents-2026", "open-source-data-engineering-agents",
       "build-your-first-data-engineering-agent", "data-engineering-agent-vs-claude-code",
       "data-engineering-agent-vs-sql-copilot", "one-person-data-team", "context-engine-data-engineering-agent-accuracy",
@@ -81,7 +100,7 @@ const CATEGORIES = [
       "what-is-databricks-genie", "what-is-cortex-analyst", "what-is-claude-data-plugin",
       "from-chatbi-to-data-agent-what-changes"] },
   { label: "Semantic Layer", description: "What a semantic layer is, and how it differs from a metric layer, model, ontology, or catalog.",
-    slugs: ["chatgpt-data-analysis-semantic-layer", "build-ai-context-layer", "operationalize-semantic-model-ontology", "data-ontology-example", "semantic-layer-requirements", "snowflake-business-ontology-vs-databricks-genie-ontology", "sql-to-business-metrics", "what-is-semantic-layer", "business-glossary-vs-semantic-layer", "what-is-headless-bi", "semantic-model-examples", "what-is-entity-attribute-value-model", "what-is-metric-layer", "what-is-semantic-model", "semantic-layer-vs-ontology-difference",
+    slugs: ["how-ai-agents-choose-metrics", "reuse-or-create-a-metric", "chatgpt-data-analysis-semantic-layer", "build-ai-context-layer", "operationalize-semantic-model-ontology", "data-ontology-example", "semantic-layer-requirements", "snowflake-business-ontology-vs-databricks-genie-ontology", "sql-to-business-metrics", "what-is-semantic-layer", "business-glossary-vs-semantic-layer", "what-is-headless-bi", "semantic-model-examples", "what-is-entity-attribute-value-model", "what-is-metric-layer", "what-is-semantic-model", "semantic-layer-vs-ontology-difference",
       "open-semantic-interchange-osi", "apache-ossie-converters",
       "convert-semantic-models-to-ossie", "what-is-snowflake-osi", "osi-vs-metricflow", "osi-vs-dbt-metricflow", "osi-vs-lookml",
       "osi-vs-warehouse-native-semantics", "osi-vs-rdf-owl", "osi-vs-cube", "semantic-vs-syntactic-interoperability",
@@ -89,12 +108,12 @@ const CATEGORIES = [
       "semantic-layer-tools-list-osi", "what-is-ontology", "what-is-timbr", "what-is-atscale",
       "first-native-apache-ossie-engine", "why-osi-needs-execution-engine", "dosi-mcp-semantic-layer-for-agents",
       "dosi-vs-metricflow", "dosi-with-cube", "cube-semantic-layer-alternatives", "omni-vs-cube",
-      "ai-native-semantic-layer", "dosi-semantic-layer-northstar-example", "apache-ossie-dosi-quickstart",
+      "ai-native-semantic-layer", "ai-native-semantic-layer-runtime", "dosi-semantic-layer-northstar-example", "apache-ossie-dosi-quickstart",
       "semantic-layer-vs-ontology", "from-semantic-layer-to-ontology",
-      "open-semantic-layer-apache-doris-data-agents",
-      "semantic-layer-based-ontology", "ontology-for-ai-agents-five-approaches", "why-text-to-sql-fails-without-a-semantic-layer"] },
+      "open-semantic-layer-apache-doris-data-agents", "ontology-on-starrocks",
+      "semantic-layer-based-ontology", "ontology-for-ai-agents-five-approaches", "why-text-to-sql-fails-without-a-semantic-layer", "semantic-model-validation", "semantic-layer-query-planner", "dosi-workload-check", "ossie-expression-sql", "tableau-semantic-layer", "convert-tableau-to-ossie", "datus-tableau-plugin"] },
   { label: "Agentic Analytics", description: "AI agents that plan and run multi-step analytical work — and what has to be true underneath for it to be reliable.",
-    slugs: ["ai-data-analysis-tools", "sql-python-ai-analysis-workflow", "augmented-analytics", "generative-ai-data-analytics", "decision-intelligence", "ai-data-exploration", "agentic-analytics-platforms", "agent-memory-approved-metrics", "ai-analytics-roi", "html-dashboard-data-permissions", "what-is-agentic-analytics", "what-is-conversational-bi", "row-level-security-ai-analytics", "validate-business-rules-ai-agents", "data-lineage-ai-analytics", "cube-agentic-analytics", "composable-analytics-agent-built-dashboards", "is-the-dashboard-dead"] },
+    slugs: ["ai-assisted-decision-making", "perplexity-computer-forecast-workbook", "ai-data-analysis-tools", "sql-python-ai-analysis-workflow", "augmented-analytics", "generative-ai-data-analytics", "decision-intelligence", "ai-data-exploration", "agentic-analytics-platforms", "agent-memory-approved-metrics", "ai-analytics-roi", "html-dashboard-data-permissions", "what-is-agentic-analytics", "what-is-conversational-bi", "row-level-security-ai-analytics", "validate-business-rules-ai-agents", "data-lineage-ai-analytics", "cube-agentic-analytics", "composable-analytics-agent-built-dashboards", "is-the-dashboard-dead"] },
   { label: "Glossary", description: "Core data engineering terms — defined, with how they connect to agents and context.",
     slugs: ["what-is-text-to-sql", "what-is-schema-linking", "rag-data-engineering", "what-is-data-catalog",
       "what-is-data-mesh", "what-is-data-agent", "what-is-lakehouse", "what-is-lakehouse-catalog",
@@ -150,7 +169,7 @@ function salesExample(name) {
 // headings, which would otherwise emit multiple <h1>s.
 function renderBody(content, locale = "en") {
   const stripped = content.replace(/^\s*#\s+.+\r?\n+/, "");
-  const html = md.render(stripped)
+  const html = md.render(stripped, { locale })
     .replace(/<(\/?)h1\b/g, "<$1h2")
     .replace(/<div data-blog-(sales-chat|sales-model)><\/div>/g, (_, name) => salesExample(name));
   const marker = '<div data-blog-home-architecture></div>';
@@ -165,8 +184,8 @@ function renderBody(content, locale = "en") {
 
 // Prefer a localized illustration when the Chinese edition has one.
 function chineseCover(src) {
-  if (!src?.startsWith("/images/") || !src.endsWith(".svg")) return src;
-  const localized = src.slice(0, -4) + "-zh.svg";
+  if (!src?.startsWith("/images/") || !/\.(svg|png)$/i.test(src)) return src;
+  const localized = src.replace(/\.(svg|png)$/i, "-zh.$1");
   return existsSync(join(PUBLIC_DIR, localized)) ? localized : src;
 }
 
@@ -197,7 +216,7 @@ function translatedPost(post) {
   return {
     ...post, title: data.title, description: data.description, html: titleAnchor + html,
     keywords: extractKeywords(data), breadcrumbLabel: data.breadcrumbLabel || "",
-    listImage: chineseCover(post.listImage), heroImage: chineseCover(post.heroImage),
+    listImage: chineseCover(post.listImage), defaultCover: chineseCover(post.defaultCover), heroImage: chineseCover(post.heroImage),
     heroImageAlt: data.heroImageAlt || data.title, lastmod: data.lastmod || post.lastmod,
   };
 }
@@ -230,6 +249,7 @@ function readPosts() {
     posts.set(slug, {
       slug,
       title: data.title || slug,
+      useExactTitle: data.useExactTitle === true,
       description: data.description || "",
       author: data.author || "",
       // Hand-picked labels. `insight` marks a deep piece written by the team
@@ -239,6 +259,7 @@ function readPosts() {
       date: data.date || "",
       lastmod: data.lastmod || data.date || "",
       breadcrumbLabel: data.breadcrumbLabel || "",
+      showHeroDescription: data.showHeroDescription === true,
       heroImage: data.heroImage || data.cover || "",
       heroImageAlt: data.heroImageAlt || "",
       heroLayout: data.heroLayout === "stacked" ? "stacked" : "",
@@ -347,7 +368,7 @@ function footerHtml(locale) {
   <nav class="site-foot__nav site-foot__nav--grouped" aria-label="${t.navigation}">
     <div class="site-foot__group"><h3>${esc(t.products)}</h3><a href="/products/studio/">Datus Studio</a><a href="/products/cli/">Datus Agent</a><a href="https://dosi.datus.ai/" target="_blank" rel="noopener noreferrer">DOSI</a><a href="/products/vscode/">${esc(p.vscode)}</a><a href="/products/enterprise/">${esc(p.enterprise)}</a></div>
     <div class="site-foot__group site-foot__group--solutions"><h3>${esc(nav.solutions)}</h3>${solutions}</div>
-    <div class="site-foot__group site-foot__group--integrations"><h3>${esc(t.integrations)}</h3><a href="/databases/snowflake/">Snowflake</a><a href="/databases/databricks/">Databricks</a><a href="/databases/bigquery/">BigQuery</a><a href="/databases/duckdb/">DuckDB</a><a href="/integrations/superset/">Apache Superset</a><a href="/databases/">${esc(t.allDatabases)}</a><a href="/integrations/">${esc(p.allIntegrations)}</a></div>
+    <div class="site-foot__group site-foot__group--integrations"><h3>${esc(t.integrations)}</h3><a href="/databases/snowflake/">Snowflake</a><a href="/databases/databricks/">Databricks</a><a href="/databases/bigquery/">BigQuery</a><a href="/databases/duckdb/">DuckDB</a><a href="/integrations/superset/">Apache Superset</a><a href="/integrations/tableau/">${esc(p.tableau)}</a><a href="/databases/">${esc(t.allDatabases)}</a><a href="/integrations/">${esc(p.allIntegrations)}</a></div>
     <div class="site-foot__group"><h3>${esc(t.resources)}</h3><a href="/pricing/">${esc(t.pricing)}</a><a href="/blog/">${esc(t.blog)}</a><a href="/templates/">${esc(GROWTH_UI[locale].templatesNav)}</a><a href="/newsletter/">${esc(newsletter.menuLabel)}</a><a href="/resources/semantic-layer-whitepaper/">${esc(whitepaper)}</a><a href="/glossary/">${esc(t.glossary)}</a><a href="/apache-ossie/">${esc(t.apacheOssieGuide)}</a><a href="/apache-ossie-converter/">${esc(t.semanticConverter)}</a><a href="/faq/">${esc(t.faq)}</a><a href="/support/">${esc(nav.support)}</a><a href="https://docs.datus.ai/" target="_blank" rel="noopener noreferrer">${esc(t.docs)}</a></div>
     <div class="site-foot__group"><h3>${esc(t.company)}</h3><a href="/book-a-demo/">${esc(common.bookDemo)}</a><a href="mailto:contact@datus.ai">${esc(t.contact)}</a><a href="/security/">${esc(t.security)}</a><a href="${GITHUB_URL}" target="_blank" rel="noopener noreferrer">GitHub</a><a href="/policies/cookies/">${esc(t.cookiePolicy)}</a><button type="button" data-cookie-settings>${esc(t.cookieSettings)}</button></div>
   </nav>
@@ -596,7 +617,7 @@ function heroHtml({ eyebrow, byline, title, lead, image, imageAlt, layout }) {
   if (image) {
     return `<header class="post-hero post-hero--media${layout === "stacked" ? " post-hero--stacked" : ""}">${text}<div class="post-hero__media"><img class="post-hero__img" src="${esc(image)}" alt="${esc(imageAlt || title)}" /></div></header>`;
   }
-  return `<header class="post-hero">${text}</header>`;
+  return `<header class="post-hero${lead ? "" : " post-hero--compact"}">${text}</header>`;
 }
 
 // Shared article shell for both blog posts and the reference hub pages: a full-
@@ -635,9 +656,15 @@ const guideTopics = new Map([
   ["operationalize-semantic-model-ontology", "pilot"],
   ["datus-dosi-executable-business-context", "trust"],
   ["ai-native-semantic-layer", "architecture"],
+  ["ai-native-semantic-layer-runtime", "architecture"],
 ]);
 
 function articleProse(slug, html, locale) {
+  if (slug === "row-level-security-ai-analytics") {
+    const kit = `<aside class="field-guide-wrap"><a class="link-arrow" href="/tools/row-level-security-test/">Try the interactive row-level security test and download the sample orders →</a></aside>`;
+    const test = html.indexOf('<h2 id="a-practical-rls-test-before-launch"');
+    html = test < 0 ? html + kit : html.slice(0, test) + kit + html.slice(test);
+  }
   const topic = guideTopics.get(slug);
   if (!topic) return html;
   const card = `<aside class="field-guide-wrap">${guideMarkup("inline", topic, locale)}</aside>`;
@@ -679,6 +706,10 @@ function postPage(post, locale = "en") {
     faqLd +
     (post.html.includes('data-sales-chat') || post.html.includes('data-sales-model')
       ? '\n<link rel="stylesheet" href="/blog/sales-examples.css" /><script type="module" src="/blog/sales-examples.js"></script>' : '') +
+    (post.html.includes('class="northstar-cta"')
+      ? '\n<link rel="stylesheet" href="/blog/northstar-cta.css" /><script type="module" src="/blog/northstar-cta.js"></script>' : '') +
+    (post.html.includes('class="forecast-kit"')
+      ? '\n<link rel="stylesheet" href="/blog/forecast-kit.css" />' : '') +
     (post.slug === 'datus-dosi-executable-business-context'
       ? '\n<link rel="stylesheet" href="/blog/home-architecture.css" />' : '');
   const updated = post.lastmod && post.lastmod !== post.date
@@ -695,8 +726,9 @@ function postPage(post, locale = "en") {
     ? { image: post.heroImage, alt: post.heroImageAlt, html: post.html }
     : extractLeadImage(post.html);
   const hero = heroHtml({
-    eyebrow: zh ? categoryZh[categoryFor(post.slug)] : categoryFor(post.slug), byline, title: post.title, lead: post.description,
-    image: cover.image, imageAlt: cover.alt, layout: post.heroLayout,
+    eyebrow: zh ? categoryZh[categoryFor(post.slug)] : categoryFor(post.slug), byline, title: post.title,
+    lead: post.showHeroDescription ? post.description : "",
+    image: cover.image || post.defaultCover, imageAlt: cover.alt || post.heroImageAlt, layout: post.heroLayout,
   });
   const inner = `<div class="prose">${articleProse(post.slug, wrapTldr(cover.html), locale)}</div>
     <div class="post-cta">
@@ -705,7 +737,8 @@ function postPage(post, locale = "en") {
     </div>`;
   const body = articleBody({ crumbs, hero, inner, html: cover.html, canonical, locale });
   return shell({
-    locale, title: `${post.title} | Datus ${nav.blog}`, description: post.description, canonical, head, body,
+    locale, title: post.useExactTitle ? post.title : `${post.title} | Datus ${nav.blog}`,
+    description: post.description, canonical, head, body,
     type: "article",
     ...(/\.(?:png|jpe?g|webp)(?:\?.*)?$/i.test(cover.image || "")
       ? { image: new URL(cover.image, SITE).href } : {}),
@@ -716,8 +749,8 @@ function postPage(post, locale = "en") {
 
 function memberships(post) {
   const ids = CATEGORIES.filter(c => c.slugs.includes(post.slug)).map(c => slugify(c.label));
-  if (!ids.length) ids.push("more-essays");
   if (post.tags.includes(INSIGHT_TAG)) ids.push(INSIGHT_ID);
+  if (!ids.length) ids.push("more-essays");
   return ids;
 }
 
@@ -805,7 +838,7 @@ function indexPage(posts, locale = "en") {
       canonical: SITE + url, body, image: new URL(sorted[0]?.listImage || "/og/blog-index-1200x630.png", SITE).href });
   }
   const featured = posts.get("datus-dosi-executable-business-context") || sorted[0];
-  const heroPicks = ["semantic-layer-vs-ontology", "semantic-layer-lod-ontology"].map(slug => posts.get(slug)).filter(Boolean);
+  const heroPicks = ["ai-trends-for-data-engineers", "ai-trends-for-business-professionals"].map(slug => posts.get(slug)).filter(Boolean);
   const date = p => `<time datetime="${esc(safeIso(p.date)?.slice(0,10)||'')}">${fmtDate(p.date)}</time>`;
   const image = (p,lazy=true) => `<img src="${esc(p.listImage)}" alt="" width="1200" height="750" ${lazy?'loading="lazy"':'fetchpriority="high"'} decoding="async"/>`;
   const body = `<div class="container journal">
@@ -896,6 +929,8 @@ html{scroll-behavior:smooth}
 .post-main{min-width:0}
 /* hero — full-width title region above the TOC/content grid */
 .post-hero{margin:10px 0 44px}
+.post-hero--compact{margin-bottom:20px}
+.post-hero--compact + .post-layout .prose{margin-top:0}
 .post-hero--media{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:center}
 .post-hero--stacked{grid-template-columns:1fr;gap:30px}
 .post-hero--stacked .post-hero__text{max-width:880px}
@@ -986,7 +1021,7 @@ function buildReferencePages() {
       ? { image: post.heroImage, alt: post.heroImageAlt, html: post.html }
       : extractLeadImage(post.html);
     const hero = heroHtml({
-      eyebrow: isIndex ? "" : hubLabel, byline, title: post.title, lead: post.description,
+      eyebrow: isIndex ? "" : hubLabel, byline, title: post.title, lead: isIndex || data.showHeroDescription === true ? post.description : "",
       image: cover.image, imageAlt: cover.alt,
     });
     const inner = `<div class="prose">${wrapTldr(cover.html)}</div>
@@ -1070,6 +1105,10 @@ function main() {
     process.exit(1);
   }
   const { posts, aliases } = readPosts();
+  // An insight without a separate topic uses its editorial category on cards and article headers.
+  for (const post of posts.values()) {
+    if (post.tags.includes(INSIGHT_TAG) && !SLUG_CATEGORY.has(post.slug)) SLUG_CATEGORY.set(post.slug, INSIGHT_LABEL);
+  }
   const covers = prepareCovers(posts, PUBLIC_DIR, categoryFor);
   write(join(ROOT, "blog", "cover-manifest.json"), JSON.stringify(covers, null, 2) + "\n");
 

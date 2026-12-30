@@ -1,5 +1,13 @@
 [
   {
+    "path": "/tools/row-level-security-test/",
+    "entry": "/src/pages/tools/row-level-security-test/main.tsx",
+    "title": "Row-Level Security Test for AI Analytics | Datus",
+    "description": "Compare which rows four users can see in an AI agent, a dashboard and a CSV export. Download sample orders, reference SQL and 12 row-level security checks.",
+    "image": "/og/security-1200x630.png",
+    "author": false
+  },
+  {
     "path": "/resources/semantic-layer-whitepaper/check-email/",
     "entry": "/src/pages/resources/whitepaper/receipt-main.tsx",
     "title": "Check Your Inbox for the Semantic Layer Guide | Datus",
@@ -49,10 +57,10 @@
   {
     "path": "/chatbot/",
     "entry": "/src/pages/chatbot/main.tsx",
-    "title": "AI Chatbot for Data Analytics | Datus",
-    "description": "Ask questions about your business data with Datus Agent. Explore a Northstar chat example, inspect SQL and metric definitions, and get started in Studio.",
+    "title": "AI Chatbot for Data Analysis – Chat with Your Data | Datus",
+    "description": "Try a retail example with Datus Agent. Ask who qualifies for a campaign, compare two return rates and download the SQL to check the answer.",
     "image": "/og/chatbot-1200x630.png",
-    "ogDescription": "Business questions, follow-up analysis and evidence in one conversation. Explore the Datus chatbot for data analytics."
+    "ogDescription": "See how a business definition changes an answer. Try follow-up questions and check the sample data and SQL."
   },
   {
     "path": "/databases/",
@@ -353,6 +361,18 @@
     "imageAlt": "Apache Superset integration with Datus — metrics, reports and dashboards",
     "author": false,
     "favicon": "/brand-mark.svg"
+  },
+  {
+    "path": "/integrations/tableau/",
+    "entry": "/src/pages/integrations/tableau/main.tsx",
+    "title": "Tableau to Agent-Native Semantic Models and HTML Dashboards | Datus",
+    "description": "With Datus, migrate Tableau data sources and dashboards into an Agent-native semantic model, then rebuild them as an HTML dashboard your team and AI agents can use.",
+    "image": "https://datus.ai/og/integrations-1200x630.png",
+    "imageAlt": "Tableau data sources and dashboards to an Agent-native semantic model and rebuilt HTML dashboards with Datus",
+    "author": false,
+    "favicon": "/brand-mark.svg",
+    "ogDescription": "With Datus, migrate Tableau data sources and dashboards into an Agent-native semantic model, then rebuild them as an HTML dashboard your team and AI agents can use.",
+    "twitterDescription": "With Datus, migrate Tableau data sources and dashboards into an Agent-native semantic model, then rebuild them as an HTML dashboard your team and AI agents can use."
   },
   {
     "path": "/models/claude/",

@@ -9,7 +9,8 @@ import { useT,useHref,useLocale } from '../../../i18n/LocaleContext';
 import { UI } from '../../../i18n/ui';
 import { STUDIO_START_URL } from '../../../config/nav';
 import { studioCtaUrl } from '../../../lib/studio-cta';
-import { ONTOLOGY_CONTENT } from './content';
+import { HOTEL_ONTOLOGY_VIDEO, ONTOLOGY_CONTENT } from './content';
+import ScenarioVideo from '../../../components/ScenarioVideo';
 import DatusArchitecture from '../../../components/DatusArchitecture';
 import ProductInterfacePreview from '../../../components/ProductInterfacePreview';
 import KnowledgeDemo from './KnowledgeDemo';
@@ -31,6 +32,12 @@ export default function OntologyPage(){
  
  <section className="container onto-section" id="ontology-execution"><span className="eyebrow">{t.execution.eyebrow}</span><h2>{t.execution.title}</h2><p className="onto-lead">{t.execution.lead}</p><div className="onto-reused-architecture"><h3>{t.visuals.architectureTitle}</h3><p className="onto-lead">{t.visuals.architectureLead}</p><DatusArchitecture/><p className="onto-note">{t.visuals.architectureNote}</p></div><p className="onto-standard">{t.execution.standard}</p><div className="onto-actions"><a className="onto-link" href={l('/apache-ossie/')}>{t.execution.standardLink}<ArrowUpRight size={16}/></a><a className="onto-link" href="https://dosi.datus.ai/reference/ontology/">{t.execution.docs}<ArrowUpRight size={16}/></a></div><p className="onto-note">{t.statusBody}</p></section>
 
+ <ScenarioVideo
+   sectionId="hotel-ontology-video"
+   videoId="bRSVSS8-ALI"
+   duration="1:29"
+   {...useT(HOTEL_ONTOLOGY_VIDEO)}
+ />
  <section className="container onto-section"><span className="eyebrow">{t.practice.eyebrow}</span><h2>{t.practice.title}</h2><p className="onto-lead">{t.practice.lead}</p><div className="onto-three">{t.practice.steps.map((s,i)=><article key={s.title}><ScopeIllustration step={i}/><span className="onto-number">0{i+1}</span><h3>{s.title}</h3><p>{s.body}</p></article>)}</div></section>
  <section className="container onto-section" id="use-context"><span className="eyebrow">{t.access.eyebrow}</span><h2>{t.access.title}</h2><div className="onto-access">{t.access.cards.map((c,i)=><article key={c.title}><AccessIllustration kind={i}/><h3>{c.title}</h3><p>{c.body}</p><a className="onto-link" href={c.href}>{c.label}<ArrowUpRight size={16}/></a></article>)}</div></section>
  <section className="onto-band"><div className="container onto-section"><span className="eyebrow">{t.differences.eyebrow}</span><h2>{t.differences.title}</h2><p className="onto-lead">{t.differences.lead}</p><div className="onto-table" role="region" aria-label={t.differences.title} tabIndex={0}><table><thead><tr>{t.differences.columns.map(c=><th scope="col" key={c}>{c}</th>)}</tr></thead><tbody>{t.differences.rows.map(([label,...values])=><tr key={label}><th scope="row">{label}</th>{values.map(v=><td key={v}>{v}</td>)}</tr>)}</tbody></table></div><p className="onto-note">{t.differences.note}</p></div></section>

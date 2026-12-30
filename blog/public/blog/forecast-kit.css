@@ -1,0 +1,46 @@
+.prose .forecast-kit {
+  --kit-ink: #302160;
+  --kit-paper: #f3f0ff;
+  --kit-edge: #c5b9ed;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(20px, 4vw, 32px);
+  margin: 24px 0 32px;
+  border: 1px solid var(--kit-edge);
+  border-inline-start: 4px solid #7551e5;
+  border-radius: 12px;
+  background: var(--kit-paper);
+  color: var(--kit-ink);
+  scroll-margin-top: 6rem;
+}
+:root[data-theme=dark] .forecast-kit {
+  --kit-ink: #f0eaff;
+  --kit-paper: #251e3c;
+  --kit-edge: #584775;
+}
+.forecast-kit__content { position: relative; z-index: 1; }
+.prose #forecast-kit-title { font-size: clamp(21px, 3vw, 27px); line-height: 1.15; color: inherit; }
+.prose .forecast-kit p { max-width: 49ch; margin: 8px 0 17px; font-size: 16px; line-height: 1.5; color: inherit; }
+.forecast-kit__actions { display: flex; gap: 8px 16px; align-items: center; flex-wrap: wrap; }
+.prose .forecast-kit a {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
+  box-sizing: border-box; font-size: 15px; font-weight: 600; line-height: 1.25;
+  color: inherit; text-decoration: none; border-bottom: 0;
+}
+.prose .forecast-kit a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.prose .forecast-kit a:focus-visible { outline: 2px solid var(--kit-ink); outline-offset: 3px; }
+.prose .forecast-kit__download { padding: 10px 16px; border-radius: 6px; color: white !important; background: #5438bc; }
+.forecast-kit__art {
+  position: absolute; right: -10px; bottom: 0; top: 0; width: 17%;
+  display: flex; align-items: flex-end; gap: 5px; padding-right: 8px;
+  background-image: linear-gradient(var(--kit-edge) 1px, transparent 1px), linear-gradient(90deg, var(--kit-edge) 1px, transparent 1px);
+  background-size: 16px 16px; opacity: .45; transform: skewX(-8deg);
+  mask-image: linear-gradient(to right, transparent, black 38%);
+}
+.forecast-kit__art i { flex: 1; height: 30%; background: #9779eb; }
+.forecast-kit__art i:nth-child(2) { height: 43%; }
+.forecast-kit__art i:last-child { height: 65%; }
+@media (max-width: 640px) {
+  .forecast-kit__art { display: none; }
+}

@@ -20,6 +20,7 @@ import StudioPage from "./pages/products/studio/Page";
 import EnterprisePage from "./pages/products/enterprise/Page";
 import IntegrationsPage from "./pages/integrations/Page";
 import SupersetPage from "./pages/integrations/superset/Page";
+import TableauPage from "./pages/integrations/tableau/Page";
 import DbtPage from "./pages/integrations/dbt/Page";
 import ClaudeCodePage from "./pages/integrations/claude-code/Page";
 import DatabasesPage from "./pages/databases/Page";
@@ -37,6 +38,7 @@ import TermsPage from "./pages/policies/terms/Page";
 import SecurityPage from "./pages/security/Page";
 import SupportPage from "./pages/support/Page";
 import OsiFieldMappingPage from "./pages/osi-field-mapping/Page";
+import RowSecurityPage from "./pages/tools/row-level-security-test/Page";
 import OsiPlaygroundPage from "./pages/tools/osi-playground/Page";
 import SemanticConverterPage from "./pages/tools/semantic-model-converter/Page";
 import { CONVERTER_PATHS } from "./modules/semantic-converter/routes";
@@ -87,6 +89,7 @@ const PAGES: { path: string; page: () => JSX.Element }[] = [
   { path: "/products/enterprise/", page: () => <EnterprisePage /> },
   { path: "/integrations/", page: () => <IntegrationsPage /> },
   { path: "/integrations/superset/", page: () => <SupersetPage /> },
+  { path: "/integrations/tableau/", page: () => <TableauPage /> },
   { path: "/integrations/dbt/", page: () => <DbtPage /> },
   { path: "/integrations/claude-code/", page: () => <ClaudeCodePage /> },
   { path: "/databases/", page: () => <DatabasesPage /> },
@@ -107,6 +110,7 @@ const PAGES: { path: string; page: () => JSX.Element }[] = [
   { path: "/security/", page: () => <SecurityPage /> },
   { path: "/support/", page: () => <SupportPage /> },
   { path: "/osi-field-mapping/", page: () => <OsiFieldMappingPage /> },
+  { path: "/tools/row-level-security-test/", page: () => <RowSecurityPage /> },
   { path: "/tools/osi-playground/", page: () => <OsiPlaygroundPage /> },
   ...CONVERTER_PATHS.map((path) => ({ path, page: () => <SemanticConverterPage /> })),
   { path: "/glossary/", page: () => <GlossaryPage /> },

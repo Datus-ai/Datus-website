@@ -1,41 +1,52 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320" role="img" aria-labelledby="title desc">
-  <title id="title">How Datus makes business context reusable</title>
-  <desc id="desc">Business concepts and their relationships map to a reviewed semantic model. DOSI uses the model to compile supported requests into SQL.</desc>
-  <rect width="800" height="320" fill="#312397"/>
-  <g stroke="#191637" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
-    <g stroke="#8976fc" opacity=".65" stroke-width="1.6">
-      <path id="strand" d="M-15 18C182-5 177 255 399 133S671 41 815 166"/>
-      <use href="#strand" y="11"/><use href="#strand" y="22"/><use href="#strand" y="33"/><use href="#strand" y="44"/><use href="#strand" y="55"/><use href="#strand" y="66"/><use href="#strand" y="77"/>
-    </g>
-    <g stroke="#67dfba" stroke-width="4">
-      <path d="M208 141h85m-15-13 15 13-15 13M506 141h71m-15-13 15 13-15 13"/>
-    </g>
-    <g stroke="#fffdf5" stroke-width="4">
-      <path d="M65 130l79-70 52 91-83 49-48-70 131 21m-52-91-31 140"/>
-    </g>
-    <circle cx="65" cy="130" r="21" fill="#ffda66"/>
-    <circle cx="144" cy="60" r="24" fill="#bcaeff"/>
-    <circle cx="196" cy="151" r="27" fill="#67dfba"/>
-    <circle cx="113" cy="200" r="19" fill="#ff805a"/>
-    <g transform="translate(329 42)">
-      <rect x="18" y="15" width="144" height="176" rx="8" fill="#bcaeff"/>
-      <rect x="9" y="8" width="144" height="176" rx="8" fill="#5135f2"/>
-      <rect width="144" height="176" rx="8" fill="#fffdf5"/>
-      <path fill="#5135f2" d="M20 22h42v11H37l17 20-17 20h25v11H20V73l18-20-18-20Z" stroke="none"/>
-      <path d="M82 34h39M82 51h27M82 68h34M22 107h97M22 127h63M22 147h38" stroke-width="6"/>
-      <circle cx="132" cy="151" r="34" fill="#67dfba"/>
-      <path d="m116 151 11 10 21-23" stroke-width="6"/>
-    </g>
-    <g transform="translate(591 71) rotate(5 83 70)">
-      <rect x="8" y="9" width="166" height="139" rx="10" fill="#ffda66"/>
-      <rect width="166" height="139" rx="10" fill="#191637" stroke="#fffdf5"/>
-      <path d="M0 32h166" stroke="#fffdf5"/>
-      <path d="M16 16h.1m13 0h.1m13 0h.1" stroke="#fffdf5" stroke-width="7"/>
-      <path d="M22 67l19 17-19 17m36 0h24" stroke="#67dfba" stroke-width="7"/>
-      <path d="M66 60h27m14 0h37M66 78h44" stroke="#bcaeff" stroke-width="6"/>
-    </g>
-    <text x="130" y="284" fill="#fffdf5" stroke="none" font-family="Helvetica Neue,Arial,sans-serif" font-size="28" font-weight="bold" text-anchor="middle" letter-spacing="-.65">Ontology</text>
-    <text x="405" y="284" fill="#fffdf5" stroke="none" font-family="Helvetica Neue,Arial,sans-serif" font-size="28" font-weight="bold" text-anchor="middle" letter-spacing="-.65">Reviewed model</text>
-    <text x="676" y="284" fill="#fffdf5" stroke="none" font-family="Helvetica Neue,Arial,sans-serif" font-size="28" font-weight="bold" text-anchor="middle" letter-spacing="-.65">DOSI → SQL</text>
-  </g>
+<title id="title">Business context to SQL</title>
+<desc id="desc">An ontology links business concepts to a reviewed semantic model. DOSI uses it to generate warehouse SQL for supported requests.</desc>
+<g font-family="Inter, Arial, PingFang SC, Microsoft YaHei, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<rect x="0" y="0" width="800" height="320" rx="0" fill="#F7F7F2" stroke="none" stroke-width="1.5"/>
+<g opacity="0.12"><path d="M0 0v320" fill="none" stroke="#9c90e2" stroke-width="1" opacity="1"/>
+<path d="M40 0v320" fill="none" stroke="#9c90e2" stroke-width="1" opacity="1"/>
+<path d="M80 0v320" fill="none" stroke="#9c90e2" stroke-width="1" opacity="1"/>
+<path d="M120 0v320" fill="none" stroke="#9c90e2" stroke-width="1" opacity="1"/>
+<path d="M160 0v320" fill="none" stroke="#9c90e2" stroke-width="1" opacity="1"/>
+<path d="M200 0v320" fill="none" stroke="#9c90e2" stroke-width="1" opacity="1"/>
+<path d="M240 0v320" fill="none" stroke="#9c90e2" stroke-width="1" opacity="1"/>
+<path d="M280 0v320" fill="none" stroke="#9c90e2" stroke-width="1" opacity="1"/>
+<path d="M320 0v320" fill="none" stroke="#9c90e2" stroke-width="1" opacity="1"/>
+<path d="M360 0v320" fill="none" stroke="#9c90e2" stroke-width="1" opacity="1"/>
+<path d="M400 0v320" fill="none" stroke="#9c90e2" stroke-width="1" opacity="1"/>
+<path d="M440 0v320" fill="none" stroke="#9c90e2" stroke-width="1" opacity="1"/>
+<path d="M480 0v320" fill="none" stroke="#9c90e2" stroke-width="1" opacity="1"/>
+<path d="M520 0v320" fill="none" stroke="#9c90e2" stroke-width="1" opacity="1"/>
+<path d="M560 0v320" fill="none" stroke="#9c90e2" stroke-width="1" opacity="1"/>
+<path d="M600 0v320" fill="none" stroke="#9c90e2" stroke-width="1" opacity="1"/>
+<path d="M640 0v320" fill="none" stroke="#9c90e2" stroke-width="1" opacity="1"/>
+<path d="M680 0v320" fill="none" stroke="#9c90e2" stroke-width="1" opacity="1"/>
+<path d="M720 0v320" fill="none" stroke="#9c90e2" stroke-width="1" opacity="1"/>
+<path d="M760 0v320" fill="none" stroke="#9c90e2" stroke-width="1" opacity="1"/>
+<path d="M800 0v320" fill="none" stroke="#9c90e2" stroke-width="1" opacity="1"/><path d="M0 0h800" fill="none" stroke="#9c90e2" stroke-width="1" opacity="1"/>
+<path d="M0 40h800" fill="none" stroke="#9c90e2" stroke-width="1" opacity="1"/>
+<path d="M0 80h800" fill="none" stroke="#9c90e2" stroke-width="1" opacity="1"/>
+<path d="M0 120h800" fill="none" stroke="#9c90e2" stroke-width="1" opacity="1"/>
+<path d="M0 160h800" fill="none" stroke="#9c90e2" stroke-width="1" opacity="1"/>
+<path d="M0 200h800" fill="none" stroke="#9c90e2" stroke-width="1" opacity="1"/>
+<path d="M0 240h800" fill="none" stroke="#9c90e2" stroke-width="1" opacity="1"/>
+<path d="M0 280h800" fill="none" stroke="#9c90e2" stroke-width="1" opacity="1"/>
+<path d="M0 320h800" fill="none" stroke="#9c90e2" stroke-width="1" opacity="1"/></g><path d="M155 124C236 124 236 127 317 127" fill="none" stroke="#402DF3" stroke-width="1.2" opacity="0.28"/>
+<path d="M155 131C236 131 236 133 317 133" fill="none" stroke="#402DF3" stroke-width="1.2" opacity="0.28"/>
+<path d="M155 138C236 138 236 139 317 139" fill="none" stroke="#402DF3" stroke-width="1.2" opacity="0.28"/>
+<path d="M155 145C236 145 236 145 317 145" fill="none" stroke="#402DF3" stroke-width="2.8" opacity="1"/>
+<path d="M155 152C236 152 236 151 317 151" fill="none" stroke="#402DF3" stroke-width="1.2" opacity="0.28"/>
+<path d="M155 159C236 159 236 157 317 157" fill="none" stroke="#402DF3" stroke-width="1.2" opacity="0.28"/>
+<path d="M155 166C236 166 236 163 317 163" fill="none" stroke="#402DF3" stroke-width="1.2" opacity="0.28"/><path d="M473 124C555 124 555 127 637 127" fill="none" stroke="#402DF3" stroke-width="1.2" opacity="0.28"/>
+<path d="M473 131C555 131 555 133 637 133" fill="none" stroke="#402DF3" stroke-width="1.2" opacity="0.28"/>
+<path d="M473 138C555 138 555 139 637 139" fill="none" stroke="#402DF3" stroke-width="1.2" opacity="0.28"/>
+<path d="M473 145C555 145 555 145 637 145" fill="none" stroke="#402DF3" stroke-width="2.8" opacity="1"/>
+<path d="M473 152C555 152 555 151 637 151" fill="none" stroke="#402DF3" stroke-width="1.2" opacity="0.28"/>
+<path d="M473 159C555 159 555 157 637 157" fill="none" stroke="#402DF3" stroke-width="1.2" opacity="0.28"/>
+<path d="M473 166C555 166 555 163 637 163" fill="none" stroke="#402DF3" stroke-width="1.2" opacity="0.28"/><circle cx="115" cy="145" r="82" fill="#EEEBFB" stroke="#EEEBFB" stroke-width="1.5"/><circle cx="115" cy="145" r="73" fill="none" stroke="#DCD6FF" stroke-width="1.5"/><g transform="translate(115 145)"><path d="M-44 5L-5-33 37-13 31 36 -18 28Z M-44 5L4 5 37-13M4 5L31 36M4 5L-5-33" fill="none" stroke="#402DF3" stroke-width="1.9" opacity="1"/><circle cx="-44" cy="5" r="6" fill="#402DF3" stroke="none" stroke-width="1.5"/><circle cx="-5" cy="-33" r="6" fill="#402DF3" stroke="none" stroke-width="1.5"/><circle cx="37" cy="-13" r="6" fill="#402DF3" stroke="none" stroke-width="1.5"/><circle cx="31" cy="36" r="6" fill="#402DF3" stroke="none" stroke-width="1.5"/><circle cx="-18" cy="28" r="6" fill="#402DF3" stroke="none" stroke-width="1.5"/><circle cx="4" cy="5" r="12" fill="#F7F7F2" stroke="#402DF3" stroke-width="2"/><circle cx="4" cy="5" r="5.64" fill="#402DF3" stroke="none" stroke-width="1.5"/></g><rect x="317" y="78" width="160" height="137" rx="4" fill="#F7F7F2" stroke="#402DF3" stroke-width="1.5"/><circle cx="339" cy="105" r="5" fill="#402DF3" stroke="none" stroke-width="1.5"/><path d="M355 105h85" fill="none" stroke="#B3A4FF" stroke-width="5" opacity="1"/>
+<circle cx="339" cy="145" r="5" fill="#402DF3" stroke="none" stroke-width="1.5"/><path d="M355 145h54" fill="none" stroke="#402DF3" stroke-width="5" opacity="1"/>
+<circle cx="339" cy="185" r="5" fill="#402DF3" stroke="none" stroke-width="1.5"/><path d="M355 185h72" fill="none" stroke="#B3A4FF" stroke-width="5" opacity="1"/><circle cx="470" cy="206" r="20" fill="#402DF3" stroke="none" stroke-width="1.5"/><g transform="translate(470 206) scale(1)"><path d="M-9 0l6 6L10-7" fill="none" stroke="#F7F7F2" stroke-width="3" opacity="1"/></g><g transform="translate(679 141) scale(0.99)"><rect x="-71" y="-52" width="142" height="104" rx="5" fill="#F7F7F2" stroke="#402DF3" stroke-width="2"/><path d="M-71 -27h142" fill="none" stroke="#402DF3" stroke-width="1.5" opacity="1"/><circle cx="-57" cy="-39" r="3" fill="#402DF3" stroke="none" stroke-width="1.5"/>
+<circle cx="-45" cy="-39" r="3" fill="#B3A4FF" stroke="none" stroke-width="1.5"/>
+<circle cx="-33" cy="-39" r="3" fill="#B3A4FF" stroke="none" stroke-width="1.5"/><path d="M-47-4l18 16-18 16M-14 30H29" fill="none" stroke="#402DF3" stroke-width="4" opacity="1"/></g><text x="115" y="266" fill="#252624" font-size="24" font-weight="610" text-anchor="middle" letter-spacing="-0.5">Ontology</text><text x="399" y="266" fill="#252624" font-size="24" font-weight="610" text-anchor="middle" letter-spacing="-0.5">Semantic model</text><text x="678" y="266" fill="#402DF3" font-size="24" font-weight="610" text-anchor="middle" letter-spacing="-0.5">DOSI → SQL</text>
+</g>
 </svg>

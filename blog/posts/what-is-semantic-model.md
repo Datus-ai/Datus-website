@@ -185,3 +185,4 @@ An agent can propose definitions using schema information, SQL and business cont
 - [Semantic layer requirements](/blog/semantic-layer-requirements/) — metric contracts and validation in a real running project.
 - [What is a metric layer?](/blog/what-is-metric-layer/) — the metrics-focused role in an analytical system.
 - [Business glossary vs semantic layer](/blog/business-glossary-vs-semantic-layer/) — where agreed terminology meets executable meaning.
+- [Apache Ossie 0.3: expression.sql](/blog/ossie-expression-sql/) — the portable expression layer.

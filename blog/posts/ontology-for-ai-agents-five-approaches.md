@@ -221,7 +221,7 @@ Yes, as a starting vocabulary. For example, the <a href="https://edmcouncil.org/
 
 Test a small set of questions with known answers. Include a metric with filters, an ambiguous entity name, a relationship that can multiply rows, and a permission boundary. Record which definitions the agent used and who maintains them. If the agent will take actions, add a test for authorization and an audit trail. These tests show which layer needs work before broad rollout.
 
-For a current platform decision, see our [Snowflake Business Ontology and Databricks Genie Ontology evaluation](/blog/snowflake-business-ontology-vs-databricks-genie-ontology/), including how a business definition connects to the metric that implements it.
+For a current platform decision, see our [Snowflake Business Ontology and Databricks Unity Ontology evaluation](/blog/snowflake-business-ontology-vs-databricks-genie-ontology/), including how a business definition connects to the metric that implements it.
 
 ## Related articles
 

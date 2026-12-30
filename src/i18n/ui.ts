@@ -98,6 +98,7 @@ export type UiMessages = {
     enterprise: string;
     enterpriseDesc: string;
     superset: string;
+    tableau: string;
     allIntegrations: string;
     allIntegrationsDesc: string;
     databases: string;
@@ -306,6 +307,7 @@ export const UI: Record<Locale, UiMessages> = {
       enterprise: "Enterprise",
       enterpriseDesc: "Shared context, governance, long-running agents.",
       superset: "Apache Superset",
+      tableau: "Tableau (experimental)",
       allIntegrations: "All Integrations",
       allIntegrationsDesc: "Storage, semantic, BI, MCP, skills, tracing.",
       databases: "Databases",
@@ -501,6 +503,7 @@ export const UI: Record<Locale, UiMessages> = {
       enterprise: "企业版",
       enterpriseDesc: "共享上下文、治理能力、长时运行 Agent。",
       superset: "Apache Superset",
+      tableau: "Tableau（实验性）",
       allIntegrations: "全部集成",
       allIntegrationsDesc: "存储、语义层、BI、MCP、Skills、链路追踪。",
       databases: "数据库",
@@ -610,6 +613,7 @@ export const SEMANTIC_CONVERTER_UI = {
   "en": {
     "automatic": "Automatic",
     "base_hint": "Leave empty to infer the root dataset from relationships.",
+    "relationship_dataset_hint": "Check the relationship’s from and to values. Each must match a dataset name in your source model.",
     "blocked_hint": "Export is blocked. Resolve the diagnostics and convert again.",
     "catalog_failed": "Unable to load conversion targets.",
     "invalid_link": "Some selections in this link are unavailable or incompatible. Supported defaults have been selected.",
@@ -732,6 +736,7 @@ export const SEMANTIC_CONVERTER_UI = {
   "zh": {
     "automatic": "自动",
     "base_hint": "留空时根据关联关系自动推断主数据集。",
+    "relationship_dataset_hint": "请核对这条关联的 from 和 to，两端名称都要与源模型中定义的数据集名称一致。",
     "blocked_hint": "转换结果不可用，请处理诊断问题后重新转换。",
     "catalog_failed": "无法加载转换目标列表。",
     "invalid_link": "链接中的部分选项不可用或不匹配，已改用支持的默认选项。",

@@ -1,0 +1,19 @@
+version: "0.3.0.dev0"
+name: renewal_review
+datasets:
+  - name: contracts
+    source: contracts
+    primary_key: [contract_id]
+    fields:
+      - name: contract_id
+        expression: {dialects: [{dialect: ANSI_SQL, expression: contract_id}]}
+      - name: renewal_date
+        expression: {dialects: [{dialect: ANSI_SQL, expression: renewal_date}]}
+        dimension: {is_time: true}
+      - name: term_value_usd
+        expression: {dialects: [{dialect: ANSI_SQL, expression: term_value_usd}]}
+metrics:
+  - name: eligible_contracts
+    expression: {dialects: [{dialect: ANSI_SQL, expression: COUNT(DISTINCT contracts.contract_id)}]}
+  - name: eligible_value
+    expression: {dialects: [{dialect: ANSI_SQL, expression: SUM(contracts.term_value_usd)}]}

@@ -34,6 +34,7 @@ export default function SemanticLayerSolution() {
   </section>
   <section id="shared-definition" className="container solution-section" aria-labelledby="solution-shared-title">
    <h2 id="solution-shared-title">{x.sharedTitle}</h2><p className="lead">{x.sharedLead}</p>
+   <p>{x.sharedExample}</p>
    <SemanticModelPreview/><p className="solution-preview-caption">{x.modelPreview}</p>
   </section>
   <section id="open-foundation" className="solution-band" aria-labelledby="solution-neutral-title"><div className="container solution-section">

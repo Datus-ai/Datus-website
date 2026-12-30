@@ -192,7 +192,7 @@ DOSI 基于 Apache Ossie 开放标准构建，为 Datus 提供语义基础。Dat
 
 选一小组答案已知的问题来测试。题目里要有一个带筛选条件的指标、一个有歧义的实体名称、一种可能导致行数成倍增加的关联关系，以及一条权限边界。记下 Agent 用了哪些定义，分别由谁维护。如果 Agent 还要执行操作，就加一项测试，检查授权和审计记录。这样，在大范围推广之前，就能看出哪一层还需要改进。
 
-如果你正在做平台选型，可以参考我们对 [Snowflake Business Ontology 和 Databricks Genie Ontology 的评估](/blog/snowflake-business-ontology-vs-databricks-genie-ontology/)。文中说明了业务定义如何与实现它的指标关联。
+如果你正在做平台选型，可以参考我们对 [Snowflake Business Ontology 和 Databricks Unity Ontology 的评估](/blog/snowflake-business-ontology-vs-databricks-genie-ontology/)。文中说明了业务定义如何与实现它的指标关联。
 
 ## 延伸阅读
 

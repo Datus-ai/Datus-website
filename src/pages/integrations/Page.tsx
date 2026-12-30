@@ -138,7 +138,17 @@ export default function IntegrationsPage() {
               <p className="muted" style={{ marginTop: 16, fontSize: 13 }}>
                 {t.bi.roadmap}
               </p>
-              <a href={l("/integrations/superset/")} style={{display:"inline-flex",alignItems:"center",gap:8,color:"var(--brand-bright)",fontSize:14}}>{t.bi.detailLink} <ArrowRight size={15}/></a>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: "10px 22px", marginTop: 16 }}>
+                {t.bi.links.map((link) => (
+                  <a
+                    key={link.href}
+                    href={l(link.href)}
+                    style={{ display: "inline-flex", alignItems: "center", gap: 8, color: "var(--brand-bright)", fontSize: 14 }}
+                  >
+                    {link.label} <ArrowRight size={15} />
+                  </a>
+                ))}
+              </div>
             </div>
             <div style={{ flex: "1 1 360px", minWidth: 300, width: "100%" }}>
               <CodeBlock filename="terminal" lang="bash" code={biCode} />

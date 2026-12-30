@@ -110,8 +110,10 @@ most common three.
 - **How-to / tutorial:** framing → numbered step sections with CLI/YAML code blocks → "next steps" → Try-Studio CTA → practical FAQ.
 
 ## 4. House voice (non-negotiable)
-- **Reader:** a data engineer / analyst / data leader evaluating the space. Address them as "you / your stack / your warehouse."
-- **Tone:** authoritative, concrete, calm, honest, mildly contrarian. No hype adjectives, no emoji in body, no marketing fluff.
+- **Reader:** Pick one primary reader for each post: an analyst, an engineer, or a data engineer. Start with the question they bring to work. An analyst may need to explain why a number changed. A developer may need to trace a field back to the code that sets it. A data engineer may need to test a join against the warehouse.
+- **Tone:** Write as you would explain the problem to a capable colleague. Use plain verbs, short paragraphs and natural questions. Keep the field names, units and exceptions that affect the answer. Apply the same conversational register in Chinese.
+- **Field notes:** Use the bylined author's first person for observations they actually made. Attribute a customer's insights to the customer. Tell readers what happened in the session, what you would test next and which ideas are still proposals.
+- **Editing test:** Read the opening aloud. Replace phrases like “facilitate the operationalization of business definitions” with the actual action, such as “check which code sets the order status.” When a workflow crosses teams or tools, a diagram showing the handoffs can do more work than another paragraph.
 - **Rhythm:** lead with a one-line thesis paragraph. Alternate short declaratives with longer analytical sentences. Em-dashes and parentheticals are on-brand. **Bold** key terms on first use.
 - **Concreteness:** use real column names (`fact_orders.net_revenue_usd`), real failure modes, real trade-offs and hedged ranges ("5–15%", "typically", "as of 2026"). Never present invented numbers as hard facts.
 - **Fairness:** name competitors directly and describe them fairly; tell readers to verify vendor numbers themselves.

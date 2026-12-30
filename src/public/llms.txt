@@ -48,6 +48,7 @@ Ontology expresses business concepts and relationships connected to the semantic
 - [Cube to Apache Ossie](https://datus.ai/apache-ossie-converter/cube-to-ossie/): Import supported Cube YAML bundles with an editable three-file example.
 - [Apache Ossie to dbt](https://datus.ai/apache-ossie-converter/ossie-to-dbt/): Export a MetricFlow semantic_manifest.json; this does not generate a runnable dbt project.
 - [Apache Ossie to Snowflake](https://datus.ai/apache-ossie-converter/ossie-to-snowflake/): Generate Cortex Analyst YAML and review target diagnostics; reverse import is unavailable.
+- [Row-level security test](https://datus.ai/tools/row-level-security-test/): Compare four fictional viewers across agent answers, dashboards and CSV exports. Download sample orders and a test worksheet.
 - [Apache Ossie Playground](https://datus.ai/tools/osi-playground/): Explore and validate supported semantic-model examples.
 - [OSI Field Mapping](https://datus.ai/osi-field-mapping/): Compare semantic-model field mappings.
 - [MCP](https://datus.ai/mcp/): Agent access through MCP.
@@ -83,3 +84,6 @@ This file is a navigation and product-summary aid. Product pages and documentati
 
 ## Apache Superset integration
 - [Superset AI Agent integration](https://datus.ai/integrations/superset/): Selected dashboard SQL becomes Reference SQL and semantic metrics; distinguishes Superset authoring, Datus snapshot reports, and Datus live-query dashboards.
+
+## Tableau integration
+- [Tableau integration](https://datus.ai/integrations/tableau/): Turn Tableau data sources and dashboards into an Agent-native semantic model, then rebuild the dashboard as an HTML dashboard on that model. Experimental and read-only to Tableau.

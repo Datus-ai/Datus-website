@@ -1,7 +1,23 @@
 {
-  "ai-trends-for-data-engineers": {
-    "image": "/images/ai-trends-for-data-engineers/editorial-cover.svg",
+  "how-ai-agents-choose-metrics": {
+    "image": "/images/how-ai-agents-choose-metrics/cover.png",
+    "source": "reused"
+  },
+  "ai-assisted-decision-making": {
+    "image": "/images/ai-assisted-decision-making/editorial-cover.svg",
     "source": "generated-flat-svg"
+  },
+  "perplexity-computer-forecast-workbook": {
+    "image": "/images/perplexity-computer-forecast-workbook/renewal-forecast.png",
+    "source": "reused"
+  },
+  "ai-trends-for-business-professionals": {
+    "image": "/images/ai-trends-for-business-professionals/resource-cover.png",
+    "source": "reused"
+  },
+  "ai-trends-for-data-engineers": {
+    "image": "/images/ai-trends-for-data-engineers/resource-cover.png",
+    "source": "reused"
   },
   "build-ai-context-layer": {
     "image": "/images/build-ai-context-layer/cover.jpg",
@@ -66,6 +82,10 @@
   "sql-to-business-metrics": {
     "image": "/images/sql-to-business-metrics/cover.svg",
     "source": "reused"
+  },
+  "reuse-or-create-a-metric": {
+    "image": "/images/reuse-or-create-a-metric/editorial-cover.svg",
+    "source": "generated-flat-svg"
   },
   "row-level-security-ai-analytics": {
     "image": "/images/row-level-security-ai-analytics/cover.svg",
@@ -537,6 +557,46 @@
   },
   "open-semantic-layer-apache-doris-data-agents": {
     "image": "/images/open-semantic-layer-apache-doris-data-agents/architecture.svg",
+    "source": "reused"
+  },
+  "local-vs-remote-mcp-for-business-data": {
+    "image": "/images/local-vs-remote-mcp-for-business-data/editorial-cover.svg",
+    "source": "generated-flat-svg"
+  },
+  "ai-native-semantic-layer-runtime": {
+    "image": "/images/ai-native-semantic-layer-runtime/editorial-cover.svg",
+    "source": "reused"
+  },
+  "ontology-on-starrocks": {
+    "image": "/images/ontology-on-starrocks/cover-generated.webp",
+    "source": "reused"
+  },
+  "semantic-model-validation": {
+    "image": "/images/semantic-model-validation/cover-generated.webp",
+    "source": "reused"
+  },
+  "semantic-layer-query-planner": {
+    "image": "/images/semantic-layer-query-planner/cover-generated.webp",
+    "source": "reused"
+  },
+  "dosi-workload-check": {
+    "image": "/images/dosi-workload-check/cover-generated.webp",
+    "source": "reused"
+  },
+  "ossie-expression-sql": {
+    "image": "/images/ossie-expression-sql/cover-generated.webp",
+    "source": "reused"
+  },
+  "tableau-semantic-layer": {
+    "image": "/images/tableau-semantic-layer/cover-generated.webp",
+    "source": "reused"
+  },
+  "convert-tableau-to-ossie": {
+    "image": "/images/convert-tableau-to-ossie/cover-generated.webp",
+    "source": "reused"
+  },
+  "datus-tableau-plugin": {
+    "image": "/images/datus-tableau-plugin/cover-generated.webp",
     "source": "reused"
   },
   "omni-vs-cube": {

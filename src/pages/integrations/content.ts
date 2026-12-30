@@ -26,7 +26,7 @@ export interface IntegrationsCopy {
     lead: string;
     paths: { name: string; body: string; action: string; href: string }[];
   };
-  bi: { eyebrow: string; heading: string; lead: string; tags: string[]; roadmap: string; detailLink: string };
+  bi: { eyebrow: string; heading: string; lead: string; tags: string[]; roadmap: string; links: { label: string; href: string }[] };
   mcp: {
     eyebrow: string;
     title: string;
@@ -73,6 +73,9 @@ export const embeddingYaml = `storage:
 
 export const biCode = `# Enable the installed Superset plugin
 datus plugin enable superset --profile local
+
+# Tableau (experimental): install the source-sync plugin
+datus plugin install src:./datus-tableau-plugin
 
 # In Datus chat
 /bootstrap-bi use Superset profile local and my dashboard`;
@@ -156,10 +159,13 @@ const EN: IntegrationsCopy = {
   bi: {
     eyebrow: "BI copilot",
     heading: "BI Platform Copilot",
-    lead: "Use the Superset plugin to export selected dashboard queries, build reference SQL and metrics, and prepare analysis agents. Choose Superset authoring or Datus HTML outputs for different visual workflows.",
-    detailLink: "Explore the Superset integration",
-    tags: ["Superset plugin", "Metrics + Reference SQL", "Datus reports + dashboards"],
-    roadmap: "Capabilities depend on the selected plugin and installed version. Follow the Superset guide for a verified workflow.",
+    lead: "Use the Superset plugin to export selected dashboard queries, build Reference SQL and metrics, and prepare analysis agents. The experimental Tableau path turns Tableau data sources and dashboards into an Agent-native semantic model and rebuilds the experience as an HTML dashboard.",
+    tags: ["Superset plugin", "Tableau → Agent-native semantic model", "Metrics + Reference SQL", "Datus reports + dashboards"],
+    roadmap: "Capabilities depend on the selected plugin and installed version. Each guide documents its workflow and limits.",
+    links: [
+      { label: "Explore the Superset integration", href: "/integrations/superset/" },
+      { label: "Explore the experimental Tableau integration", href: "/integrations/tableau/" },
+    ],
   },
   mcp: {
     eyebrow: "MCP protocol",
@@ -281,10 +287,13 @@ const ZH: IntegrationsCopy = {
   bi: {
     eyebrow: "BI Copilot",
     heading: "BI 平台 Copilot",
-    lead: "通过 Superset 插件导出选定看板查询，构建 Reference SQL 和指标，并准备分析 Agent。按任务选择 Superset 看板创作或 Datus HTML 输出。",
-    detailLink: "了解 Superset 集成",
-    tags: ["Superset 插件", "指标 + Reference SQL", "Datus 报告与看板"],
-    roadmap: "具体能力取决于插件与安装版本。Superset 的完整工作流程见接入指南。",
+    lead: "通过 Superset 插件导出选定看板查询，构建 Reference SQL 和指标，并准备分析 Agent。实验性的 Tableau 路径把 Tableau 数据源和仪表板转为 Agent 原生语义模型，并把看板体验重建为 HTML 看板。",
+    tags: ["Superset 插件", "Tableau → Agent 原生语义模型", "指标 + Reference SQL", "Datus 报告与看板"],
+    roadmap: "具体能力取决于所选插件与安装版本。各接入指南会说明相应的工作流程与边界。",
+    links: [
+      { label: "了解 Superset 集成", href: "/integrations/superset/" },
+      { label: "了解实验性 Tableau 集成", href: "/integrations/tableau/" },
+    ],
   },
   mcp: {
     eyebrow: "MCP 协议",

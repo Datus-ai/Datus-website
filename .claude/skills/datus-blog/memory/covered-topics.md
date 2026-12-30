@@ -1220,19 +1220,144 @@ land on the new article by design.
 - Refreshed 2026-12-17: Moved five role-based checks ahead of the product comparison and clarified how to run the pilot.
 
 
+### reuse-or-create-a-metric
+- Title: Before You Create a Metric, Check What Already Exists
+- Article: /blog/reuse-or-create-a-metric/
+- Category: Semantic Layer. Date: 2026-12-24.
+
 ### build-ai-context-layer
 - Title: Building an AI Context Layer from SQL, Docs and Data Models
 - Category: Semantic Layer
 - Article: /blog/build-ai-context-layer/
 - PR: https://github.com/Datus-ai/Datus-website/pull/155 — awaiting review; not published.
 
+### local-vs-remote-mcp-for-business-data
+- Title: How Do AI Coding Agents Access Business Data?
+- Article: /blog/local-vs-remote-mcp-for-business-data/
+- Category: Data Engineering Agent. Date: 2026-12-24.
+
 ### ai-trends-for-data-engineers
 - Title: 10 AI Trends Data Engineers Can’t Ignore in 2027
 - Scope: 2026 retrospective and 2027 outlook for data engineers, with ten trends and seven linked community discussions.
-- Category: Data Engineering Agent. Date: 2026-12-21.
+- Category: Product & Insight. Date: 2026-12-21.
 - Article: /blog/ai-trends-for-data-engineers/
 - Related reading: platform-native-data-agents-compared, what-is-semantic-layer, agentic-etl-what-changes-beyond-traditional-etl, the-operating-model-of-an-agentic-data-team.
 - Validation: production build, SEO, article links and responsive card interaction checks passed.
-- PR: https://github.com/Datus-ai/Datus-website/pull/225. Status: open draft.
+- PR: https://github.com/Datus-ai/Datus-website/pull/225. Status: merged.
+### ai-assisted-decision-making
+- Title: AI-Assisted Decision Making With a Human Review Trail
+- Article: /blog/ai-assisted-decision-making/
+- Category: Agentic Analytics. Date: 2026-12-24.
 
-- 2026-12-21 · [Omni vs Cube: Choosing a Semantic Layer for BI and AI Agents](/blog/omni-vs-cube/) · Buyer comparison and metric reconciliation example.
+### ai-trends-for-business-professionals
+- Title: 10 AI Trends Business Professionals Can’t Ignore in 2027
+- Target keyword: AI trends for business professionals
+- Angle: Follow an hour saved with AI through the 2026 workday to see where managers, marketers and operators can invest it in 2027. The engineering companion addresses technical reliability.
+- Source direction: operator-specified
+- Article type: Research
+- Investment Score: 4.4/5   Gate A: KEEP — separate audience, intent and workplace evidence.
+- Audit: 88.8/100, grade A (editorial self-assessment). P0 pass. Source links retained for verification. The insight tag drives the category.
+- Key sources: https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai , https://academic.oup.com/pnasnexus/article/5/12/pgag371/9231789 , https://supermetrics.com/marketing-data-report-2027 , https://hbr.org/2026/02/ai-doesnt-reduce-work-it-intensifies-it
+- Internal links added: ai-analytics-roi, agent-memory-approved-metrics, ai-trends-for-data-engineers (reciprocal), /solutions/semantic-layer/
+- Glossary updated: no — a year-end research article.
+- Category: Product & Insight
+- PR: https://github.com/Datus-ai/Datus-website/pull/229   Status: open draft, based on #228
+- Date: 2026-12-21
+
+### ontology-on-starrocks
+- Title: How to Build an Ontology on StarRocks for AI Agents
+- Article: /blog/ontology-on-starrocks/
+- Category: Semantic Layer. Date: 2026-12-25.
+- Scope: field-guide adaptation of Harrison Zhao's NEXT QUERY 2026 talk; concepts, mappings, value rules, role equivalences and StarRocks execution.
+- Validation: blog check 14 pass / 0 warn / 0 fail; build, prerender, blog build, SEO and browser checks passed.
+- PR: https://github.com/Datus-ai/Datus-website/pull/237 — draft.
+- Inserted 20 content slides from the official NEXT QUERY 2026 deck (slides 2–21; thank-you omitted), replacing the title slide image with an embedded YouTube video; aligned the Dosi metrics with the slide (60 MB, 16 dialects at recording; current list 20).
+
+### ai-native-semantic-layer-runtime
+- Title: How to Build an AI-Native Semantic Layer for AI Agents
+- Article: /blog/ai-native-semantic-layer-runtime/
+- Category: Semantic Layer. Date: 2026-12-25.
+- Scope: engineering companion to ai-native-semantic-layer, adapted from Harrison Zhao's QCon Shanghai 2026 talk.
+- Angle: the analysis chain behind a metric query, four semantic-layer breakpoints, an executable semantic runtime, and tools for an agent reasoning loop.
+- Validation: blog check 14 pass / 0 warn / 0 fail; build, prerender, blog build, SEO and browser checks passed.
+- PR: https://github.com/Datus-ai/Datus-website/pull/236 — draft.
+- Added 29 translated English slide figures and a Chinese translation adapted from the team WeChat write-up. Chinese title uses the high-performing WeChat headline, 「我们为什么从 MetricFlow 转向 Apache Ossie」.
+### perplexity-computer-forecast-workbook
+- Title: Edit a Forecast in Excel and Resume Analysis in Perplexity
+- Article: /blog/perplexity-computer-forecast-workbook/
+- Category: Agentic Analytics. Date: 2026-12-28.
+- Scope: Return a workbook from Excel or Google Sheets to Perplexity Computer, compare versions and reconcile a January renewal forecast.
+- PR: https://github.com/Datus-ai/Datus-website/pull/244 — draft.
+
+### deepseek-harness-business-metrics
+- Article: /blog/deepseek-harness-business-metrics/
+- Scope: Find a shared metric from DeepSeek Harness using Studio sign-in and reproduce a local policy comparison.
+- Category: Data Engineering Agent. Date: 2026-12-28.
+
+### semantic-model-validation
+- Title: Semantic Model Validation: Does the Warehouse Agree?
+- Article: /blog/semantic-model-validation/
+- Category: Semantic Layer. Date: 2026-12-28.
+- Type: Tutorial. PR: https://github.com/Datus-ai/Datus-website/pull/239 — draft.
+- Scope: Dosi 0.2.3 fact probe; model key claims (unique, NOT NULL, foreign key) checked against the warehouse; evidence labels, facts file, validate --facts, narrow --apply, limits and CI.
+- Validation: blog check 14 pass / 0 warn / 0 fail; build, prerender, blog build, SEO and browser checks passed. Reciprocal link from semantic-layer-requirements.
+
+### semantic-layer-query-planner
+- Title: Semantic Layer Query Planner: How Dosi Writes Native SQL
+- Article: /blog/semantic-layer-query-planner/
+- Category: Semantic Layer. Date: 2026-12-28.
+- Type: Research. PR: https://github.com/Datus-ai/Datus-website/pull/240 — draft.
+- Scope: Dosi 0.2.3 new default query planner; warehouse-native planning, relationship graph and fan-out protection, grain/filter/window rules, stable errors, explain, legacy coverage and upgrade checks.
+- Validation: blog check 14 pass / 0 warn / 0 fail; build, prerender, blog build, SEO and browser checks passed. Reciprocal link from first-native-apache-ossie-engine.
+
+### ossie-expression-sql
+- Title: Apache Ossie 0.3: expression.sql for Portable Metrics
+- Article: /blog/ossie-expression-sql/
+- Category: Semantic Layer. Date: 2026-12-28.
+- Type: Research. PR: https://github.com/Datus-ai/Datus-website/pull/241 — draft.
+- Scope: Apache Ossie 0.3.0.dev0 read by Dosi 0.2.3; expression.sql, nonportable_dialects, dataset-scoped metrics and AGG(dataset.metric), parser limits, authoring contract, in-place upgrade.
+- Validation: blog check 14 pass / 0 warn / 0 fail; build, prerender, blog build, SEO and browser checks passed. Reciprocal link from what-is-semantic-model. 0.3 sample model validated with local dosi.
+
+### dosi-workload-check
+- Title: Dosi Workload Check: Can Your Semantic Model Match Your SQL?
+- Article: /blog/dosi-workload-check/
+- Category: Semantic Layer. Date: 2026-12-28.
+- Type: Tutorial. PR: https://github.com/Datus-ai/Datus-website/pull/242 — draft.
+- Scope: Dosi 0.2.3 workload check; four verdicts, generated YAML, equivalence fields, --execute and --facts, reader limits, migration workflow.
+- Validation: blog check 14 pass / 0 warn / 0 fail; build, prerender, blog build, SEO and browser checks passed. Reciprocal link from sql-was-never-the-hard-part.
+
+### tableau-semantic-layer
+- Title: What Is the Tableau Semantic Layer? Tableau Semantics Guide
+- Article: /blog/tableau-semantic-layer/
+- Category: Semantic Layer. Date: 2026-12-29.
+- Type: Research. PR: https://github.com/Datus-ai/Datus-website/pull/249
+- Target keyword: tableau semantic layer. Secondary: tableau semantics, does tableau have a semantic layer, tableau semantic layer dbt, metrics store.
+- Scope: the three things called the Tableau semantic layer — classic published data sources, Tableau Pulse metric definitions, Tableau Semantics in Data 360 / Tableau Next; metrics store distinction; external semantic-layer connections; where agents stop.
+- Validation: blog check 14 pass / 0 warn / 0 fail; build, prerender, blog build and test:seo passed; EN/ZH parity checked.
+
+### convert-tableau-to-ossie
+- Title: Convert Tableau to Ossie: Official Converter vs Datus Path
+- Article: /blog/convert-tableau-to-ossie/
+- Category: Semantic Layer. Date: 2026-12-29.
+- Type: Tutorial. PR: https://github.com/Datus-ai/Datus-website/pull/249
+- Target keyword: convert tableau to ossie. Secondary: tableau to ossie, Tableau classic converter, Tableau semantic layer.
+- Scope: solution-level comparison of the official Apache classic file converter (Route A) with Datus's dashboard path (Route B: definitions and semantic model to an Ossie-compatible YAML model, dashboard rebuilt as a Datus report or dashboard). Includes the two-paths figure, pilot choice and validation.
+- Validation: blog check 14 pass / 0 warn / 0 fail; build, prerender, blog build and test:seo passed; EN/ZH parity checked.
+
+### datus-tableau-plugin
+- Title: Datus Tableau Plugin: Rebuild Tableau Dashboards on DOSI
+- Article: /blog/datus-tableau-plugin/
+- Category: Semantic Layer. Date: 2026-12-29.
+- Type: Product. PR: https://github.com/Datus-ai/Datus-website/pull/249
+- Target keyword: Datus Tableau plugin. Secondary: Tableau dashboard migration, Tableau dashboard rebuild, Tableau to Ossie, Tableau to DOSI.
+- Scope: solution-level Datus Tableau path (metric definitions and semantic model to an Ossie-compatible YAML model, dashboard rebuilt as a Datus report or dashboard); solution diagram, 22-second release-video demo, workflow steps, limits, comparison with the official file converter and pilot choice. Local trial CTA removed.
+- Validation: blog check 14 pass / 0 warn / 0 fail; build, prerender, blog build and test:seo passed; EN/ZH parity checked.
+
+### how-ai-agents-choose-metrics
+- Title: How Does an AI Agent Know Which Metric to Use?
+- Article: /blog/how-ai-agents-choose-metrics/
+- Category: Semantic Layer. Date: 2026-12-29.
+- Scope: Metric selection at query time, contrasting order-month and activity-month net sales with a cross-month refund.
+- Example: DuckDB ledger, model, executed DOSI SQL, monthly results and a reproducible check.
+
+- [Omni vs Cube: Choosing a Semantic Layer for BI and AI Agents](/blog/omni-vs-cube/) · Buyer comparison, performance and agent evaluation, and a metric reconciliation example. [PR #227](https://github.com/Datus-ai/Datus-website/pull/227).
