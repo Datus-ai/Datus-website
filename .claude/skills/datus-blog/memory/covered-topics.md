@@ -1359,3 +1359,14 @@ land on the new article by design.
 - Category: Semantic Layer. Date: 2026-12-29.
 - Scope: Metric selection at query time, contrasting order-month and activity-month net sales with a cross-month refund.
 - Example: DuckDB ledger, model, executed DOSI SQL, monthly results and a reproducible check.
+
+### ai-context-layer-semantic-grounding
+- Title: AI Context Layer: Why AI Agents Need Semantic Grounding
+- Article: /blog/ai-context-layer-semantic-grounding/
+- Category: Semantic Layer. Date: 2026-12-30.
+- Type: Research. Source direction: operator-provided draft, “Demystifying the AI Context Layer: Why AI Agents Need Semantic Grounding to Eliminate Hallucinations”; no public URL supplied.
+- Scope: why raw text-to-SQL fails (metric drift, grain/fan-out, permission boundaries); AI context layer as a superset of the semantic layer; semantic grounding; accuracy comparison qualified by dbt/BIRD evidence; definitions, joins, security, MCP delivery and evals; a dedicated Datus mapping.
+- Relation to existing coverage: distinct from build-ai-context-layer (a worked build sequence) and why-text-to-sql-fails-without-a-semantic-layer (text-to-SQL failure argument); this is the architecture-and-governance guide.
+- Validation: check-post 14 pass / 0 warn / 0 fail; build, prerender, blog build, test:seo and browser checks; EN/ZH parity.
+- Internal links: why-text-to-sql-fails-without-a-semantic-layer, what-is-semantic-layer, build-ai-context-layer, dosi-mcp-semantic-layer-for-agents, semantic-model-validation, row-level-security-ai-analytics.
+- Reciprocal links added from build-ai-context-layer and data-context-layer-evaluation.

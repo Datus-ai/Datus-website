@@ -196,5 +196,7 @@ No. The policy choice and review record are illustrative inputs created for the 
 
 ## Related articles
 
+- [AI Context Layer: Why AI Agents Need Semantic Grounding](/blog/ai-context-layer-semantic-grounding/) — the architecture and governance case for grounding agents beyond metrics.
+
 - [Semantic Layer Requirements](/blog/semantic-layer-requirements/) — definitions, mappings and independent checks in a real running-data case.
 - [Validating Business Rules Before Reuse](/blog/validate-business-rules-ai-agents/) — deciding when a candidate rule is ready for a wider scope.
