@@ -1,0 +1,78 @@
+{
+  "version": "0.3.0.dev0",
+  "name": "retail",
+  "datasets": [
+    {
+      "name": "events",
+      "source": "sales_events",
+      "fields": [
+        {
+          "name": "event_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "event_id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "region",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "region"
+              }
+            ]
+          }
+        },
+        {
+          "name": "collected",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "collected"
+              }
+            ]
+          }
+        },
+        {
+          "name": "refunded",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "refunded"
+              }
+            ]
+          }
+        }
+      ],
+      "primary_key": [
+        "event_id"
+      ]
+    }
+  ],
+  "metrics": [
+    {
+      "name": "gross_sales",
+      "expression": {
+        "dialects": [
+          {
+            "dialect": "ANSI_SQL",
+            "expression": "SUM(events.collected)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "net_sales",
+      "expression": {
+        "sql": "SUM(events.collected - events.refunded)"
+      }
+    }
+  ]
+}

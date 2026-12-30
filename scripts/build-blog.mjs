@@ -63,18 +63,31 @@ const defaultFence = md.renderer.rules.fence;
 md.renderer.rules.fence = (tokens, index, options, env, renderer) => {
   const token = tokens[index];
   const harness = token.info === "harness-prompt";
-  if (!harness && token.info !== "northstar-prompt") return defaultFence(tokens, index, options, env, renderer);
+  const codingAgent = token.info === "coding-agent-prompt";
+  if (!codingAgent && !harness && token.info !== "northstar-prompt") return defaultFence(tokens, index, options, env, renderer);
   const prompt = token.content.trim();
   const zh = env.locale === "zh";
   const copyButton = `<button type="button" hidden data-copy-prompt>${zh ? "复制提示词" : "Copy prompt"}</button>`;
-  const actions = harness
-    ? `${copyButton}<a data-harness-launch hidden href="dsh://open">Open DeepSeek Harness</a>`
-    : `<a href="https://chatgpt.com/?q=${encodeURIComponent(prompt)}" target="_blank" rel="noopener noreferrer">${zh ? "打开 ChatGPT" : "Open ChatGPT"} ↗</a>${copyButton}`;
+  const draftLink = (base, label) =>
+    `<a href="${base}${encodeURIComponent(prompt)}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`;
+  let actions;
+  if (codingAgent) {
+    actions = draftLink("https://claude.ai/new?q=", zh ? "在 Claude 中运行" : "Run in Claude")
+      + draftLink("https://chatgpt.com/?q=", zh ? "在 ChatGPT 中运行" : "Run in ChatGPT") + copyButton;
+  } else if (harness) {
+    actions = `${copyButton}<a data-harness-launch hidden href="dsh://open">Open DeepSeek Harness</a>`;
+  } else {
+    actions = draftLink("https://chatgpt.com/?q=", zh ? "打开 ChatGPT" : "Open ChatGPT") + copyButton;
+  }
+  const visiblePrompt = `<pre class="northstar-prompt">${esc(prompt)}</pre>`;
+  const promptBlock = codingAgent
+    ? `<details><summary>${zh ? "查看完整提示词" : "Read the full prompt"}</summary>${visiblePrompt}</details>`
+    : visiblePrompt;
   return `<div class="northstar-actions">
   ${actions}
   <span role="status" data-copied="${zh ? "已复制" : "Copied"}" data-selected="${zh ? "已选中提示词，请手动复制。" : "Prompt selected. Copy it manually."}"></span>
 </div>
-<pre class="northstar-prompt">${esc(prompt)}</pre>`;
+${promptBlock}`;
 };
 
 
@@ -107,7 +120,7 @@ const CATEGORIES = [
       "dbt-semantic-layer-metricflow", "what-is-gooddata",
       "semantic-layer-tools-list-osi", "what-is-ontology", "what-is-timbr", "what-is-atscale",
       "first-native-apache-ossie-engine", "why-osi-needs-execution-engine", "dosi-mcp-semantic-layer-for-agents",
-      "dosi-vs-metricflow", "dosi-with-cube", "cube-semantic-layer-alternatives",
+      "dosi-vs-metricflow", "dosi-with-cube", "cube-semantic-layer-alternatives", "omni-vs-cube",
       "ai-native-semantic-layer", "ai-native-semantic-layer-runtime", "dosi-semantic-layer-northstar-example", "apache-ossie-dosi-quickstart",
       "semantic-layer-vs-ontology", "from-semantic-layer-to-ontology",
       "open-semantic-layer-apache-doris-data-agents", "ontology-on-starrocks",
