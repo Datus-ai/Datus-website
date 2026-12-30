@@ -1359,3 +1359,10 @@ land on the new article by design.
 - Category: Semantic Layer. Date: 2026-12-29.
 - Scope: Metric selection at query time, contrasting order-month and activity-month net sales with a cross-month refund.
 - Example: DuckDB ledger, model, executed DOSI SQL, monthly results and a reproducible check.
+
+### tableau-to-datus-migration-validation
+- Title: Migrating from Tableau to Datus: Can You Trust the Numbers?
+- Article: /blog/tableau-to-datus-migration-validation/
+- Category: Semantic Layer. Date: 2026-12-30.
+- Scope: Worksheet dependencies, denominator and date checks, role-based sign-off and reuse in an Agent report.
+- Example: Five receipts, a reviewed-rule sample model and generated SQL. DOSI/DuckDB results checked against an independent aggregation.

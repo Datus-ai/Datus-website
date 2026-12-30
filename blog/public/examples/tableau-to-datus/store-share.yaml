@@ -1,0 +1,31 @@
+version: 0.3.0.dev0
+name: store_reconciliation
+datasets:
+  - name: receipts
+    source: receipts
+    primary_key: [receipt_id]
+    fields:
+      - name: receipt_id
+        expression: {dialects: [{dialect: ANSI_SQL, expression: receipt_id}]}
+        dimension: {}
+      - name: store
+        expression: {dialects: [{dialect: ANSI_SQL, expression: store}]}
+        dimension: {}
+      - name: sale_day
+        expression: {dialects: [{dialect: ANSI_SQL, expression: sale_day}]}
+        dimension: {is_time: true}
+      - name: net_amount
+        expression: {dialects: [{dialect: ANSI_SQL, expression: net_amount}]}
+metrics:
+  - name: net_sales
+    expression: {dialects: [{dialect: ANSI_SQL, expression: 'SUM(receipts.net_amount)'}]}
+  - name: total_sales
+    expression: {dialects: [{dialect: ANSI_SQL, expression: 'SUM(SUM(receipts.net_amount))'}]}
+    nonportable_extensions:
+      - vendor_name: DATUS
+        data: {"v":"1.11","requires":["derive"],"derive":{"type":"lod","expr":"exclude(net_sales)"}}
+  - name: store_share
+    expression: {dialects: [{dialect: ANSI_SQL, expression: 'SUM(receipts.net_amount) / SUM(SUM(receipts.net_amount))'}]}
+    nonportable_extensions:
+      - vendor_name: DATUS
+        data: {"v":"1.11","requires":["derive"],"derive":{"type":"compose","expr":"net_sales / total_sales"}}
