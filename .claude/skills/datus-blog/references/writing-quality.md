@@ -127,6 +127,8 @@ Read [Ontology for AI Agents: Five Approaches to Business Context](https://datus
 
 **Hold the example steady where comparisons matter.** The freezer explains a missing relationship. Later, a buyer's question about Acme's spend and contracts puts all five approaches through the same test. That lets readers see which part each approach resolves and where responsibility passes to another system or person. Give each example a job. Introduce a second one only when it tests something the first cannot show.
 
+**Every new article needs a visual explanation and a new cover.** A table or a decorative image is not a substitute for a concept figure. Build at least one original diagram that shows the central structure, flow or contrast, place it beside the prose it explains, and add a new article-specific cover. Do not reuse an earlier article’s cover or accept the automatic `editorial-cover.svg` fallback. See `CLAUDE.md` §13.
+
 **Assign each visual an explanatory job.**
 
 | Reader needs to see | Format and placement | What the surrounding prose contributes |

@@ -1,6 +1,8 @@
 ---
 title: "AI Context Layer: Why AI Agents Need Semantic Grounding"
 description: "Raw text-to-SQL guesses. An AI context layer grounds agents in governed metrics, relationships and permissions. Learn the framework and where Datus fits."
+heroImage: "/images/ai-context-layer-semantic-grounding/cover.svg"
+heroImageAlt: "Editorial illustration: an AI context layer focuses metrics, joins, access and evals around one grounded answer."
 author: "Evan Paul"
 date: 2026-12-30
 lastmod: 2026-12-30
@@ -69,13 +71,7 @@ An AI context layer is a governed execution and context boundary between raw dat
 
 Data sources sit below, the context layer sits in the middle, and consumers sit above. A single governed route lets agents, BI interfaces, APIs and MCP clients reuse the same definitions instead of each rebuilding meaning from schema metadata.
 
-```text
-data sources  →  AI context layer  →  consumer interfaces
-                 semantic core
-                 + business rules
-                 + lineage
-                 + external context
-```
+<figure><picture><source media="(max-width: 600px)" srcset="/images/ai-context-layer-semantic-grounding/context-layer-map-mobile.svg"><img src="/images/ai-context-layer-semantic-grounding/context-layer-map.svg" alt="Diagram: raw data sources feed an AI context layer containing a semantic layer core (metrics, dimensions, explicit joins, access policies) plus business glossary, natural-language guidance, exclusions and rules, lineage and external context; it delivers the result to AI agents, BI dashboards, coding assistants and applications." loading="lazy" decoding="async"></picture><figcaption>Figure 1. The semantic layer is the deterministic core. The AI context layer wraps it with business context, delivery and the wider rules an agent needs to choose the right definition.</figcaption></figure>
 
 ### 2.1 The semantic layer core and the context superset
 
@@ -93,6 +89,8 @@ An AI context layer is the superset an autonomous agent needs. Around that core 
 ### 2.2 The anatomy of semantic grounding
 
 Semantic grounding gives the model a small set of typed choices instead of an open-ended SQL synthesis task. Metrics are governed definitions such as `recognised_revenue` or `logo_churn_rate`; dimensions are standard attributes such as `subscription_tier`, `region` or `created_at_day`; explicit joins define valid relationship paths and cardinality; access policies apply caller-scoped filters and masks during compilation.
+
+<figure><picture><source media="(max-width: 600px)" srcset="/images/ai-context-layer-semantic-grounding/semantic-grounding-flow-mobile.svg"><img src="/images/ai-context-layer-semantic-grounding/semantic-grounding-flow.svg" alt="Diagram: a question is asked; the agent selects a certified metric and dimensions; the semantic engine compiles the formula, grain and allowed joins; the caller's row and column policy is enforced; and the answer returns with SQL and provenance." loading="lazy" decoding="async"></picture><figcaption>Figure 2. Semantic grounding changes the task from writing SQL from scratch to selecting governed objects. The semantic engine owns the formula, join path, grain and access policy.</figcaption></figure>
 
 | Primitive | Example | What it constrains |
 | --- | --- | --- |

@@ -4,6 +4,7 @@ description: "原始 text-to-SQL 靠猜。AI 上下文层（AI context layer）�
 author: "Evan Paul"
 date: 2026-12-30
 lastmod: 2026-12-30
+heroImageAlt: "概念插画：AI 上下文层把指标、关联、权限和评估汇聚为一个有依据的答案。"
 head:
   - - meta
     - name: keywords
@@ -69,13 +70,7 @@ AI 上下文层是原始数据源与提问接口之间有治理的执行与上�
 
 数据源在下面，上下文层在中间，消费者在上面。一条受治理的路径让 Agent、BI 界面、API 和 MCP 客户端复用同一批定义，而不必各自从表结构里重建含义。
 
-```text
-原始数据源  →  AI 上下文层  →  消费端接口
-                语义核心
-                + 业务规则
-                + 数据血缘
-                + 外部上下文
-```
+<figure><picture><source media="(max-width: 600px)" srcset="/images/ai-context-layer-semantic-grounding/context-layer-map-zh-mobile.svg"><img src="/images/ai-context-layer-semantic-grounding/context-layer-map-zh.svg" alt="示意图：原始数据源进入 AI 上下文层。该层包含语义层核心（指标、维度、显式关联、访问策略），外围还有业务词表、自然语言指引、排除项与规则、数据血缘和外部上下文；再交付给 AI Agent、BI 看板、编码助手和应用。" loading="lazy" decoding="async"></picture><figcaption>图 1. 语义层是确定性的核心；AI 上下文层在它外面包上业务上下文、交付接口，以及 Agent 选对定义所需的更多规则。</figcaption></figure>
 
 ### 2.1 语义层核心与更大的上下文层
 
@@ -93,6 +88,8 @@ AI 上下文层是自主 Agent 需要的超集。它在核心之外放上业务�
 ### 2.2 语义锚定的构成
 
 语义锚定给模型一组小而易选的类型化对象，而不是开放的 SQL 编写任务。指标是受治理的定义，例如 `recognised_revenue` 或 `logo_churn_rate`；维度是标准属性，例如 `subscription_tier`、`region` 或 `created_at_day`；显式关联定义合法的关系路径和基数；访问策略在编译期应用与调用者相关的过滤和掩码。
+
+<figure><picture><source media="(max-width: 600px)" srcset="/images/ai-context-layer-semantic-grounding/semantic-grounding-flow-zh-mobile.svg"><img src="/images/ai-context-layer-semantic-grounding/semantic-grounding-flow-zh.svg" alt="示意图：用户提问；Agent 选择已认证的指标和维度；语义引擎编译公式、粒度与允许的关联路径；执行调用者的行列访问策略；返回带 SQL 和来源信息的结果。" loading="lazy" decoding="async"></picture><figcaption>图 2. 语义锚定把“从零写 SQL”变成“选择受治理对象”。公式、关联路径、粒度和访问策略由语义引擎负责。</figcaption></figure>
 
 | 原语 | 示例 | 它约束什么 |
 | --- | --- | --- |

@@ -1,7 +1,7 @@
 {
   "ai-context-layer-semantic-grounding": {
-    "image": "/images/ai-context-layer-semantic-grounding/editorial-cover.svg",
-    "source": "generated-flat-svg"
+    "image": "/images/ai-context-layer-semantic-grounding/cover.svg",
+    "source": "reused"
   },
   "convert-tableau-to-ossie": {
     "image": "/images/convert-tableau-to-ossie/cover-generated.webp",

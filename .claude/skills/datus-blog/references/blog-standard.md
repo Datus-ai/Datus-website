@@ -140,3 +140,12 @@ most common three.
 - Every claim is verifiable; nothing fabricated.
 - Reads like the existing best posts; a reader can't tell it's newly added.
 - Answers the search intent completely in the first screen (definition posts define in sentence 1).
+
+## 9. Required visuals
+
+Every new post ships with, and both locales share the argument of:
+
+1. **At least one original explanatory figure** for its central concept, mechanism, comparison or decision. Tables reinforce a figure; they do not replace it. Label the relationships directly, use descriptive alt text and a substantive caption, and supply a mobile variant when the desktop labels would be too small.
+2. **A newly generated, article-specific cover.** Put it under `blog/public/images/<slug>/`, set `heroImage` in the English frontmatter, and set `heroImageAlt` in both locales. Do not reuse another post's cover, a stock illustration, or the build's automatic `editorial-cover.svg` fallback as the final cover.
+
+See `CLAUDE.md` §13 and `references/writing-quality.md`. Verify the cover on the article hero and listing card, the figures beside their explanation, in both locales, desktop and mobile.

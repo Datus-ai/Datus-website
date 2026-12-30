@@ -21,6 +21,7 @@ image, a mangled table) only show in the browser.
 | **G5 Overclaim** | Datus is credited with something beyond what is shipped, or with an unsupported "only" / "first" / "world's first" |
 | **G6 Unlaunched page** | An internal link points at a route that doesn't exist (`writing-quality.md` §4) |
 | **G7 Brand risk** | Disparaging a competitor ("just", "merely", "only does X") or anything that invites a dispute |
+| **G8 Visuals** | A new post lacks an original concept-explaining figure, or lacks a newly generated article-specific cover (including a reused cover, stock image or auto-generated `editorial-cover.svg` fallback) |
 
 Then the type gate (D / A / T / P / R in `article-types.md` §4).
 

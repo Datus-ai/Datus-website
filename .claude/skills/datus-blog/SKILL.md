@@ -49,7 +49,7 @@ situation they describe.
 10. [ ] `references/writing-quality.md` — **Step 3.** Extractability (BLUF),
        filler list, paragraph rhythm, link placement, how to mention Datus.
 11. [ ] `references/pre-publish-audit.md` + `tools/check-post.mjs` — **Step
-       5.5.** P0 gates G1–G7 and the 10-dimension score; publish-ready ≥ 70.
+       5.5.** P0 gates G1–G8 and the 10-dimension score; publish-ready ≥ 70.
 12. [ ] `references/retro-audit.md` — **only in refresh mode** (auditing or
        refreshing posts that are already live).
 13. [ ] `references/porting-external-articles.md` — **only when porting an
@@ -137,7 +137,7 @@ steps; ask only on genuine forks.
 | Glossary source (directions) | `src/glossary/glossaryData.ts` |
 | Blog build script (categories live here) | `scripts/build-blog.mjs` → `CATEGORIES` |
 | Sitemap | **auto-generated** by `build-blog.mjs` → `dist/blog/sitemap.xml` (referenced from the `dist/sitemap.xml` index). Do NOT hand-edit `src/public/sitemap.xml` for posts. |
-| Images (optional) | live in `blog/public/images/<slug>/…`; referenced from a post as **`/images/<slug>/…`** (site root, **not** `/blog/images/…`). `build-blog.mjs` copies `blog/public/*` → `dist/*`. |
+| Images (required for new articles) | live in `blog/public/images/<slug>/…`; referenced from a post as **`/images/<slug>/…`** (site root, **not** `/blog/images/…`). `build-blog.mjs` copies `blog/public/*` → `dist/*`. |
 | Memory ledger | `.claude/skills/datus-blog/memory/covered-topics.md` |
 
 **Build is static.** `npm run dev` (vite) does NOT render blog posts — they only
@@ -225,6 +225,9 @@ cap):
   matching `/glossary/` where relevant. Only link posts that exist (check
   `blog/posts/`).
 
+- **Visuals are mandatory.** Plan at least one original concept-explaining figure for every new article (a table, screenshot or decorative image does not count as the concept figure). Also create a new article-specific cover under `blog/public/images/<slug>/`; never reuse an earlier article's cover, a stock image, or the build's automatic `editorial-cover.svg` fallback. Set `heroImage` in the English frontmatter and `heroImageAlt` in both locales, use localized labels and responsive desktop/mobile variants, and verify them in the rendered article and listing card. See `CLAUDE.md` §13 and `references/writing-quality.md`.
+
+
 ### Step 4 — Wire it into the site
 > **Sitemap: nothing to do by hand.** `build-blog.mjs` regenerates
 > `dist/blog/sitemap.xml` from the posts it discovers and refreshes the
@@ -261,7 +264,7 @@ node .claude/skills/datus-blog/tools/check-post.mjs <slug> --type <ArticleType> 
 ```
 Fix every `FAIL`; resolve or justify every `WARN`. Then run
 `references/pre-publish-audit.md` on the rendered page and the source: P0 gates
-G1–G7 + the type gate, then the 10-dimension score. **Publish-ready = P0 PASS
+G1–G8 + the type gate, then the 10-dimension score. **Publish-ready = P0 PASS
 and ≥ 70.** Below that, go back to Step 3 (or Step 2 if the fix needs research),
 rebuild, re-preview, re-score. Keep the audit report for the PR body.
 
