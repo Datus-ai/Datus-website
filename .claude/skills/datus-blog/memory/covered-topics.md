@@ -1381,6 +1381,6 @@ land on the new article by design.
 - Example: Five receipts, a reviewed-rule sample model and generated SQL. DOSI/DuckDB results checked against an independent aggregation.
 
 ### which-tableau-dashboards-to-retire
-- [Which Tableau Dashboards Should You Retire Before Migration?](/blog/which-tableau-dashboards-to-retire/) (2026-12-30, English and Chinese).
-- Pre-migration decisions for low-traffic views, subscriptions, shared sources and overlapping calculations. Includes a four-case CSV inventory, dispatch email acceptance checks and a recovery plan.
+- [5 Types of Tableau Dashboards to Review Before Migration](/blog/which-tableau-dashboards-to-retire/) (2026-12-30, English and Chinese).
+- Five types of Tableau dashboards to review before migration, including missing usage records, manual rebuilds, failed validation and overlapping calculations. Includes a sample SQL query, a decision table and a four-case CSV inventory.
 - The companion Tableau migration validation guide covers testing a dashboard after it has been selected for a rebuild.
