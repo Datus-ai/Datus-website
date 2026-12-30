@@ -5,6 +5,9 @@ head:
   - - meta
     - name: keywords
       content: "Omni vs Cube, semantic layer for BI, embedded analytics, semantic layer for AI agents"
+heroImage: "/images/omni-vs-cube/cover.jpg"
+heroImageAlt: "Omni vs Cube. Analyst workbooks and a modular cube share a violet layer underneath."
+heroLayout: stacked
 author: "Evan Paul"
 date: 2026-12-21
 lastmod: 2026-12-30
@@ -60,10 +63,10 @@ Three transactions are enough to test how a tool handles a refund. East collects
 
 <section id="try-dosi-with-your-agent" class="northstar-cta" aria-labelledby="dosi-refund-trial">
 <h3 id="dosi-refund-trial">Trace one refund with your agent</h3>
-<p>Run the sample locally to see gross and net sales side by side, then inspect the SQL behind the difference. Open the prompt in Cursor, or copy it into Codex, Claude Code or DeepSeek Harness with terminal access. The sample runs in a new DuckDB file.</p>
+<p>Run the sample locally to see gross and net sales side by side, then inspect the SQL behind the difference. Choose Claude or ChatGPT to open the prompt. If the chat opens blank, use Copy prompt and paste it. A session with terminal access can run the sample. In a web-only chat, you can run the commands locally and paste back the results.</p>
 
 ```coding-agent-prompt
-Run the DOSI refund example locally for me in a fresh scratch directory. Use only the sample data. Check dosi --version and duckdb --version. If either is missing, show me the install step for my OS and ask before installing. Use https://dosi.datus.ai/agent-install.md for DOSI and https://duckdb.org/docs/stable/clients/cli/overview for DuckDB.
+Run the DOSI refund example locally for me in a fresh scratch directory. Use only the sample data. If you do not have a terminal or cannot fetch the files, give me the local commands and wait for my output before interpreting any results. Check dosi --version and duckdb --version. If either is missing, show me the install step for my OS and ask before installing. Use https://dosi.datus.ai/agent-install.md for DOSI and https://duckdb.org/docs/stable/clients/cli/overview for DuckDB.
 
 Download sample.sql and model.json from this pinned directory (append each filename):
 https://raw.githubusercontent.com/Datus-ai/Datus-website/a7f1b279cc8b621d709a5f1540be8ead309dc139/blog/public/examples/omni-vs-cube/

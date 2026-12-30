@@ -600,7 +600,7 @@
     "source": "reused"
   },
   "omni-vs-cube": {
-    "image": "/images/omni-vs-cube/editorial-cover.svg",
-    "source": "generated-flat-svg"
+    "image": "/images/omni-vs-cube/cover.jpg",
+    "source": "reused"
   }
 }

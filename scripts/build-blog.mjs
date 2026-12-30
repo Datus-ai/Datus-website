@@ -68,11 +68,17 @@ md.renderer.rules.fence = (tokens, index, options, env, renderer) => {
   const prompt = token.content.trim();
   const zh = env.locale === "zh";
   const copyButton = `<button type="button" hidden data-copy-prompt>${zh ? "复制提示词" : "Copy prompt"}</button>`;
-  const draftUrl = codingAgent ? "https://cursor.com/link/prompt?text=" : "https://chatgpt.com/?q=";
-  const draftLabel = codingAgent ? (zh ? "在 Cursor 中打开" : "Open in Cursor") : (zh ? "打开 ChatGPT" : "Open ChatGPT");
-  const actions = harness
-    ? `${copyButton}<a data-harness-launch hidden href="dsh://open">Open DeepSeek Harness</a>`
-    : `<a href="${draftUrl}${encodeURIComponent(prompt)}" target="_blank" rel="noopener noreferrer">${draftLabel} ↗</a>${copyButton}`;
+  const draftLink = (base, label) =>
+    `<a href="${base}${encodeURIComponent(prompt)}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`;
+  let actions;
+  if (codingAgent) {
+    actions = draftLink("https://claude.ai/new?q=", zh ? "在 Claude 中运行" : "Run in Claude")
+      + draftLink("https://chatgpt.com/?q=", zh ? "在 ChatGPT 中运行" : "Run in ChatGPT") + copyButton;
+  } else if (harness) {
+    actions = `${copyButton}<a data-harness-launch hidden href="dsh://open">Open DeepSeek Harness</a>`;
+  } else {
+    actions = draftLink("https://chatgpt.com/?q=", zh ? "打开 ChatGPT" : "Open ChatGPT") + copyButton;
+  }
   const visiblePrompt = `<pre class="northstar-prompt">${esc(prompt)}</pre>`;
   const promptBlock = codingAgent
     ? `<details><summary>${zh ? "查看完整提示词" : "Read the full prompt"}</summary>${visiblePrompt}</details>`
