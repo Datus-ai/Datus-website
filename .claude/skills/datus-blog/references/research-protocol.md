@@ -124,6 +124,7 @@ the core argument.
   converter that is discussed but unmerged is **intent**, not a shipped path.
 - Datus capabilities: must be traceable to docs.datus.ai, the repo, or current
   site copy. If the only evidence is a roadmap slide, don't claim it.
+- **Accuracy benchmarks:** For claims about model accuracy, lead with third-party academic or independent benchmarks. Do not treat a vendor-run benchmark as proof of a general accuracy gain. If a vendor-run result is mentioned at all, label it as vendor-run, state its task limits, and do not use it as the headline evidence; pair it with an independent benchmark.
 
 ### Preferred source classes
 
@@ -135,6 +136,7 @@ the core argument.
 | Catalog / governance | datahubproject.io, open-metadata.org, vendor docs |
 | MCP | modelcontextprotocol.io, anthropic.com |
 | Datus | docs.datus.ai, github.com/Datus-ai/Datus-agent, dosi.datus.ai |
+| Text-to-SQL accuracy | Peer-reviewed academic benchmarks and leaderboards (for example BIRD, Spider 2.0, TrustSQL, Dr.Spider, ScienceBenchmark, LiveSQLBench); label vendor-run suites separately |
 
 ## 6. Gate 0R — before drafting
 
