@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="541" viewBox="0 0 560 541" role="img" aria-labelledby="t d">
+<title id="t">库存效期风险：从规则到复核</title><desc id="d">前四步为试点流程；末步虚线表示待完成的对账与报告。</desc>
+<rect width="560" height="541" rx="18" fill="#f7f6fc"/>
+<g font-family="system-ui, -apple-system, sans-serif">
+<path d="M34 62v64" stroke="#a294ce" stroke-width="2" />
+<rect x="58" y="13" width="486" height="92" rx="12" fill="#fff" stroke="#d5cde4"/>
+<circle cx="34" cy="55" r="16" fill="#5841bb"/>
+<text x="34" y="61" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">1</text>
+<text x="73" y="34" font-size="13" font-weight="650" fill="#665777">业务与开发｜划定范围</text>
+<text x="73" y="64" font-size="21" font-weight="700" fill="#20142d">选一条已知效期规则</text>
+<text x="73" y="89" font-size="16" font-weight="400" fill="#494151">列出相关表，找出以前用来查风险的 SQL。</text>
+<path d="M34 167v64" stroke="#a294ce" stroke-width="2" />
+<rect x="58" y="118" width="486" height="92" rx="12" fill="#fff" stroke="#d5cde4"/>
+<circle cx="34" cy="160" r="16" fill="#5841bb"/>
+<text x="34" y="166" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">2</text>
+<text x="73" y="139" font-size="13" font-weight="650" fill="#665777">开发团队｜Datus 之外</text>
+<text x="73" y="169" font-size="21" font-weight="700" fill="#20142d">从代码里还原字段口径</text>
+<text x="73" y="194" font-size="16" font-weight="400" fill="#494151">Coding Agent 读 Java 和查询，开发确认说明。</text>
+<path d="M34 272v64" stroke="#a294ce" stroke-width="2" />
+<rect x="58" y="223" width="486" height="92" rx="12" fill="#f6f1ff" stroke="#d5cde4"/>
+<circle cx="34" cy="265" r="16" fill="#5841bb"/>
+<text x="34" y="271" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">3</text>
+<text x="73" y="244" font-size="13" font-weight="650" fill="#665777">项目上下文</text>
+<text x="73" y="274" font-size="21" font-weight="700" fill="#20142d">向 Datus 提交建模上下文</text>
+<text x="73" y="299" font-size="16" font-weight="400" fill="#494151">提交业务规则、字段口径、表清单和参考 SQL。</text>
+<path d="M34 377v64" stroke="#a294ce" stroke-width="2" stroke-dasharray="4 4"/>
+<rect x="58" y="328" width="486" height="92" rx="12" fill="#fff" stroke="#d5cde4"/>
+<circle cx="34" cy="370" r="16" fill="#5841bb"/>
+<text x="34" y="376" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">4</text>
+<text x="73" y="349" font-size="13" font-weight="650" fill="#665777">开发团队｜Datus</text>
+<text x="73" y="379" font-size="21" font-weight="700" fill="#20142d">在 Datus 中构建语义模型</text>
+<text x="73" y="404" font-size="16" font-weight="400" fill="#494151">生成数据集和指标，澄清口径，迭代模型。</text>
+<rect x="58" y="433" width="486" height="92" rx="12" fill="#fff" stroke="#8574a7" stroke-dasharray="5 4"/>
+<circle cx="34" cy="475" r="16" fill="#66527f"/>
+<text x="34" y="481" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">5</text>
+<text x="73" y="454" font-size="13" font-weight="650" fill="#665777">计划｜下一步</text>
+<text x="73" y="484" font-size="21" font-weight="700" fill="#20142d">核对风险名单，再交业务复核</text>
+<text x="73" y="509" font-size="16" font-weight="400" fill="#494151">同范围对照历史 SQL，记录命中、差异和豁免。</text>
+</g></svg>
