@@ -56,7 +56,30 @@ That distinction gives you a useful agent trial. Ask for net sales, ask for the 
 
 ## Try one metric in DOSI
 
-Download the [three-row SQL fixture](/examples/omni-vs-cube/sample.sql) and [Ossie model](/examples/omni-vs-cube/model.json) into the same directory. The fixture records three settled transactions in one reporting week. East collects 100, West collects 60, and East refunds 20 on its sale. Finance counts the refund in the original sale's region. Ask an analyst and an engineer to do three things:
+Three transactions are enough to test how a tool handles a refund. East collects 100, West collects 60, and East refunds 20. Finance assigns the refund to the original sale’s region. Can your agent show which line in the metric makes East’s net sales come out to 80?
+
+<section id="try-dosi-with-your-agent" class="northstar-cta" aria-labelledby="dosi-refund-trial">
+<h3 id="dosi-refund-trial">Trace one refund with your agent</h3>
+<p>Run the sample locally to see gross and net sales side by side, then inspect the SQL behind the difference. Open the prompt in Cursor, or copy it into Codex, Claude Code or DeepSeek Harness with terminal access. The sample runs in a new DuckDB file.</p>
+
+```coding-agent-prompt
+Run the DOSI refund example locally for me in a fresh scratch directory. Use only the sample data. Check dosi --version and duckdb --version. If either is missing, show me the install step for my OS and ask before installing. Use https://dosi.datus.ai/agent-install.md for DOSI and https://duckdb.org/docs/stable/clients/cli/overview for DuckDB.
+
+Download sample.sql and model.json from this pinned directory (append each filename):
+https://raw.githubusercontent.com/Datus-ai/Datus-website/a7f1b279cc8b621d709a5f1540be8ead309dc139/blog/public/examples/omni-vs-cube/
+
+Read the three transactions and the net_sales definition. Create sample.duckdb by running sample.sql in the DuckDB CLI. Then run:
+dosi --model model.json validate
+dosi --model model.json query --metrics gross_sales,net_sales --group-by events.region
+dosi --model model.json query --db sample.duckdb --execute --metrics gross_sales,net_sales --group-by events.region
+dosi --model model.json query --db sample.duckdb --execute --metrics gross_sales,net_sales
+
+Show the generated SQL and the actual gross and net sales for East, West and the company. Trace the refund to its row and explain which region absorbed it. Check the totals against the three input rows. If a command fails, show me where it stopped.
+```
+
+</section>
+
+For the same test in Omni or Cube, use the [three-row SQL fixture](/examples/omni-vs-cube/sample.sql) and [Ossie model](/examples/omni-vs-cube/model.json) as your reference. Ask an analyst and an engineer to do three things:
 
 1. **Publish the rule.** Create net sales as collections less refunds. Keep gross sales available. Open a fresh dashboard or client and find the approved measure.
 2. **Change the audience.** A company-wide user should see **140** in net sales. An East-only user should see **80** on the dashboard and through the agent. Ask that user for West's total and inspect what the client actually returns.

@@ -63,18 +63,25 @@ const defaultFence = md.renderer.rules.fence;
 md.renderer.rules.fence = (tokens, index, options, env, renderer) => {
   const token = tokens[index];
   const harness = token.info === "harness-prompt";
-  if (!harness && token.info !== "northstar-prompt") return defaultFence(tokens, index, options, env, renderer);
+  const codingAgent = token.info === "coding-agent-prompt";
+  if (!codingAgent && !harness && token.info !== "northstar-prompt") return defaultFence(tokens, index, options, env, renderer);
   const prompt = token.content.trim();
   const zh = env.locale === "zh";
   const copyButton = `<button type="button" hidden data-copy-prompt>${zh ? "复制提示词" : "Copy prompt"}</button>`;
+  const draftUrl = codingAgent ? "https://cursor.com/link/prompt?text=" : "https://chatgpt.com/?q=";
+  const draftLabel = codingAgent ? (zh ? "在 Cursor 中打开" : "Open in Cursor") : (zh ? "打开 ChatGPT" : "Open ChatGPT");
   const actions = harness
     ? `${copyButton}<a data-harness-launch hidden href="dsh://open">Open DeepSeek Harness</a>`
-    : `<a href="https://chatgpt.com/?q=${encodeURIComponent(prompt)}" target="_blank" rel="noopener noreferrer">${zh ? "打开 ChatGPT" : "Open ChatGPT"} ↗</a>${copyButton}`;
+    : `<a href="${draftUrl}${encodeURIComponent(prompt)}" target="_blank" rel="noopener noreferrer">${draftLabel} ↗</a>${copyButton}`;
+  const visiblePrompt = `<pre class="northstar-prompt">${esc(prompt)}</pre>`;
+  const promptBlock = codingAgent
+    ? `<details><summary>${zh ? "查看完整提示词" : "Read the full prompt"}</summary>${visiblePrompt}</details>`
+    : visiblePrompt;
   return `<div class="northstar-actions">
   ${actions}
   <span role="status" data-copied="${zh ? "已复制" : "Copied"}" data-selected="${zh ? "已选中提示词，请手动复制。" : "Prompt selected. Copy it manually."}"></span>
 </div>
-<pre class="northstar-prompt">${esc(prompt)}</pre>`;
+${promptBlock}`;
 };
 
 
