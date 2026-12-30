@@ -12,7 +12,8 @@ export function prepareCovers(posts, publicDir, categoryFor) {
   for (const post of ordered) {
     const base = `/images/${post.slug}/`;
     const bodyImage = post.html.match(/<img\b[^>]*src="([^"]+)"/i)?.[1];
-    const choices = [`${base}resource-cover.png`, `${base}resource-cover.svg`, post.heroImage, bodyImage];
+    const resourceCovers = [`${base}resource-cover.png`, `${base}resource-cover.svg`];
+    const choices = [...resourceCovers, post.heroImage, bodyImage];
     const reusable = choices.find(src => src && (src.startsWith('https://') || (src.startsWith('/') && existsSync(join(publicDir, src.slice(1))))));
     const image = reusable || `${base}editorial-cover.svg`;
     if (!reusable) {
@@ -29,6 +30,9 @@ export function prepareCovers(posts, publicDir, categoryFor) {
       if (!existsSync(path) || readFileSync(path,'utf8') !== art) writeFileSync(path,art);
     }
     post.listImage = image;
+    // A chart used as a listing thumbnail belongs next to its explanation.
+    // Only a designated cover or generated artwork doubles as the hero.
+    post.defaultCover = !reusable || resourceCovers.includes(image) ? image : "";
     manifest[post.slug] = {image, source: reusable ? 'reused' : 'generated-flat-svg'};
   }
   return manifest;
