@@ -107,7 +107,7 @@ Verify each destination identity against an explicit access policy. Include tota
 
 ### What is the first dashboard worth migrating?
 
-Choose one with a named owner, a recurring business question, and an answer you can check on at least two dates. A familiar report with one tricky measure makes a better first pilot than a workbook nobody is prepared to sign off.
+If you’re starting with a long inventory, first [decide which Tableau dashboards can retire](/blog/which-tableau-dashboards-to-retire/). Choose one with a named owner, a recurring business question, and an answer you can check on at least two dates. A familiar report with one tricky measure makes a better first pilot than a workbook nobody is prepared to sign off.
 
 ## Related articles
 
