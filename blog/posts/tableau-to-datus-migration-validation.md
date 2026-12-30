@@ -1,6 +1,8 @@
 ---
 title: "Migrating from Tableau to Datus: Can You Trust the Numbers?"
 description: "Follow one store sales metric from Tableau to Datus. Check calculation dependencies, date filters and row access, then reuse the reviewed model in an AI report."
+heroImage: "/images/tableau-to-datus-migration-validation/store-share.jpg"
+heroImageAlt: "A magnifying glass compares two equal sales totals with different store shares."
 author: "Evan Paul"
 date: 2026-12-30
 lastmod: 2026-12-30
@@ -18,7 +20,7 @@ That is the question worth asking when **migrating from Tableau to Datus**. In a
 
 ## TL;DR
 
-The experimental [Datus Tableau integration](/integrations/tableau/) reads a selected Tableau Cloud or Server dashboard and its dependencies. The supported definitions feed an Ossie-compatible semantic model. Datus uses the model to rebuild a report or dashboard, while the original stays available for comparison. Start with one question the owner can answer from memory. Keep the source result, the corresponding model revision and a test that would catch a plausible wrong answer. For store share, that test changes the date, the visible stores and the identity of the viewer.
+The [Datus Tableau integration](/integrations/tableau/) reads a selected Tableau Cloud or Server dashboard and its dependencies. The supported definitions feed an Ossie-compatible semantic model. Datus uses the model to rebuild a report or dashboard, while the original stays available for comparison. Start with one question the owner can answer from memory. Keep the source result, the corresponding model revision and a test that would catch a plausible wrong answer. For store share, that test changes the date, the visible stores and the identity of the viewer.
 
 The short Studio demo shows why a team would do this work. A Jaffle Shop dashboard becomes a Datus dashboard. A user asks which store led net sales, then creates a Weekly Store Brief. The worked example below uses five separate, synthetic receipt rows so you can inspect the arithmetic yourself.
 
@@ -93,7 +95,7 @@ Ask the same business question in a second place. In the receipt example the exp
 
 ### What happens to Tableau calculations Datus cannot translate?
 
-The experimental plugin records coverage gaps and can block the charts that depend on those calculations. Trace the source dependency, agree on its intended behavior, model a supported equivalent and compare results before signing off on that chart.
+The plugin records coverage gaps and can block the charts that depend on those calculations. Trace the source dependency, agree on its intended behavior, model a supported equivalent and compare results before signing off on that chart.
 
 ### Can I keep using the Tableau dashboard during the pilot?
 
