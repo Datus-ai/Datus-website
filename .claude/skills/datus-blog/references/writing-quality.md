@@ -81,7 +81,7 @@ this says where.
 |---|---|---|
 | Opening (before the first `##`) | Usually none; at most the cluster hub | ≤1 |
 | TL;DR | At most one hub / parent concept | Opening + TL;DR ≤2 |
-| Each numbered `##` | Link a term the first time it is explained, to its canonical post | ≤2 unique per section |
+| Each top-level `##` | Link a term the first time it is explained, to its canonical post | ≤2 unique per section |
 | Conclusion | The hub, one sibling spoke, optionally one cross-cluster post | ≤3 |
 | FAQ | Only when the question needs that post; don't introduce new unique targets | — |
 
@@ -126,6 +126,8 @@ Read [Ontology for AI Agents: Five Approaches to Business Context](https://datus
 **Write from the reader's side of the desk.** “Was our ice cream in that freezer?” gives the reader a stake in the distinction between *stocks* and *holds*. The short question earns a more technical paragraph explaining the missing record. Vary sentence length as the reasoning changes. Use concrete subjects and verbs, then explain the consequence. When citing several practitioners, identify the actual disagreement and say what changes for the reader depending on the answer. Source lists alone leave the synthesis to the reader.
 
 **Hold the example steady where comparisons matter.** The freezer explains a missing relationship. Later, a buyer's question about Acme's spend and contracts puts all five approaches through the same test. That lets readers see which part each approach resolves and where responsibility passes to another system or person. Give each example a job. Introduce a second one only when it tests something the first cannot show.
+
+**Every new article needs a visual explanation and a new cover.** A table or a decorative image is not a substitute for a concept figure. Build at least one original diagram that shows the central structure, flow or contrast, place it beside the prose it explains, and add a new article-specific cover. Do not reuse an earlier article’s cover or accept the automatic `editorial-cover.svg` fallback. See `CLAUDE.md` §13.
 
 **Assign each visual an explanatory job.**
 
