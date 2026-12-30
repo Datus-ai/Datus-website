@@ -147,6 +147,7 @@ Datus 能把 Tableau 仪表板转成 Ossie 吗？如果你说的是这两个绑�
 
 ## 相关文章
 
+- [从 Tableau 迁移到 Datus，怎么确认指标还算得对？](/blog/tableau-to-datus-migration-validation/)：用五笔交易验收门店净销售额占比。
 - [什么是 Tableau 语义层？Tableau Semantics 指南](/blog/tableau-semantic-layer/) — Tableau 仪表板所依赖的定义。
 - [将 Tableau 转换为 Ossie：官方转换器与 Datus 路径](/blog/convert-tableau-to-ossie/) — 文件级转换器与这条解决方案级仪表板路径的对比。
 - [什么是语义层？定义、架构与示例](/blog/what-is-semantic-layer/) — 重建后的报告或仪表板所运行的受治理层。

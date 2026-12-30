@@ -1372,3 +1372,10 @@ land on the new article by design.
 - Reciprocal links added from build-ai-context-layer and data-context-layer-evaluation.
 - Visuals: new Codex CLI image-generated cover (cover-generated.jpg, 1200x750) plus two responsive bilingual concept diagrams: context-layer-map (semantic core inside the AI context layer) and semantic-grounding-flow (question → select → compile → enforce → answer), each with desktop/mobile and localized labels.
 - [Omni vs Cube: Choosing a Semantic Layer for BI and AI Agents](/blog/omni-vs-cube/) · Buyer comparison, performance and agent evaluation, and a metric reconciliation example. [PR #227](https://github.com/Datus-ai/Datus-website/pull/227).
+
+### tableau-to-datus-migration-validation
+- Title: Migrating from Tableau to Datus: Can You Trust the Numbers?
+- Article: /blog/tableau-to-datus-migration-validation/
+- Category: Semantic Layer. Date: 2026-12-30.
+- Scope: Worksheet dependencies, denominator and date checks, role-based sign-off and reuse in an Agent report.
+- Example: Five receipts, a reviewed-rule sample model and generated SQL. DOSI/DuckDB results checked against an independent aggregation.

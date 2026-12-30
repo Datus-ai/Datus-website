@@ -176,6 +176,7 @@ No. A model can parse, and a report can render, while still getting the number w
 
 ## Related articles
 
+- [Migrating from Tableau to Datus: Can You Trust the Numbers?](/blog/tableau-to-datus-migration-validation/) — a five-receipt test for validating store share before replacing a dashboard.
 - [What Is the Tableau Semantic Layer? Tableau Semantics Guide](/blog/tableau-semantic-layer/) — the definitions a Tableau dashboard depends on.
 - [Convert Tableau to Ossie: Official Converter vs Datus Path](/blog/convert-tableau-to-ossie/) — the file-level converter compared with this dashboard path.
 - [What Is a Semantic Layer? Definition, Architecture & Example](/blog/what-is-semantic-layer/) — the governed layer the rebuilt report or dashboard runs on.
