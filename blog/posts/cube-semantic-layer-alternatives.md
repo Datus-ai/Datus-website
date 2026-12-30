@@ -5,7 +5,7 @@ author: "Evan Paul"
 heroImage: /images/cube-semantic-layer-alternatives/alternatives-cover.png
 heroImageAlt: "Cube.dev alternatives for agent workflows, metric logic and open execution"
 date: 2026-09-25
-lastmod: 2026-12-18
+lastmod: 2026-12-21
 head:
   - - meta
     - name: keywords
@@ -44,6 +44,8 @@ head:
 - **Cube now supports Ossie import/export.** The decision is which execution semantics remain usable in another runtime, not whether a model can leave Cube.
 
 This page concerns **Cube (cube.dev), the semantic layer and analytics platform**. It does not cover Cube financial-planning software, theCUBE Research, marketing agencies or design companies. If you searched for “cube dev alternatives,” compare the workflow and runtime your team actually needs.
+
+For an Omni shortlist, use the [Omni vs Cube buyer’s guide](/blog/omni-vs-cube/) to test a refund rule in a dashboard and an external agent using the same regional account.
 
 ## 1. What you'd actually be replacing
 

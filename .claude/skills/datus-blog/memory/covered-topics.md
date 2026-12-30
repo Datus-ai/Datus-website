@@ -1359,3 +1359,5 @@ land on the new article by design.
 - Category: Semantic Layer. Date: 2026-12-29.
 - Scope: Metric selection at query time, contrasting order-month and activity-month net sales with a cross-month refund.
 - Example: DuckDB ledger, model, executed DOSI SQL, monthly results and a reproducible check.
+
+- [Omni vs Cube: Choosing a Semantic Layer for BI and AI Agents](/blog/omni-vs-cube/) · Buyer comparison, performance and agent evaluation, and a metric reconciliation example. [PR #227](https://github.com/Datus-ai/Datus-website/pull/227).

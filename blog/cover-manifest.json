@@ -598,5 +598,9 @@
   "datus-tableau-plugin": {
     "image": "/images/datus-tableau-plugin/cover-generated.webp",
     "source": "reused"
+  },
+  "omni-vs-cube": {
+    "image": "/images/omni-vs-cube/cover.jpg",
+    "source": "reused"
   }
 }
