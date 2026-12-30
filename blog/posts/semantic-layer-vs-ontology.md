@@ -3,7 +3,7 @@ title: "Semantic Layer vs Ontology: Why AI Agents Need Both"
 description: "Semantic layer vs ontology is the wrong final question. See why AI data agents need both — governed metrics first, then ontology and agent context on top."
 author: "Evan Paul"
 date: 2026-09-12
-lastmod: 2026-10-30
+lastmod: 2026-12-30
 head:
   - - meta
     - name: keywords
@@ -180,6 +180,8 @@ This pattern avoids two extremes:
 - forcing every entity-level question into a prebuilt function.
 
 The agent gets semantic tools. The runtime owns identity, paths, value domains, permissions, SQL generation, and cost controls.
+
+Try the [freezer evidence example (ZIP)](/examples/freezer-check.zip) on two questions. How much did the store sell? Collections of 100 less a refund of 20 give net sales of 80. Which ice cream lot was in freezer F1 at the 10:00 alert? L1 was there, L2 had just moved to F2, and L3 has no placement record, so its location is unknown. The DuckDB view matches the placement interval to the alert time. DOSI 0.2.3 exposes that evidence through its experimental ontology mapping. The download includes the synthetic records, commands and generated SQL.
 
 ## Conclusion
 

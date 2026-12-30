@@ -5,7 +5,7 @@ heroImage: "/images/ontology-for-ai-agents-five-approaches/ontology-for-agents.j
 heroImageAlt: "Five paths of connected entities converge into a knowledge graph inside the profile of an AI agent."
 author: "Joanna He"
 date: 2026-10-15
-lastmod: 2026-12-18
+lastmod: 2026-12-30
 tags: insight
 head:
   - - meta
@@ -67,6 +67,8 @@ In the [Lakeshore Retail demo](/solutions/ontology/#lakeshore-demo), one of Seat
 ![The alert and the ice cream both lead to Seattle Market. A dashed line marks the missing link between the ice cream and the freezer.](/images/ontology-for-ai-agents-five-approaches/lakeshore-storage.svg)
 
 The inventory record tells the agent which store **stocks** the ice cream. It doesn’t say which freezer **holds** it. The ontology distinguishes those relationships. To answer the manager, the agent still needs a record of where the ice cream was stored.
+
+Try the [freezer evidence example (ZIP)](/examples/freezer-check.zip) on two questions. How much did the store sell? Collections of 100 less a refund of 20 give net sales of 80. Which ice cream lot was in freezer F1 at the 10:00 alert? L1 was there, L2 had just moved to F2, and L3 has no placement record, so its location is unknown. The DuckDB view matches the placement interval to the alert time. DOSI 0.2.3 exposes that evidence through its experimental ontology mapping. The download includes the synthetic records, commands and generated SQL.
 
 Here’s how I separate the four jobs in that question.
 

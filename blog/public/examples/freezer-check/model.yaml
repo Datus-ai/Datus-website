@@ -1,0 +1,22 @@
+version: 0.3.0.dev0
+name: SeattleSales
+datasets:
+  - name: sales
+    source: sales
+    primary_key: [event_id]
+    fields:
+      - {name: event_id, expression: {sql: event_id}}
+      - {name: store, expression: {sql: store}}
+      - {name: collected, expression: {sql: collected}}
+      - {name: refunded, expression: {sql: refunded}}
+  - name: checks
+    source: storage_checks
+    primary_key: [alert_id, lot]
+    fields:
+      - {name: alert_id, expression: {sql: alert_id}}
+      - {name: lot, expression: {sql: lot}}
+      - {name: alert_freezer, expression: {sql: alert_freezer}}
+      - {name: recorded_freezer, expression: {sql: recorded_freezer}}
+      - {name: present, expression: {sql: present}}
+metrics:
+  - {name: net_sales, expression: {sql: "SUM(sales.collected - sales.refunded)"}}

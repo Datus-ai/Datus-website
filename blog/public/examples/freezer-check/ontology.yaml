@@ -1,0 +1,13 @@
+version: 0.3.0.dev0
+name: ColdStorage
+ontology:
+  - concept: StorageCheck
+    type: EntityType
+    description: Evidence for one lot at the instant of one temperature alert.
+    identify_by: [alert, batch]
+    relationships:
+      - {name: alert, roles: [{concept: String}], multiplicity: ManyToOne}
+      - {name: batch, roles: [{concept: String}], multiplicity: ManyToOne}
+      - {name: alert_unit, roles: [{concept: String}], multiplicity: ManyToOne}
+      - {name: stored_in, roles: [{concept: String}], multiplicity: ManyToOne}
+      - {name: in_alert_unit, roles: [{concept: String}], multiplicity: ManyToOne}
