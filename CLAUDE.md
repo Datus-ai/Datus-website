@@ -17,7 +17,7 @@ contract does not change because the framework does.**
 | | Rule |
 |---|---|
 | **Included** | Marketing, product and landing pages, plus the blog index and articles with translations |
-| **Excluded** | untranslated legacy blog posts, `/datafun/` (a `noindex` Chinese-only event page — a mirror would just be a duplicate), docs.datus.ai, studio.datus.ai |
+| **Excluded** | untranslated blog posts, `/datafun/` (a `noindex` Chinese-only event page — a mirror would just be a duplicate), docs.datus.ai, studio.datus.ai |
 | **Path** | Chinese = `/zh` + the English path; **the slug is never translated** |
 | **Default** | A new marketing page ships its `/zh` mirror in the same PR |
 
@@ -34,7 +34,10 @@ declares.
 `MIRRORED_PATHS` in `src/i18n/config.ts` is the single source of truth for the
 marketing route list. The blog generator shares the same routing helpers.
 For each new blog article, finalize `blog/posts/<slug>.md` in English first.
-Then translate it into `blog/posts/zh/<slug>.md` in the same PR. Follow
+The user decides the language scope for each article. An explicit request for Chinese
+or for English only settles the choice. If it is unspecified, proceed with English and
+ask once whether to prepare a Chinese edition. Add `blog/posts/zh/<slug>.md` when
+the user confirms Chinese. Follow
 [the bilingual blog workflow](./DEVELOPMENT.md#adding-a-blog-post).
 
 ## 1.2 Where copy lives

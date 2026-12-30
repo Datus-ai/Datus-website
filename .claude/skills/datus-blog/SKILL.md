@@ -18,8 +18,10 @@ is an SEO asset serving that goal.
 contains this skill. Run every shell command from the **repo root**.
 
 **Language:** talk to the operator in **中文**. Finalize the English post first.
-Translate the final article into `blog/posts/zh/<slug>.md` in the same PR.
-Keep the evidence, structure, links and images aligned. Preview both locales
+Use the user’s language choice for each article. If unspecified, continue in English
+and ask once whether to prepare a Chinese edition. A request to prepare Chinese
+counts as confirmation. Add a confirmed translation at `blog/posts/zh/<slug>.md`.
+Keep the evidence, structure, links and images aligned. Preview the requested locales
 using DEVELOPMENT.md. Keep commits and PR text in English.
 
 ---

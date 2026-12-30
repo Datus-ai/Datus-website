@@ -15,6 +15,14 @@
     "image": "/images/how-ai-agents-choose-metrics/cover.png",
     "source": "reused"
   },
+  "review-ai-generated-semantic-model": {
+    "image": "/images/review-ai-generated-semantic-model/cover.jpg",
+    "source": "reused"
+  },
+  "semantic-model-from-application-code": {
+    "image": "/images/semantic-model-from-application-code/cover.jpg",
+    "source": "reused"
+  },
   "tableau-semantic-layer": {
     "image": "/images/tableau-semantic-layer/cover-generated.webp",
     "source": "reused"
