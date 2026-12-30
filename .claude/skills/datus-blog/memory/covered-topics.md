@@ -1370,4 +1370,4 @@ land on the new article by design.
 - Validation: check-post 14 pass / 0 warn / 0 fail; build, prerender, blog build, test:seo and browser checks; EN/ZH parity.
 - Internal links: why-text-to-sql-fails-without-a-semantic-layer, what-is-semantic-layer, build-ai-context-layer, dosi-mcp-semantic-layer-for-agents, semantic-model-validation, row-level-security-ai-analytics.
 - Reciprocal links added from build-ai-context-layer and data-context-layer-evaluation.
-- Visuals: fresh bilingual cover (cover.svg / cover-zh.svg) and two responsive bilingual concept diagrams: context-layer-map (semantic core inside the AI context layer) and semantic-grounding-flow (question → select → compile → enforce → answer), each with desktop/mobile and localized labels.
+- Visuals: new Codex CLI image-generated cover (cover-generated.jpg, 1200x750) plus two responsive bilingual concept diagrams: context-layer-map (semantic core inside the AI context layer) and semantic-grounding-flow (question → select → compile → enforce → answer), each with desktop/mobile and localized labels.

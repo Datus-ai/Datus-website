@@ -225,7 +225,7 @@ cap):
   matching `/glossary/` where relevant. Only link posts that exist (check
   `blog/posts/`).
 
-- **Visuals are mandatory.** Plan at least one original concept-explaining figure for every new article (a table, screenshot or decorative image does not count as the concept figure). Also create a new article-specific cover under `blog/public/images/<slug>/`; never reuse an earlier article's cover, a stock image, or the build's automatic `editorial-cover.svg` fallback. Set `heroImage` in the English frontmatter and `heroImageAlt` in both locales, use localized labels and responsive desktop/mobile variants, and verify them in the rendered article and listing card. See `CLAUDE.md` §13 and `references/writing-quality.md`.
+- **Visuals are mandatory.** Plan at least one original concept-explaining figure for every new article (a table, screenshot or decorative image does not count as the concept figure). Also create a new article-specific cover under `blog/public/images/<slug>/` with **Codex CLI image generation** (built-in `image_gen`); never hand-draw a replacement SVG, reuse an earlier article's cover, use a stock image, or accept the build's automatic `editorial-cover.svg` fallback. Set `heroImage` in the English frontmatter and `heroImageAlt` in both locales, use localized labels and responsive desktop/mobile variants, and verify them in the rendered article and listing card. See `CLAUDE.md` §13 and `references/writing-quality.md`.
 
 
 ### Step 4 — Wire it into the site

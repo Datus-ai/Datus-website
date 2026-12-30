@@ -1,8 +1,8 @@
 ---
 title: "AI Context Layer: Why AI Agents Need Semantic Grounding"
 description: "Raw text-to-SQL guesses. An AI context layer grounds agents in governed metrics, relationships and permissions. Learn the framework and where Datus fits."
-heroImage: "/images/ai-context-layer-semantic-grounding/cover.svg"
-heroImageAlt: "Editorial illustration: an AI context layer focuses metrics, joins, access and evals around one grounded answer."
+heroImage: "/images/ai-context-layer-semantic-grounding/cover-generated.jpg"
+heroImageAlt: "Editorial illustration: a luminous violet lens turns scattered data fragments into a single grounded answer."
 author: "Joanna He"
 date: 2026-12-30
 lastmod: 2026-12-30

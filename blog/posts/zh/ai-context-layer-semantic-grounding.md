@@ -4,7 +4,7 @@ description: "原始 text-to-SQL 靠猜。AI 上下文层（AI context layer）�
 author: "Joanna He"
 date: 2026-12-30
 lastmod: 2026-12-30
-heroImageAlt: "概念插画：AI 上下文层把指标、关联、权限和评估汇聚为一个有依据的答案。"
+heroImageAlt: "概念插画：一道发光的紫色透镜把散乱的数据碎片汇聚成一个清晰、可信的答案。"
 head:
   - - meta
     - name: keywords
