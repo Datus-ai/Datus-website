@@ -1360,4 +1360,15 @@ land on the new article by design.
 - Scope: Metric selection at query time, contrasting order-month and activity-month net sales with a cross-month refund.
 - Example: DuckDB ledger, model, executed DOSI SQL, monthly results and a reproducible check.
 
+### ai-context-layer-semantic-grounding
+- Title: AI Context Layer: Why AI Agents Need Semantic Grounding
+- Article: /blog/ai-context-layer-semantic-grounding/
+- Category: Semantic Layer. Date: 2026-12-30.
+- Type: Research. Source direction: operator-provided draft, “Demystifying the AI Context Layer: Why AI Agents Need Semantic Grounding to Eliminate Hallucinations”; no public URL supplied.
+- Scope: why raw text-to-SQL fails (metric drift, grain/fan-out, permission boundaries); AI context layer as a superset of the semantic layer; semantic grounding; paired semantic-layer studies (IEEE Cloud Summit 2026, 60 questions / 4 LLMs; arXiv 2604.25149, 99 questions / 3 LLMs) plus independent raw-schema benchmarks BIRD and Spider 2.0 and other academic suites; vendor-run dbt removed and the 75→95 illustration deleted; definitions, joins, security, MCP delivery and evals; a dedicated Datus mapping.
+- Relation to existing coverage: distinct from build-ai-context-layer (a worked build sequence) and why-text-to-sql-fails-without-a-semantic-layer (text-to-SQL failure argument); this is the architecture-and-governance guide.
+- Validation: check-post 14 pass / 0 warn / 0 fail; build, prerender, blog build, test:seo and browser checks; EN/ZH parity.
+- Internal links: why-text-to-sql-fails-without-a-semantic-layer, what-is-semantic-layer, build-ai-context-layer, dosi-mcp-semantic-layer-for-agents, semantic-model-validation, row-level-security-ai-analytics.
+- Reciprocal links added from build-ai-context-layer and data-context-layer-evaluation.
+- Visuals: new Codex CLI image-generated cover (cover-generated.jpg, 1200x750) plus two responsive bilingual concept diagrams: context-layer-map (semantic core inside the AI context layer) and semantic-grounding-flow (question → select → compile → enforce → answer), each with desktop/mobile and localized labels.
 - [Omni vs Cube: Choosing a Semantic Layer for BI and AI Agents](/blog/omni-vs-cube/) · Buyer comparison, performance and agent evaluation, and a metric reconciliation example. [PR #227](https://github.com/Datus-ai/Datus-website/pull/227).

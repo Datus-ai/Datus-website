@@ -154,7 +154,10 @@ The article description supplies the search snippet and social metadata. Set
 `showHeroDescription: true` only when the same copy is also an intentional
 visible introduction. The article hero prefers explicit cover art and then a
 leading image. When neither is supplied, a dedicated listing cover or generated
-editorial cover is displayed. Figures embedded within the article stay in place.
+editorial cover is displayed — but for a new article that fallback is not
+acceptable as the final cover: supply a newly generated article-specific
+`heroImage` and at least one original explanatory concept figure. See
+`CLAUDE.md` §13. Figures embedded within the article stay in place.
 
 2. **Categorize it** (optional): add the slug (`my-post`) to a category's
    `slugs` array in the `CATEGORIES` list in `scripts/build-blog.mjs`.

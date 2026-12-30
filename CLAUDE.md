@@ -341,3 +341,17 @@ Every database detail page includes a responsive, labeled comparison diagram: th
 - Check both locales and themes. Validate the visible section bounds and the preview's own document bounds, not just the outer iframe rectangle. Expanded optional technical reference material and a separately opened full report are separate reading states, not the initial demonstration.
 
 - Static interface-detail illustrations may deliberately show a selected part of a product UI. Keep the entire intended composition visible; this is not permission to truncate a functioning demo or conceal its required controls.
+
+# 13. Blog visuals, explanatory figures and original covers
+
+Every **new** blog article must ship its own visuals. This is a publication requirement, not an optional design preference.
+
+- **At least one original explanatory figure.** A new article must include one or more newly made diagrams that explain a central concept, mechanism, comparison or decision. A table, screenshot or decorative stock illustration does not replace the concept figure. Label the relationships directly (boxes, flows, contrasts), put it next to the section it explains, include descriptive alt text and a substantive caption, and make a mobile variant when desktop labels would be too small.
+- **Every new article gets a newly generated cover.** Generate it via Codex CLI's built-in image generation (`image_gen` / the `image_generation` feature), using an article-specific prompt; do not hand-draw a replacement SVG. Save the selected artwork under `blog/public/images/<slug>/`, normally a 1200×750 JPG, and set `heroImage` in the English frontmatter. Add `heroImageAlt` in both locales. Never reuse an earlier article's cover, a generic stock illustration or the build's automatic `editorial-cover.svg` fallback as the final cover. A new cover must absorb this article's thesis, not just carry its title.
+- **Both locales ship the same visual argument.** Keep the figure positions and meaning aligned; use localized labels and captions. Use desktop/mobile variants with `<picture>` when needed.
+- Verify covers and figures in the rendered article, listing card, desktop and mobile. Check text is readable, nothing clips, alt text describes what is shown, and images resolve from `/images/<slug>/…` (not `/blog/images/…`).
+- Materially refreshed articles replace stale or generic covers with a fresh article-specific image unless the operator explicitly says to keep the existing cover.
+
+# 14. Blog heading style
+
+Do not put numbers in front of article headings. Use descriptive `##` and `###` headings without prefixes such as `1.`, `2.`, or `2.1`. The site navigation and typography already carry the structure; numeric prefixes are harder to scan and become wrong when a section moves. This applies to new posts and content refreshes. Numbered lists inside a section are still fine. **Keep heading anchors:** removing a visible number is not permission to remove the heading anchor link or change an existing anchor ID. When editing an existing article, preserve its old IDs with explicit anchor targets if the generated slug would change; the table of contents and direct links must keep working.

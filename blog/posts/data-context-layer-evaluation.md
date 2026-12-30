@@ -196,6 +196,8 @@ No. A model may depend on engine-specific semantics, connections, policies or ap
 
 ## Related articles
 
+- [AI Context Layer: Why AI Agents Need Semantic Grounding](/blog/ai-context-layer-semantic-grounding/) — what the context layer is, and where the governed semantic core ends.
+
 - [How Should AI Agents Validate Business Rules Before Reusing Them?](/blog/validate-business-rules-ai-agents/)
 - [HTML Dashboards: Who Owns the Data and Permissions?](/blog/html-dashboard-data-permissions/)
 - [Row-Level Security for AI Analytics: A Practical Guide](/blog/row-level-security-ai-analytics/)

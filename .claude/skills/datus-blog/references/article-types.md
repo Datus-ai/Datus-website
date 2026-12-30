@@ -49,15 +49,14 @@ closest type: **CaseStudy** (named customer rollout), **PlatformOps**
 
 These come from `blog-standard.md` and are not repeated per type:
 single H1 = title; `## TL;DR` as the first block (3–6 bullets, the first one a
-BLUF answer); numbered `## 1.` … `## N.` sections (Conclusion and FAQ are not
-numbered); `## Conclusion`; `## Frequently asked questions` with 4–6 `###`
+BLUF answer); descriptive, unnumbered `##` sections (no `## 1.` or `### 2.1` prefixes); `## Conclusion`; `## Frequently asked questions` with 4–6 `###`
 questions (≥2 is the hard floor for FAQPage JSON-LD); `## Related articles`;
 no Disclosure block.
 
 ## 3. Skeletons by type
 
 ### GlossaryTerm
-Definition-first opener → `## 1. <Term>: a working definition` (a blockquote
+Definition-first opener → `## <Term>: a working definition` (a blockquote
 definition that says what it is **and is not**, 150–200 words usable as a
 snippet) → boundaries / how it differs from neighbouring terms (table) → why it
 exists / motivation → how it breaks in production (`###` failure modes) →
@@ -90,16 +89,16 @@ self-promotion.
 ```
 ## TL;DR                     ← the answer by driver, in 4–6 bullets; bullet 1 says when to stay
 Opener                       ← which <incumbent> this is (vendor names collide), then what the reader would be replacing
-## 1. What you'd actually be replacing
-## 2. Why teams look for <incumbent> alternatives
-## 3. How to evaluate an alternative
-## 4. The alternatives                     ← one ### per option, identical fields
+## What you'd actually be replacing
+## Why teams look for <incumbent> alternatives
+## How to evaluate an alternative
+## The alternatives                     ← one ### per option, identical fields
 ### <Option> — best for <one-line niche>
-## 5. When <incumbent> is still the right choice
-## 6. <Incumbent> alternatives at a glance  ← the one comparison table
-## 7. How to choose                        ← decision paths by driver
-## 8. Moving off <incumbent>               ← migration cost, what carries over
-## 9. How this comparison was checked      ← fact-check date + sources
+## When <incumbent> is still the right choice
+## <Incumbent> alternatives at a glance  ← the one comparison table
+## How to choose                        ← decision paths by driver
+## Moving off <incumbent>               ← migration cost, what carries over
+## How this comparison was checked      ← fact-check date + sources
 ## Conclusion
 ## Frequently asked questions
 ## Related articles
