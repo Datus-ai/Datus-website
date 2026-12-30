@@ -16,6 +16,8 @@ for (const card of document.querySelectorAll('.northstar-cta')) {
       await navigator.clipboard.writeText(prompt.textContent);
       status.textContent = status.dataset.copied;
     } catch {
+      const disclosure = prompt.closest('details');
+      if (disclosure) disclosure.open = true;
       const range = document.createRange();
       range.selectNodeContents(prompt);
       const selection = window.getSelection();

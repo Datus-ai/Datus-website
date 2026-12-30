@@ -71,6 +71,10 @@
     "image": "/images/ai-trends-for-data-engineers/resource-cover.png",
     "source": "reused"
   },
+  "omni-vs-cube": {
+    "image": "/images/omni-vs-cube/cover.jpg",
+    "source": "reused"
+  },
   "chatgpt-data-analysis-semantic-layer": {
     "image": "/images/chatgpt-data-analysis-semantic-layer/cover.webp",
     "source": "reused"

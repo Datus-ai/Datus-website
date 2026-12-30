@@ -1371,3 +1371,4 @@ land on the new article by design.
 - Internal links: why-text-to-sql-fails-without-a-semantic-layer, what-is-semantic-layer, build-ai-context-layer, dosi-mcp-semantic-layer-for-agents, semantic-model-validation, row-level-security-ai-analytics.
 - Reciprocal links added from build-ai-context-layer and data-context-layer-evaluation.
 - Visuals: new Codex CLI image-generated cover (cover-generated.jpg, 1200x750) plus two responsive bilingual concept diagrams: context-layer-map (semantic core inside the AI context layer) and semantic-grounding-flow (question → select → compile → enforce → answer), each with desktop/mobile and localized labels.
+- [Omni vs Cube: Choosing a Semantic Layer for BI and AI Agents](/blog/omni-vs-cube/) · Buyer comparison, performance and agent evaluation, and a metric reconciliation example. [PR #227](https://github.com/Datus-ai/Datus-website/pull/227).
