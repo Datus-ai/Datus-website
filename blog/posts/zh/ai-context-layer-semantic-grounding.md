@@ -1,7 +1,7 @@
 ---
 title: "AI Context Layer（AI 上下文层）：为什么 AI Agent 需要语义锚定"
 description: "原始 text-to-SQL 靠猜。AI 上下文层（AI context layer）把 Agent 的答案建立在受治理的指标、关系和权限之上。读懂这套框架，也看清 Datus 在其中的位置。"
-author: "Evan Paul"
+author: "Joanna He"
 date: 2026-12-30
 lastmod: 2026-12-30
 heroImageAlt: "概念插画：AI 上下文层把指标、关联、权限和评估汇聚为一个有依据的答案。"
