@@ -160,8 +160,9 @@ editorial cover is displayed. Figures embedded within the article stay in place.
    `slugs` array in the `CATEGORIES` list in `scripts/build-blog.mjs`.
    Uncategorized posts automatically appear under "More essays".
 
-3. **Translate the final English post** into `blog/posts/zh/my-post.md` in
-   the same PR. Translate the title, description, image descriptions, headings,
+3. **Confirm the article languages.** Follow the user’s stated choice. If the brief
+   is silent, continue the English article and ask once whether to prepare Chinese.
+   For a confirmed Chinese edition, add `blog/posts/zh/my-post.md`. Translate the title, description, image descriptions, headings,
    prose, tables, prompts and FAQ. Keep the section order, heading levels,
    examples, facts, figure paths, citations and executable code. Use the same
    filename. Include `title`, `description`, `heroImageAlt` and `lastmod` in
@@ -170,12 +171,12 @@ editorial cover is displayed. Figures embedded within the article stay in place.
 
 4. **Build** with `npm run build:all`. Vite discovers translated filenames at
    startup. Both indexes and the blog sitemap are generated automatically.
-   The English URL is the default. Older articles without translations keep
+   The English URL is the default. Articles without translations keep
    their English links. No placeholder pages are needed.
 
-5. **Preview** with `npm run preview`. Open `/blog/`, `/zh/blog/` and both
-   versions of the article. Verify the language link, references, figures,
-   CTA and mobile layout.
+5. **Preview** with `npm run preview`. Check the English index and article, references,
+   figures, CTA and mobile layout. For a Chinese edition, also check the Chinese
+   index, translated article and language switch in both directions.
 
 6. **After publication**, follow the [Day 5 and Day 14 Search Console checklist](./docs/seo/blog-post-launch-checklist.md)
    to find relevant queries with few clicks and check how they perform after edits.
