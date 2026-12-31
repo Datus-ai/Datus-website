@@ -162,12 +162,18 @@ try {
     const theme = locale ? 'dark' : 'light';
     const test = await open({ locale, direction, status, width, theme });
     const { page } = test;
+    if (direction === 'import') {
+      await click(page, '#run-converted-model > .sc-query-actions button');
+      assert.equal(await page.$eval('dialog[open] a.btn-primary', a => a.href), 'codex://');
+      assert.equal(await page.$('dialog[open] textarea'), null);
+      await click(page, 'dialog[open] a[href="#converter"]');
+    }
     await click(page, '.sc-configuration .sc-primary');
     await page.waitForSelector(`.sc-next-steps[data-result-state="${status}"]`);
     const handoff = '#run-converted-model';
     const launch = handoff + ' > .sc-query-actions button';
     if (direction === 'export') assert.equal(await page.$(handoff), null);
-    else assert.equal(await page.$eval(launch, b => b.disabled), status !== 'success');
+    else assert.equal(await page.$eval(launch, b => b.disabled), false);
     if (direction === 'import' && status === 'success') {
       await click(page, launch);
       const prompt = await page.$eval(handoff + ' textarea', el => el.value);

@@ -1,4 +1,4 @@
-import { useId, useRef, useState } from 'react';
+import { useId, useMemo, useRef, useState } from 'react';
 import yaml from 'js-yaml';
 import { useT } from '../../../../i18n/LocaleContext';
 import type { IArtifact } from '../../contracts';
@@ -25,15 +25,17 @@ function firstMetric(files: IArtifact[]) {
 export function QueryHandoff({ files }: { files: IArtifact[] }) {
   const t = useT(queryHandoffCopy);
   const [agent, setAgent] = useState<keyof typeof clients>('Codex');
-  const [prompt, setPrompt] = useState('');
+  const prompt = useMemo(() => {
+    if (!files.length) return '';
+    const filename = files.length === 1 ? files[0].path.split('/').pop()! : 'ossie-model.zip';
+    return t.request(filename, firstMetric(files));
+  }, [files, t]);
   const [notice, setNotice] = useState('');
   const dialog = useRef<HTMLDialogElement>(null);
   const heading = useId();
   function prepare(client: keyof typeof clients) {
     setAgent(client);
     setNotice('');
-    const filename = files.length === 1 ? files[0].path.split('/').pop()! : 'ossie-model.zip';
-    setPrompt(t.request(filename, firstMetric(files)));
     dialog.current?.showModal();
   }
   async function copyPrompt() {
@@ -50,17 +52,19 @@ export function QueryHandoff({ files }: { files: IArtifact[] }) {
     <p>{files.length ? t.output : t.wait}</p>
     <div className="sc-query-actions">
       {Object.keys(clients).map(client => <button key={client} type="button" className="btn btn-ghost"
-        disabled={!files.length} onClick={() => prepare(client as keyof typeof clients)}>{client}</button>)}
+        onClick={() => prepare(client as keyof typeof clients)}>{client}</button>)}
       <a href="https://dosi.datus.ai/lineage/">{t.guide}</a>
     </div>
     <dialog ref={dialog} aria-labelledby={heading}>
       <h2 id={heading}>{t.titleFor(agent)}</h2>
-      <p>{t.instructions}</p>
-      <button type="button" className="btn btn-ghost" onClick={() => downloadArtifacts(files, 'ossie-model').catch(() => setNotice(t.failed))}>{t.file}</button>
-      <textarea aria-label={t.prompt} value={prompt} readOnly rows={8}/>
+      <p>{files.length ? t.instructions : t.pending}</p>
+      {files.length > 0 ? <>
+        <button type="button" className="btn btn-ghost" onClick={() => downloadArtifacts(files, 'ossie-model').catch(() => setNotice(t.failed))}>{t.file}</button>
+        <textarea aria-label={t.prompt} value={prompt} readOnly rows={8}/>
+      </> : <a href="#converter" onClick={() => dialog.current?.close()}>{t.back}</a>}
       <div className="sc-query-actions">
-        <button type="button" className="btn btn-ghost" onClick={copyPrompt}>{t.copy}</button>
-        <a className="btn btn-primary" href={clients[agent].url}>{t.open}</a>
+        {files.length > 0 && <button type="button" className="btn btn-ghost" onClick={copyPrompt}>{t.copy}</button>}
+        <a className="btn btn-primary" href={clients[agent].url} onClick={() => setNotice(t.launchHint)}>{t.open}</a>
         <button type="button" className="btn btn-ghost" onClick={() => dialog.current?.close()}>{t.close}</button>
       </div>
       <p>{t.fallback(clients[agent].command)}</p>
