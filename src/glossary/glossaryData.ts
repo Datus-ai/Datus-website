@@ -150,6 +150,7 @@ export const glossary: GlossaryCategory[] = [
       {
         term: "Parquet",
         slug: "parquet",
+        article: "/blog/dbt-duckdb-parquet-metric/",
         definition:
           "An open columnar file format with compression and predicate pushdown. The de facto interchange format between warehouses, lakes, and processing engines.",
       },

@@ -1,4 +1,8 @@
 {
+  "dbt-duckdb-parquet-metric": {
+    "image": "/images/dbt-duckdb-parquet-metric/cover.jpg",
+    "source": "reused"
+  },
   "ai-context-layer-semantic-grounding": {
     "image": "/images/ai-context-layer-semantic-grounding/cover-generated.jpg",
     "source": "reused"

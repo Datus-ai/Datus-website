@@ -1384,3 +1384,8 @@ land on the new article by design.
 - [5 Types of Tableau Dashboards to Review Before Migration](/blog/which-tableau-dashboards-to-retire/) (2026-12-30, English and Chinese).
 - Five types of Tableau dashboards to review before migration, including missing usage records, manual rebuilds, failed validation and overlapping calculations. Includes a sample SQL query, a decision table, a five-case CSV inventory and a Datus Tableau plugin pilot that checks two sales definitions before consolidating dashboards.
 - The companion Tableau migration validation guide covers testing a dashboard after it has been selected for a rebuild.
+
+### dbt-duckdb-parquet-metric
+- [How to Deduplicate Parquet Orders with DuckDB and dbt](/blog/dbt-duckdb-parquet-metric/) (2026-12-31, English and Chinese).
+- Reconcile weekly Parquet deliveries by order revision with dbt and DuckDB, test replays and conflicts, and check DOSI and SQL sales totals against independent weekly expectations.
+- Links from dbt-semantic-layer-metricflow and the parquet glossary entry.

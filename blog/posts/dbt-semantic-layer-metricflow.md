@@ -181,6 +181,7 @@ Evaluate it when you have a specific need for agent-assisted context/model const
 
 ## Related articles
 
+- [How to Deduplicate Parquet Orders with DuckDB and dbt](/blog/dbt-duckdb-parquet-metric/)
 - [Apache Ossie / OSI vs MetricFlow](/blog/osi-vs-metricflow/)
 - [DOSI vs MetricFlow](/blog/dosi-vs-metricflow/)
 - [Semantic Model Examples](/blog/semantic-model-examples/)
