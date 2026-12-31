@@ -282,10 +282,9 @@ export function SemanticConverterWorkbench({initialDirection = 'export'}: {initi
         />}
         <div className="sc-source-notes">{t.privacy_hint}</div>
       </section>
-      <QueryHandoff key={direction} importing={importing} files={
-        busy || session.error || state.stale || (result && result.status !== 'success') ? [] :
-          importing ? state.artifacts : state.validInput ? session.files.map(file => ({ ...file, format: 'yaml' as const })) : []
-      } />
+      {importing && <QueryHandoff files={
+        !busy && !session.error && !state.stale && result?.status === 'success' ? state.artifacts : []
+      } />}
       {state.contextHolder}
     </ConfigProvider>
     </ConverterAppearanceContext.Provider>

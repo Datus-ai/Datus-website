@@ -5,7 +5,7 @@ import type { IArtifact } from '../../contracts';
 import { downloadArtifacts } from '../../utils/artifacts';
 import { queryHandoffCopy } from './copy';
 
-const chats = { ChatGPT: 'https://chatgpt.com/', Claude: 'https://claude.ai/new' };
+const clients = { Codex: { url: 'codex://', command: 'codex app .' }, 'Claude Code': { url: 'claude://', command: 'claude --desktop' } };
 
 function firstMetric(files: IArtifact[]) {
   for (const file of files) {
@@ -22,14 +22,14 @@ function firstMetric(files: IArtifact[]) {
   return '';
 }
 
-export function QueryHandoff({ files, importing }: { files: IArtifact[]; importing: boolean }) {
+export function QueryHandoff({ files }: { files: IArtifact[] }) {
   const t = useT(queryHandoffCopy);
-  const [agent, setAgent] = useState<keyof typeof chats>('ChatGPT');
+  const [agent, setAgent] = useState<keyof typeof clients>('Codex');
   const [prompt, setPrompt] = useState('');
   const [notice, setNotice] = useState('');
   const dialog = useRef<HTMLDialogElement>(null);
   const heading = useId();
-  function prepare(client: keyof typeof chats) {
+  function prepare(client: keyof typeof clients) {
     setAgent(client);
     setNotice('');
     const filename = files.length === 1 ? files[0].path.split('/').pop()! : 'ossie-model.zip';
@@ -39,6 +39,7 @@ export function QueryHandoff({ files, importing }: { files: IArtifact[]; importi
   async function copyPrompt() {
     try {
       await navigator.clipboard.writeText(prompt);
+      setNotice(t.copied);
     } catch {
       setNotice(t.manual);
       dialog.current?.querySelector('textarea')?.select();
@@ -46,11 +47,11 @@ export function QueryHandoff({ files, importing }: { files: IArtifact[]; importi
   }
   return <aside id="run-converted-model" className="sc-query-handoff">
     <h2>{t.title}</h2>
-    <p>{!importing ? t.source : files.length ? t.output : t.wait}</p>
+    <p>{files.length ? t.output : t.wait}</p>
     <div className="sc-query-actions">
-      {Object.keys(chats).map(client => <button key={client} type="button" className="btn btn-ghost"
-        disabled={!files.length} onClick={() => prepare(client as keyof typeof chats)}>{client}</button>)}
-      <a href="https://dosi.datus.ai/tutorials/first-metric-query/">{t.guide}</a>
+      {Object.keys(clients).map(client => <button key={client} type="button" className="btn btn-ghost"
+        disabled={!files.length} onClick={() => prepare(client as keyof typeof clients)}>{client}</button>)}
+      <a href="https://dosi.datus.ai/lineage/">{t.guide}</a>
     </div>
     <dialog ref={dialog} aria-labelledby={heading}>
       <h2 id={heading}>{t.titleFor(agent)}</h2>
@@ -58,9 +59,11 @@ export function QueryHandoff({ files, importing }: { files: IArtifact[]; importi
       <button type="button" className="btn btn-ghost" onClick={() => downloadArtifacts(files, 'ossie-model').catch(() => setNotice(t.failed))}>{t.file}</button>
       <textarea aria-label={t.prompt} value={prompt} readOnly rows={8}/>
       <div className="sc-query-actions">
-        <a className="btn btn-primary" href={chats[agent]} target="_blank" rel="noopener noreferrer" onClick={copyPrompt}>{t.open}</a>
+        <button type="button" className="btn btn-ghost" onClick={copyPrompt}>{t.copy}</button>
+        <a className="btn btn-primary" href={clients[agent].url}>{t.open}</a>
         <button type="button" className="btn btn-ghost" onClick={() => dialog.current?.close()}>{t.close}</button>
       </div>
+      <p>{t.fallback(clients[agent].command)}</p>
       {notice && <p role="status">{notice}</p>}
     </dialog>
   </aside>;

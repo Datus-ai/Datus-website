@@ -166,16 +166,16 @@ try {
     await page.waitForSelector(`.sc-next-steps[data-result-state="${status}"]`);
     const handoff = '#run-converted-model';
     const launch = handoff + ' > .sc-query-actions button';
-    assert.equal(await page.$eval(launch, b => b.disabled), status !== 'success');
-    if (status === 'success') {
+    if (direction === 'export') assert.equal(await page.$(handoff), null);
+    else assert.equal(await page.$eval(launch, b => b.disabled), status !== 'success');
+    if (direction === 'import' && status === 'success') {
       await click(page, launch);
       const prompt = await page.$eval(handoff + ' textarea', el => el.value);
-      if (direction === 'import') assert.ok(prompt.includes('mock_net_sales') && prompt.includes('model.yml'));
-      else assert.ok(!prompt.includes('mock_net_sales'), 'Query the Ossie input, not the vendor export');
-      assert.equal(await page.$eval(handoff + ' dialog a', a => a.href), 'https://chatgpt.com/');
+      assert.ok(prompt.includes('mock_net_sales') && prompt.includes('model.yml') && prompt.includes('dosi lineage view'));
+      assert.equal(await page.$eval(handoff + ' dialog a', a => a.href), 'codex://');
       await page.keyboard.press('Escape');
       await click(page, launch + ':nth-child(2)');
-      assert.equal(await page.$eval(handoff + ' dialog a', a => a.href), 'https://claude.ai/new');
+      assert.equal(await page.$eval(handoff + ' dialog a', a => a.href), 'claude://');
       await page.keyboard.press('Escape');
     }
     const recorded = await events(page);
