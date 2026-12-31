@@ -5,7 +5,7 @@ import type { IArtifact } from '../../contracts';
 import { downloadArtifacts } from '../../utils/artifacts';
 import { queryHandoffCopy } from './copy';
 
-const clients = { Codex: { url: 'codex://', command: 'codex app .' }, 'Claude Code': { url: 'claude://', command: 'claude --desktop' } };
+const clients = { Codex: { url: 'codex://threads/new', command: 'codex app .' }, 'Claude Code': { url: 'claude://', command: 'claude --desktop' } };
 
 function firstMetric(files: IArtifact[]) {
   for (const file of files) {

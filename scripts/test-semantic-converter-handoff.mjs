@@ -164,7 +164,7 @@ try {
     const { page } = test;
     if (direction === 'import') {
       await click(page, '#run-converted-model > .sc-query-actions button');
-      assert.equal(await page.$eval('dialog[open] a.btn-primary', a => a.href), 'codex://');
+      assert.equal(await page.$eval('dialog[open] a.btn-primary', a => a.href), 'codex://threads/new');
       assert.equal(await page.$('dialog[open] textarea'), null);
       await click(page, 'dialog[open] a[href="#converter"]');
     }
@@ -178,7 +178,7 @@ try {
       await click(page, launch);
       const prompt = await page.$eval(handoff + ' textarea', el => el.value);
       assert.ok(prompt.includes('mock_net_sales') && prompt.includes('model.yml') && prompt.includes('dosi lineage view'));
-      assert.equal(await page.$eval(handoff + ' dialog a', a => a.href), 'codex://');
+      assert.equal(await page.$eval(handoff + ' dialog a', a => a.href), 'codex://threads/new');
       await page.keyboard.press('Escape');
       await click(page, launch + ':nth-child(2)');
       assert.equal(await page.$eval(handoff + ' dialog a', a => a.href), 'claude://');
