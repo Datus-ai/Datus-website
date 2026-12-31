@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="346" viewBox="0 0 960 346" font-family="Arial, PingFang SC, sans-serif">
+<rect x="0" y="0" width="960" height="346" rx="16" fill="#eeeffd"/>
+<text x="30" y="43" font-size="27" fill="#142041" text-anchor="start" font-weight="700">订单 102 应该计入哪个版本？</text>
+<rect x="26" y="75" width="278" height="195" rx="16" fill="#ffffff"/>
+<text x="42" y="105" font-size="20" fill="#a33813" text-anchor="start" font-weight="700">首次收到</text>
+<text x="42" y="140" font-size="17" fill="#465375" text-anchor="start" font-weight="500">第 1 周 · 版本 1</text>
+<text x="42" y="202" font-size="46" fill="#a33813" text-anchor="start" font-weight="700">$40</text>
+<text x="42" y="243" font-size="17" fill="#142041" text-anchor="start" font-weight="600">下单日期 · 12 月 3 日</text>
+<path d="M311 169h21m-7 -7l7 7 -7 7" fill="none" stroke="#372cc9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="341" y="75" width="278" height="195" rx="16" fill="#ffffff"/>
+<text x="357" y="105" font-size="20" fill="#372cc9" text-anchor="start" font-weight="700">金额更正</text>
+<text x="357" y="140" font-size="17" fill="#465375" text-anchor="start" font-weight="500">第 2 周 · 版本 2</text>
+<text x="357" y="202" font-size="46" fill="#372cc9" text-anchor="start" font-weight="700">$25</text>
+<text x="357" y="243" font-size="17" fill="#142041" text-anchor="start" font-weight="600">同一笔订单，金额已调整</text>
+<path d="M626 169h21m-7 -7l7 7 -7 7" fill="none" stroke="#372cc9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="656" y="75" width="278" height="195" rx="16" fill="#dcf7ef"/>
+<text x="672" y="105" font-size="20" fill="#076451" text-anchor="start" font-weight="700">只计一次</text>
+<text x="672" y="140" font-size="17" fill="#465375" text-anchor="start" font-weight="500">第 1 周 · 修正后销售额</text>
+<text x="672" y="202" font-size="46" fill="#076451" text-anchor="start" font-weight="700">$85</text>
+<text x="672" y="243" font-size="17" fill="#142041" text-anchor="start" font-weight="600">101（$60）+ 102（$25）</text>
+<text x="480.0" y="314" font-size="19" fill="#372cc9" text-anchor="middle" font-weight="600">更正记录在第 2 周送达，把第 1 周销售额从 100 美元修正为 85 美元。</text>
+</svg>

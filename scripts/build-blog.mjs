@@ -117,7 +117,7 @@ const CATEGORIES = [
       "open-semantic-interchange-osi", "apache-ossie-converters",
       "convert-semantic-models-to-ossie", "what-is-snowflake-osi", "osi-vs-metricflow", "osi-vs-dbt-metricflow", "osi-vs-lookml",
       "osi-vs-warehouse-native-semantics", "osi-vs-rdf-owl", "osi-vs-cube", "semantic-vs-syntactic-interoperability",
-      "dbt-semantic-layer-metricflow", "what-is-gooddata",
+      "dbt-duckdb-parquet-metric", "dbt-semantic-layer-metricflow", "what-is-gooddata",
       "semantic-layer-tools-list-osi", "what-is-ontology", "what-is-timbr", "what-is-atscale",
       "first-native-apache-ossie-engine", "why-osi-needs-execution-engine", "dosi-mcp-semantic-layer-for-agents",
       "dosi-vs-metricflow", "dosi-with-cube", "cube-semantic-layer-alternatives", "omni-vs-cube",
