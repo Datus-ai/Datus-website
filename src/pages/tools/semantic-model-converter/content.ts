@@ -32,13 +32,13 @@ interface IConverterPageCopy {
 export const converterPage: Record<Locale, IConverterPageCopy> = {
   en: {
     title: 'Apache Ossie Converter',
-    eyebrow: 'Free Developer Tool · Apache Ossie / Dosi',
+    eyebrow: 'Free Developer Tool · Semantic Model Conversion',
     guideLink: 'Read the Apache Ossie standard guide',
-    lead: 'Convert Cube, dbt, Omni and other supported platform models to Apache Ossie, or export Ossie / Dosi YAML to another format. Try prefilled examples, inspect diagnostics, edit files and download results.',
+    lead: 'Convert semantic model definitions between supported formats, including Cube, dbt and Omni, using Apache Ossie as the interchange format. Inspect conversion diagnostics and download the resulting model files.',
     free: 'No signup · Sample models included · Offline conversion checks',
     overviewTitle: 'Import to Ossie or Export to Your Platform',
     overview:
-      'A semantic model describes datasets, fields, relationships and metrics. Choose Import to Ossie for supported vendor YAML, JSON or BIM bundles, or Export from Ossie for Apache Ossie YAML and supported Dosi extensions. The tool sends a snapshot to Datus for conversion using Apache Ossie converters with compatibility and quality checks. The generated files are a starting point for import into your target platform.',
+      'A semantic model describes datasets, fields, relationships and metrics. Choose Import to Ossie for supported vendor YAML, JSON or BIM bundles, or Export from Ossie for Apache Ossie YAML and supported Datus extensions. The tool sends a snapshot to Datus for conversion using Apache Ossie converters with compatibility and quality checks. The generated files are a starting point for import into your target platform.',
     importsTitle: 'Supported Imports to Apache Ossie',
     importsIntro:
       'Import support is separate from export support. The live source catalog controls availability. Snowflake Cortex Analyst and Hex are export-only in this tool; there is no general reverse importer for them here.',
@@ -114,13 +114,13 @@ export const converterPage: Record<Locale, IConverterPageCopy> = {
   },
   zh: {
     title: 'Apache Ossie 语义模型转换器',
-    eyebrow: '免费开发工具 · Apache Ossie / Dosi',
+    eyebrow: '免费开发工具 · 语义模型转换',
     guideLink: '阅读 Apache Ossie 规范指南',
-    lead: '将 Cube、dbt、Omni 等支持的平台模型导入 Apache Ossie，或将 Ossie / Dosi YAML 导出为其他格式。直接试用预填充样例，查看诊断、编辑文件并下载结果。',
+    lead: '以 Apache Ossie 为交换格式，在 Cube、dbt、Omni 等受支持的格式之间转换语义模型定义。查看转换诊断并下载生成的模型文件。',
     free: '无需注册 · 内置测试样例 · 离线转换检查',
     overviewTitle: '导入 Ossie，或导出为其他平台格式',
     overview:
-      '语义模型描述数据集、字段、关系和指标。选择“导入 Ossie”，可使用支持的厂商 YAML、JSON 或 BIM 文件；选择“从 Ossie 导出”，可使用 Apache Ossie YAML 及支持的 Dosi 扩展。工具将内容快照发送至 Datus，通过 Apache Ossie 转换器及兼容适配、质量检查生成目标文件。导出文件可作为目标平台导入的起点。',
+      '语义模型描述数据集、字段、关系和指标。选择“导入 Ossie”，可使用支持的厂商 YAML、JSON 或 BIM 文件；选择“从 Ossie 导出”，可使用 Apache Ossie YAML 及支持的 Datus 扩展。工具将内容快照发送至 Datus，通过 Apache Ossie 转换器及兼容适配、质量检查生成目标文件。导出文件可作为目标平台导入的起点。',
     importsTitle: '支持导入 Apache Ossie 的来源格式',
     importsIntro:
       '导入与导出能力分别维护，实际可用来源以服务返回的列表为准。本工具中的 Snowflake Cortex Analyst 和 Hex 仅支持导出，尚无通用反向导入器。',

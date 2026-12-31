@@ -102,3 +102,41 @@
     gap: 12px;
   }
 }
+
+.sc-query-handoff {
+  margin: 24px 0;
+  padding: clamp(20px, 3vw, 36px);
+  border: 1px solid #6552f2;
+  border-radius: 16px;
+  background: linear-gradient(110deg, var(--brand, #402df3), #2c207e);
+  scroll-margin-top: 90px;
+}
+[data-theme="dark"] .sc-query-handoff {
+  background: linear-gradient(110deg, #4030ae, #241e55);
+  border-color: #8273eb;
+}
+.sc-query-handoff > h2 { color: white; }
+.sc-query-handoff > p { color: #f1edff; }
+.sc-query-handoff > .sc-query-actions .btn {
+  background: #fff;
+  border-color: #fff;
+  color: #352491;
+}
+.sc-query-handoff > .sc-query-actions .btn:hover { background: #efeaff; }
+.sc-query-handoff > .sc-query-actions a {
+  color: white;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.sc-query-handoff > .sc-query-actions :focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
+.sc-query-handoff h2 { margin: 0 0 8px; font-size: clamp(21px, 3vw, 28px); }
+.sc-query-handoff p { margin: 8px 0 16px; }
+.sc-query-handoff dialog p { color: var(--ink-muted); }
+.sc-query-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+.sc-query-actions button:disabled { opacity: .5; cursor: default; }
+.sc-query-handoff dialog { box-sizing: border-box; width: min(600px, 94vw); max-height: 88vh; margin: auto; padding: clamp(16px, 4vw, 32px); border: 1px solid var(--line-strong); border-radius: 16px; color: var(--ink); background: var(--bg); }
+.sc-query-handoff dialog::backdrop { background: rgb(0 0 0 / 50%); }
+.sc-query-handoff textarea { box-sizing: border-box; display: block; width: 100%; margin: 16px 0; padding: 12px; color: inherit; background: var(--surface); font: inherit; font-size: 14px; border: 1px solid var(--line-strong); border-radius: 8px; resize: vertical; }

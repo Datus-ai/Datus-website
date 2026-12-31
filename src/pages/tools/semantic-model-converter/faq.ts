@@ -5,7 +5,7 @@ export const converterFaq: Record<Locale, FaqItem[]> = {
   en: [
     {
       q: 'What input does the semantic model converter accept?',
-      a: 'Choose Import to Ossie for supported vendor models, including Cube YAML bundles, Omni project files, compiled dbt semantic_manifest.json and offline Power BI model.bim JSON. Choose Export from Ossie for Apache Ossie YAML and supported Dosi extensions. Imports accept up to 50 files and 1 MiB total UTF-8 content including paths. Each direction includes prefilled examples; the deployed catalog determines available formats.',
+      a: 'Choose Import to Ossie for supported vendor models, including Cube YAML bundles, Omni project files, compiled dbt semantic_manifest.json and offline Power BI model.bim JSON. Choose Export from Ossie for Apache Ossie YAML and supported Datus extensions. Imports accept up to 50 files and 1 MiB total UTF-8 content including paths. Each direction includes prefilled examples; the deployed catalog determines available formats.',
     },
     {
       q: 'Is this a YAML-to-YAML formatter?',
@@ -13,7 +13,7 @@ export const converterFaq: Record<Locale, FaqItem[]> = {
     },
     {
       q: 'Does Success mean the output will run in the target platform?',
-      a: 'Success means the available offline conversion and quality checks passed. The tool does not connect to your warehouse, execute SQL or DAX, or deploy to the destination. Import the files into the target platform, configure any required connections, and verify metric results before using the model in production.',
+      a: 'The converter translates supported model definitions and reports diagnostics. DOSI is a separate semantic layer engine that validates compatible models and executes supported metric queries against connected data sources. Success here means the available offline conversion and quality checks passed. The tool does not connect to your warehouse, execute SQL or DAX, or deploy to the destination. Import the files into the target platform, configure any required connections, and verify metric results before using the model in production.',
     },
     {
       q: 'Are my YAML files processed in the browser?',
@@ -27,7 +27,7 @@ export const converterFaq: Record<Locale, FaqItem[]> = {
   zh: [
     {
       q: '语义模型转换器接受什么输入？',
-      a: '“导入 Ossie”接受支持的厂商模型，包括 Cube YAML 文件组、Omni 项目文件、已编译的 dbt semantic_manifest.json 和离线 Power BI model.bim JSON；“从 Ossie 导出”接受 Apache Ossie YAML 及支持的 Dosi 扩展。导入最多支持 50 个文件，UTF-8 内容与路径合计不超过 1 MiB。两个方向均提供预填充样例，实际可用格式以已部署服务的列表为准。',
+      a: '“导入 Ossie”接受支持的厂商模型，包括 Cube YAML 文件组、Omni 项目文件、已编译的 dbt semantic_manifest.json 和离线 Power BI model.bim JSON；“从 Ossie 导出”接受 Apache Ossie YAML 及支持的 Datus 扩展。导入最多支持 50 个文件，UTF-8 内容与路径合计不超过 1 MiB。两个方向均提供预填充样例，实际可用格式以已部署服务的列表为准。',
     },
     {
       q: '这只是 YAML 格式化工具吗？',
@@ -35,7 +35,7 @@ export const converterFaq: Record<Locale, FaqItem[]> = {
     },
     {
       q: '“成功”是否表示产物可以在目标平台直接运行？',
-      a: '“成功”表示通过已有离线转换及质量检查。工具不会连接数据仓库、执行 SQL 或 DAX，也不会部署到目标平台。请导入文件、配置目标平台所需连接，并验证指标结果后再用于生产。',
+      a: '转换器转换受支持的模型定义并提供诊断。DOSI 是独立的语义层引擎，可以校验兼容模型，连接数据源并执行受支持的指标查询。此处的“成功”表示通过已有离线转换及质量检查。工具不会连接数据仓库、执行 SQL 或 DAX，也不会部署到目标平台。请导入文件、配置目标平台所需连接，并验证指标结果后再用于生产。',
     },
     {
       q: 'YAML 是否完全在浏览器中处理？',

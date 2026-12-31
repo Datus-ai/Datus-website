@@ -141,7 +141,7 @@ export const ZH_PAGE_META: Record<string, PageMeta> = {
   },
   [CONVERTER_PATH]: {
     title: "Apache Ossie 语义模型转换器 — Datus",
-    description: "免费将 Cube、dbt、Omni 等平台模型导入 Apache Ossie，或将 Ossie / Dosi YAML 导出为其他格式。内置样例，支持多文件编辑、诊断与下载。",
+    description: "免费将 Cube、dbt、Omni 等平台模型导入 Apache Ossie，或将 Apache Ossie YAML 导出为其他格式。内置样例，支持多文件编辑、诊断与下载。",
     ogTitle: "免费语义模型转换器 — Datus",
     ogDescription: "选择导入或导出 Ossie，加载样例或上传源文件，检查诊断并下载转换结果。",
   },

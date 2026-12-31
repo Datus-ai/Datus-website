@@ -64,7 +64,7 @@ async function open({ locale = '', direction = 'import', status = 'success', acc
       target: mode === 'invalid' ? 'wrong-target' : request.url().endsWith('/import') ? 'ossie' : body.target,
       status,
       issues: status === 'success' ? [] : [{ code: 'unknown_dataset', stage: 'input', remedy: status === 'partial' ? 'PRIVATE_API_REMEDY' : null, message: 'PRIVATE_SQL_AND_MODEL_NAME', severity: status === 'blocked' ? 'error' : 'warning' }],
-      artifacts: status === 'blocked' || mode === 'empty' ? [] : [{ path: 'PRIVATE_CUSTOMER/model.yml', content: '# PRIVATE_FINANCE_DEFINITION\nname: example\n', format: 'yaml' }],
+      artifacts: status === 'blocked' || mode === 'empty' ? [] : [{ path: 'PRIVATE_CUSTOMER/model.yml', content: '# PRIVATE_FINANCE_DEFINITION\nname: example\nmetrics:\n  - name: mock_net_sales\n', format: 'yaml' }],
     };
   };
   await page.setRequestInterception(true);
@@ -162,8 +162,39 @@ try {
     const theme = locale ? 'dark' : 'light';
     const test = await open({ locale, direction, status, width, theme });
     const { page } = test;
+    if (direction === 'import') {
+      await click(page, '#run-converted-model > .sc-query-actions button');
+      const setupUrl = new URL(await page.$eval('dialog[open] a.btn-primary', a => a.href));
+      const setupText = await page.$eval('dialog[open] textarea', el => el.value);
+      assert.equal(setupUrl.searchParams.get('prompt'), setupText);
+      assert.ok(setupText.includes('DOSI') && !setupText.includes('mock_net_sales'));
+      await page.keyboard.press('Escape');
+      await click(page, '#run-converted-model > .sc-query-actions button:nth-child(2)');
+      const claudeSetup = new URL(await page.$eval('dialog[open] a.btn-primary', a => a.href));
+      assert.equal(claudeSetup.href.split('?')[0], 'claude://code/new');
+      assert.equal(claudeSetup.searchParams.get('q'), setupText);
+      await click(page, 'dialog[open] a[href="#converter"]');
+    }
     await click(page, '.sc-configuration .sc-primary');
     await page.waitForSelector(`.sc-next-steps[data-result-state="${status}"]`);
+    const handoff = '#run-converted-model';
+    const launch = handoff + ' > .sc-query-actions button';
+    if (direction === 'export') assert.equal(await page.$(handoff), null);
+    else assert.equal(await page.$eval(launch, b => b.disabled), false);
+    if (direction === 'import' && status === 'success') {
+      await click(page, launch);
+      const prompt = await page.$eval(handoff + ' textarea', el => el.value);
+      assert.ok(prompt.includes('mock_net_sales') && prompt.includes('model.yml') && prompt.includes('dosi lineage view'));
+      const launchUrl = new URL(await page.$eval(handoff + ' dialog a.btn-primary', a => a.href));
+      assert.equal(launchUrl.href.split('?')[0], 'codex://threads/new');
+      assert.equal(launchUrl.searchParams.get('prompt'), prompt);
+      await page.keyboard.press('Escape');
+      await click(page, launch + ':nth-child(2)');
+      const claudeUrl = new URL(await page.$eval(handoff + ' dialog a.btn-primary', a => a.href));
+      assert.equal(claudeUrl.href.split('?')[0], 'claude://code/new');
+      assert.equal(claudeUrl.searchParams.get('q'), prompt);
+      await page.keyboard.press('Escape');
+    }
     const recorded = await events(page);
     assert.equal(test.posts(), 1);
     assert.deepEqual(recorded.map((r) => r[1]), ['semantic_converter_start', 'semantic_converter_result']);

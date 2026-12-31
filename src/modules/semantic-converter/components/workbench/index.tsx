@@ -17,6 +17,7 @@ import { ResultToolbar } from '../result-toolbar';
 import { Diagnostics } from '../diagnostics';
 import { ConverterTips } from '../tips';
 import { ResultNextSteps } from '../result-next-steps';
+import { QueryHandoff } from '../query-handoff';
 import '../../styles.css';
 
 export function SemanticConverterWorkbench({initialDirection = 'export'}: {initialDirection?: IDirection} = {}) {
@@ -281,6 +282,9 @@ export function SemanticConverterWorkbench({initialDirection = 'export'}: {initi
         />}
         <div className="sc-source-notes">{t.privacy_hint}</div>
       </section>
+      {importing && <QueryHandoff files={
+        !busy && !session.error && !state.stale && result?.status === 'success' ? state.artifacts : []
+      } />}
       {state.contextHolder}
     </ConfigProvider>
     </ConverterAppearanceContext.Provider>
