@@ -5,7 +5,7 @@ import type { IArtifact } from '../../contracts';
 import { downloadArtifacts } from '../../utils/artifacts';
 import { queryHandoffCopy } from './copy';
 
-const clients = { Codex: { url: 'codex://threads/new', command: 'codex app .' }, 'Claude Code': { url: 'claude://', command: 'claude --desktop' } };
+const clients = { Codex: { url: 'codex://threads/new?prompt=', command: 'codex app .' }, 'Claude Code': { url: 'claude://code/new?q=', command: 'claude --desktop' } };
 
 function firstMetric(files: IArtifact[]) {
   for (const file of files) {
@@ -30,11 +30,8 @@ export function QueryHandoff({ files }: { files: IArtifact[] }) {
     const filename = files.length === 1 ? files[0].path.split('/').pop()! : 'ossie-model.zip';
     return t.request(filename, firstMetric(files));
   }, [files, t]);
-  const isCodex = agent === 'Codex';
   const launchPrompt = prompt || t.setupRequest;
-  const desktopUrl = isCodex
-    ? `${clients.Codex.url}?prompt=${encodeURIComponent(launchPrompt)}`
-    : clients[agent].url;
+  const desktopUrl = clients[agent].url + encodeURIComponent(launchPrompt);
   const [notice, setNotice] = useState('');
   const dialog = useRef<HTMLDialogElement>(null);
   const heading = useId();
@@ -62,13 +59,13 @@ export function QueryHandoff({ files }: { files: IArtifact[] }) {
     </div>
     <dialog ref={dialog} aria-labelledby={heading}>
       <h2 id={heading}>{t.titleFor(agent)}</h2>
-      <p>{files.length ? (isCodex ? t.codexInstructions : t.instructions) : t.pending}</p>
+      <p>{files.length ? t.instructions : t.pending}</p>
       {files.length > 0 ?
         <button type="button" className="btn btn-ghost" onClick={() => downloadArtifacts(files, 'ossie-model').catch(() => setNotice(t.failed))}>{t.file}</button>
         : <a href="#converter" onClick={() => dialog.current?.close()}>{t.back}</a>}
-      {(files.length > 0 || isCodex) && <textarea aria-label={t.prompt} value={launchPrompt} readOnly rows={files.length ? 8 : 4}/>}
+      <textarea aria-label={t.prompt} value={launchPrompt} readOnly rows={files.length ? 8 : 4}/>
       <div className="sc-query-actions">
-        {(files.length > 0 || isCodex) && <button type="button" className="btn btn-ghost" onClick={copyPrompt}>{t.copy}</button>}
+        <button type="button" className="btn btn-ghost" onClick={copyPrompt}>{t.copy}</button>
         <a className="btn btn-primary" href={desktopUrl} onClick={() => setNotice(t.launchHint)}>{t.open}</a>
         <button type="button" className="btn btn-ghost" onClick={() => dialog.current?.close()}>{t.close}</button>
       </div>

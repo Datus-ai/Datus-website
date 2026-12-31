@@ -168,6 +168,11 @@ try {
       const setupText = await page.$eval('dialog[open] textarea', el => el.value);
       assert.equal(setupUrl.searchParams.get('prompt'), setupText);
       assert.ok(setupText.includes('DOSI') && !setupText.includes('mock_net_sales'));
+      await page.keyboard.press('Escape');
+      await click(page, '#run-converted-model > .sc-query-actions button:nth-child(2)');
+      const claudeSetup = new URL(await page.$eval('dialog[open] a.btn-primary', a => a.href));
+      assert.equal(claudeSetup.href.split('?')[0], 'claude://code/new');
+      assert.equal(claudeSetup.searchParams.get('q'), setupText);
       await click(page, 'dialog[open] a[href="#converter"]');
     }
     await click(page, '.sc-configuration .sc-primary');
@@ -185,7 +190,9 @@ try {
       assert.equal(launchUrl.searchParams.get('prompt'), prompt);
       await page.keyboard.press('Escape');
       await click(page, launch + ':nth-child(2)');
-      assert.equal(await page.$eval(handoff + ' dialog a', a => a.href), 'claude://');
+      const claudeUrl = new URL(await page.$eval(handoff + ' dialog a.btn-primary', a => a.href));
+      assert.equal(claudeUrl.href.split('?')[0], 'claude://code/new');
+      assert.equal(claudeUrl.searchParams.get('q'), prompt);
       await page.keyboard.press('Escape');
     }
     const recorded = await events(page);
