@@ -207,6 +207,10 @@ Follow `references/research-protocol.md`. Before drafting:
 ### Step 3 — Write the post
 Before outlining, use the [worked editorial example](references/writing-quality.md#6-turn-a-readers-question-into-an-article) to choose the reader’s decision, the sequence of questions and the job of each figure. Revisit it in the final read-through.
 
+Use the [reader and product fit questions](references/writing-quality.md#reader-and-product-fit)
+when outlining and again after editing. Identify the reader, their problem,
+when a product would help and one verifiable next action.
+
 Apply the [standalone H2 review](references/writing-quality.md#standalone-h2-review)
 to new drafts and refreshes. Read each H2 alone, answer it in the first
 sentence and support the answer within the section.
@@ -365,6 +369,7 @@ MERGE into an existing post — follow `references/retro-audit.md`:
       external links `nofollow noopener` (Datus / Apache Ossie sources excepted).
 - [ ] Frontmatter complete; `author: "Evan Paul"`; description 150–160 chars; title < ~60 chars with the keyword.
 - [ ] `tools/check-post.mjs` has zero FAIL; pre-publish audit P0 PASS and ≥ 70.
+- [ ] Verify the reader, problem, product trigger and next action in each edition. Either justify the recommendation or explain how to finish with existing tools.
 - [ ] Read every substantive H2 and FAQ pair in isolation in each edition. Verify the answer and its limits without the surrounding article.
 - [ ] House structure + voice; single H1; TL;DR; FAQ (≥2 Q); Related articles; no Disclosure blocks.
 - [ ] 3–6 internal links to existing posts (`/blog/<slug>/`) + glossary cross-link set.

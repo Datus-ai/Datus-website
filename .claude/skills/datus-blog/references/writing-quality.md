@@ -173,6 +173,38 @@ Within the type's Datus-share cap (`article-types.md`):
 - CTAs: GitHub, docs.datus.ai or Studio, placed naturally in the Conclusion or
   FAQ — at most two.
 
+### Reader and product fit
+
+Use these four questions alongside the standalone H2 review for new articles
+and refreshes. Plan for one primary reader. After editing, point to the
+passage that answers each question in every edition. Keep these labels in
+the review notes so the article can follow its own story.
+
+| Check | Question for the editor | Evidence in the article |
+| --- | --- | --- |
+| User persona | Who has to act on the answer? | Name the role through the work, such as an analyst responsible for signing off a sales dashboard. |
+| User problem | What could go wrong, and how will the reader know the fix worked? | The opening and summary explain the task. A concrete check tells the reader what a correct result looks like. |
+| Product trigger | When is the current approach enough? What recurring difficulty would justify Datus or DOSI? | Show the specific change in the reader’s work before recommending a product. Identify which step it handles and which decisions the team still owns. |
+| Next action | What can the reader try on their own data or a public sample? | Give an input, a concrete action, the expected result and a way to verify it. Put the relevant link or command beside that step. |
+
+**Example for an analyst reviewing an AI-generated dashboard.** A one-off
+review may need only a frozen export and an independent query. When an
+agent edits the dashboard every week and the same bookings rule is copied
+into several reports, the team has a reason to share a metric. Show how
+DOSI runs that metric by region and how to compare it with approved SQL.
+The analyst still checks that changing the filter updates the displayed
+number and caption.
+
+**Example for an engineer maintaining sales definitions.** If the rule is
+scattered across existing queries and business notes, show how the team can
+use Datus Agent to draft a semantic model from that context. Have the reader
+check a known exception against Reference SQL before anyone reuses the rule.
+
+Keep the recommendation proportional to the evidence. Separate a tested
+result from a suggested workflow. If the reader can finish the job with
+existing tools, give them that next step. An article can pass all four
+checks without a product pitch or a signup link.
+
 ## 6. Turn a reader's question into an article
 
 Read [Ontology for AI Agents: Five Approaches to Business Context](https://datus.ai/blog/ontology-for-ai-agents-five-approaches/) as a worked example. Borrow a technique where it helps a reader make a judgment. The five-part comparison suits that article. A tutorial may need a single worked example, and an operations story may need a timeline.

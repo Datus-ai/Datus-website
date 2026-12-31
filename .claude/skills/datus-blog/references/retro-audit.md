@@ -28,6 +28,10 @@ only after the operator agrees to the verdicts.
 | R13 | Evidence | Bare numbers; claims with no source |
 | R14 | Cross-post contradictions | Conflicts with sibling posts or with current positioning (e.g. the Sept 2026 context-layer pivot, 16 Dosi dialects) |
 
+Recheck [reader and product fit](writing-quality.md#reader-and-product-fit)
+when reviewing the original intent. Flag a missing reader problem, an
+unexplained product recommendation or a next step that no longer works.
+
 Status per check: ✅ pass · ⚠️ partial · ❌ fail. Run `tools/check-post.mjs` on
 the file first; it covers R6, R7, R11 and part of R13 mechanically.
 
