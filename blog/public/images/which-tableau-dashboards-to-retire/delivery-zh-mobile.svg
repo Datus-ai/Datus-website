@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="zh-CN" viewBox="0 0 400 690" width="400" height="690" role="img" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">
+<title>两种方式送达早晨的电话名单</title>
+<rect x="0" y="0" width="400" height="690" fill="#f5f4fc" rx="22" stroke="none"/>
+<g transform="translate(18 16) scale(0.88349)">
+<rect x="0" y="0" width="412" height="286" fill="white" rx="16" stroke="#dcd9e6"/>
+<rect x="19" y="18" width="85" height="28" fill="#f1eff5" rx="14" stroke="none"/>
+<text x="61" y="38" fill="#625f72" font-size="16" text-anchor="middle" font-weight="700">现有方式</text>
+<path d="M351 23h31v21h-31z M352 24l14.5 11L381 24" stroke="#211e39" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="20" y="82" fill="#211e39" font-size="26" text-anchor="start" font-weight="700">发送整张看板截图</text>
+<rect x="19" y="101" width="374" height="163" fill="#faf9fc" rx="8" stroke="#e6e3ed"/>
+<rect x="29" y="113" width="147" height="142" fill="#eae6fc" rx="5" stroke="none"/>
+<path d="M31 194L64 174L92 203L124 142L175 129V253H31Z" fill="#d1ccfe"/>
+<path d="M31 194L64 174L92 203L124 142L175 129" stroke="#5038de" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="38" y="225" width="10" height="18" fill="#5038de" rx="2" stroke="none"/>
+<rect x="55" y="210" width="10" height="33" fill="#5038de" rx="2" stroke="none"/>
+<rect x="72" y="191" width="10" height="52" fill="#5038de" rx="2" stroke="none"/>
+<rect x="89" y="206" width="10" height="37" fill="#5038de" rx="2" stroke="none"/>
+<rect x="106" y="217" width="10" height="26" fill="#5038de" rx="2" stroke="none"/>
+<rect x="123" y="185" width="10" height="58" fill="#5038de" rx="2" stroke="none"/>
+<rect x="140" y="159" width="10" height="84" fill="#5038de" rx="2" stroke="none"/>
+<rect x="157" y="148" width="10" height="95" fill="#5038de" rx="2" stroke="none"/>
+<rect x="190" y="114" width="156" height="10" fill="#5038de" rx="3" stroke="none"/>
+<rect x="190" y="132" width="72" height="10" fill="#a297eb" rx="3" stroke="none"/>
+<rect x="190" y="150" width="120" height="10" fill="#a297eb" rx="3" stroke="none"/>
+<rect x="185" y="171" width="198" height="83" fill="#fff0df" rx="5" stroke="#f98850"/>
+<rect x="195" y="184" width="62" height="9" fill="#d0a98b" rx="2" stroke="none"/>
+<rect x="266" y="184" width="39" height="9" fill="#d0a98b" rx="2" stroke="none"/>
+<rect x="314" y="184" width="56" height="9" fill="#d0a98b" rx="2" stroke="none"/>
+<rect x="195" y="207" width="62" height="9" fill="#ed6a32" rx="2" stroke="none"/>
+<rect x="266" y="207" width="39" height="9" fill="#ed6a32" rx="2" stroke="none"/>
+<rect x="314" y="207" width="56" height="9" fill="#ed6a32" rx="2" stroke="none"/>
+<rect x="195" y="230" width="62" height="9" fill="#ed6a32" rx="2" stroke="none"/>
+<rect x="266" y="230" width="39" height="9" fill="#ed6a32" rx="2" stroke="none"/>
+<rect x="314" y="230" width="56" height="9" fill="#ed6a32" rx="2" stroke="none"/>
+</g>
+<g transform="translate(18 308) scale(0.88349)">
+<rect x="0" y="0" width="412" height="286" fill="white" rx="16" stroke="#a398f7"/>
+<rect x="19" y="18" width="114" height="28" fill="#eae6ff" rx="14" stroke="none"/>
+<text x="76" y="38" fill="#5038de" font-size="16" text-anchor="middle" font-weight="700">替代方案</text>
+<path d="M351 23h31v21h-31z M352 24l14.5 11L381 24" stroke="#211e39" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="20" y="82" fill="#211e39" font-size="26" text-anchor="start" font-weight="700">只发延误订单清单</text>
+<rect x="19" y="101" width="374" height="163" fill="#faf9fc" rx="8" stroke="#e6e3ed"/>
+<text x="36" y="129" fill="#625f72" font-size="20" text-anchor="start" font-weight="500">门店</text>
+<text x="154" y="129" fill="#625f72" font-size="20" text-anchor="start" font-weight="500">订单号</text>
+<text x="370" y="129" fill="#625f72" font-size="20" text-anchor="end" font-weight="500">预计到达</text>
+<text x="36" y="166" fill="#211e39" font-size="23" text-anchor="start" font-weight="600">东店</text>
+<text x="154" y="166" fill="#211e39" font-size="23" text-anchor="start" font-weight="600">#401</text>
+<text x="370" y="166" fill="#211e39" font-size="23" text-anchor="end" font-weight="600">06:20</text>
+<text x="36" y="203" fill="#211e39" font-size="23" text-anchor="start" font-weight="600">东店</text>
+<text x="154" y="203" fill="#211e39" font-size="23" text-anchor="start" font-weight="600">#418</text>
+<text x="370" y="203" fill="#211e39" font-size="23" text-anchor="end" font-weight="600">06:30</text>
+<path d="M34 139h341 M34 178h341" stroke="#dcd9e6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="31" y="217" width="350" height="36" fill="#e0f5ed" rx="7" stroke="none"/>
+<path d="M46 235l5 5 10-12" stroke="#126353" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="72" y="242" fill="#126353" font-size="20" text-anchor="start" font-weight="600">今日 06:45 已更新</text>
+</g>
+<path d="M200 276v23m-8-8 8 8 8-8" stroke="#5038de" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="18" y="578" width="364" height="94" fill="#211e39" rx="14" stroke="none"/>
+<g transform="translate(53 625)">
+<circle r="22" stroke="#f99b68" fill="none" stroke-width="3"/>
+<path d="M0 -13V0L-6 10" stroke="#f99b68" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</g>
+<text x="91" y="615" fill="#ffba90" font-size="17" text-anchor="start" font-weight="700">早上 7 点验收</text>
+<text x="91" y="645" fill="white" font-size="22" text-anchor="start" font-weight="700">要联系的门店一致吗？</text>
+</svg>
