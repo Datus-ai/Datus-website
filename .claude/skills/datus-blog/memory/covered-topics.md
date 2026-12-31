@@ -1386,6 +1386,6 @@ land on the new article by design.
 - The companion Tableau migration validation guide covers testing a dashboard after it has been selected for a rebuild.
 
 ### dbt-duckdb-parquet-metric
-- [DuckDB and dbt for Weekly Parquet Files With Duplicates](/blog/dbt-duckdb-parquet-metric/) (2026-12-31, English and Chinese).
-- Reconcile weekly Parquet deliveries by order revision with dbt and DuckDB, test replays and conflicts, and check completed sales with DOSI and SQL.
+- [How to Deduplicate Parquet Orders with DuckDB and dbt](/blog/dbt-duckdb-parquet-metric/) (2026-12-31, English and Chinese).
+- Reconcile weekly Parquet deliveries by order revision with dbt and DuckDB, test replays and conflicts, and check DOSI and SQL sales totals against independent weekly expectations.
 - Links from dbt-semantic-layer-metricflow and the parquet glossary entry.
