@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 368" role="img">
+<rect x="0" y="0" width="940" height="368" rx="18" fill="#eeeffd" stroke="none"/>
+<g transform="translate(22 22)">
+<rect x="0" y="0" width="437" height="324" rx="14" fill="#fff" stroke="none"/>
+<text x="218.5" y="45" text-anchor="middle" font-family="Arial, PingFang SC, sans-serif" font-weight="600" font-size="23" fill="#142041">三处分别写 SQL</text>
+<rect x="22.000000000000014" y="75" width="125.66666666666666" height="50" rx="8" fill="#fff0e8" stroke="none"/>
+<text x="84.83333333333334" y="105.0" text-anchor="middle" font-family="Arial, PingFang SC, sans-serif" font-weight="600" font-size="18" fill="#a33813">SQL 1</text>
+<path d="M84.83333333333334 125V193" stroke="#a33813" stroke-width="2"/><path d="M79.83333333333334 191h10l-5 8Z" fill="#a33813"/>
+<rect x="22.000000000000014" y="201" width="125.66666666666666" height="50" rx="8" fill="#f4f4fe" stroke="#deddf6"/>
+<text x="84.83333333333334" y="231.0" text-anchor="middle" font-family="Arial, PingFang SC, sans-serif" font-weight="600" font-size="17" fill="#372cc9">看板</text>
+<rect x="155.66666666666669" y="75" width="125.66666666666666" height="50" rx="8" fill="#fff0e8" stroke="none"/>
+<text x="218.5" y="105.0" text-anchor="middle" font-family="Arial, PingFang SC, sans-serif" font-weight="600" font-size="18" fill="#a33813">SQL 2</text>
+<path d="M218.5 125V193" stroke="#a33813" stroke-width="2"/><path d="M213.5 191h10l-5 8Z" fill="#a33813"/>
+<rect x="155.66666666666669" y="201" width="125.66666666666666" height="50" rx="8" fill="#f4f4fe" stroke="#deddf6"/>
+<text x="218.5" y="231.0" text-anchor="middle" font-family="Arial, PingFang SC, sans-serif" font-weight="600" font-size="17" fill="#372cc9">报告</text>
+<rect x="289.3333333333333" y="75" width="125.66666666666666" height="50" rx="8" fill="#fff0e8" stroke="none"/>
+<text x="352.16666666666663" y="105.0" text-anchor="middle" font-family="Arial, PingFang SC, sans-serif" font-weight="600" font-size="18" fill="#a33813">SQL 3</text>
+<path d="M352.16666666666663 125V193" stroke="#a33813" stroke-width="2"/><path d="M347.16666666666663 191h10l-5 8Z" fill="#a33813"/>
+<rect x="289.3333333333333" y="201" width="125.66666666666666" height="50" rx="8" fill="#f4f4fe" stroke="#deddf6"/>
+<text x="352.16666666666663" y="231.0" text-anchor="middle" font-family="Arial, PingFang SC, sans-serif" font-weight="600" font-size="17" fill="#372cc9">Agent 问答</text>
+<text x="218.5" y="292" text-anchor="middle" font-family="Arial, PingFang SC, sans-serif" font-weight="600" font-size="17" fill="#a33813">每条查询都要核对签单额口径。</text>
+</g>
+<g transform="translate(481 22)">
+<rect x="0" y="0" width="437" height="324" rx="14" fill="#fff" stroke="none"/>
+<text x="218.5" y="45" text-anchor="middle" font-family="Arial, PingFang SC, sans-serif" font-weight="600" font-size="23" fill="#142041">三处共用一个指标</text>
+<rect x="22" y="75" width="393" height="50" rx="8" fill="#ddf8ef" stroke="none"/>
+<text x="218.5" y="105.0" text-anchor="middle" font-family="Arial, PingFang SC, sans-serif" font-weight="600" font-size="20" fill="#076451">DOSI · won_bookings</text>
+<path d="M 218.5 125 V159 M 84.83333333333334 159 H352.16666666666663" stroke="#076451" stroke-width="2" fill="none"/>
+<path d="M84.83333333333334 159V193" stroke="#076451" stroke-width="2"/><path d="M79.83333333333334 191h10l-5 8Z" fill="#076451"/>
+<rect x="22.000000000000014" y="201" width="125.66666666666666" height="50" rx="8" fill="#f4f4fe" stroke="#deddf6"/>
+<text x="84.83333333333334" y="231.0" text-anchor="middle" font-family="Arial, PingFang SC, sans-serif" font-weight="600" font-size="17" fill="#372cc9">看板</text>
+<path d="M218.5 159V193" stroke="#076451" stroke-width="2"/><path d="M213.5 191h10l-5 8Z" fill="#076451"/>
+<rect x="155.66666666666669" y="201" width="125.66666666666666" height="50" rx="8" fill="#f4f4fe" stroke="#deddf6"/>
+<text x="218.5" y="231.0" text-anchor="middle" font-family="Arial, PingFang SC, sans-serif" font-weight="600" font-size="17" fill="#372cc9">报告</text>
+<path d="M352.16666666666663 159V193" stroke="#076451" stroke-width="2"/><path d="M347.16666666666663 191h10l-5 8Z" fill="#076451"/>
+<rect x="289.3333333333333" y="201" width="125.66666666666666" height="50" rx="8" fill="#f4f4fe" stroke="#deddf6"/>
+<text x="352.16666666666663" y="231.0" text-anchor="middle" font-family="Arial, PingFang SC, sans-serif" font-weight="600" font-size="17" fill="#372cc9">Agent 问答</text>
+<text x="218.5" y="292" text-anchor="middle" font-family="Arial, PingFang SC, sans-serif" font-weight="600" font-size="17" fill="#076451">三处都按每笔赢单只算一次。</text>
+</g>
+</svg>

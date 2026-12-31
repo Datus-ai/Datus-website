@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 370 536" role="img">
+<rect x="0" y="0" width="370" height="536" rx="18" fill="#eeeffd" stroke="none"/>
+<g transform="translate(12 12)">
+<rect x="0" y="0" width="346" height="250" rx="14" fill="#fff" stroke="none"/>
+<text x="173.0" y="34" text-anchor="middle" font-family="Arial, PingFang SC, sans-serif" font-weight="600" font-size="19" fill="#142041">Three separate queries</text>
+<rect x="16.999999999999993" y="55" width="98.66666666666667" height="40" rx="8" fill="#fff0e8" stroke="none"/>
+<text x="66.33333333333333" y="80.0" text-anchor="middle" font-family="Arial, PingFang SC, sans-serif" font-weight="600" font-size="15" fill="#a33813">SQL 1</text>
+<path d="M66.33333333333333 95V145" stroke="#a33813" stroke-width="2"/><path d="M61.33333333333333 143h10l-5 8Z" fill="#a33813"/>
+<rect x="16.999999999999993" y="153" width="98.66666666666667" height="40" rx="8" fill="#f4f4fe" stroke="#deddf6"/>
+<text x="66.33333333333333" y="178.0" text-anchor="middle" font-family="Arial, PingFang SC, sans-serif" font-weight="600" font-size="14" fill="#372cc9">Dashboard</text>
+<rect x="123.66666666666666" y="55" width="98.66666666666667" height="40" rx="8" fill="#fff0e8" stroke="none"/>
+<text x="173.0" y="80.0" text-anchor="middle" font-family="Arial, PingFang SC, sans-serif" font-weight="600" font-size="15" fill="#a33813">SQL 2</text>
+<path d="M173.0 95V145" stroke="#a33813" stroke-width="2"/><path d="M168.0 143h10l-5 8Z" fill="#a33813"/>
+<rect x="123.66666666666666" y="153" width="98.66666666666667" height="40" rx="8" fill="#f4f4fe" stroke="#deddf6"/>
+<text x="173.0" y="178.0" text-anchor="middle" font-family="Arial, PingFang SC, sans-serif" font-weight="600" font-size="14" fill="#372cc9">Report</text>
+<rect x="230.33333333333334" y="55" width="98.66666666666667" height="40" rx="8" fill="#fff0e8" stroke="none"/>
+<text x="279.6666666666667" y="80.0" text-anchor="middle" font-family="Arial, PingFang SC, sans-serif" font-weight="600" font-size="15" fill="#a33813">SQL 3</text>
+<path d="M279.6666666666667 95V145" stroke="#a33813" stroke-width="2"/><path d="M274.6666666666667 143h10l-5 8Z" fill="#a33813"/>
+<rect x="230.33333333333334" y="153" width="98.66666666666667" height="40" rx="8" fill="#f4f4fe" stroke="#deddf6"/>
+<text x="279.6666666666667" y="178.0" text-anchor="middle" font-family="Arial, PingFang SC, sans-serif" font-weight="600" font-size="14" fill="#372cc9">Agent chat</text>
+<text x="173.0" y="227" text-anchor="middle" font-family="Arial, PingFang SC, sans-serif" font-weight="600" font-size="14" fill="#a33813">Check the bookings rule in each query.</text>
+</g>
+<g transform="translate(12 274)">
+<rect x="0" y="0" width="346" height="250" rx="14" fill="#fff" stroke="none"/>
+<text x="173.0" y="34" text-anchor="middle" font-family="Arial, PingFang SC, sans-serif" font-weight="600" font-size="19" fill="#142041">One shared metric</text>
+<rect x="17" y="55" width="312" height="40" rx="8" fill="#ddf8ef" stroke="none"/>
+<text x="173.0" y="80.0" text-anchor="middle" font-family="Arial, PingFang SC, sans-serif" font-weight="600" font-size="16" fill="#076451">DOSI · won_bookings</text>
+<path d="M 173.0 95 V122 M 66.33333333333333 122 H279.6666666666667" stroke="#076451" stroke-width="2" fill="none"/>
+<path d="M66.33333333333333 122V145" stroke="#076451" stroke-width="2"/><path d="M61.33333333333333 143h10l-5 8Z" fill="#076451"/>
+<rect x="16.999999999999993" y="153" width="98.66666666666667" height="40" rx="8" fill="#f4f4fe" stroke="#deddf6"/>
+<text x="66.33333333333333" y="178.0" text-anchor="middle" font-family="Arial, PingFang SC, sans-serif" font-weight="600" font-size="14" fill="#372cc9">Dashboard</text>
+<path d="M173.0 122V145" stroke="#076451" stroke-width="2"/><path d="M168.0 143h10l-5 8Z" fill="#076451"/>
+<rect x="123.66666666666666" y="153" width="98.66666666666667" height="40" rx="8" fill="#f4f4fe" stroke="#deddf6"/>
+<text x="173.0" y="178.0" text-anchor="middle" font-family="Arial, PingFang SC, sans-serif" font-weight="600" font-size="14" fill="#372cc9">Report</text>
+<path d="M279.6666666666667 122V145" stroke="#076451" stroke-width="2"/><path d="M274.6666666666667 143h10l-5 8Z" fill="#076451"/>
+<rect x="230.33333333333334" y="153" width="98.66666666666667" height="40" rx="8" fill="#f4f4fe" stroke="#deddf6"/>
+<text x="279.6666666666667" y="178.0" text-anchor="middle" font-family="Arial, PingFang SC, sans-serif" font-weight="600" font-size="14" fill="#372cc9">Agent chat</text>
+<text x="173.0" y="227" text-anchor="middle" font-family="Arial, PingFang SC, sans-serif" font-weight="600" font-size="14" fill="#076451">Count each won deal once.</text>
+</g>
+</svg>
