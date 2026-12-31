@@ -6,7 +6,7 @@ heroImage: "/images/which-tableau-dashboards-to-retire/cover.jpg"
 heroImageAlt: "A hand files a dashboard away while its bar chart continues into a morning email."
 author: "Evan Paul"
 date: 2026-12-30
-lastmod: 2026-12-30
+lastmod: 2026-12-31
 head:
   - - meta
     - name: keywords
@@ -84,7 +84,7 @@ Two dashboards can look identical and give different answers the moment someone 
 
 Give the reviewer a question that can expose a change in meaning. If East accounts for 60% of company sales, should selecting East leave its share at 60% or take it to 100%? Both results are possible. Only the person using that number can tell you which comparison the report promised.
 
-For a small pilot, the experimental [Datus Tableau integration](/integrations/tableau/) reads a selected dashboard and its dependencies, then uses supported definitions to build an Ossie-compatible semantic model. You can keep the original open while you [check the same filter in the rebuilt report](/blog/tableau-to-datus-migration-validation/). If the answers differ, keep the original available until you know why.
+Have the owner [try the same filter in Tableau and the new report](/blog/tableau-to-datus-migration-validation/). If the numbers diverge, keep the original available while you trace which rows each calculation counts.
 
 ## A dozen copies can hide one rule worth keeping
 
@@ -106,13 +106,29 @@ Put one view on each row. Give the team two decisions to make. **Do we need to r
 | A migrated view fails a check | The first filter, measure or role that changes the answer | Keep the original running through review. |
 | Several variants look alike | One transaction that should produce different totals | Consolidate copies and preserve distinct rules. |
 
-[Download the retirement inventory (CSV)](/examples/which-tableau-dashboards-to-retire/retirement-inventory.csv). The four sample rows give you a starting point for recording evidence, sign-off and a recovery contact. Before withdrawing access, notify the people affected and test how you’d restore the report in time for its next deadline.
+[Download the retirement inventory (CSV)](/examples/which-tableau-dashboards-to-retire/retirement-inventory.csv). The five sample rows give you a starting point for recording evidence, sign-off and a recovery contact. Before withdrawing access, notify the people affected and test how you’d restore the report in time for its next deadline.
+
+## How to keep both sales figures in one Datus report
+
+Suppose Finance is happy to give up its copy of Daily Sales. At the next close, though, someone will still ask where that extra $20 went.
+
+That’s a good reason to try the experimental [Datus Tableau plugin](/integrations/tableau/) on those two views. Select each dashboard in turn. The plugin reads its calculations and data sources without changing anything in Tableau. Datus uses the supported definitions to build a semantic model compatible with Apache Ossie.
+
+Look for the rule that excludes training orders. If it’s missing or ambiguous, check the original with Finance before you go any further. Keep **Register activity** and **Sales** as separate metrics in the model. Now you can put them side by side in one report and ask Datus Agent a question against those same definitions.
+
+> For [store] on November 30, show register activity and sales side by side. How much of the difference came from training orders?
+
+In our example, Operations should see **$120**, Finance should see **$100**, and the training order should explain the full **$20** gap. If both columns say $100, check whether the sales filter ended up excluding training orders from register activity, too.
+
+<figure><video controls playsinline preload="metadata" poster="/images/datus-tableau-plugin/tableau-plugin-demo-poster.jpg" style="width:100%;height:auto;aspect-ratio:16/9;border-radius:8px" aria-label="Tableau dashboard demo: convert to Datus in one click, explore in chat, preview a report draft, and publish it."><source src="/images/datus-tableau-plugin/tableau-plugin-demo.mp4" type="video/mp4">Your browser cannot play this video.</video><figcaption>In this 22-second Datus Studio demo, the team starts with a Jaffle Shop dashboard in Tableau, asks which store led net sales and publishes a Weekly Store Brief using the same model.</figcaption></figure>
+
+[Try the plugin with one pair of dashboards](/blog/datus-tableau-plugin/#5.-when-to-choose-it-and-how-to-start). Use the Daily Sales row in the CSV to record a day when the totals should differ. Keep both originals available until each team has checked the numbers and access with its own account.
 
 ## Conclusion
 
 The most interesting thing about the AT&T story is how the question changed. A team trying to make thousands of workbooks run faster ended up concentrating its effort on the 40 executive dashboards people used most.
 
-If you had to pay to rebuild every dashboard on your list tomorrow, **which ones would you ask for again?**
+If you had to pay to rebuild every dashboard tomorrow, **which ones would you ask for again?** For Daily Sales, you might ask for one report, two numbers and a way to explain the difference.
 
 ## Frequently asked questions
 

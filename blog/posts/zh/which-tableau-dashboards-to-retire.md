@@ -2,7 +2,7 @@
 title: "迁移 BI 前，先看看这 5 类 Tableau 看板能不能退役"
 description: "哪些 Tableau 看板值得迁移，哪些可以退役？从 AT&T 盘点 6,000 个工作簿的经历出发，看看如何找出访问日志遗漏的看板、仍在使用的邮件订阅和重复报表里的不同指标口径。附中文 CSV 盘点表。"
 heroImageAlt: "一只手把旧看板放进档案抽屉，图表里的信息仍通过清晨的邮件送达。"
-lastmod: 2026-12-30
+lastmod: 2026-12-31
 ---
 
 # 迁移 BI 前，先看看这 5 类 Tableau 看板能不能退役
@@ -76,7 +76,7 @@ Tableau 的<a href="https://help.tableau.com/current/guides/migration/en-us/clou
 
 给验收人一个能看出口径变化的问题。假设东店占全公司销售额的 60%，只勾选东店后，这个数字应该保持在 60%，还是变成 100%？两种结果都算得出来。得问用这个数字的人，当初想比较的到底是什么。
 
-小范围试点时，可以用实验阶段的 [Datus Tableau 集成](/integrations/tableau/)读取选定的看板及其依赖，把支持的定义整理成兼容 Apache Ossie 的语义模型。原看板可以继续用，同时在[重建的报表里试一遍相同的筛选条件](/blog/tableau-to-datus-migration-validation/)。两边答案不一样，先留着原版，把差异查清楚。
+请负责人[在 Tableau 和新报表里试一遍相同的筛选条件](/blog/tableau-to-datus-migration-validation/)。如果数字对不上，先留着原版，再看两边计算时分别把哪些订单算了进去。
 
 ## 十几份副本里，可能只有一条计算规则需要单独保留
 
@@ -98,13 +98,29 @@ Tableau 的<a href="https://help.tableau.com/current/guides/migration/en-us/clou
 | 迁移后核对不通过 | 哪个筛选条件、指标或身份最先让答案变了 | 保留原版，等复核通过。 |
 | 好几个副本看起来一样 | 哪笔交易能让不同口径算出不同结果 | 合并副本，保留有区别的规则。 |
 
-[下载看板退役盘点表（CSV）](/examples/which-tableau-dashboards-to-retire/retirement-inventory-zh.csv)。表里有四行模拟记录，可以照着填判断依据、确认人和负责恢复的同事。收回访问权限前，记得通知受影响的人，再试一次能不能赶在下次业务要用之前恢复报表。
+[下载看板退役盘点表（CSV）](/examples/which-tableau-dashboards-to-retire/retirement-inventory-zh.csv)。表里有五行模拟记录，可以照着填判断依据、确认人和负责恢复的同事。收回访问权限前，记得通知受影响的人，再试一次能不能赶在下次业务要用之前恢复报表。
+
+## 用一张 Datus 报表保留两套销售口径
+
+假设财务同意停用自己那份「每日销售」。可到了月底对账，还是会有人问，收银流水里多出来的 20 美元去哪儿了？
+
+可以拿这两张看板试试 [Datus Tableau 插件](/integrations/tableau/)（实验阶段）。依次选中两张看板，插件会读取背后的计算逻辑和数据源。整个过程只读，原看板照常使用。Datus 会把支持的定义整理成兼容 Apache Ossie 的语义模型。
+
+先找找财务剔除培训订单的那条规则。如果没找到，或者看不出口径，先和财务一起回到原看板核对。确认后，在语义模型里分别保留**收银流水**和**销售额**两个指标。这样，一张报表就能并排列出两个数字，你也可以直接用这套口径问 Datus Agent。
+
+> 帮我把［门店名］ 11 月 30 日的收银流水和销售额并排列出来。差额里有多少来自培训订单？
+
+按前面的例子，运营应该看到 **120 美元**，财务应该看到 **100 美元**，相差的 **20 美元**正好是那笔培训订单。如果两列都变成了 100 美元，就知道该回头查查收银流水是不是也剔除了培训订单。
+
+<figure><video controls playsinline preload="metadata" poster="/images/datus-tableau-plugin/tableau-plugin-demo-poster.jpg" style="width:100%;height:auto;aspect-ratio:16/9;border-radius:8px" aria-label="Tableau 仪表板演示：一键转换到 Datus，在对话里探索，预览报告草稿，然后发布。"><source src="/images/datus-tableau-plugin/tableau-plugin-demo.mp4" type="video/mp4">你的浏览器无法播放这段视频。</video><figcaption>这段 22 秒的 Datus Studio 演示用的是 Jaffle Shop 的 Tableau 看板。团队先问哪家门店的净销售额最高，再用同一套语义模型生成并发布门店周报。</figcaption></figure>
+
+[挑两张相似的看板试用插件](/blog/datus-tableau-plugin/#5.-when-to-choose-it-and-how-to-start)。参照盘点表里的「每日销售」一行，选个两边数字本来就该不同的日子，写下预期结果。等运营和财务分别用自己的账号核对过数字和权限，再决定能不能停用旧版。
 
 ## 结语
 
 AT&T 这个故事最有意思的地方，是团队后来换了个问题。最初他们想让几千个工作簿都跑快点，最后却把精力集中在管理层最常用的 40 张看板上。
 
-如果明天每重建一张看板都得重新付钱，**你还会主动要求做哪几张？**
+如果明天每重建一张看板都得重新付钱，**你还会主动要求做哪几张？** 换成「每日销售」，你可能只想留一张报表，能看到两个数字，也能说清它们为什么不一样。
 
 ## 常见问题
 
