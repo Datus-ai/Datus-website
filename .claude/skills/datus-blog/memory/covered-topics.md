@@ -1380,6 +1380,11 @@ land on the new article by design.
 - Scope: Worksheet dependencies, denominator and date checks, role-based sign-off and reuse in an Agent report.
 - Example: Five receipts, a reviewed-rule sample model and generated SQL. DOSI/DuckDB results checked against an independent aggregation.
 
+### regression-test-ai-dashboard
+- [How to Test an AI-Generated Dashboard Before You Share It](/blog/regression-test-ai-dashboard/) (2026-12-31, English and Chinese).
+- Test a dashboard edit against a frozen CRM sample. Diagnose a dropped filter and duplicated opportunities, then compare a DOSI metric with independent SQL.
+- Links from html-dashboard-data-permissions and the data-quality glossary entry.
+
 ### which-tableau-dashboards-to-retire
 - [5 Types of Tableau Dashboards to Review Before Migration](/blog/which-tableau-dashboards-to-retire/) (2026-12-30, English and Chinese).
 - Five types of Tableau dashboards to review before migration, including missing usage records, manual rebuilds, failed validation and overlapping calculations. Includes a sample SQL query, a decision table, a five-case CSV inventory and a Datus Tableau plugin pilot that checks two sales definitions before consolidating dashboards.

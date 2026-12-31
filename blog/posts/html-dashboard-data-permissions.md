@@ -179,6 +179,7 @@ Not necessarily. A snapshot retains the data embedded when it was generated. A l
 
 ## Related articles
 
+- [How to Test an AI-Generated Dashboard Before You Share It](/blog/regression-test-ai-dashboard/)
 - [Is the Dashboard Dead?](/blog/is-the-dashboard-dead/)
 - [From Existing SQL to Reusable Business Metrics](/blog/sql-to-business-metrics/)
 - [Row-Level Security for AI Analytics](/blog/row-level-security-ai-analytics/)

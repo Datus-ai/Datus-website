@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="346" viewBox="0 0 960 346" font-family="Arial, PingFang SC, sans-serif">
+<rect x="0" y="0" width="960" height="346" rx="16" fill="#eeeffd"/>
+<text x="30" y="43" font-size="27" fill="#142041" text-anchor="start" font-weight="700">两个错误，同样的 260 美元</text>
+<rect x="26" y="75" width="278" height="195" rx="16" fill="#dcf7ef"/>
+<text x="42" y="105" font-size="20" fill="#076451" text-anchor="start" font-weight="700">东区 · 已核对</text>
+<text x="42" y="140" font-size="17" fill="#465375" text-anchor="start" font-weight="500">两个销售机会</text>
+<text x="42" y="202" font-size="46" fill="#076451" text-anchor="start" font-weight="700">$160</text>
+<text x="42" y="243" font-size="17" fill="#142041" text-anchor="start" font-weight="600">A 100 美元 + B 60 美元</text>
+<rect x="42" y="213" width="91.0" height="9" rx="3" fill="#372cc9"/>
+<rect x="136.0" y="213" width="54.6" height="9" rx="3" fill="#16b696"/>
+<rect x="341" y="75" width="278" height="195" rx="16" fill="#ffffff"/>
+<text x="357" y="105" font-size="20" fill="#a33813" text-anchor="start" font-weight="700">筛选失效</text>
+<text x="357" y="140" font-size="17" fill="#465375" text-anchor="start" font-weight="500">西区的 C 也算进来了</text>
+<text x="357" y="202" font-size="46" fill="#a33813" text-anchor="start" font-weight="700">$260</text>
+<text x="357" y="243" font-size="17" fill="#142041" text-anchor="start" font-weight="600">A 100 + B 60 + C 100</text>
+<rect x="357" y="213" width="91.0" height="9" rx="3" fill="#372cc9"/>
+<rect x="451.0" y="213" width="54.6" height="9" rx="3" fill="#16b696"/>
+<rect x="508.6" y="213" width="91.0" height="9" rx="3" fill="#f27644"/>
+<rect x="656" y="75" width="278" height="195" rx="16" fill="#ffffff"/>
+<text x="672" y="105" font-size="20" fill="#a33813" text-anchor="start" font-weight="700">关联后重复计数</text>
+<text x="672" y="140" font-size="17" fill="#465375" text-anchor="start" font-weight="500">A 对应两行明细</text>
+<text x="672" y="202" font-size="46" fill="#a33813" text-anchor="start" font-weight="700">$260</text>
+<text x="672" y="243" font-size="17" fill="#142041" text-anchor="start" font-weight="600">A 100 + A 100 + B 60</text>
+<rect x="672" y="213" width="91.0" height="9" rx="3" fill="#372cc9"/>
+<rect x="766.0" y="213" width="54.6" height="9" rx="3" fill="#16b696"/>
+<rect x="823.6" y="213" width="91.0" height="9" rx="3" fill="#f27644"/>
+<text x="480.0" y="314" font-size="19" fill="#372cc9" text-anchor="middle" font-weight="600">对照销售机会编号。多出 C 要检查筛选，重复出现 A 要检查关联。</text>
+</svg>
