@@ -6,7 +6,6 @@ interface IConverterPageCopy {
   eyebrow: string;
   lead: string;
   guideLink: string;
-  runtime: {title: string; body: string; link: string};
   free: string;
   overviewTitle: string;
   overview: string;
@@ -34,7 +33,6 @@ export const converterPage: Record<Locale, IConverterPageCopy> = {
   en: {
     title: 'Apache Ossie Converter',
     eyebrow: 'Free Developer Tool · Semantic Model Conversion',
-    runtime: {title: 'Run your converted model with DOSI', body: 'DOSI by Datus validates compatible Apache Ossie models and compiles metric queries into SQL. Run a query on your own data and compare the result with a trusted report.', link: 'Try a metric query with DOSI'},
     guideLink: 'Read the Apache Ossie standard guide',
     lead: 'Convert semantic model definitions between supported formats, including Cube, dbt and Omni, using Apache Ossie as the interchange format. Inspect conversion diagnostics and download the resulting model files.',
     free: 'No signup · Sample models included · Offline conversion checks',
@@ -117,7 +115,6 @@ export const converterPage: Record<Locale, IConverterPageCopy> = {
   zh: {
     title: 'Apache Ossie 语义模型转换器',
     eyebrow: '免费开发工具 · 语义模型转换',
-    runtime: {title: '用 DOSI 运行转换后的模型', body: 'Datus 开发的 DOSI 可以校验兼容的 Apache Ossie 模型，并将指标查询编译为 SQL。在自己的数据源上执行查询，再与已核对的报表对账。', link: '跟随教程运行指标查询'},
     guideLink: '阅读 Apache Ossie 规范指南',
     lead: '以 Apache Ossie 为交换格式，在 Cube、dbt、Omni 等受支持的格式之间转换语义模型定义。查看转换诊断并下载生成的模型文件。',
     free: '无需注册 · 内置测试样例 · 离线转换检查',

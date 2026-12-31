@@ -1,0 +1,36 @@
+export const queryHandoffCopy = {
+  en: {
+    title: 'Query this model with DOSI',
+    source: 'Use the Apache Ossie source you are editing to query a metric before exporting it.',
+    output: 'Take your converted Apache Ossie model into a chat and run its first metric query.',
+    wait: 'Complete an import to use its generated Apache Ossie model here. Resolve any diagnostics and run the conversion again.',
+    guide: 'First metric query tutorial',
+    titleFor: (agent: string) => `Query your model with ${agent}`,
+    instructions: 'Download the model, then copy the prompt and open your chat. Attach the downloaded file there.',
+    file: 'Download model', open: 'Copy prompt and open chat', close: 'Close', prompt: 'Query prompt',
+    manual: 'Select and copy the prompt, then paste it into the new chat.',
+    failed: 'Download failed. Please try again.',
+    request: (file: string, metric: string) => [
+      `Use the attached Apache Ossie model (${file}). ${metric ? 'What is the value of the metric ' + metric + ' across the available data?' : 'List the metrics actually defined in the model and help me query one.'}`,
+      'Use DOSI. If a terminal is available and DOSI is missing, install it following https://dosi.datus.ai/agents/quickstart/. In a browser chat without a connected DOSI tool or terminal, give me the exact commands to run locally.',
+      'Validate the attached model and confirm the metric exists. Use DOSI to compile the metric for my database dialect and show the generated SQL. Ask which data source to use if needed. With my configured connection, run the query through DOSI and return the result. If execution is unavailable, stop at the SQL and explain what connection or data is needed.',
+    ].join('\n\n'),
+  },
+  zh: {
+    title: '用 DOSI 查询这个模型',
+    source: '导出前，可以先用正在编辑的 Apache Ossie 源模型查一个指标。',
+    output: '把转换生成的 Apache Ossie 模型带到对话里，运行第一条指标查询。',
+    wait: '完成导入后，可以在这里查询生成的 Apache Ossie 模型。如有诊断问题，请先处理并重新转换。',
+    guide: '查看首次指标查询教程',
+    titleFor: (agent: string) => `在 ${agent} 中查询这个模型`,
+    instructions: '先下载模型，再复制提示词并打开对话。在对话中粘贴提示词，附上刚下载的文件。',
+    file: '下载模型', open: '复制提示词并打开对话', close: '关闭', prompt: '查询提示词',
+    manual: '请选中并复制提示词，然后粘贴到新打开的对话中。',
+    failed: '模型下载失败，请重试。',
+    request: (file: string, metric: string) => [
+      `请使用附件中的 Apache Ossie 模型（${file}）。${metric ? '我想知道，按模型里的 ' + metric + ' 口径，全部数据的指标值是多少？' : '请列出模型里实际定义的指标，帮我选一个并查询。'}`,
+      '请使用 DOSI。如果当前环境有终端但还没有安装 DOSI，请按照 https://dosi.datus.ai/agents/quickstart/ 安装。如果当前网页对话没有接入 DOSI 工具或终端，请给我可以在本地执行的具体命令。',
+      '先校验附件的模型，确认指标存在。根据我的数据库方言，用 DOSI 编译指标并展示生成的 SQL。如果数据源还不明确，请先问我。使用我配置好的连接在 DOSI 中执行查询，返回实际结果。如果缺少执行条件，请展示 SQL 并说明还需要什么数据或连接。',
+    ].join('\n\n'),
+  },
+};

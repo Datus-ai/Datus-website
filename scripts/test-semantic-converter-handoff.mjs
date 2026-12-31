@@ -64,7 +64,7 @@ async function open({ locale = '', direction = 'import', status = 'success', acc
       target: mode === 'invalid' ? 'wrong-target' : request.url().endsWith('/import') ? 'ossie' : body.target,
       status,
       issues: status === 'success' ? [] : [{ code: 'unknown_dataset', stage: 'input', remedy: status === 'partial' ? 'PRIVATE_API_REMEDY' : null, message: 'PRIVATE_SQL_AND_MODEL_NAME', severity: status === 'blocked' ? 'error' : 'warning' }],
-      artifacts: status === 'blocked' || mode === 'empty' ? [] : [{ path: 'PRIVATE_CUSTOMER/model.yml', content: '# PRIVATE_FINANCE_DEFINITION\nname: example\n', format: 'yaml' }],
+      artifacts: status === 'blocked' || mode === 'empty' ? [] : [{ path: 'PRIVATE_CUSTOMER/model.yml', content: '# PRIVATE_FINANCE_DEFINITION\nname: example\nmetrics:\n  - name: mock_net_sales\n', format: 'yaml' }],
     };
   };
   await page.setRequestInterception(true);
@@ -164,6 +164,20 @@ try {
     const { page } = test;
     await click(page, '.sc-configuration .sc-primary');
     await page.waitForSelector(`.sc-next-steps[data-result-state="${status}"]`);
+    const handoff = '#run-converted-model';
+    const launch = handoff + ' > .sc-query-actions button';
+    assert.equal(await page.$eval(launch, b => b.disabled), status !== 'success');
+    if (status === 'success') {
+      await click(page, launch);
+      const prompt = await page.$eval(handoff + ' textarea', el => el.value);
+      if (direction === 'import') assert.ok(prompt.includes('mock_net_sales') && prompt.includes('model.yml'));
+      else assert.ok(!prompt.includes('mock_net_sales'), 'Query the Ossie input, not the vendor export');
+      assert.equal(await page.$eval(handoff + ' dialog a', a => a.href), 'https://chatgpt.com/');
+      await page.keyboard.press('Escape');
+      await click(page, launch + ':nth-child(2)');
+      assert.equal(await page.$eval(handoff + ' dialog a', a => a.href), 'https://claude.ai/new');
+      await page.keyboard.press('Escape');
+    }
     const recorded = await events(page);
     assert.equal(test.posts(), 1);
     assert.deepEqual(recorded.map((r) => r[1]), ['semantic_converter_start', 'semantic_converter_result']);

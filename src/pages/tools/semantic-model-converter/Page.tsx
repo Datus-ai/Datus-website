@@ -95,11 +95,6 @@ function ConverterPageContent() {
       <section className="converter-tool-section" id="converter">
         <div className="converter-tool-container">
           <SemanticConverterWorkbench />
-          <aside className="converter-prose" id="run-converted-model">
-            <h2>{t.runtime.title}</h2>
-            <p>{t.runtime.body}</p>
-            <a href="https://dosi.datus.ai/tutorials/first-metric-query/">{t.runtime.link}</a>
-          </aside>
         </div>
       </section>
       {flow ? <FlowGuide flow={flow} /> : <>
