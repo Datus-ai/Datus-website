@@ -277,6 +277,7 @@ export const glossary: GlossaryCategory[] = [
       {
         term: "Data Quality",
         slug: "data-quality",
+        article: "/blog/regression-test-ai-dashboard/",
         definition:
           "The set of checks — freshness, completeness, uniqueness, validity, distribution — that confirm a table is fit to use before it powers a decision.",
       },

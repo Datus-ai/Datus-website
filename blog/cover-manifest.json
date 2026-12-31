@@ -159,6 +159,10 @@
     "image": "/images/dosi-semantic-layer-northstar-example/editorial-cover.svg",
     "source": "generated-flat-svg"
   },
+  "regression-test-ai-dashboard": {
+    "image": "/images/regression-test-ai-dashboard/cover.jpg",
+    "source": "reused"
+  },
   "html-dashboard-data-permissions": {
     "image": "/images/html-dashboard-data-permissions/cover.svg",
     "source": "reused"

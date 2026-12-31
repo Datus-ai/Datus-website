@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="376" height="584" viewBox="0 0 376 584" font-family="Arial, PingFang SC, sans-serif">
+<rect x="0" y="0" width="376" height="584" rx="16" fill="#eeeffd"/>
+<text x="20" y="36" font-size="19" fill="#142041" text-anchor="start" font-weight="700">Two errors, the same $260 total</text>
+<rect x="16" y="55" width="344" height="137" rx="16" fill="#dcf7ef"/>
+<text x="32" y="85" font-size="17" fill="#076451" text-anchor="start" font-weight="700">East  ·  Verified</text>
+<text x="32" y="110" font-size="15" fill="#465375" text-anchor="start" font-weight="500">Two opportunities</text>
+<text x="32" y="151" font-size="37" fill="#076451" text-anchor="start" font-weight="700">$160</text>
+<text x="32" y="176" font-size="15" fill="#142041" text-anchor="start" font-weight="600">A $100  +  B $60</text>
+<rect x="203" y="136" width="54.0" height="9" rx="3" fill="#372cc9"/>
+<rect x="260.0" y="136" width="32.400000000000006" height="9" rx="3" fill="#16b696"/>
+<rect x="16" y="220" width="344" height="137" rx="16" fill="#ffffff"/>
+<text x="32" y="250" font-size="17" fill="#a33813" text-anchor="start" font-weight="700">Missing filter</text>
+<text x="32" y="275" font-size="15" fill="#465375" text-anchor="start" font-weight="500">West slips into East</text>
+<text x="32" y="316" font-size="37" fill="#a33813" text-anchor="start" font-weight="700">$260</text>
+<text x="32" y="341" font-size="15" fill="#142041" text-anchor="start" font-weight="600">A $100  +  B $60  +  C $100</text>
+<rect x="203" y="301" width="54.0" height="9" rx="3" fill="#372cc9"/>
+<rect x="260.0" y="301" width="32.400000000000006" height="9" rx="3" fill="#16b696"/>
+<rect x="295.4" y="301" width="54.0" height="9" rx="3" fill="#f27644"/>
+<rect x="16" y="385" width="344" height="137" rx="16" fill="#ffffff"/>
+<text x="32" y="415" font-size="17" fill="#a33813" text-anchor="start" font-weight="700">Duplicate join</text>
+<text x="32" y="440" font-size="15" fill="#465375" text-anchor="start" font-weight="500">A appears on two lines</text>
+<text x="32" y="481" font-size="37" fill="#a33813" text-anchor="start" font-weight="700">$260</text>
+<text x="32" y="506" font-size="15" fill="#142041" text-anchor="start" font-weight="600">A $100  +  A $100  +  B $60</text>
+<rect x="203" y="466" width="54.0" height="9" rx="3" fill="#372cc9"/>
+<rect x="260.0" y="466" width="32.400000000000006" height="9" rx="3" fill="#16b696"/>
+<rect x="295.4" y="466" width="54.0" height="9" rx="3" fill="#f27644"/>
+<text x="188.0" y="561" font-size="16" fill="#372cc9" text-anchor="middle" font-weight="600">Check the IDs behind the total.</text>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="346" viewBox="0 0 960 346" font-family="Arial, PingFang SC, sans-serif">
+<rect x="0" y="0" width="960" height="346" rx="16" fill="#eeeffd"/>
+<text x="30" y="43" font-size="27" fill="#142041" text-anchor="start" font-weight="700">Two errors, the same $260 total</text>
+<rect x="26" y="75" width="278" height="195" rx="16" fill="#dcf7ef"/>
+<text x="42" y="105" font-size="20" fill="#076451" text-anchor="start" font-weight="700">East  ·  Verified</text>
+<text x="42" y="140" font-size="17" fill="#465375" text-anchor="start" font-weight="500">Two opportunities</text>
+<text x="42" y="202" font-size="46" fill="#076451" text-anchor="start" font-weight="700">$160</text>
+<text x="42" y="243" font-size="17" fill="#142041" text-anchor="start" font-weight="600">A $100  +  B $60</text>
+<rect x="42" y="213" width="91.0" height="9" rx="3" fill="#372cc9"/>
+<rect x="136.0" y="213" width="54.6" height="9" rx="3" fill="#16b696"/>
+<rect x="341" y="75" width="278" height="195" rx="16" fill="#ffffff"/>
+<text x="357" y="105" font-size="20" fill="#a33813" text-anchor="start" font-weight="700">Missing filter</text>
+<text x="357" y="140" font-size="17" fill="#465375" text-anchor="start" font-weight="500">West slips into East</text>
+<text x="357" y="202" font-size="46" fill="#a33813" text-anchor="start" font-weight="700">$260</text>
+<text x="357" y="243" font-size="17" fill="#142041" text-anchor="start" font-weight="600">A $100  +  B $60  +  C $100</text>
+<rect x="357" y="213" width="91.0" height="9" rx="3" fill="#372cc9"/>
+<rect x="451.0" y="213" width="54.6" height="9" rx="3" fill="#16b696"/>
+<rect x="508.6" y="213" width="91.0" height="9" rx="3" fill="#f27644"/>
+<rect x="656" y="75" width="278" height="195" rx="16" fill="#ffffff"/>
+<text x="672" y="105" font-size="20" fill="#a33813" text-anchor="start" font-weight="700">Duplicate join</text>
+<text x="672" y="140" font-size="17" fill="#465375" text-anchor="start" font-weight="500">A appears on two lines</text>
+<text x="672" y="202" font-size="46" fill="#a33813" text-anchor="start" font-weight="700">$260</text>
+<text x="672" y="243" font-size="17" fill="#142041" text-anchor="start" font-weight="600">A $100  +  A $100  +  B $60</text>
+<rect x="672" y="213" width="91.0" height="9" rx="3" fill="#372cc9"/>
+<rect x="766.0" y="213" width="54.6" height="9" rx="3" fill="#16b696"/>
+<rect x="823.6" y="213" width="91.0" height="9" rx="3" fill="#f27644"/>
+<text x="480.0" y="314" font-size="19" fill="#372cc9" text-anchor="middle" font-weight="600">Compare the IDs. An extra C points to the filter. A repeated A points to the join.</text>
+</svg>
