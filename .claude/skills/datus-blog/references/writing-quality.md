@@ -15,8 +15,66 @@ and every paragraph makes one claim.
 | # | Where | Pass |
 |---|---|---|
 | B1 | Under the title (TL;DR first bullet or opening paragraph) | A 40–60-word direct answer to the primary intent |
-| B2 | The first paragraph of every major `##` | Answers first, background second — no "In today's…" warm-up |
+| B2 | Every substantive H2 and its first sentence | The heading identifies the subject on its own. The first sentence gives a direct answer with its essential limits. |
 | B3 | Every FAQ answer | The first sentence is the answer; the FAQ is not copied from the body |
+
+### Standalone H2 review
+
+For Datus blog posts, generative engine optimization (GEO) starts with a
+reader who sees one passage in isolation. An analyst or an AI assistant
+should be able to quote the answer without losing the condition that makes
+it true. This is an editorial test. It cannot guarantee a citation.
+
+Check **every substantive H2** in new and refreshed posts, including
+product sections. Repeat the check independently in each language.
+
+1. **Read the H2 alone.** Hide the title, introduction and neighboring
+   sections. Can you name the subject and the question, decision or task?
+   Use a natural question or a specific statement. A question mark alone
+   cannot rescue “Why does this matter?” Avoid repeating the full article
+   title or inserting Datus into every heading.
+2. **Read just the H2 and first sentence.** Answer the question immediately.
+   Give the definition, recommendation, diagnostic step or measured result.
+   Include the deciding condition up front if leaving it out would change
+   the answer. Replace vague references such as “as above” with the actual
+   metric, tool or rule. Skip promises like “In this section we’ll explore…”.
+3. **Check the evidence in the section.** Follow the answer with the
+   relevant assumptions, numbers, example and exceptions. Put the source
+   or reproducible check next to the claim. For a metric, specify the unit,
+   grain and time window where they matter. Explain what a reader should
+   learn from a chart, table or SQL block in the surrounding text.
+
+| Depends on context | Standalone H2 | First sentence |
+| --- | --- | --- |
+| Our solution | How can I check a DOSI metric against Reference SQL? | Run the DOSI metric and the approved SQL on the same data snapshot with matching filters, then compare results at the same grain. |
+| More benefits | What does an ontology tell an AI agent about inventory? | An ontology can distinguish a store that stocks a product from a freezer that holds a specific lot. |
+| Why this matters | Why can a product join inflate sales on a dashboard? | Joining an order to several product lines repeats its total, so summing that column counts the sale more than once. |
+
+A statement can also work. Under **Why store inventory alone cannot locate
+an ice cream lot**, open with “A store inventory record identifies the store
+that stocks the ice cream, but the agent needs a placement record to identify
+the freezer that held the lot at the time of the alert.” The [Lakeshore diagram](https://datus.ai/blog/ontology-for-ai-agents-five-approaches/)
+then shows the missing relationship.
+
+**Worked example from the [Northstar DOSI demo](https://datus.ai/blog/dosi-semantic-layer-northstar-example/).**
+Replace “What happens when the owner changes their mind?” with a question
+that names the rule and the outcome.
+
+> **How many Northstar customers qualify for Premier at a $4,000 margin threshold?**
+>
+> Only one of eight customers qualifies for Premier in the Northstar sample
+> when the minimum contribution margin rises from $3,000 to $4,000.
+>
+> Three customers qualified at $3,000. Both rules require at least six distinct
+> delivered orders and an order return rate of 20% or less. Maya qualifies.
+> Priya clears the new threshold with $4,359.59 in contribution margin but
+> has only five delivered orders.
+
+Keep structural labels such as `TL;DR`, `Frequently asked questions` and
+`Related articles` in the site's expected format. Check the summary on its
+own and apply the same test to each FAQ question and answer. If you use
+`Conclusion`, open with the subject and the specific decision to take away.
+When refreshing a heading, preserve existing anchor IDs and test old links.
 
 ### One claim per paragraph
 
@@ -142,4 +200,4 @@ For other topics, match the visual to the difficulty. A local/remote comparison 
 
 **End with a test the reader can run.** The ontology guide sends someone investigating a wrong total to grain, filters and joins. A duplicate supplier points them toward entity identity. Give the reader a similarly specific next move. Introduce Datus where a model, command, report or demo helps perform that move.
 
-At review, skim the headline, opening, headings, visuals and ending in sequence, then read one section closely. Can a colleague state the article's promise, interpret a diagram, explain one trade-off in their own words and choose a next step? Revise the passage where they lose the thread.
+After checking each section in isolation, read the headline, opening, headings, visuals and ending in sequence. Can a colleague state the article's promise, interpret a diagram, explain one trade-off in their own words and choose a next step? Revise the passage where they lose the thread.

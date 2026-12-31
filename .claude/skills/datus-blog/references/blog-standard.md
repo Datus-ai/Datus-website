@@ -72,16 +72,15 @@ Notes: the build script overrides canonical to `/blog/<slug>/` regardless, but k
 **<Term>** is <one-sentence crisp definition>. When <it fails / why it matters>,
 <consequence>. This guide defines <term>, <what else it covers>.   ← bold-term opener, follows TL;DR, may inline-link a pillar post
 
-## <Term>: a working definition          ← unnumbered descriptive H2 headings
-> A production-oriented definition in a blockquote.
-(concrete examples, real column names, a table of ambiguities/variants)
+## What is <term>?
+<Give a one-sentence definition, then a concrete example and its limits.>
 
-## Where it sits / how it works
-## Why it breaks in production            ← failure modes with ### sub-heads
-## <Techniques / implementations / vendors>  ← comparison table; name real tools with nofollow links
-## <Physical vs semantic / the AI-agent gap>  ← contrast table
-## How context engines / agents improve <term>  ← Datus angle, still educational
-## Practical checklist                    ← ordered, actionable
+## How <term> works in <workflow>
+## Why can <term> fail in <production scenario>?  ← break down failure modes in H3s
+## How do <tool A> and <tool B> handle <task>?    ← compare on the same example
+## How <term> differs from <related concept>
+## How can <reader> use <term> to verify <result>?  ← show a Datus workflow where relevant
+## What should <reader> check before <decision>?    ← practical checklist
 
 ## Conclusion
 Recap the thesis in 2–4 sentences; land the "context evolves → reliability" point.
@@ -101,13 +100,17 @@ Recap the thesis in 2–4 sentences; land the "context evolves → reliability" 
 > the italic opener, not the closing italic, not a blockquote or inline
 > parenthetical form. Keep Datus mentions educational and in-body only.
 
+Use these headings as prompts. Choose the questions the article actually
+answers and vary the wording. Apply the [standalone H2 review](writing-quality.md#standalone-h2-review)
+to every article type, including tutorials and comparisons.
+
 ## 3. Other post templates (skeletons)
 The routing table, length targets, Datus-share caps and per-type skeletons live
 in `article-types.md`. The short versions below are the house flavour of the
 most common three.
 - **Comparison "X vs Y" / "Best … 2026":** TL;DR (first block) → provocative market-claim opener → "the categories, briefly" → one big side-by-side **comparison table** → fair per-option H3 write-ups (with "verify their own numbers" caveats) → "Decision framework" (Question 1/2/3) → recommendation → FAQ → Related articles. For head-to-heads, resolve with "when to use which / they work best together."
 - **Thought-leadership / concept:** 2–3 line thesis hook that names a false binary and dissolves it ("Most copilots help with generation. Data engineering needs execution.") → argument sections ("N reasons", each `###`) → "what changes in practice" → FAQ → "Final takeaway" → "Continue reading" + soft Datus CTA.
-- **How-to / tutorial:** framing → numbered step sections with CLI/YAML code blocks → "next steps" → Try-Studio CTA → practical FAQ.
+- **How-to / tutorial:** framing → task-specific headings with tested CLI/YAML examples → "next steps" → Try-Studio CTA → practical FAQ.
 
 ## 4. House voice (non-negotiable)
 - **Reader:** Pick one primary reader for each post: an analyst, an engineer, or a data engineer. Start with the question they bring to work. An analyst may need to explain why a number changed. A developer may need to trace a field back to the code that sets it. A data engineer may need to test a join against the warehouse.
@@ -130,7 +133,7 @@ most common three.
 - **Placement** (how many per zone, where the hub link goes): `writing-quality.md` §4.
 
 ## 7. Formatting
-- One H1 only (the title). Body uses `##` / `###` (rarely deeper). **Do not number article headings**: write `## What you need` and `### Grain` rather than `## 1. What you need` or `### 1.1 Grain`. Numbered lists inside a section are fine. **Keep the heading anchor links and their IDs**: when re-wording or removing numbers from a published heading, preserve the old anchor target as well as the new one so direct links and the table of contents still work.
+- Use one H1 for the title. Keep `##` and `###` headings descriptive and unnumbered, e.g. `## How to check the grain of a sales metric`. Numbered lists inside a section are fine. Preserve old anchor targets when renaming published headings so deep links and the table of contents still work.
 - Markdown tables for comparisons/contrasts (a strong ranking signal — most posts have ≥1).
 - Blockquotes for definitions and worked scenarios. Fenced code blocks for SQL/YAML/JSON/CLI.
 - Bulleted + bold-lead-in lists ("**Context-switching.** …").

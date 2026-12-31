@@ -146,9 +146,13 @@ author: Your Name
 date: 2026-06-15
 lastmod: 2026-06-15
 ---
-## Start with an H2 — the title above is rendered as the page <h1>.
-Content here...
+## Why can a product join inflate sales on a dashboard?
+Joining an order to several product lines repeats its total on every line.
+For example, summing both rows of a $100 order with two lines reports $200.
 ```
+
+The title supplies the page H1. Apply the [standalone H2 review](./.claude/skills/datus-blog/references/writing-quality.md#standalone-h2-review)
+to each section before previewing the article.
 
 The article description supplies the search snippet and social metadata. Set
 `showHeroDescription: true` only when the same copy is also an intentional
