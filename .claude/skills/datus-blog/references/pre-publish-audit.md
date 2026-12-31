@@ -30,6 +30,10 @@ understand the question, answer or a decisive condition, revise the passage
 before scoring. Repeat for each FAQ pair and each language. The mechanical
 checker cannot judge meaning.
 
+Apply the [reader and product fit questions](writing-quality.md#reader-and-product-fit).
+Check the actual passage and try the proposed next step. If a product
+appears without a reason to use it, explain the need or remove the pitch.
+
 Then the type gate (D / A / T / P / R in `article-types.md` §4).
 
 Output: `P0: PASS` or `P0: BLOCKED by G?` with the offending line. A blocked post
@@ -49,7 +53,7 @@ Score each 0–10, multiply by weight, sum to 100.
 | E Fact & E-E-A-T | 20% | Every claim in the Source Map; competitor facts accurate and dated; ≥1 genuine competitor strength |
 | F Links & graph | 6% | Internal counts and placement per `writing-quality.md` §4; reciprocal link added; 2–5 external, all `nofollow noopener` |
 | G Differentiation | 14% | Delivers the Synthesis thesis; overlap with other posts on the site < 30% |
-| H Conversion | 6% | ≤2 CTAs, matched to the reader's stage |
+| H Conversion | 6% | The next action addresses the reader’s problem and gives a verifiable outcome. Any product recommendation has a clear trigger. Use at most two CTAs. |
 | I Density | 2% | ≥1 concrete example per ~500 words; the conclusion makes a judgement |
 | J Presentation | 12% | Rhythm checks in `writing-quality.md` §3 pass |
 
