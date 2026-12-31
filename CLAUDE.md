@@ -354,4 +354,6 @@ Every **new** blog article must ship its own visuals. This is a publication requ
 
 # 14. Blog heading style
 
+For new posts and refreshes, apply the [standalone H2 review](./.claude/skills/datus-blog/references/writing-quality.md#standalone-h2-review) in each language. Read each content heading without the article title or its neighbors. Name the subject and the reader's question or task. Give the answer in the first sentence, then support it with evidence and exceptions in the same section.
+
 Do not put numbers in front of article headings. Use descriptive `##` and `###` headings without prefixes such as `1.`, `2.`, or `2.1`. The site navigation and typography already carry the structure; numeric prefixes are harder to scan and become wrong when a section moves. This applies to new posts and content refreshes. Numbered lists inside a section are still fine. **Keep heading anchors:** removing a visible number is not permission to remove the heading anchor link or change an existing anchor ID. When editing an existing article, preserve its old IDs with explicit anchor targets if the generated slug would change; the table of contents and direct links must keep working.

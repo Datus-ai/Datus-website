@@ -22,11 +22,15 @@ judge performance.** This is Datus's editorial review schedule, not a Google ran
 - [ ] Search Google for each shortlisted query in the target market. Read the
       leading results. What answer do they give immediately? Look for a missing
       number, comparison, example or step in our title and opening paragraph.
-- [ ] If the article can answer that question, revise the `title` and opening
-      paragraph in `blog/posts/<slug>.md`. The blog displays `description` as
-      the lead, so keep it consistent. If readers want a number, put the verified
-      figure in the title and explain its scope in the opening. Keep the URL
-      stable and record when the edit goes live.
+- [ ] Match the query to the passage that should answer it. For the main
+      question, check the title, description and visible opening. The blog
+      only displays the description as a lead when `showHeroDescription` is
+      enabled. For a narrower question, revise the relevant section and run
+      the [standalone H2 review](../../.claude/skills/datus-blog/references/writing-quality.md#standalone-h2-review).
+      If readers want a number, give the verified value and its scope in the
+      first sentence. Include the figure in the title when it answers the
+      article's main question. Keep the URL and existing anchors working.
+      Record when the edit goes live.
 
 If there are too few impressions, check indexing with URL Inspection and revisit
 on Day 14. Skip unrelated terms even if they generate many impressions.

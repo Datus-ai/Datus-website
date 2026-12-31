@@ -16,7 +16,7 @@ only after the operator agrees to the verdicts.
 | R1 | Hub ↔ spoke links | Spoke links up to its hub; hub links down to it (`topic-selection.md` §1) |
 | R2 | Dated facts | Versions, star counts, pricing, "as of" dates, competitor status — still true? |
 | R3 | Fairness | Comparison posts still give each competitor a real strength |
-| R4 | Fragmentation | Walls of bullets, runs of one-line paragraphs (`writing-quality.md` §3) |
+| R4 | Section clarity and flow | Apply the [standalone H2 review](writing-quality.md#standalone-h2-review) to each section. Flag vague headings, buried answers and missing qualifiers. Check paragraph rhythm in §3. |
 | R5 | Filler / generated tone | `writing-quality.md` §2 phrases, hype adjectives |
 | R6 | List share | Bullets > 25% of the body |
 | R7 | Frontmatter | title, description, keywords, `date` / `lastmod` complete and in range |

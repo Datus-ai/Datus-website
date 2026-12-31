@@ -23,6 +23,13 @@ image, a mangled table) only show in the browser.
 | **G7 Brand risk** | Disparaging a competitor ("just", "merely", "only does X") or anything that invites a dispute |
 | **G8 Visuals** | A new post lacks an original concept-explaining figure, or lacks a newly generated article-specific cover (including a reused cover, stock image or auto-generated `editorial-cover.svg` fallback) |
 
+**Read every section in isolation** using the [standalone H2 review](writing-quality.md#standalone-h2-review).
+Hide the page title and adjacent sections. Read the heading, then the first
+sentence, then the supporting evidence. If you have to look elsewhere to
+understand the question, answer or a decisive condition, revise the passage
+before scoring. Repeat for each FAQ pair and each language. The mechanical
+checker cannot judge meaning.
+
 Then the type gate (D / A / T / P / R in `article-types.md` §4).
 
 Output: `P0: PASS` or `P0: BLOCKED by G?` with the offending line. A blocked post
@@ -37,7 +44,7 @@ Score each 0–10, multiply by weight, sum to 100.
 |---|:-:|---|
 | A Strategy & intent | 10% | Right search intent; clear hub / spoke role; Gate A reasoning holds |
 | B SEO & SERP fit | 10% | Title and description in range with the keyword; SERP Fit complete, including the entity check; on a split SERP the title / slug carry the qualifier; snippet-ready definition |
-| C Structure | 9% | TL;DR, unnumbered descriptive sections, Conclusion, 4–6 FAQ, Related articles; matches the type skeleton |
+| C Structure | 9% | Each unnumbered content H2 stands alone and its section opens with the answer. Check the summary, conclusion, FAQ and related links against the article format. |
 | D Writing & voice | 11% | House voice; no filler (`writing-quality.md` §2); concrete examples |
 | E Fact & E-E-A-T | 20% | Every claim in the Source Map; competitor facts accurate and dated; ≥1 genuine competitor strength |
 | F Links & graph | 6% | Internal counts and placement per `writing-quality.md` §4; reciprocal link added; 2–5 external, all `nofollow noopener` |

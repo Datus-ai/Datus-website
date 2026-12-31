@@ -49,7 +49,9 @@ closest type: **CaseStudy** (named customer rollout), **PlatformOps**
 
 These come from `blog-standard.md` and are not repeated per type:
 single H1 = title; `## TL;DR` as the first block (3–6 bullets, the first one a
-BLUF answer); descriptive, unnumbered `##` sections (no `## 1.` or `### 2.1` prefixes); `## Conclusion`; `## Frequently asked questions` with 4–6 `###`
+BLUF answer); descriptive, unnumbered `##` sections that pass the
+[standalone H2 review](writing-quality.md#standalone-h2-review);
+`## Conclusion`; `## Frequently asked questions` with 4–6 `###`
 questions (≥2 is the hard floor for FAQPage JSON-LD); `## Related articles`;
 no Disclosure block.
 
@@ -89,16 +91,16 @@ self-promotion.
 ```
 ## TL;DR                     ← the answer by driver, in 4–6 bullets; bullet 1 says when to stay
 Opener                       ← which <incumbent> this is (vendor names collide), then what the reader would be replacing
-## What you'd actually be replacing
+## Which parts of <incumbent> would you need to replace?
 ## Why teams look for <incumbent> alternatives
-## How to evaluate an alternative
-## The alternatives                     ← one ### per option, identical fields
+## How to evaluate <incumbent> alternatives for <workload>
+## Which tools can replace <incumbent> for <task>?  ← one H3 per option, same fields
 ### <Option> — best for <one-line niche>
 ## When <incumbent> is still the right choice
 ## <Incumbent> alternatives at a glance  ← the one comparison table
-## How to choose                        ← decision paths by driver
-## Moving off <incumbent>               ← migration cost, what carries over
-## How this comparison was checked      ← fact-check date + sources
+## Which <incumbent> alternative fits <constraint>?  ← decision paths by driver
+## What can teams migrate from <incumbent>?          ← migration cost and what carries over
+## How we verified <incumbent> alternatives  ← fact-check date + sources
 ## Conclusion
 ## Frequently asked questions
 ## Related articles
@@ -191,7 +193,7 @@ real command) → relationship to the category → FAQ. Only shipped capabilitie
 anything else is labelled as direction.
 
 ### Tutorial
-TL;DR → prerequisites → numbered steps with real CLI / YAML → the daily
+TL;DR → prerequisites → task-specific headings with real CLI / YAML → the daily
 workflow after setup → troubleshooting → next steps / Studio CTA → practical
 FAQ. Every command must be one you verified against docs.datus.ai or the repo.
 
