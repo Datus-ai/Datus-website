@@ -30,6 +30,11 @@ export function QueryHandoff({ files }: { files: IArtifact[] }) {
     const filename = files.length === 1 ? files[0].path.split('/').pop()! : 'ossie-model.zip';
     return t.request(filename, firstMetric(files));
   }, [files, t]);
+  const isCodex = agent === 'Codex';
+  const launchPrompt = prompt || t.setupRequest;
+  const desktopUrl = isCodex
+    ? `${clients.Codex.url}?prompt=${encodeURIComponent(launchPrompt)}`
+    : clients[agent].url;
   const [notice, setNotice] = useState('');
   const dialog = useRef<HTMLDialogElement>(null);
   const heading = useId();
@@ -40,7 +45,7 @@ export function QueryHandoff({ files }: { files: IArtifact[] }) {
   }
   async function copyPrompt() {
     try {
-      await navigator.clipboard.writeText(prompt);
+      await navigator.clipboard.writeText(launchPrompt);
       setNotice(t.copied);
     } catch {
       setNotice(t.manual);
@@ -57,14 +62,14 @@ export function QueryHandoff({ files }: { files: IArtifact[] }) {
     </div>
     <dialog ref={dialog} aria-labelledby={heading}>
       <h2 id={heading}>{t.titleFor(agent)}</h2>
-      <p>{files.length ? t.instructions : t.pending}</p>
-      {files.length > 0 ? <>
+      <p>{files.length ? (isCodex ? t.codexInstructions : t.instructions) : t.pending}</p>
+      {files.length > 0 ?
         <button type="button" className="btn btn-ghost" onClick={() => downloadArtifacts(files, 'ossie-model').catch(() => setNotice(t.failed))}>{t.file}</button>
-        <textarea aria-label={t.prompt} value={prompt} readOnly rows={8}/>
-      </> : <a href="#converter" onClick={() => dialog.current?.close()}>{t.back}</a>}
+        : <a href="#converter" onClick={() => dialog.current?.close()}>{t.back}</a>}
+      {(files.length > 0 || isCodex) && <textarea aria-label={t.prompt} value={launchPrompt} readOnly rows={files.length ? 8 : 4}/>}
       <div className="sc-query-actions">
-        {files.length > 0 && <button type="button" className="btn btn-ghost" onClick={copyPrompt}>{t.copy}</button>}
-        <a className="btn btn-primary" href={clients[agent].url} onClick={() => setNotice(t.launchHint)}>{t.open}</a>
+        {(files.length > 0 || isCodex) && <button type="button" className="btn btn-ghost" onClick={copyPrompt}>{t.copy}</button>}
+        <a className="btn btn-primary" href={desktopUrl} onClick={() => setNotice(t.launchHint)}>{t.open}</a>
         <button type="button" className="btn btn-ghost" onClick={() => dialog.current?.close()}>{t.close}</button>
       </div>
       <p>{t.fallback(clients[agent].command)}</p>
