@@ -4,7 +4,7 @@ description: "Apache Ossie 0.3 moves metrics to portable expression.sql, dataset
 showHeroDescription: false
 author: "Evan Paul"
 date: 2026-12-28
-lastmod: 2026-12-28
+lastmod: 2026-12-31
 heroImage: "/images/ossie-expression-sql/cover-generated.webp"
 heroImageAlt: "Editorial illustration: a purple expression document branches to four dialect tiles, with an expression.sql label."
 head:
@@ -36,13 +36,13 @@ head:
 
 # Apache Ossie 0.3: expression.sql for Portable Metrics
 
-A metric that runs on DuckDB and BigQuery should not need two definitions that happen to agree. Apache Ossie 0.3 puts the portable calculation in one place — the `sql` field of an expression object — and labels per-warehouse text for what it is: a nonportable variant. Dosi 0.3 reads that format and evaluates the portable expression for the target warehouse. The change matters less for its YAML shape than for what the engine can now see: a formula, not just a string for one dialect.
+A metric that runs on DuckDB and BigQuery should not need two definitions that happen to agree. Apache Ossie 0.3 puts the portable calculation in one place — the `sql` field of an expression object — and labels per-warehouse text for what it is: a nonportable variant. DOSI 0.2.5 reads that format and evaluates the portable expression for the target warehouse. The change matters less for its YAML shape than for what the engine can now see: a formula, not just a string for one dialect.
 
 The practical question is not whether every expression can be portable. Some cannot. It is whether you can tell which ones are, and whether the formulas that must compose with other metrics sit on the portable side of the line. This guide covers the expression object, a complete `orders.revenue` model, dataset-scoped metrics, the limits of the parser, and how to move a model to the format.
 
 ## TL;DR
 
-- **Apache Ossie 0.3 makes portable SQL the primary path and moves SQLite-style exceptions into a named dialect list.** Dosi 0.3 reads `0.3.0.dev0` models. `expression.sql` is the `sql` field inside an `expression` object, not a file.
+- **Apache Ossie 0.3 makes portable SQL the primary path and moves SQLite-style exceptions into a named dialect list.** DOSI 0.2.5 reads `0.3.0.dev0` models. `expression.sql` is the `sql` field inside an `expression` object, not a file.
 - `expression.sql` holds Apache Ossie SQL, also called `OSSIE_SQL_2026`, which Dosi translates for each warehouse. `nonportable_dialects` — the renamed `dialects` list — holds SQL sent as written to one warehouse.
 - Dataset-scoped metrics let an aggregate live under the dataset it reads. A model-level metric can consume one as `AGG(orders.revenue)`; a model-level metric is read as `AGG(revenue)`.
 - `AGG(...) FILTER (WHERE ...)` is supported. Metric expressions can also compare, filter and rank metric values, including window functions such as `RANK() OVER (ORDER BY AGG(revenue) DESC)`.
@@ -172,7 +172,7 @@ dosi query --model model.yaml --group-by metric_time:month \
 
 The request can also represent the expression as `{"expr": "...", "as": "aov"}`. A query can use `aov` in `having` or an order key, but the result marks that column as not governed by the model: it was not approved as a definition. If the calculation proves useful, put the same expression in the model's `expression.sql`. That also matters for agents: the CLI, Python Engine and REST API still accept parameter bindings, while the agent-facing query and attribution tools no longer accept `params`. For new calculations, the current guidance favours a query-time expression.
 
-A filtered sum is one common special case: `SUM(amount) / NULLIF(COUNT(*), 0)` is still arithmetic over aggregate values, so it can be compiled, translated and decomposed. In a dialect entry it remains text for one warehouse and cannot be used by every feature that reads a metric's definition. In Dosi 0.3, a dialect entry that combines aggregates from one dataset at one grain can be queried directly. Reuse by a derived metric or attribution still requires the portable expression.
+A filtered sum is one common special case: `SUM(amount) / NULLIF(COUNT(*), 0)` is still arithmetic over aggregate values, so it can be compiled, translated and decomposed. In a dialect entry it remains text for one warehouse and cannot be used by every feature that reads a metric's definition. In DOSI 0.2.5, a dialect entry that combines aggregates from one dataset at one grain can be queried directly. Reuse by a derived metric or attribution still requires the portable expression.
 
 ## 6. Where Apache Ossie SQL stops
 
@@ -195,16 +195,17 @@ Names are part of the syntax too. A name with characters other than ASCII letter
 
 ## 7. The modeling skill for agents and people
 
-Dosi 0.3 no longer exposes an authoring-contract command. The rules for writing a model now ship as the built-in modeling skill:
+The [DOSI 0.2.5 release](https://dosi.datus.ai/release-notes/#025) bundles the `dosi-modeling` skill. With the default installer, its guide is in `~/.local/share/dosi/skills/dosi-modeling/SKILL.md`. Give your agent the guide and the rule you want to preserve. Here, a cancelled order must contribute neither revenue nor an order to the average.
+
+Save the complete model from section 3 as `model.yaml`. Check the engine and document versions separately with `dosi info`, then inspect the SQL.
 
 ```bash
-dosi skill list
-dosi skill show dosi-modeling
+dosi info
+dosi validate --model model.yaml --no-migrate --dialect duckdb
+dosi query --model model.yaml --metrics average_order_value --dialect duckdb
 ```
 
-That is a better interface for a model generator than a prose checklist. It carries the current syntax for datasets, metrics, relationships, expressions and the warehouse functions that Dosi can translate. Give an agent the skill before it writes a model, then run `dosi validate` on the result. A clean parse is not the end of review: the model still needs business definitions, relationship cardinality and a comparison against results you already trust.
-
-Validation can also be aimed at a warehouse. With `--dialect` or `--connection`, `dosi validate` checks expressions for that target; `dosi explain` takes the same flags. That is the mechanical complement to the skill: one tells an author what to write, and the other says whether this model has SQL for the named warehouse.
+Look for `dosi 0.2.5` and `osi spec 0.3.0.dev0`. The last command compiles SQL without running it. The filter `orders.status = 'completed'` should cover both the sum and the count. Try a sanity check with two completed orders worth 100 and 60 and a cancelled order worth 1,000. The average should be **80**. A model can pass validation while counting the cancelled order in the denominator.
 
 ## 8. Moving a model to the 0.3 expression format
 
@@ -228,7 +229,7 @@ The pay-off is concrete when at least one condition holds: more than one warehou
 
 ## Conclusion
 
-Apache Ossie 0.3 gives portable metrics a place to stand. The `sql` inside an expression object is the formula the engine can parse, translate and decompose; `nonportable_dialects` is the labelled exception. Dosi 0.3 reads `0.3.0.dev0`, supports dataset-scoped metrics through `AGG(dataset.metric)`, and documents the modeling skill that explains the expression language to people and agents. The discipline is to decide, expression by expression, which side of that line a formula belongs on. For a single-warehouse model, native SQL can be the right answer. For a metric that has to cross warehouses or feed an agent, write the portable formula once and let validation show where the portability ends.
+Apache Ossie 0.3 gives portable metrics a place to stand. The `sql` inside an expression object is the formula the engine can parse, translate and decompose; `nonportable_dialects` is the labelled exception. DOSI 0.2.5 reads `0.3.0.dev0`, supports dataset-scoped metrics through `AGG(dataset.metric)`, and documents the modeling skill that explains the expression language to people and agents. The discipline is to decide, expression by expression, which side of that line a formula belongs on. For a single-warehouse model, native SQL can be the right answer. For a metric that has to cross warehouses or feed an agent, write the portable formula once and let validation show where the portability ends.
 
 ## Frequently asked questions
 

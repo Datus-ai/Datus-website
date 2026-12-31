@@ -3,7 +3,7 @@ title: "Dosi MCP Semantic Layer for Agents — No SQL Guessing"
 description: "Connect Claude Code or Codex to a local DOSI MCP server. Discover modeled metrics, preview warehouse SQL and check permissions before running a query."
 author: "Evan Paul"
 date: 2026-08-24
-lastmod: 2026-12-18
+lastmod: 2026-12-31
 head:
   - - meta
     - name: keywords
@@ -59,19 +59,17 @@ DOSI reads a compatible Apache Ossie model and compiles supported metric request
 
 Understanding the MCP surface starts with separating **authoring** from **consumption**. OSI YAML — the Apache Ossie interchange format — describes datasets, relationships, dimensions, and metrics in a vendor-neutral document. Authoring may happen in dbt MetricFlow, a converter pipeline, or an agent-assisted generation loop; that is upstream of Dosi. Dosi's runtime job is to treat an OSI model as the contract and answer compile-and-query requests against it.
 
-See the [DOSI MCP reference](https://dosi.datus.ai/mcp/#which-tools-are-listed) for the tools available in each server mode.
+If an agent stops finding its tools after an upgrade, check the server’s `tools/list` response against your prompts and allowlist. [DOSI 0.2.5](https://dosi.datus.ai/mcp/#which-tools-are-listed) lists tools according to the loaded model and server settings.
 
-**Discovery.** Start with `list_metrics`, inspect the candidate with `describe_metric`, then use `list_dimensions` to check whether the model supports the requested breakdown.
+**Discovery.** Start with `list_metrics`. Use `get_metric` to identify the datasets available for grouping and `get_dataset` to inspect their fields. For a regional sales question, check that the region belongs to the customer or store you meant.
 
-**SQL preview.** To inspect the generated SQL without executing it, enable `compile_sql`. A server started with `--disable-execute` exposes the compile tools and omits execution tools.
+**SQL preview.** Start `dosi-server` with `--disable-execute` to expose `compile_metrics` and `compile_select` in place of tools that reach the warehouse. On a server that also executes queries, add `--mcp-tools compile` to list both sets.
 
-**Execution.** On an execution-enabled server, `run_query` uses the configured connection and returns rows. Request `include_sql: true` to inspect the SQL that ran. Check the effective warehouse identity and any row policies before sharing access.
+**Execution.** Call `query_metrics` for rows. To see the SQL, send the same metric request to `compile_metrics`. The two tools return text separately. Check the database account’s permissions before sharing access.
 
-**Validation and introspection** — Inspect whether a metric request is well-formed before burning warehouse credits. This is where Dosi's metric algebra — additive versus semi-additive behavior, fan-out protection, ratio metrics — becomes visible to the agent as machine-readable feedback rather than wrong numbers.
+For an upgrade, replace `describe_metric` with `get_metric`, `run_query` with `query_metrics`, and `compile_sql` with `compile_metrics`. Remove `include_sql` and update any client code that expects a JSON table inside the tool result.
 
 The same logical engine backs the CLI and REST surfaces, so MCP is not a reduced "demo mode." A metric compiled through `dosi query` in a terminal and a metric requested through MCP share one definition. That parity matters when you debug agent behavior: reproduce the agent's last MCP call on the CLI, see the same SQL, and isolate whether the problem was parameter selection or the underlying OSI model.
-
-REST responses that include Apache Arrow payloads are primarily a service-to-service optimization for Studio backends and internal gateways. MCP clients usually consume JSON tool results sized for LLM context windows. The agent integration story is still "call the semantic tools, not the warehouse driver," regardless of which wire format sits behind a given deployment.
 
 ## 3. Structured errors: how agents recover without guessing SQL
 

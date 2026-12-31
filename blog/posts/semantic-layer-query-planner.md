@@ -4,7 +4,7 @@ description: "A semantic layer query planner decides how a metric becomes SQL. S
 showHeroDescription: false
 author: "Evan Paul"
 date: 2026-12-28
-lastmod: 2026-12-28
+lastmod: 2026-12-31
 heroImage: "/images/semantic-layer-query-planner/cover-generated.webp"
 heroImageAlt: "Editorial illustration: a purple query node branches into four SQL dialect panels on a charcoal background, representing Dosi's query planner."
 head:
@@ -38,15 +38,15 @@ head:
 
 A semantic model can be valid YAML, pass schema validation, and still leave every important question about execution open. Which dataset does an aggregate read when a query groups by a customer attribute? Does a filter apply before or after a window? What happens when two relationship paths reach the same dimension? Those are not formatting questions, and the file does not answer them. A [semantic layer](/blog/what-is-semantic-layer/) becomes useful at the point a planner answers them and returns rows.
 
-Dosi 0.3 plans metric queries, detail queries, `explain`, and attribution with one query planner. Its defining choice is where it starts: from the requested metrics and the model's declared relationships, then writing the SQL that the target warehouse needs. This article looks at the decisions between a metric definition and a result set. It is about the planner, not about how to write a particular expression; the documentation on metric expressions covers that separate subject.
+DOSI 0.2.5 plans metric queries, detail queries, `explain`, and attribution with one query planner. Its defining choice is where it starts: from the requested metrics and the model's declared relationships, then writing the SQL that the target warehouse needs. This article looks at the decisions between a metric definition and a result set. It is about the planner, not about how to write a particular expression; the documentation on metric expressions covers that separate subject.
 
 ## TL;DR
 
 - A semantic layer query planner turns a metric request into a query plan: the dataset each aggregate reads, the relationship paths it follows, its grouping and filtering, and the SQL sent to the warehouse.
-- Dosi 0.3 uses one planner for metric and detail queries, `explain`, and attribution. It writes SQL for each warehouse from its documented behavior rather than translating a finished query from another dialect.
+- DOSI 0.2.5 uses one planner for metric and detail queries, `explain`, and attribution. It writes SQL for each warehouse from its documented behavior rather than translating a finished query from another dialect.
 - Relationships are the only source of joins. The planner follows one unambiguous path, respects dataset grain, and keeps duplicate-sensitive aggregates where adding a join cannot multiply their rows.
 - `where_sql` filters input rows before aggregation; `having` filters computed results. The distinction changes answers for ranks and shares, and a level-of-detail value has its own input scope.
-- Dosi 0.3 supports window functions over metric values and query-time metric expressions. When a calculation cannot be honored, the planner explains the problem and usually names the change that fixes it.
+- DOSI 0.2.5 supports window functions over metric values and query-time metric expressions. When a calculation cannot be honored, the planner explains the problem and usually names the change that fixes it.
 
 ## 1. What a semantic layer query planner decides
 
@@ -105,13 +105,15 @@ One more choice is easy to overlook. Rows whose group-by key is NULL form a grou
 
 Grain is the meaning of one row. The planner preserves it at the time bucket, at each measure's evaluation, and at the point where a condition is applied. A grain can be a unit such as minute, hour, day, week, month, quarter or year, or a count such as 15 minutes or four hours. Weeks start on Monday, a time range includes its start and excludes its end, and a grouping applies only to a time field.
 
-Filters are where two queries that look identical can ask different questions. `where_sql` filters the input rows before aggregation, in every branch of the plan. `having` filters result rows after the metrics, ranks and shares are computed. For an ordinary metric the two positions give the same number. For a rank or a share they do not: filtering a store's market in `where_sql` ranks its stores only against that market, while the same condition in `having` keeps a rank among all markets. The planner therefore does not treat the clauses as interchangeable.
+Want to see only regions with more than $5 million in revenue? In [DOSI 0.2.5](https://dosi.datus.ai/release-notes/#025), select `revenue`, group by `customers.region` and use `--having "revenue > 5000000"`. On the [DuckDB orders sample](/blog/apache-ossie-dosi-quickstart/), that leaves east and north. Putting the same test in `--where` fails because revenue has yet to be calculated.
+
+The difference also matters for rankings. With stores and their regions in the results, a region filter in `where_sql` (CLI `--where`) limits the stores **before** ranking. The same region filter in `having` (CLI `--having`) keeps the stores’ **national ranks** and hides the other regions.
 
 A level-of-detail value has a separate input scope. A fixed calculation — a customer's lifetime spend, for example — reads the rows of the dataset it is defined over, not just the rows left by the query's time range or `where_sql`. A condition on those input rows must be written on their own columns; the query filter is not a way to narrow them. If the value should follow the query's period instead, a total that excludes the grouping is the relevant tool. This boundary is easy to miss because the query and the value appear in the same `SELECT`.
 
 ## 6. Windows, level of detail and parameter bindings
 
-Dosi 0.3 can use window functions over metric values in a metric expression. For example, `RANK() OVER (ORDER BY AGG(revenue) DESC)` ranks groups or time buckets, and `AVG(ROLLING(AGG(revenue), 3))` averages a rolling three-bucket window. These are definitions, not SQL pasted into a query. The planner computes the aggregate values at the requested grain and then evaluates the window, so a rank computed inside a metric keeps its meaning when another query changes the period. Time functions and window functions may nest, within documented limits.
+DOSI 0.2.5 can use window functions over metric values in a metric expression. For example, `RANK() OVER (ORDER BY AGG(revenue) DESC)` ranks groups or time buckets, and `AVG(ROLLING(AGG(revenue), 3))` averages a rolling three-bucket window. These are definitions, not SQL pasted into a query. The planner computes the aggregate values at the requested grain and then evaluates the window, so a rank computed inside a metric keeps its meaning when another query changes the period. Time functions and window functions may nest, within documented limits.
 
 A level-of-detail calculation answers the same "what grain?" question for a fixed entity rather than a time window. A fixed field can compute a value per customer before the query groups customers by region. The query's grouping controls the displayed rows; the declaration controls the calculation's grain. That distinction matters when the same customer appears in several groups, and it is why the planner must not simply push the outer grouping into the inner aggregate. [Getting the level of detail right](/blog/dosi-datus-agent-level-of-detail/) covers that difference in detail.
 

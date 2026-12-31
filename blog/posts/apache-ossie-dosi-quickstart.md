@@ -4,7 +4,7 @@ description: "A 10-minute Apache Ossie + Dosi quick start: install Dosi, query a
 author: "Harrison Zhao"
 date: 2026-09-07
 tags: insight
-lastmod: 2026-10-30
+lastmod: 2026-12-31
 head:
   - - meta
     - name: keywords
@@ -41,7 +41,7 @@ For an overview before running the tutorial, read the [Apache Ossie guide](/apac
 In ten minutes, Dosi gives us four things:
 
 - **Define metrics once.** CLI, MCP, REST, and Python all use the same definitions. Switching Agents does not mean teaching the metric layer again.
-- **Change databases without changing metric definitions.** One Apache Ossie YAML model can compile into 16 SQL dialects.
+- **Check another SQL dialect.** Compile the same monthly order totals for DuckDB, MySQL and Oracle.
 - **Every answer has a source.** You can inspect the generated SQL and the metric definition, so when something is wrong, you know where to look.
 - **"Why" is computed by the engine.** Attribution is not just an Agent guessing from a few query results, and the decomposition can reconcile back to the total.
 
@@ -49,13 +49,13 @@ In ten minutes, Dosi gives us four things:
 
 *One semantic model. Many SQL dialects.*
 
-This is a 10-minute Quick Start for [Dosi](/solutions/semantic-layer/), a native execution engine for [Apache Ossie](https://ossie.apache.org/) — the vendor-neutral standard formerly known as OSI (see [Open Semantic Interchange, now Apache Ossie](/apache-ossie/)), whose Apache Incubator transition was announced on July 10, 2026. Dosi compiles Apache Ossie YAML semantic models into SQL for 16 database dialects, and exposes the same [semantic layer](/blog/what-is-semantic-layer/) through CLI, MCP, and APIs. Dosi is one implementation of the Apache Ossie / OSI specification, not the standard itself. Compared with letting an Agent generate SQL directly every time, Dosi gives you a more stable and consistent layer for metric definitions, joins, and calculation logic.
+This is a 10-minute Quick Start for [Dosi](/solutions/semantic-layer/), a native execution engine for [Apache Ossie](https://ossie.apache.org/) — the vendor-neutral standard formerly known as OSI (see [Open Semantic Interchange, now Apache Ossie](/apache-ossie/)), whose Apache Incubator transition was announced on July 10, 2026. Dosi compiles Apache Ossie YAML semantic models into SQL for multiple database dialects, and exposes the same [semantic layer](/blog/what-is-semantic-layer/) through CLI, MCP, and APIs. Dosi is one implementation of the Apache Ossie / OSI specification, not the standard itself. Compared with letting an Agent generate SQL directly every time, Dosi gives you a more stable and consistent layer for metric definitions, joins, and calculation logic.
 
 We'll run through the whole flow in ten minutes:
 
 install Dosi → download a 200K-row dataset → query it from the CLI → connect Dosi to Claude Code → ask questions → and finally ask Claude why revenue dropped.
 
-Every command below can be copied directly. This tutorial uses Dosi 0.1.9 and runs entirely on a local DuckDB database, so you don't need to connect to production.
+We checked the commands with [DOSI 0.2.5](https://dosi.datus.ai/release-notes/#025) and a local DuckDB file. The original Claude Code conversation used 0.1.9. You can reproduce the regional breakdown below without a production database or an agent.
 
 > A version of this article was first published on <a href="https://medium.com/@linux.hust/apache-ossie-dosi-a-10-minute-semantic-layer-for-your-ai-agent-0a92fa1859e5" rel="nofollow noopener">Medium</a>.
 
@@ -64,7 +64,7 @@ Every command below can be copied directly. This tutorial uses Dosi 0.1.9 and ru
 You need a Linux machine (x86_64 / arm64) or a Mac with Apple Silicon. Installation is one command:
 
 ```bash
-curl -fsSL https://dosi.datus.ai/install.sh | sh
+curl -fsSL https://dosi.datus.ai/install.sh | DOSI_VERSION=0.2.5 sh
 ```
 
 The installer detects your CPU architecture, verifies the SHA-256 checksum, installs `dosi` and `dosi-server` into `~/.local/bin`, and puts the example Apache Ossie YAML files under `~/.local/share/dosi/examples`.
@@ -77,9 +77,9 @@ dosi info
 ```
 
 ```text
-dosi       0.1.9
-osi spec   0.2.0.dev0
-datus-ext  1.5 (accepts 1.0 and up)
+dosi       0.2.5
+osi spec   0.3.0.dev0
+datus-ext  1.17 (accepts 1.0 and up)
 mode       datus
 build      engine (DuckDB in process)
 examples   /home/you/.local/share/dosi/examples
@@ -92,13 +92,13 @@ The built-in example only has few orders. That is enough to verify the basic fun
 So we'll use a dataset with around 200K rows:
 
 ```bash
-export DOSI_EXAMPLES=~/.local/share/dosi/examples
+export DOSI_EXAMPLES="${XDG_DATA_HOME:-$HOME/.local/share}/dosi/examples"
 export DOSI_DB=$PWD/orders.duckdb
 
 curl -fsSL https://dosi.datus.ai/orders-200k.duckdb -o "$DOSI_DB"
 ```
 
-The file is only 2 MB and contains 191K orders, 5,000 customers, and 500 products. Its tables and columns match the built-in `orders` model, so there is no need to modify the semantic model.
+This 2 MB file has 191,399 orders, 5,000 customers and 500 products. We’ll use `orders` and `customers`. The bundled model also lists metrics that need `order_lines`, which this download omits. Stick to the order-level metrics for this exercise.
 
 The dataset is generated with `hash()` rather than `random()`. It also contains two intentionally planted signals. We won't reveal them yet — later we'll let attribution find them.
 
@@ -107,7 +107,7 @@ The dataset is generated with `hash()` rather than `random()`. It also contains 
 First, see what metrics are defined in the model:
 
 ```bash
-dosi list metrics --model $DOSI_EXAMPLES/orders/model.yaml
+dosi list metrics --model "$DOSI_EXAMPLES/orders/model.yaml"
 ```
 
 ```text
@@ -116,7 +116,8 @@ revenue           aggregate   orders            Total order amount
 order_count       aggregate   orders            Number of orders
 unique_customers  aggregate   orders            Distinct purchasing customers
 avg_order_value   ratio       orders            Revenue per order (ratio)
-total_margin      expression  orders, products  Revenue minus cost (expression over two aggregates)
+total_margin      expression  order_lines, orders  Revenue minus cost (expression over two aggregates)
+...
 ```
 
 Pay attention to `KIND`.
@@ -126,7 +127,7 @@ Dosi does not store a metric as just a SQL string. It understands the algebraic 
 Now run a query:
 
 ```bash
-dosi query --model $DOSI_EXAMPLES/orders/model.yaml \
+dosi query --model "$DOSI_EXAMPLES/orders/model.yaml" \
   --metrics revenue,order_count,avg_order_value \
   --group-by customers.region --order -revenue \
   --execute --db "$DOSI_DB"
@@ -145,7 +146,7 @@ west    4190772.79   40634        103.13
 Remove `--execute` and Dosi will only compile the SQL without running it. Change `--dialect`, and the same semantic query becomes SQL for different databases. For example, this query grouped by month:
 
 ```bash
-dosi query --model $DOSI_EXAMPLES/orders/model.yaml \
+dosi query --model "$DOSI_EXAMPLES/orders/model.yaml" \
   --metrics revenue,order_count \
   --group-by orders.order_date:month --dialect mysql
 ```
@@ -154,16 +155,16 @@ compiles differently per database:
 
 ```sql
 -- duckdb
-SELECT DATE_TRUNC('MONTH', orders.order_date) AS order_date__month, ...
+SELECT CAST(DATE_TRUNC('MONTH', orders.order_date) AS DATE) AS order_date__month, ...
 
 -- mysql
-SELECT STR_TO_DATE(DATE_FORMAT(orders.order_date, '%Y-%m-01'), '%Y-%m-%d') AS ..., ...
+SELECT CAST(DATE_FORMAT(orders.order_date, '%Y-%m-01') AS DATETIME(6)) AS __order_date__month, ...
 
 -- oracle
-SELECT TRUNC(orders.order_date, 'MM') AS order_date__month, ...
+SELECT CAST(CAST(TRUNC(orders.order_date, 'MM') AS TIMESTAMP(6)) AS DATE) AS order_date__month, ...
 ```
 
-The same concept — "group by month" — has different implementations across databases. Dosi currently supports <a href="https://dosi.datus.ai/connectors/" rel="nofollow noopener">16 SQL dialects</a>, so these differences are handled by the compiler instead of being maintained as separate SQL templates.
+The same concept — "group by month" — has different implementations across databases. Dosi currently supports <a href="https://dosi.datus.ai/connectors/" rel="nofollow noopener">multiple SQL dialects</a>, so these differences are handled by the compiler instead of being maintained as separate SQL templates.
 
 ## Connect Dosi to Claude Code
 
@@ -173,7 +174,7 @@ Start it in the background and suppress the logs. This lets us continue using th
 
 ```bash
 dosi-server \
-  --model $DOSI_EXAMPLES/orders/model.yaml \
+  --model "$DOSI_EXAMPLES/orders/model.yaml" \
   --db "$DOSI_DB" >/dev/null 2>&1 &
 ```
 
@@ -188,7 +189,7 @@ claude mcp list
 dosi: http://127.0.0.1:8081/mcp (HTTP) - ✔ Connected
 ```
 
-`claude mcp list` actually connects to the server, so it also works as a simple health check. Dosi exposes a set of tools, ranging from `list_metrics` to `attribute_metric`.
+Look for `list_metrics` and `query_metrics` when you ask for the numbers. To break a change down by region, the agent can call `attribute_dimensions`. See the [DOSI MCP guide](/blog/dosi-mcp-semantic-layer-for-agents/) if your client still uses older tool names.
 
 ## Ask questions
 
@@ -239,9 +240,7 @@ Revenue dropped significantly in Q2 2024 compared with Q1.
 Help me understand why.
 ```
 
-This time Claude Code will call Dosi's attribution tools and then continue drilling down based on the attribution results.
-
-In one actual run, Claude made 11 tool calls in 98 seconds. Here is an excerpt from the result:
+Here’s an excerpt from the original **0.1.9** session. Claude made 11 tool calls in 98 seconds. Keep the regional figures in mind. The product breakdown depended on the older model’s join path.
 
 ```text
 This is exactly what the attribution tool is for. Let me load it and compare
@@ -314,70 +313,42 @@ So there are two distinct stories: a broad ~28% electronics softening
 breakdown — volume loss and a cancellation spike — that dominates the total.
 ```
 
-Both planted signals were found, separated, and quantified. Claude Code also noticed that the `revenue` metric includes cancelled orders.
+One detail in that answer changes the interpretation. This model counts cancelled orders in `revenue`. A spike in cancellations warrants investigation, but it cannot by itself explain a fall in that total.
 
-The traditional way to answer this question is to run a long series of exploratory queries: calculate the totals for both periods, compare dimension after dimension, align segments that appear or disappear between periods, and finally calculate how much each segment contributed to the total change.
+### Check the regional breakdown in DOSI 0.2.5
 
-An Agent can write those SQL queries itself, but the more queries it runs, the easier it becomes for definitions to drift or for the final contributions to stop reconciling with the total.
-
-Dosi turns this part into a semantic-layer primitive.
-
-The `attribute_metric` call Claude Code just used corresponds directly to this CLI command:
+Ask which region accounted for the largest share of the decline. Use the same two quarters as the agent. Each period includes its start date and excludes its end date.
 
 ```bash
-dosi --model $DOSI_EXAMPLES/orders/model.yaml attribute \
-  --metric revenue --dimensions customers.region,products.category \
+dosi attribute-dimensions --model "$DOSI_EXAMPLES/orders/model.yaml" \
+  --metric revenue --dimensions customers.region \
   --baseline 2024-01-01..2024-04-01 --current 2024-04-01..2024-07-01 \
   --db "$DOSI_DB"
 ```
 
-It returns structured results directly:
+Check for `status: complete`. The root of `tree` holds the total and its children hold each region. Here are the figures rounded to cents.
 
-```json
-{
-  "metric": "revenue",
-  "strategy": "term_wise",
-  "total_change": {
-    "baseline_value": 10579943.81,
-    "current_value": 9008973.07,
-    "delta": -1570970.74,
-    "pct_change": -14.85
-  },
-  "dimension_ranking": [
-    { "dimension": "customers.region",  "score": 0.650 },
-    { "dimension": "products.category", "score": 0.568 }
-  ],
-  "top_dimension_values": [
-    {
-      "dimension": "customers.region",
-      "value": "west",
-      "delta": -1020887,
-      "contribution_pct": 65.0,
-      "drill_down": { "where_sql": "customers.region = 'west'" }
-    },
-    {
-      "dimension": "products.category",
-      "value": "electronics",
-      "delta": -891722,
-      "contribution_pct": 56.8
-    }
-  ]
-}
+| Period | All regions | West |
+| --- | ---: | ---: |
+| Q1 2024 | $10,579,943.81 | $2,605,830.14 |
+| Q2 2024 | $9,008,973.07 | $1,584,942.65 |
+| Change | −$1,570,970.74 | −$1,020,887.49 |
+
+**West accounted for 65% of the decline.** Divide West’s change by the total change to check the share. To verify the underlying amounts, query revenue by quarter and region and sum the four regions in each quarter.
+
+```bash
+dosi query --model "$DOSI_EXAMPLES/orders/model.yaml" \
+  --metrics revenue --group-by orders.order_date:quarter,customers.region \
+  --execute --db "$DOSI_DB"
 ```
 
-From one call, we can already see that revenue dropped by 1.57M (-14.8%), `west` is the most important regional change, and `electronics` is the most important category change.
-
-Each segment can also return `drill_down.where_sql`, so the Agent can reuse the filter and continue exploring. The response also contains `reconciliation`, which checks whether the decomposition reconciles back to the total change.
-
-Ratio metrics use a different attribution method.
-
-For example, average order value dropped from 105.97 to 98.40 (-7.1%). Dosi can decompose that into `mix_effect` and `rate_effect`. In this case, `mix_effect` is only -0.02, while `rate_effect` is -7.54. Electronics AOV dropped from 97.08 to 70.30, while its share barely changed from 0.277 to 0.278.
+Why leave out `products.category`? With the 0.2.5 orders model, adding it to this breakdown returns `fan_out_risk`. An order can have several lines, so attributing the whole order amount to each product could count revenue twice. For a category breakdown, use line-level amounts and check them against the order totals before drawing conclusions.
 
 ## Summary
 
 One important design point here is that **CLI, API and MCP are not two separate implementations**.
 
-The `attribute_metric` tool you just used from Claude Code and the manual `dosi attribute` command run through the same semantic engine. The same is true for `compile_sql` and `run_query`.
+The MCP tool `attribute_dimensions` and the CLI command `dosi attribute-dimensions` both use the model’s definition of revenue and its relationship to customers.
 
 CLI is convenient for humans, debugging, and CI. MCP is convenient for [Agents](/blog/what-is-data-agent/), API is suitable for BI & Services. But there is only one set of metric definitions, one SQL compiler, and one attribution engine underneath all of them.
 
@@ -386,7 +357,7 @@ That is also why attribution belongs in the semantic layer instead of in an Agen
 In ten minutes, Dosi gives us four things:
 
 - **Define metrics once.** CLI, MCP, REST, and Python all use the same definitions. Switching Agents does not mean teaching the metric layer again.
-- **Change databases without changing metric definitions.** One Apache Ossie YAML model can compile into 16 SQL dialects.
+- **Check another SQL dialect.** Compile the same monthly order totals for DuckDB, MySQL and Oracle.
 - **Every answer has a source.** You can inspect the generated SQL and the metric definition, so when something is wrong, you know where to look.
 - **"Why" is computed by the engine.** Attribution is not just an Agent guessing from a few query results, and the decomposition can reconcile back to the total.
 
@@ -406,11 +377,11 @@ No. The whole tutorial runs on a local DuckDB database, so you don't need to con
 
 ### Will my numbers match the ones in this article?
 
-The CLI numbers will: the dataset is generated with `hash()` rather than `random()`, so it is deterministic. The agent narrative will not match word for word — in one actual run Claude made 11 tool calls in 98 seconds, and another run may explore in a different order. That is exactly why the deterministic parts belong in the engine and the open-ended exploration belongs in the model.
+With the linked file and version, the regional totals should match to the cent. The agent narrative will not match word for word — in one actual run Claude made 11 tool calls in 98 seconds, and another run may explore in a different order. That is exactly why the deterministic parts belong in the engine and the open-ended exploration belongs in the model.
 
 ### Why does `KIND` matter in the metric list?
 
-Because Dosi does not store a metric as just a SQL string — it understands the algebraic type of each metric. Ratios cannot simply be added together, and cross-table expressions cannot always be calculated by joining everything first. The metric type also determines how attribution decomposes the metric: `revenue` uses `term_wise`, while a ratio like `avg_order_value` is split into `mix_effect` and `rate_effect`.
+It tells you how to combine values. Add the four regions’ revenue to get the total. To get average order value, divide that total by the combined order count. Averaging four regional averages gives a small region as much weight as a large one.
 
 ### How is this different from letting an Agent write SQL against my database?
 
@@ -418,11 +389,11 @@ An Agent can write the exploratory SQL itself, but the more queries it runs, the
 
 ### Why is attribution part of the semantic layer rather than the prompt?
 
-Because the CLI, API and MCP are not separate implementations. The `attribute_metric` tool the Agent calls and the manual `dosi attribute` command run through the same semantic engine, with one set of metric definitions, one SQL compiler and one attribution engine underneath. The response also contains `reconciliation`, which checks the decomposition against the total change — something a prompt cannot guarantee.
+You can ask the agent to explain the drop, then reproduce the regional contributions with the CLI. Their sum should match the change in revenue. That check establishes where the decline occurred. Finding the cause still takes investigation.
 
 ### Do I have to rewrite metric definitions when I change database?
 
-No. One Apache Ossie YAML model compiles into 16 SQL dialects; you change `--dialect` (or point at another connection) and the model stays as it is. "Group by month" is one concept with different implementations per database, and those differences are handled by the compiler instead of being maintained as separate SQL templates.
+Try compiling the same request with a different `--dialect`. The monthly date expression above changes while the definition stays the same. Before switching, check the target’s [execution support](https://dosi.datus.ai/connectors/), confirm the source tables match and compare results for a closed month. The examples here only execute on DuckDB.
 
 ## Apache Ossie / OSI: official resources
 

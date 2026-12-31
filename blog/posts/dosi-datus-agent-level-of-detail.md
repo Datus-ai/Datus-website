@@ -3,7 +3,7 @@ title: "DOSI 0.1.13 + Datus Agent 0.4.3: Getting the Level of Detail Right"
 description: "DOSI 0.1.13 adds level of detail calculations for governed metrics, while Datus Agent 0.4.3 brings DOSI into its workflow and adds SQL lineage analysis."
 author: "Evan Paul"
 date: 2026-10-16
-lastmod: 2026-10-30
+lastmod: 2026-12-31
 tags: release
 head:
   - - meta
@@ -43,6 +43,8 @@ head:
 DOSI 0.1.13 and Datus Agent 0.4.3 are here. This release focuses on Level of Detail: making it clear whether a number is calculated per user, per order, per day, or at another level before it appears in an answer.
 
 ![DOSI 0.1.13 and Datus Agent 0.4.3 cover: session events become days per user, then users grouped by active-day count.](/images/dosi-datus-agent-level-of-detail/cover-level-of-detail.png)
+
+> **Running DOSI 0.2.5?** The examples below document 0.1.13. In [0.2.5](https://dosi.datus.ai/release-notes/#025), a fixed value covers all history by default. A customer’s lifetime spend stays the same when you narrow a report to December. Use an EXCLUDE metric for a total that follows the report period.
 
 ## One question, two levels of detail
 
@@ -251,13 +253,13 @@ Assuming session_users and order_users each count distinct user IDs on their res
  "group_by":["sessions.active_day"]}
 ```
 
-The placement of a filter matters. A time range or context_filter limits the rows used to calculate a fixed LOD value. A regular where filter can select rows after that value has been calculated. “Days active on channel 2” and “users seen on channel 2, grouped by all their active days” are different questions; DOSI provides a way to express each one.
+The placement of a filter matters. In DOSI 0.1.13, a time range or `context_filter` limits the rows used to calculate a fixed LOD value. A regular where filter can select rows after that value has been calculated. “Days active on channel 2” and “users seen on channel 2, grouped by all their active days” are different questions; DOSI provides a way to express each one.
 
 ## Datus Agent 0.4.3 puts DOSI in the metric workflow
 
 In 0.4.3, DOSI is built into Datus Agent. Agent uses it to discover metrics and their available dimensions, run metric queries and attribution, validate models, and support edits in Explorer. That gives analysts one semantic engine across those steps when they work with a defined metric.
 
-Agent also exposes `context_filter`, which lets a metric query set its input population before aggregation or a window calculation. Metric discovery now includes parameter types, defaults, and allowed values, helping a user form a valid follow-up question.
+Datus Agent 0.4.3 also exposes `context_filter`, which lets a metric query set its input population before aggregation or a window calculation. Metric discovery now includes parameter types, defaults, and allowed values, helping a user form a valid follow-up question.
 
 The other notable addition is SQL lineage analysis. Agent can inspect SQL files and SQL embedded in Python DAGs to trace dependencies and joins. Alongside project documents and schema metadata checks, it can use that evidence to build an `AGENTS.md` project map and knowledge files for different areas.
 
@@ -291,7 +293,7 @@ Datus Agent embeds DOSI for metric discovery, queries, attribution, validation, 
 
 ### When should I use `context_filter` instead of `where_sql`?
 
-Use `context_filter` when the condition should limit the input rows before DOSI calculates a metric or fixed LOD value. Use `where_sql` when you want to filter the resulting groups or selected metrics after that calculation. For example, “days active on channel 2” and “users seen on channel 2, grouped by all their active days” place the channel condition at different stages and can return different answers.
+In 0.1.13, `context_filter` limited input rows and `where_sql` filtered results. **DOSI 0.2.5 removed `context_filter`.** Use `where_sql` for input rows and `having` for computed metrics. To limit a fixed calculation itself, filter its source fields explicitly, for example `orders.lifetime_spend_src.channel = 'app'` for a fixed field named `lifetime_spend`. See [how filter placement affects a query](/blog/semantic-layer-query-planner/).
 
 ## Related articles
 

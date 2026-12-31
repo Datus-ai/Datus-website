@@ -1,19 +1,19 @@
 ---
 title: "Apache Ossie 0.3：用 expression.sql 写可移植指标"
 description: "Apache Ossie 0.3 将指标迁移到可移植的 expression.sql、数据集级指标和 nonportable_dialects。了解如何只定义一次指标，就能在每个数仓中运行。"
-lastmod: 2026-12-28
+lastmod: 2026-12-31
 heroImageAlt: "一张紫色表达式文档分出四条路径，连接四个方言方块，并带有 expression.sql 标签。"
 ---
 
 # Apache Ossie 0.3：用 expression.sql 写可移植指标
 
-一个要在 DuckDB 和 BigQuery 上运行的指标，不应该需要两份碰巧结果一致的定义。Apache Ossie 0.3 把可移植的计算集中到一处——`expression` 对象的 `sql` 字段——并把各数仓专用的文本如实标为不可移植变体。DOSI 0.3 读取这种格式，并针对目标数仓求值可移植表达式。这一变化的关键不在于 YAML 长什么样，而在于引擎如今能看到什么：一条公式，而不只是某个方言的字符串。
+一个要在 DuckDB 和 BigQuery 上运行的指标，不应该需要两份碰巧结果一致的定义。Apache Ossie 0.3 把可移植的计算集中到一处——`expression` 对象的 `sql` 字段——并把各数仓专用的文本如实标为不可移植变体。DOSI 0.2.5 读取这种格式，并针对目标数仓求值可移植表达式。这一变化的关键不在于 YAML 长什么样，而在于引擎如今能看到什么：一条公式，而不只是某个方言的字符串。
 
 实践中的问题不在于每个表达式能否都做到可移植——有些确实做不到——而在于你能否分辨哪些可以，以及那些必须与其他指标组合的公式是否位于可移植的一侧。本文将逐一介绍 `expression` 对象、一个完整的 `orders.revenue` 模型、数据集级指标、解析器的边界，以及如何把模型迁移到这一格式。
 
 ## 要点速览
 
-- **Apache Ossie 0.3 以可移植 SQL 为主路径，并把 SQLite 风格的例外移入一份有名字的方言清单。** DOSI 0.3 可读取 `0.3.0.dev0` 模型。`expression.sql` 是 `expression` 对象内部的 `sql` 字段，不是文件。
+- **Apache Ossie 0.3 以可移植 SQL 为主路径，并把 SQLite 风格的例外移入一份有名字的方言清单。** DOSI 0.2.5 可读取 `0.3.0.dev0` 模型。`expression.sql` 是 `expression` 对象内部的 `sql` 字段，不是文件。
 - `expression.sql` 中存放的是 Apache Ossie SQL，也称为 `OSSIE_SQL_2026`，由 DOSI 针对不同的数仓进行翻译。`nonportable_dialects`——由 `dialects` 更名而来的列表——则存放原样发送给某一家数仓的 SQL。
 - 数据集级指标让聚合可以放在它所读取的数据集之下。模型级指标可以通过 `AGG(orders.revenue)` 使用它；模型级指标则写作 `AGG(revenue)`。
 - 支持 `AGG(...) FILTER (WHERE ...)`。指标表达式还可以比较、筛选和排名指标值，包括 `RANK() OVER (ORDER BY AGG(revenue) DESC)` 这样的窗口函数。
@@ -143,7 +143,7 @@ dosi query --model model.yaml --group-by metric_time:month \
 
 请求也可以把表达式表示为 `{"expr": "...", "as": "aov"}`。查询可以在 `having` 或排序键中使用 `aov`，但结果会标明该列不受模型约束：它没有被批准为一项定义。如果这项计算被证明有用，就把同一个表达式放进模型的 `expression.sql`。这对 Agent 同样重要：CLI、Python Engine 和 REST API 仍然接受参数绑定，而面向 Agent 的查询与归因工具不再接受 `params`。对于新的计算，当前的指引更倾向于使用查询时表达式。
 
-带筛选的求和是一个常见的特例：`SUM(amount) / NULLIF(COUNT(*), 0)` 仍然是聚合值之间的算术运算，因此可以被编译、翻译和拆解。而放在方言条目里，它仍然只是面向某一家数仓的文本，无法被所有读取指标定义的功能使用。在 DOSI 0.3 中，把同一数据集、同一粒度的多个聚合组合起来的方言条目可以直接查询。但要被派生指标或归因复用，仍然需要可移植表达式。
+带筛选的求和是一个常见的特例：`SUM(amount) / NULLIF(COUNT(*), 0)` 仍然是聚合值之间的算术运算，因此可以被编译、翻译和拆解。而放在方言条目里，它仍然只是面向某一家数仓的文本，无法被所有读取指标定义的功能使用。在 DOSI 0.2.5 中，把同一数据集、同一粒度的多个聚合组合起来的方言条目可以直接查询。但要被派生指标或归因复用，仍然需要可移植表达式。
 
 ## 6. Apache Ossie SQL 的边界在哪里
 
@@ -166,16 +166,17 @@ dosi query --model model.yaml --group-by metric_time:month \
 
 ## 7. 面向 Agent 和人的建模 Skill
 
-DOSI 0.3 不再提供 authoring-contract 命令。编写模型的规则如今随内置的建模 Skill 一起发布：
+[DOSI 0.2.5](https://dosi.datus.ai/release-notes/#025) 随安装包提供 `dosi-modeling` Skill。使用默认安装路径时，建模指南在 `~/.local/share/dosi/skills/dosi-modeling/SKILL.md`。把指南和业务规则一起交给 Agent。以第 3 节为例，已取消的订单既不能计入收入，也不能计入计算平均值的订单数。
+
+把第 3 节的完整模型保存为 `model.yaml`。先用 `dosi info` 分别查看引擎和文档版本，再检查生成的 SQL。
 
 ```bash
-dosi skill list
-dosi skill show dosi-modeling
+dosi info
+dosi validate --model model.yaml --no-migrate --dialect duckdb
+dosi query --model model.yaml --metrics average_order_value --dialect duckdb
 ```
 
-对于模型生成器来说，这比一份纯文字的检查清单是更好的接口。它包含数据集、指标、关系、表达式的当前语法，以及 DOSI 可以翻译的数仓函数。在 Agent 编写模型之前先把 Skill 交给它，然后对结果运行 `dosi validate`。解析通过并不意味着审查结束：模型仍然需要正确的业务定义和关系基数，并与你已经信任的结果进行比对。
-
-校验也可以针对某一家数仓。通过 `--dialect` 或 `--connection`，`dosi validate` 会按该目标检查表达式；`dosi explain` 也接受同样的参数。这是 Skill 在机械校验层面的补充：一个告诉作者该写什么，另一个说明这个模型有没有所指定数仓能运行的 SQL。
+引擎版本应为 `dosi 0.2.5`，模型格式为 `osi spec 0.3.0.dev0`。最后一条命令只编译 SQL。检查 `orders.status = 'completed'` 是否同时约束了求和与计数。假设两笔已完成订单的金额是 100 和 60，另有一笔金额为 1,000 的已取消订单，平均订单金额应为 **80**。即使模型通过校验，分母仍可能误计已取消的订单。
 
 ## 8. 把模型迁移到 0.3 表达式格式
 
@@ -199,7 +200,7 @@ dosi validate --no-migrate --model model.yaml
 
 ## 结论
 
-Apache Ossie 0.3 让可移植指标有了立足之地。`expression` 对象里的 `sql` 是引擎能够解析、翻译和拆解的公式；`nonportable_dialects` 则是被明确标注的例外。DOSI 0.3 可读取 `0.3.0.dev0`，通过 `AGG(dataset.metric)` 支持数据集级指标，并把向人与 Agent 解释表达式语言的建模 Skill 写入文档。要做的取舍是逐个表达式判断：一条公式应该落在分界线的哪一侧。对于单数仓模型，原生 SQL 可能就是正确答案。而对于需要跨数仓或供 Agent 使用的指标，只需写一次可移植公式，再让校验指出可移植性的边界在哪里。
+Apache Ossie 0.3 让可移植指标有了立足之地。`expression` 对象里的 `sql` 是引擎能够解析、翻译和拆解的公式；`nonportable_dialects` 则是被明确标注的例外。DOSI 0.2.5 可读取 `0.3.0.dev0`，通过 `AGG(dataset.metric)` 支持数据集级指标，并把向人与 Agent 解释表达式语言的建模 Skill 写入文档。要做的取舍是逐个表达式判断：一条公式应该落在分界线的哪一侧。对于单数仓模型，原生 SQL 可能就是正确答案。而对于需要跨数仓或供 Agent 使用的指标，只需写一次可移植公式，再让校验指出可移植性的边界在哪里。
 
 ## 常见问题
 
