@@ -12,7 +12,7 @@ export const flowGuides: Record<Locale, Record<string, Guide>> = {
     },
     'ossie-to-cube': {
       intro: 'Generate Cube model definitions from Apache Ossie YAML. The workbench opens the export direction with the Cube destination selected and an editable sales model as its source.',
-      source: 'Apache Ossie YAML, including the supported Dosi extensions understood by the deployed converter. Use the included sales fixture to inspect the structure before uploading your model.',
+      source: 'Apache Ossie YAML, including the supported Datus extensions understood by the deployed converter. Use the included sales fixture to inspect the structure before uploading your model.',
       output: 'Cube model files for review and import into your own project. Multiple generated files download as a ZIP with their relative paths and your current edits.',
       steps: ['Inspect the Ossie sales model or upload a supported YAML source.', 'Check the Cube target and fill in any required options shown by the converter catalog.', 'Convert the snapshot and inspect the generated Cube file tree, dimensions, measures and joins.', 'Download the definitions, integrate them into your Cube project and compare representative query results.'],
       checks: ['The output does not configure Cube API serving, caching, warehouse credentials or deployment.', 'Keep the original Ossie model and review the target diagnostics before replacing existing Cube definitions.'],
@@ -77,7 +77,7 @@ export const flowGuides: Record<Locale, Record<string, Guide>> = {
     },
     'ossie-to-cube': {
       intro: '由 Apache Ossie YAML 生成 Cube 模型定义。工作台默认打开导出方向、选择 Cube 目标，并加载可编辑的销售模型。',
-      source: 'Apache Ossie YAML，以及已部署转换器支持的 Dosi 扩展。可以先检查内置销售样例的结构，再上传自己的模型。',
+      source: 'Apache Ossie YAML，以及已部署转换器支持的 Datus 扩展。可以先检查内置销售样例的结构，再上传自己的模型。',
       output: '供检查并集成到自己项目的 Cube 模型文件。多文件结果通过 ZIP 保留相对路径与当前编辑。',
       steps: ['检查 Ossie 销售模型，或上传支持的 YAML 来源。', '核对 Cube 目标，填写目录显示的必填配置。', '转换后检查文件树、维度、度量和关联。', '下载定义，集成到自己的 Cube 项目，并比较代表性查询结果。'],
       checks: ['产物不会配置 Cube API 服务、缓存、数仓凭据或部署。', '保留原 Ossie 模型，替换现有 Cube 定义前先阅读目标诊断。'],

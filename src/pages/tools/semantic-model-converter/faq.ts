@@ -13,7 +13,7 @@ export const converterFaq: Record<Locale, FaqItem[]> = {
     },
     {
       q: 'Does Success mean the output will run in the target platform?',
-      a: 'The converter translates model files. DOSI is a separate engine that can execute supported metric queries against a connected data source. Success here means the available offline conversion and quality checks passed. The tool does not connect to your warehouse, execute SQL or DAX, or deploy to the destination. Import the files into the target platform, configure any required connections, and verify metric results before using the model in production.',
+      a: 'The converter translates supported model definitions and reports diagnostics. DOSI is a separate semantic layer engine that validates compatible models and executes supported metric queries against connected data sources. Success here means the available offline conversion and quality checks passed. The tool does not connect to your warehouse, execute SQL or DAX, or deploy to the destination. Import the files into the target platform, configure any required connections, and verify metric results before using the model in production.',
     },
     {
       q: 'Are my YAML files processed in the browser?',
@@ -35,7 +35,7 @@ export const converterFaq: Record<Locale, FaqItem[]> = {
     },
     {
       q: '“成功”是否表示产物可以在目标平台直接运行？',
-      a: '转换器负责翻译模型文件。独立的 DOSI 引擎可以连接数据源，执行受支持的指标查询。此处的“成功”表示通过已有离线转换及质量检查。工具不会连接数据仓库、执行 SQL 或 DAX，也不会部署到目标平台。请导入文件、配置目标平台所需连接，并验证指标结果后再用于生产。',
+      a: '转换器转换受支持的模型定义并提供诊断。DOSI 是独立的语义层引擎，可以校验兼容模型，连接数据源并执行受支持的指标查询。此处的“成功”表示通过已有离线转换及质量检查。工具不会连接数据仓库、执行 SQL 或 DAX，也不会部署到目标平台。请导入文件、配置目标平台所需连接，并验证指标结果后再用于生产。',
     },
     {
       q: 'YAML 是否完全在浏览器中处理？',

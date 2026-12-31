@@ -14,7 +14,7 @@ export const flowCopy: Record<Locale, Record<string, FlowCopy>> = {
       title: 'Apache Ossie to Cube Converter',
       description: 'Export Apache Ossie YAML as Cube model definitions. Inspect joins, dimensions and measures, edit generated files and download a model bundle for review.',
       faq: [
-        { q: 'What source does the Ossie-to-Cube converter accept?', a: 'Start with an Apache Ossie YAML model, including supported Dosi extensions. The prefilled sales fixture lets you inspect the source before uploading your own definition. The deployed target catalog determines available output options.' },
+        { q: 'What source does the Ossie-to-Cube converter accept?', a: 'Start with an Apache Ossie YAML model, including supported Datus extensions. The prefilled sales fixture lets you inspect the source before uploading your own definition. The deployed target catalog determines available output options.' },
         { q: 'Does a Cube export include serving and caching configuration?', a: 'The tool converts supported semantic definitions. It does not configure Cube serving, caching, connection credentials or deployment. Review the output, add the environment configuration your Cube project requires and verify representative queries.' },
         { q: 'How do I download multiple generated Cube files?', a: 'Use Download Locally for a ZIP that preserves relative paths and includes your current edits. Review the diagnostics and the destination model before replacing existing Cube definitions.' },
       ],
@@ -72,7 +72,7 @@ export const flowCopy: Record<Locale, Record<string, FlowCopy>> = {
     'ossie-to-cube': {
       title: 'Apache Ossie 转 Cube 语义模型转换器', description: '将 Apache Ossie YAML 导出为 Cube 模型定义。检查关联、维度和度量，编辑生成文件并下载模型文件组。',
       faq: [
-        { q: 'Ossie 转 Cube 接受什么来源文件？', a: '以 Apache Ossie YAML 模型为输入，可包含支持的 Dosi 扩展。预填充销售样例便于先检查输入，再上传自己的定义。实际输出选项由已部署的目标目录决定。' },
+        { q: 'Ossie 转 Cube 接受什么来源文件？', a: '以 Apache Ossie YAML 模型为输入，可包含支持的 Datus 扩展。预填充销售样例便于先检查输入，再上传自己的定义。实际输出选项由已部署的目标目录决定。' },
         { q: 'Cube 导出是否包含服务与缓存配置？', a: '工具转换支持的语义定义，不会配置 Cube 服务、缓存、连接凭据或部署。请检查产物，补充自己的 Cube 项目所需环境配置，并验证代表性查询。' },
         { q: '如何下载生成的多个 Cube 文件？', a: '选择“下载到本地”，通过 ZIP 保留相对路径和当前编辑。替换现有 Cube 定义前，请检查诊断与目标模型。' },
       ],
