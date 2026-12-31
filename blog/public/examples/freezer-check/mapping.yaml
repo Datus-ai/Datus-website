@@ -1,0 +1,17 @@
+version: 0.3.0.dev0
+name: ColdStorageMapping
+ontology_ref: {name: ColdStorage, iri: ./ontology.yaml}
+semantic_model_ref: {name: SeattleSales, iri: ./model.yaml}
+concept_mappings:
+  - concept: StorageCheck
+    object_mappings:
+      - &check
+        referent_mappings:
+          - {relationship: alert, expression: checks.alert_id}
+          - {relationship: batch, expression: checks.lot}
+    link_mappings:
+      - object_mapping: *check
+        children:
+          - {relationship: alert_unit, object_mapping: {concept: String, expression: checks.alert_freezer}}
+          - {relationship: stored_in, object_mapping: {concept: String, expression: checks.recorded_freezer}}
+          - {relationship: in_alert_unit, object_mapping: {concept: String, expression: checks.present}}
